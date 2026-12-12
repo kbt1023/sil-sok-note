@@ -88,9 +88,11 @@ function figureHtml(alt, src, caption) {
   const dims = imageDims(src);
   const size = dims ? ` width="${dims.w}" height="${dims.h}"` : '';
   const official = src.indexOf('/assets/official/') === 0;
+  // /assets/*는 1년 immutable 캐시라, 그림 내용이 바뀌면 URL이 바뀌도록 해시를 붙인다.
+  const ver = src.indexOf('/assets/') === 0 ? `?v=${assetVersion(src.slice(1))}` : '';
   return `<figure class="chart${official ? ' official' : ''}">
   <div class="chart-outer">
-    <div class="chart-scroll"><img src="${src}" alt="${esc(alt)}"${size} loading="lazy" decoding="async"></div>
+    <div class="chart-scroll"><img src="${src}${ver}" alt="${esc(alt)}"${size} loading="lazy" decoding="async"></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   ${caption ? `<figcaption>${official ? '<span class="fig-tag">공식 자료</span>' : ''}${inline(caption)}</figcaption>` : ''}
