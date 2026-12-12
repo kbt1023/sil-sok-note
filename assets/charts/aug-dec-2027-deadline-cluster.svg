@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 678" width="900" height="678" role="img" aria-label="2027년 8~12월, 한 날에 겹치는 마감">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="678" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">2027년 8~12월, 한 날에 겹치는 마감</text>
+<text class="s" x="52" y="96" font-size="20">법정 기한과 2027년 공휴일·주말 이월을 반영</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">8월 31일(화)</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="296" height="30" rx="6"/>
+<text class="v" x="630" y="156" font-size="21" font-weight="700">3건</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">9월 17일(금)</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="99" height="30" rx="6"/>
+<text class="v" x="433" y="220" font-size="21" font-weight="700">1건</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">9월 30일(목)</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="198" height="30" rx="6"/>
+<text class="v" x="532" y="284" font-size="21" font-weight="700">2건</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">10월 25일(월)</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="198" height="30" rx="6"/>
+<text class="v" x="532" y="348" font-size="21" font-weight="700">2건</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">11월 30일(화)</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="198" height="30" rx="6"/>
+<text class="v" x="532" y="412" font-size="21" font-weight="700">2건</text>
+<text class="t" x="300" y="476" font-size="21" text-anchor="end">12월 15일(수)</text>
+<rect class="bar" x="320" y="452" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="452" width="198" height="30" rx="6"/>
+<text class="v" x="532" y="476" font-size="21" font-weight="700">2건</text>
+<text class="t" x="300" y="540" font-size="21" text-anchor="end">12월 31일(금)</text>
+<rect class="bar" x="320" y="516" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="516" width="395" height="30" rx="6"/>
+<text class="v" x="729" y="540" font-size="21" font-weight="700">4건</text>
+<line class="rule" x1="52" y1="632" x2="848" y2="632"/>
+<text class="s" x="52" y="662" font-size="16">12월 31일(금)에 네 건, 8월 31일(화)에 세 건이 겹칩니다.</text>
+</svg>

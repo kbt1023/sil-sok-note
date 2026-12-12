@@ -1629,6 +1629,107 @@ p.scroll-hint {
   color: var(--ink-soft);
 }
 
+/* 자주 묻는 질문 허브: 주제별로 모은 질문을 접었다 펼 수 있게 둔다. */
+a.fchip {
+  text-decoration: none;
+}
+
+.faq-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 6px;
+}
+
+.faq-group {
+  margin: 38px 0 0;
+  scroll-margin-top: 92px;
+}
+
+.faq-group .faq {
+  margin-top: 6px;
+}
+
+.faq-item summary {
+  position: relative;
+  padding-right: 28px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary .faq-q {
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--accent-ink);
+  letter-spacing: -0.01em;
+}
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 2px;
+  top: -3px;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.faq-item[open] summary {
+  margin-bottom: 8px;
+}
+
+.faq-item p.faq-src {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.faq-src a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.faq-src a:hover {
+  color: var(--accent);
+}
+
+.faq-more,
+.faq-hub-more {
+  margin: 16px 0 4px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.faq-hub-more {
+  margin: 40px 0 0;
+}
+
+.cat-faq {
+  margin: 48px 0 8px;
+}
+
+.cat-faq .faq {
+  margin-top: 8px;
+}
+
 /* --------------------------------------------------------- article extra */
 
 .ad-slot:empty {

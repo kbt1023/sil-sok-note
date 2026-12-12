@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 358" width="900" height="358" role="img" aria-label="2026년 종합부동산세 고지 규모">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="358" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">2026년 종합부동산세 고지 규모</text>
+<text class="s" x="52" y="96" font-size="20">국세청 2026년 11월 26일 보도참고자료 · 주택분과 토지분</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">토지분</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="365" height="30" rx="6"/>
+<text class="v" x="699" y="156" font-size="21" font-weight="700">3.7조원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">주택분</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="227" height="30" rx="6"/>
+<text class="v" x="561" y="220" font-size="21" font-weight="700">2.3조원</text>
+<line class="rule" x1="52" y1="312" x2="848" y2="312"/>
+<text class="s" x="52" y="342" font-size="16">주택분 73만 명 2.3조 원, 토지분 11만 명 3.7조 원.</text>
+</svg>

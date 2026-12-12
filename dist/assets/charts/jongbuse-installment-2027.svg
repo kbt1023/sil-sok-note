@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="종부세 고지서, 12월과 6월에 나눠 내기">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">종부세 고지서, 12월과 6월에 나눠 내기</text>
+<text class="s" x="52" y="96" font-size="20">농어촌특별세 포함 고지세액 기준 · 2026년 안내 사례</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">400만원 · 12월</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="263" height="30" rx="6"/>
+<text class="v" x="597" y="156" font-size="21" font-weight="700">300만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">400만원 · 6월</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="88" height="30" rx="6"/>
+<text class="v" x="422" y="220" font-size="21" font-weight="700">100만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">800만원 · 12월</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="351" height="30" rx="6"/>
+<text class="v" x="685" y="284" font-size="21" font-weight="700">400만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">800만원 · 6월</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="351" height="30" rx="6"/>
+<text class="v" x="685" y="348" font-size="21" font-weight="700">400만원</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">400만원은 12월 300만원, 6월 100만원입니다.</text>
+</svg>

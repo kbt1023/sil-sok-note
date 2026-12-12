@@ -430,6 +430,7 @@ ${body}
     </div>
     <nav class="foot-links" aria-label="사이트 안내">
       <a href="/posts/">전체 글</a>
+      <a href="/faq/">자주 묻는 질문</a>
       <a href="/about/">소개</a>
       <a href="/contact/">문의</a>
       <a href="/privacy/">개인정보처리방침</a>
@@ -532,6 +533,34 @@ function tagFilterRow(list) {
         )
         .join('\n      ')}
     </div>`;
+}
+
+// 카테고리 페이지에서 그 주제의 질문을 미리 보여 주고 /faq/ 허브로 잇는다.
+function categoryFaqSection(cat, list) {
+  const items = [];
+  for (const p of list) {
+    for (const item of p.faq || []) items.push({ ...item, post: p });
+    if (items.length >= 4) break;
+  }
+  const picked = items.slice(0, 4);
+  if (!picked.length) return '';
+  return `<section class="cat-faq" aria-labelledby="cat-faq-title">
+  <div class="section-head">
+    <h2 id="cat-faq-title">자주 묻는 질문 — ${esc(cat.name)}</h2>
+    <a class="more" href="/faq/#faq-${cat.slug}">질문 ${items.length >= 4 ? '더' : ''} 모아 보기</a>
+  </div>
+  <div class="faq">
+    ${picked
+      .map(
+        (item) => `<details class="faq-item">
+      <summary><span class="faq-q">Q. ${esc(item.q)}</span></summary>
+      <p>${inline(item.a)}</p>
+      <p class="faq-src"><a href="/${item.post.slug}/">${esc(item.post.title)}</a>에서 확인</p>
+    </details>`
+      )
+      .join('\n    ')}
+  </div>
+</section>`;
 }
 
 // 글 끝 '확인한 자료'의 항목을 뽑아 글 상단 접기/펼치기 상자로 보여 준다.
@@ -933,6 +962,7 @@ function build() {
       ? `<div class="cards">${list.map((p) => postCard(p, true)).join('\n')}</div>`
       : `<p class="note">이 주제의 글을 준비하고 있습니다.</p>`
   }
+  ${categoryFaqSection(cat, list)}
 </div>`;
     const canonical = `${SITE_URL}/category/${cat.slug}/`;
     writeFile(
@@ -961,6 +991,96 @@ function build() {
     );
     hrefs.push(`/category/${cat.slug}/`);
   }
+
+  // --- FAQ hub: 글마다 붙은 '자주 묻는 질문'을 주제별로 모아 한 페이지에 둔다.
+  // 글 하나에 3개까지만 옮기고, 전체 질문은 각 글에서 볼 수 있게 잇는다.
+  const faqGroups = config.categories
+    .map((cat) => {
+      const items = [];
+      for (const p of posts.filter((x) => x.categorySlug === cat.slug)) {
+        for (const item of (p.faq || []).slice(0, 3)) items.push({ ...item, post: p });
+      }
+      return { cat, items };
+    })
+    .filter((g) => g.items.length);
+  const faqTotal = faqGroups.reduce((n, g) => n + g.items.length, 0);
+  const faqBody = `
+<div class="wrap page faq-hub">
+  ${breadcrumbHtml([
+    { name: '홈', url: '/' },
+    { name: '자주 묻는 질문', url: '/faq/' }
+  ])}
+  <header class="page-head">
+    <p class="kicker">자주 묻는 질문</p>
+    <h1>${posts.length}편에서 뽑은 질문 ${faqTotal}개</h1>
+    <p class="lead">글마다 붙은 질문 가운데 많이 찾는 것을 주제별로 모았습니다. 답을 펼쳐 보고, 더 자세한 계산과 표는 각 글에서 확인하세요. 각 글에는 그 글의 질문이 모두 들어 있습니다.</p>
+  </header>
+  <nav class="faq-jump" aria-label="주제별 질문">
+    ${faqGroups
+      .map(
+        (g) =>
+          `<a class="fchip" href="#faq-${g.cat.slug}">${esc(g.cat.name)} <span>${g.items.length}</span></a>`
+      )
+      .join('\n    ')}
+  </nav>
+  ${faqGroups
+    .map(
+      (g) => `<section class="faq-group" id="faq-${g.cat.slug}" aria-labelledby="faq-${g.cat.slug}-title">
+    <div class="section-head">
+      <h2 id="faq-${g.cat.slug}-title">${esc(g.cat.name)}</h2>
+      <a class="more" href="/category/${g.cat.slug}/">${posts.filter((p) => p.categorySlug === g.cat.slug).length}편 보기</a>
+    </div>
+    <div class="faq">
+      ${g.items
+        .map(
+          (item) => `<details class="faq-item">
+        <summary><span class="faq-q">Q. ${esc(item.q)}</span></summary>
+        <p>${inline(item.a)}</p>
+        <p class="faq-src"><a href="/${item.post.slug}/">${esc(item.post.title)}</a>에서 확인</p>
+      </details>`
+        )
+        .join('\n      ')}
+    </div>
+  </section>`
+    )
+    .join('\n  ')}
+  <p class="faq-hub-more">찾는 질문이 없으면 <a href="/posts/">전체 글 ${posts.length}편</a>에서 낱말로 찾거나 <a href="/contact/">문의</a>로 알려 주세요.</p>
+</div>`;
+  writeFile(
+    'faq/index.html',
+    layout({
+      title: `자주 묻는 질문 | ${config.name}`,
+      description: `연말정산·지원금·카드포인트·고정지출 ${posts.length}편에서 뽑은 질문 ${faqTotal}개를 주제별로 모았습니다. 기한과 한도, 대상처럼 다시 찾는 질문을 펼쳐 보고 각 글의 계산 예시와 비교표로 이어집니다. 확인일과 출처는 글마다 남깁니다.`,
+      canonical: `${SITE_URL}/faq/`,
+      body: faqBody,
+      active: 'faq',
+      jsonLd: [
+        breadcrumbLd([
+          { name: '홈', url: '/' },
+          { name: '자주 묻는 질문', url: '/faq/' }
+        ]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: '자주 묻는 질문',
+          url: `${SITE_URL}/faq/`,
+          isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqGroups.flatMap((g) =>
+            g.items.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: item.a }
+            }))
+          )
+        }
+      ]
+    })
+  );
+  hrefs.push('/faq/');
 
   // --- post pages
   for (const post of posts) {
@@ -1033,6 +1153,7 @@ function build() {
   </div>`
     )
     .join('\n  ')}
+  <p class="faq-more"><a href="/faq/#faq-${post.categorySlug}">이 주제 질문 모아 보기</a></p>
 </section>`
         : '';
 
@@ -1251,6 +1372,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
     const list = posts.filter((p) => p.categorySlug === cat.slug);
     pushUrl(`/category/${cat.slug}/`, list[0] ? list[0].date : posts[0].date, '0.7');
   }
+  pushUrl('/faq/', posts[0].updated || posts[0].date, '0.6');
   for (const post of posts) {
     const img = post.image || (fs.existsSync(path.join(ROOT, 'assets', 'og', `${post.slug}.png`)) ? `/assets/og/${post.slug}.png` : null);
     pushUrl(`/${post.slug}/`, post.updated || post.date, '0.9', img);
