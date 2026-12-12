@@ -24,7 +24,16 @@ const esc = (s) =>
     .replace(/"/g, '&quot;');
 
 const pad = (n) => String(n).padStart(2, '0');
-const unquote = (s) => String(s).trim().replace(/^["']|["']$/g, '').trim();
+
+// YAML 값·목록 항목의 앞뒤 따옴표를 '한 쌍'만 제거한다.
+// 예) key_points 의 `- "요약 문장"` → `요약 문장` (따옴표가 남지 않도록)
+const unquote = (s) => {
+  const t = String(s).trim();
+  if (t.length >= 2 && (t[0] === '"' || t[0] === "'") && t[t.length - 1] === t[0]) {
+    return t.slice(1, -1).replace(/\\"/g, '"').trim();
+  }
+  return t;
+};
 
 function imageDims(src) {
   const file = path.join(ROOT, src.replace(/^\//, ''));

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="카드 납부 수수료율">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">카드 납부 수수료율</text>
+<text class="s" x="52" y="96" font-size="20">2025년 12월 2일 인하 이후 · 납세자 부담분</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">지방세</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="6" height="30" rx="6"/>
+<text class="v" x="340" y="156" font-size="21" font-weight="700">0%</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">국세 체크카드</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="158" height="30" rx="6"/>
+<text class="v" x="492" y="220" font-size="21" font-weight="700">0.4%</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">국세 신용카드</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="276" height="30" rx="6"/>
+<text class="v" x="610" y="284" font-size="21" font-weight="700">0.7%</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">4대보험 신용카드</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="316" height="30" rx="6"/>
+<text class="v" x="650" y="348" font-size="21" font-weight="700">0.8%</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">관세</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="316" height="30" rx="6"/>
+<text class="v" x="650" y="412" font-size="21" font-weight="700">0.8%</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">지방세는 카드 수수료 0원(지자체 부담). 영세 사업자는 국세 신용 0.4%·체크 0.15%</text>
+</svg>

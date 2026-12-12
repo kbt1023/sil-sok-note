@@ -4,7 +4,7 @@
 
 ## 지금 상태
 
-- 글 5편 (각 3,100~4,350자, 비교표·계산 예시·FAQ 3개 포함)
+- 글 12편 (각 2,900~4,600자, 비교표·계산 예시·FAQ 3~6개, 본문 데이터 차트 13종 포함)
 - 고정 페이지: 소개 `/about/`, 문의 `/contact/`, 개인정보처리방침 `/privacy/`, 이용약관 `/terms/`
 - 홈, 전체 글 `/posts/`, 카테고리 4개, 404
 - `sitemap.xml`(lastmod 포함), `robots.txt`, `rss.xml`, `ads.txt`(주석 자리)
@@ -18,11 +18,12 @@
 sites/economy-note/
 ├── build.js              # 생성기 (Node 18+, 의존성 없음)
 ├── site.config.js        # 사이트 이름·설명·카테고리·문의 이메일·AdSense ID
-├── posts/                # 글 5편 (frontmatter + 마크다운)
+├── posts/                # 글 12편 (frontmatter + 마크다운)
 ├── pages/                # about, contact, privacy, terms
-├── assets/               # style.css, app.js, favicon.svg, og/*.png
+├── assets/               # style.css, app.js, favicon.svg, og/*.png, charts/*.svg
 ├── tools/
 │   ├── make-og.py        # OG 이미지 재생성 (Pillow + Noto Serif CJK)
+│   ├── make-charts.py    # 본문 차트(SVG) 재생성
 │   └── check.py          # dist 자체 점검 (태그·스키마·메타 길이)
 ├── dist/                 # 빌드 결과 (커밋해 두면 빌드 없이도 배포 가능)
 ├── package.json
@@ -79,12 +80,11 @@ faq:
 
 ### 방법 A — GitHub 연동 (자동 배포, 권장)
 
-1. GitHub에 새 저장소를 만들고 이 폴더를 올립니다.
+1. GitHub에 새 저장소를 만들고 이 폴더를 올립니다(현재 `kbt1023/silsok-note`).
    ```bash
    cd sites/economy-note
-   git init && git add -A && git commit -m "실속노트 초기 사이트"
    git branch -M main
-   git remote add origin https://github.com/<계정>/economy-note.git
+   git remote add origin https://github.com/kbt1023/silsok-note.git
    git push -u origin main
    ```
 2. Cloudflare 대시보드 → Workers & Pages → Create → Pages → Connect to Git → 저장소 선택
@@ -112,14 +112,14 @@ Cloudflare Pages → Create → Upload assets → `dist` 폴더를 통째로 올
 
 | 값 | 지금 | 바꿀 내용 |
 | --- | --- | --- |
-| `contactEmail` | 빈 값 (문의 페이지에 임시 주소 표시) | 공개해도 되는 문의 이메일 |
+| `contactEmail` | `kbt1023@gmail.com` (2026-12-13 확정) | 바꿀 필요 없음 |
 | `adsenseClient` | 빈 값 | 승인 후 `ca-pub-0000000000000000` |
 
 `adsenseClient`를 채우면 모든 페이지 head에 AdSense 스크립트와 `google-adsense-account` 메타태그가 들어갑니다. 승인 후에는 `ads.txt`의 주석을 풀고 발급받은 게시자 ID를 넣으세요.
 
 ## 애드센스 승인 순서 (참고)
 
-1. 사이트를 도메인에 올리고 **글 15~20편**까지 늘립니다. 지금은 5편이라 승인 신청 전에 글이 더 필요합니다.
+1. 사이트를 도메인에 올리고 **글 15~20편**까지 늘립니다. 지금은 12편이라 승인 신청 전에 3~8편이 더 필요합니다.
 2. 필수 페이지(소개·문의·개인정보처리방침·이용약관)와 `ads.txt`가 열리는지 확인합니다.
 3. AdSense → 사이트 → 새 사이트 추가 → 도메인 입력 → 소유권 확인(코드 또는 ads.txt).
 4. 승인 신청 후 보통 며칠~2주. 거절되면 사유(가치 없는 콘텐츠, 정책 위반, 사이트 접근 불가)를 확인해 보완합니다.

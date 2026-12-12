@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="유형별 K-패스 환급률">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">유형별 K-패스 환급률</text>
+<text class="s" x="52" y="96" font-size="20">2026년 12월 기준 · 청소년 유형은 12월 1일부터</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">일반·청소년</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="132" height="30" rx="6"/>
+<text class="v" x="466" y="156" font-size="21" font-weight="700">20%</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">청년·2자녀·어르신</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="198" height="30" rx="6"/>
+<text class="v" x="532" y="220" font-size="21" font-weight="700">30%</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">3자녀 이상</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="329" height="30" rx="6"/>
+<text class="v" x="663" y="284" font-size="21" font-weight="700">50%</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">저소득</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="324" width="351" height="30" rx="6"/>
+<text class="v" x="685" y="348" font-size="21" font-weight="700">53.3%</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">2026년 12월 이용분까지 시차시간대 이용 시 30%p 추가(일반 50%, 저소득 83.3%)</text>
+</svg>

@@ -91,7 +91,118 @@ CHARTS = [
             ("4인 이상", 70.1, True),
         ],
     },
+    {
+        "file": "dependent-credit-amounts",
+        "title": "부양가족 1명당 공제 금액",
+        "sub": "기본공제 150만원 위에 붙는 추가공제 · 2026년 귀속",
+        "unit": "만원",
+        "max": 250,
+        "note": "장애인·경로우대는 기본공제 대상자에게만 추가, 부녀자·한부모는 세대 기준 1회",
+        "rows": [
+            ("장애인", 200, True),
+            ("기본공제", 150, True),
+            ("경로우대(70세 이상)", 100, False),
+            ("한부모", 100, False),
+            ("부녀자", 50, False),
+        ],
+    },
+    {
+        "file": "eitc-max-amount",
+        "title": "가구 유형별 근로장려금 최대 지급액",
+        "sub": "2026년 귀속 기준 · 총소득 요건을 채웠을 때",
+        "unit": "만원",
+        "max": 400,
+        "note": "2027년 소득분부터 단독 180·홑벌이 310·맞벌이 360만원으로 오릅니다",
+        "rows": [
+            ("단독", 165, False),
+            ("홑벌이", 285, False),
+            ("맞벌이", 330, True),
+        ],
+    },
+    {
+        "file": "points-miles-validity",
+        "title": "포인트·마일리지 유효기간",
+        "sub": "적립일부터 계산 · 12월 31일 일괄 소멸이 아닙니다",
+        "unit": "년",
+        "max": 14,
+        "note": "아시아나는 등급에 따라 10년 또는 12년, 통신사 포인트는 적립일부터 5년",
+        "rows": [
+            ("카드사 대표 포인트", 5, False),
+            ("SKT T 플러스포인트", 5, False),
+            ("대한항공 스카이패스", 10, True),
+            ("아시아나 클럽", 12, True),
+        ],
+    },
+    {
+        "file": "mileage-discount",
+        "title": "주행거리 특약 할인율(공시 상한)",
+        "sub": "손해보험협회 공시 범위의 최대값 · 자동차보험",
+        "unit": "%",
+        "max": 40,
+        "note": "2,000km 이하 34~37%, 5,000km 이하 23~29%, 1만km 이하 12~20%, 1만5,000km 이하 1~8%",
+        "rows": [
+            ("2,000km 이하", 37, True),
+            ("5,000km 이하", 29, False),
+            ("1만km 이하", 20, False),
+            ("1만5,000km 이하", 8, False),
+        ],
+    },
+    {
+        "file": "kpass-refund-rates",
+        "title": "유형별 K-패스 환급률",
+        "sub": "2026년 12월 기준 · 청소년 유형은 12월 1일부터",
+        "unit": "%",
+        "max": 60,
+        "note": "2026년 12월 이용분까지 시차시간대 이용 시 30%p 추가(일반 50%, 저소득 83.3%)",
+        "rows": [
+            ("일반·청소년", 20, False),
+            ("청년·2자녀·어르신", 30, False),
+            ("3자녀 이상", 50, True),
+            ("저소득", 53.3, True),
+        ],
+    },
+    {
+        "file": "pension-account-split",
+        "title": "같은 900만원, 계좌 배분별 세액공제",
+        "sub": "총급여 5,500만원 이하 · 지방소득세 포함 16.5%",
+        "unit": "만원",
+        "max": 170,
+        "note": "연금저축 단독 한도는 600만원. IRP는 900만원 전액이 공제 대상",
+        "rows": [
+            ("연금저축 900만원", 99, False),
+            ("연금저축 600 + IRP 300", 148.5, True),
+            ("IRP 900만원", 148.5, True),
+        ],
+    },
+    {
+        "file": "card-fee-rates",
+        "title": "카드 납부 수수료율",
+        "sub": "2025년 12월 2일 인하 이후 · 납세자 부담분",
+        "unit": "%",
+        "max": 1,
+        "note": "지방세는 카드 수수료 0원(지자체 부담). 영세 사업자는 국세 신용 0.4%·체크 0.15%",
+        "rows": [
+            ("지방세", 0, True),
+            ("국세 체크카드", 0.4, False),
+            ("국세 신용카드", 0.7, False),
+            ("4대보험 신용카드", 0.8, False),
+            ("관세", 0.8, False),
+        ],
+    },
 ]
+
+
+def label_size(label, max_width=238, base=21):
+    """라벨이 길면 글자를 줄여 막대 시작(x=320) 앞 영역을 넘지 않게 한다."""
+    def width(size):
+        total = 0.0
+        for ch in label:
+            total += size * (1.0 if ord(ch) > 0x2E80 else 0.56)
+        return total
+    size = base
+    while size > 14 and width(size) > max_width:
+        size -= 1
+    return size
 
 
 def render(chart):
@@ -125,8 +236,9 @@ def render(chart):
     maxv = chart["max"]
     for i, (label, value, hi) in enumerate(rows):
         y = top + i * row_h
+        fs = label_size(label)
         parts.append(
-            f'<text class="t" x="300" y="{y + 24}" font-size="21" text-anchor="end">{escape(label)}</text>'
+            f'<text class="t" x="300" y="{y + 24}" font-size="{fs}" text-anchor="end">{escape(label)}</text>'
         )
         parts.append(
             f'<rect class="bar" x="{bar_x}" y="{y}" width="{bar_max}" height="30" rx="6" opacity="0.35"/>'
