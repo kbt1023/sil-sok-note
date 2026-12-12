@@ -544,7 +544,7 @@ def render(chart):
         w = max(6, round(bar_max * value / maxv))
         cls = "hi" if hi else "bar"
         parts.append(f'<rect class="{cls}" x="{bar_x}" y="{y}" width="{w}" height="30" rx="6"/>')
-        shown = f'{value:g}' if isinstance(value, float) else str(value)
+        shown = f'{value:,.0f}' if isinstance(value, (int, float)) and value >= 1000 else (f'{value:g}' if isinstance(value, float) else str(value))
         parts.append(
             f'<text class="v" x="{bar_x + w + 14}" y="{y + 24}" font-size="21" font-weight="700">'
             f'{shown}{chart["unit"]}</text>'

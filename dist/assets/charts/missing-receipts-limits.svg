@@ -6,7 +6,7 @@
 <text class="t" x="300" y="156" font-size="21" text-anchor="end">월세</text>
 <rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="hi" x="320" y="132" width="395" height="30" rx="6"/>
-<text class="v" x="729" y="156" font-size="21" font-weight="700">1000만원</text>
+<text class="v" x="729" y="156" font-size="21" font-weight="700">1,000만원</text>
 <text class="t" x="300" y="220" font-size="21" text-anchor="end">취학 전 학원비</text>
 <rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="bar" x="320" y="196" width="118" height="30" rx="6"/>

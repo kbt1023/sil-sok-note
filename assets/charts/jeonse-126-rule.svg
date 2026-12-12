@@ -6,15 +6,15 @@
 <text class="t" x="300" y="156" font-size="21" text-anchor="end">공시가격 3억</text>
 <rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="hi" x="320" y="132" width="373" height="30" rx="6"/>
-<text class="v" x="707" y="156" font-size="21" font-weight="700">37800만원</text>
+<text class="v" x="707" y="156" font-size="21" font-weight="700">37,800만원</text>
 <text class="t" x="300" y="220" font-size="21" text-anchor="end">공시가격 2억</text>
 <rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="bar" x="320" y="196" width="249" height="30" rx="6"/>
-<text class="v" x="583" y="220" font-size="21" font-weight="700">25200만원</text>
+<text class="v" x="583" y="220" font-size="21" font-weight="700">25,200만원</text>
 <text class="t" x="300" y="284" font-size="21" text-anchor="end">공시가격 1억</text>
 <rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="bar" x="320" y="260" width="124" height="30" rx="6"/>
-<text class="v" x="458" y="284" font-size="21" font-weight="700">12600만원</text>
+<text class="v" x="458" y="284" font-size="21" font-weight="700">12,600만원</text>
 <line class="rule" x1="52" y1="376" x2="848" y2="376"/>
 <text class="s" x="52" y="406" font-size="16">공시가격의 126%가 상한입니다. 근저당이 있으면 그만큼 보증금 여력이 줄어듭니다</text>
 </svg>

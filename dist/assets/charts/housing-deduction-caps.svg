@@ -6,11 +6,11 @@
 <text class="t" x="300" y="156" font-size="20" text-anchor="end">주담대 15년+고정+비거치</text>
 <rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="hi" x="320" y="132" width="395" height="30" rx="6"/>
-<text class="v" x="729" y="156" font-size="21" font-weight="700">2000만원</text>
+<text class="v" x="729" y="156" font-size="21" font-weight="700">2,000만원</text>
 <text class="t" x="300" y="220" font-size="16" text-anchor="end">주담대 15년+고정 또는 비거치</text>
 <rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="bar" x="320" y="196" width="356" height="30" rx="6"/>
-<text class="v" x="690" y="220" font-size="21" font-weight="700">1800만원</text>
+<text class="v" x="690" y="220" font-size="21" font-weight="700">1,800만원</text>
 <text class="t" x="300" y="284" font-size="20" text-anchor="end">주담대 15년 이상 그 외</text>
 <rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="bar" x="320" y="260" width="158" height="30" rx="6"/>
