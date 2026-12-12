@@ -12,5 +12,5 @@
 <rect class="bar" x="320" y="196" width="198" height="30" rx="6"/>
 <text class="v" x="532" y="220" font-size="21" font-weight="700">1,200만원</text>
 <line class="rule" x1="52" y1="312" x2="848" y2="312"/>
-<text class="s" x="52" y="342" font-size="16">경비가 1,200만원 줄면 소득금액은 1,600만원에서 2,800만원으로 늘어, 같은 수입이라도 세금이 1,800만원어치 소득만큼 차이납니다.</text>
+<text class="s" x="52" y="342" font-size="16">경비가 1,200만원 줄면 소득금액은 1,600만원에서 2,800만원이 됩니다.</text>
 </svg>

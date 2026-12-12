@@ -16,5 +16,5 @@
 <rect class="bar" x="320" y="260" width="53" height="30" rx="6"/>
 <text class="v" x="387" y="284" font-size="21" font-weight="700">6만원</text>
 <line class="rule" x1="52" y1="376" x2="848" y2="376"/>
-<text class="s" x="52" y="406" font-size="16">국세와 지방소득세를 합한 환급액입니다. 수입 5,000만원이면 6만원으로 줄고, 6,000만원이면 27만원을 더 내야 합니다.</text>
+<text class="s" x="52" y="406" font-size="16">국세와 지방세를 합한 환급액입니다. 수입 6,000만원이면 27만원을 더 냅니다.</text>
 </svg>

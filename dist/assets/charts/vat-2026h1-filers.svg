@@ -12,5 +12,5 @@
 <rect class="bar" x="320" y="196" width="96" height="30" rx="6"/>
 <text class="v" x="430" y="220" font-size="21" font-weight="700">136만명</text>
 <line class="rule" x1="52" y1="312" x2="848" y2="312"/>
-<text class="s" x="52" y="342" font-size="16">2026년 1기에는 692만 명이 신고했습니다(개인 일반과세자 556만, 법인 136만). 2027년 1기도 같은 구조입니다.</text>
+<text class="s" x="52" y="342" font-size="16">2026년 1기 신고 대상은 692만 명이었습니다. 2027년도 구조는 같습니다.</text>
 </svg>
