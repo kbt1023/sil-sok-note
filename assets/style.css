@@ -343,6 +343,31 @@ a:hover {
   color: var(--ink);
 }
 
+/* 다크 모드에서 .btn 색상 규칙이 ghost 버튼까지 덮어쓰지 않도록 되돌린다 */
+:root[data-theme="dark"] .btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .btn.ghost:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn.ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  :root:not([data-theme="light"]) .btn.ghost:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+}
+
 .hero-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

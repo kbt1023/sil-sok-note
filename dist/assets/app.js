@@ -96,7 +96,7 @@
       items.forEach(function (li) {
         var hay = li.getAttribute('data-q') || '';
         var catOk = activeCat === 'all' || li.getAttribute('data-cat') === activeCat;
-        var tags = (li.getAttribute('data-tags') || '').split(' ');
+        var tags = (li.getAttribute('data-tags') || '').split('|');
         var tagOk = activeTag === 'all' || tags.indexOf(activeTag) > -1;
         var termOk = terms.every(function (t) {
           return hay.indexOf(t) > -1;

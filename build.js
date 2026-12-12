@@ -454,7 +454,7 @@ function postCard(post, filterable = false) {
     [post.title, post.description, post.categoryName, (post.tags || []).join(' ')].join(' ').toLowerCase()
   );
   const attrs = filterable
-    ? ` data-filter-item data-cat="${post.categorySlug}" data-q="${haystack}" data-tags="${esc((post.tags || []).join(' ').toLowerCase())}"`
+    ? ` data-filter-item data-cat="${post.categorySlug}" data-q="${haystack}" data-tags="${esc((post.tags || []).join('|').toLowerCase())}"`
     : '';
   return `<article class="card"${attrs}>
   <a class="card-link" href="/${post.slug}/">
