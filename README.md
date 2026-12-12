@@ -80,11 +80,11 @@ faq:
 
 ### 방법 A — GitHub 연동 (자동 배포, 권장)
 
-1. GitHub에 새 저장소를 만들고 이 폴더를 올립니다(현재 `kbt1023/silsok-note`).
+1. GitHub에 새 저장소를 만들고 이 폴더를 올립니다(현재 `kbt1023/sil-sok-note`, main 브랜치).
    ```bash
    cd sites/economy-note
    git branch -M main
-   git remote add origin https://github.com/kbt1023/silsok-note.git
+   git remote add origin https://github.com/kbt1023/sil-sok-note.git
    git push -u origin main
    ```
 2. Cloudflare 대시보드 → Workers & Pages → Create → Pages → Connect to Git → 저장소 선택
