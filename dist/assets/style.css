@@ -441,6 +441,8 @@ a:hover {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
   transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -452,12 +454,46 @@ a:hover {
 
 .card-link {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 9px;
-  height: 100%;
-  padding: 22px 22px 18px;
+  height: auto;
+  padding: 22px 22px 12px;
   text-decoration: none;
   color: inherit;
+}
+
+/* 카드 하단 태그 칩: 누르면 전체 글 목록을 같은 태그로 좁힌다 */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 22px 18px;
+}
+
+.tag-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.tag-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.tag-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .chip {
@@ -764,14 +800,22 @@ a:hover {
   gap: 2px;
 }
 
+.post-list li {
+  padding: 18px 4px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
 .post-list li a {
   display: grid;
   grid-template-columns: 1fr;
   gap: 6px;
-  padding: 18px 4px;
-  border-bottom: 1px solid var(--line);
+  padding: 0;
   text-decoration: none;
   color: var(--ink);
+}
+
+.post-list .card-tags {
+  padding: 8px 0 0;
 }
 
 .post-list li a:hover strong {
@@ -892,6 +936,17 @@ html:not(.js) .post-filter {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
+}
+
+.filter-chips.is-tag-row {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.filter-chips.is-tag-row .fchip {
+  padding: 4px 10px;
+  font-size: 12px;
 }
 
 .fchip {
@@ -1410,6 +1465,101 @@ p.scroll-hint {
   border-top: 1px solid var(--line);
   font-size: 13.5px;
   color: var(--muted);
+  scroll-margin-top: 84px;
+}
+
+/* 글 상단: 이 글에서 확인한 공식 자료 접기/펼치기 */
+.src-summary {
+  margin: 0 0 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.src-summary summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13.5px;
+}
+
+.src-summary summary::-webkit-details-marker {
+  display: none;
+}
+
+.src-summary summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.src-title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.src-count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.src-date {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.src-toggle {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.15s ease;
+}
+
+.src-summary[open] .src-toggle {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+
+.src-summary ul {
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.src-summary li {
+  position: relative;
+  padding: 5px 0 5px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.src-summary li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
+.src-more {
+  margin: 12px 16px 14px;
+  font-size: 12.5px;
+}
+
+.src-more a {
+  color: var(--accent);
 }
 
 .sources h2 {

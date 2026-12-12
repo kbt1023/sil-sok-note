@@ -142,6 +142,7 @@ faq:
 - [2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세](/january-2027-calendar-benefit-tax/)
 - [건강보험료 연말정산·지역가입자 조정 신청](/health-insurance-premium-cut-2026/)
 - [청년 지원금 2026~2027 비교, 청년미래적금·청년월세](/youth-support-2026-2027-comparison/)
+- [2027년 6~7월 달력 — 6월 말 반기분 정산과 하반기 일정](/june-july-2027-calendar-tax-benefit/)
 
 ## 확인한 자료
 

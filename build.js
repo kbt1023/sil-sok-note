@@ -460,6 +460,26 @@ function deadlineBadge(post) {
   return `<span class="dday${n <= 7 ? ' is-soon' : ''}" title="${esc(label)}${monthDay(post.deadline)} 마감">${text}</span>`;
 }
 
+// 태그는 글마다 대부분 하나씩만 붙어 있어, 여러 글에 겹치는 태그를 앞세워 카드에 노출한다.
+let TAG_COUNTS = new Map();
+
+function cardTags(post, max = 2) {
+  const tags = post.tags || [];
+  if (!tags.length) return '';
+  const picked = tags
+    .map((t, i) => ({ t, i, n: TAG_COUNTS.get(t) || 0 }))
+    .sort((a, b) => b.n - a.n || a.i - b.i)
+    .slice(0, max)
+    .map((x) => x.t);
+  return `<div class="card-tags">
+    ${picked
+      .map(
+        (t) => `<a class="tag-chip" href="/posts/?tag=${encodeURIComponent(t)}">${esc(t)}</a>`
+      )
+      .join('\n    ')}
+  </div>`;
+}
+
 function postCard(post, filterable = false) {
   const haystack = esc(
     [post.title, post.description, post.categoryName, (post.tags || []).join(' ')].join(' ').toLowerCase()
@@ -476,6 +496,7 @@ function postCard(post, filterable = false) {
     <p>${esc(post.description)}</p>
     <span class="card-meta"><time datetime="${post.date}">${formatKoDate(post.date)}</time> · ${post.reading}분</span>
   </a>
+  ${cardTags(post)}
 </article>`;
 }
 
@@ -489,6 +510,62 @@ function sortControl(id, label = '정렬') {
         <option value="short">짧은 글 먼저</option>
       </select>
     </div>`;
+}
+
+// 두 편 이상이 같이 쓰는 태그를 칩으로 보여 준다. 카드·목록의 태그 칩도 이 칩과 같은 URL(?tag=)로 들어온다.
+function tagFilterRow(list) {
+  const stats = new Map();
+  for (const p of list) {
+    for (const t of p.tags || []) stats.set(t, (stats.get(t) || 0) + 1);
+  }
+  const chips = Array.from(stats.entries())
+    .filter(([, n]) => n >= 2)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'))
+    .slice(0, 12);
+  if (!chips.length) return '';
+  return `<div class="filter-chips is-tag-row" role="group" aria-label="태그로 좁히기">
+      <button type="button" class="fchip is-on" data-tag="all" aria-pressed="true">태그 전체</button>
+      ${chips
+        .map(
+          ([t, n]) =>
+            `<button type="button" class="fchip" data-tag="${esc(t)}" aria-pressed="false">${esc(t)} <span>${n}</span></button>`
+        )
+        .join('\n      ')}
+    </div>`;
+}
+
+// 글 끝 '확인한 자료'의 항목을 뽑아 글 상단 접기/펼치기 상자로 보여 준다.
+function sourceItems(body) {
+  const m = /^##\s*확인한 자료\s*$/m.exec(body);
+  if (!m) return [];
+  const rest = body.slice(m.index + m[0].length);
+  const next = /^##\s/m.exec(rest);
+  const section = next ? rest.slice(0, next.index) : rest;
+  return section
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith('- '))
+    .map((line) => line.slice(2).trim())
+    .filter((line) => line && !/^확인일/.test(line));
+}
+
+function sourcesBox(post) {
+  const items = sourceItems(post.body || '');
+  if (!items.length) return '';
+  // 목록에는 자료 이름만 두고, 조문·수치 같은 자세한 설명은 글 끝 목록에 남긴다.
+  const names = items.map((s) => s.split(/\s+—\s+/)[0]);
+  return `<details class="src-summary">
+      <summary>
+        <span class="src-title">이 글에서 확인한 공식 자료</span>
+        <span class="src-count">${items.length}건</span>
+        <span class="src-date">${formatKoDate(post.updated || post.date)} 확인</span>
+        <span class="src-toggle" aria-hidden="true"></span>
+      </summary>
+      <ul>
+        ${names.map((n) => `<li>${inline(n)}</li>`).join('\n        ')}
+      </ul>
+      <p class="src-more"><a href="#sources">글 끝에서 출처별 설명과 확인일 전체 보기</a></p>
+    </details>`;
 }
 
 function breadcrumbHtml(items) {
@@ -567,6 +644,7 @@ function build() {
       return {
         ...data,
         slug,
+        body,
         categorySlug: data.category,
         categoryName: category.name,
         file,
@@ -582,6 +660,12 @@ function build() {
 
   const bySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
   const hrefs = [];
+
+  // 카드와 목록에 노출한 태그를 여러 글이 같이 쓰는 것부터 보여 주기 위해 전체 글에서 횟수를 센다.
+  TAG_COUNTS = new Map();
+  for (const p of posts) {
+    for (const t of p.tags || []) TAG_COUNTS.set(t, (TAG_COUNTS.get(t) || 0) + 1);
+  }
 
   // --- home
   // 글 frontmatter의 deadline/deadline_label에서 다가오는 마감만 모아 홈 상단을 만든다.
@@ -752,6 +836,7 @@ function build() {
       <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">전체 <span>${posts.length}</span></button>
       ${filterChips}
     </div>
+    ${tagFilterRow(posts)}
     <p class="filter-status" id="filter-status" role="status" aria-live="polite">${posts.length}편 모두 보는 중</p>
     <p class="filter-empty" hidden>조건에 맞는 글이 없습니다. 낱말을 짧게 바꾸거나 주제를 '전체'로 돌려 보세요.</p>
   </form>
@@ -760,13 +845,14 @@ function build() {
       .map(
         (p) => `<li data-filter-item data-cat="${p.categorySlug}" data-q="${esc(
           [p.title, p.description, p.categoryName, (p.tags || []).join(' ')].join(' ').toLowerCase()
-        )}" data-date="${p.date}" data-chars="${p.charCount}" data-deadline="${p.deadline && p.deadline >= TODAY ? p.deadline : ''}">
+        )}" data-tags="${esc((p.tags || []).join('|').toLowerCase())}" data-date="${p.date}" data-chars="${p.charCount}" data-deadline="${p.deadline && p.deadline >= TODAY ? p.deadline : ''}">
       <a href="/${p.slug}/">
         <span class="post-list-top"><span class="chip">${esc(p.categoryName)}</span>${deadlineBadge(p)}</span>
         <strong>${esc(p.title)}</strong>
         <span class="post-list-desc">${esc(p.description)}</span>
         <span class="post-list-meta"><time datetime="${p.date}">${formatKoDate(p.date)}</time> · ${p.reading}분 · ${p.charCount.toLocaleString('ko-KR')}자</span>
       </a>
+      ${cardTags(p)}
     </li>`
       )
       .join('\n    ')}
@@ -967,7 +1053,7 @@ function build() {
     const postBodyHtml = srcIdx > -1 ? post.html.slice(0, srcIdx) : post.html;
     const sourcesHtml =
       srcIdx > -1
-        ? `<section class="sources" aria-label="확인한 자료">\n${post.html.slice(srcIdx)}\n</section>`
+        ? `<section class="sources" id="sources" aria-label="확인한 자료">\n${post.html.slice(srcIdx)}\n</section>`
         : '';
 
     const body = `
@@ -986,6 +1072,7 @@ function build() {
   </header>
   ${keyPoints}
   ${toc}
+  ${sourcesBox(post)}
   <div class="prose">
 ${postBodyHtml}
   </div>

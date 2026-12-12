@@ -127,9 +127,6 @@
         marks.push({ el: el, text: el.textContent });
       });
     });
-    var tagMode = chips.some(function (c) {
-      return c.hasAttribute('data-tag');
-    });
     var activeCat = 'all';
     var activeTag = 'all';
     var activeSort = 'new';
@@ -147,11 +144,19 @@
       });
     };
 
+    // 카드의 태그 칩으로 들어온 태그는 칩 목록에 없을 수도 있다. 그때도 data-tags에 있으면 걸러 준다.
+    var knowsTag = function (value) {
+      var want = String(value).toLowerCase();
+      return items.some(function (li) {
+        return (li.getAttribute('data-tags') || '').split('|').indexOf(want) > -1;
+      });
+    };
+
     var paintChips = function () {
       chips.forEach(function (c) {
-        var on = tagMode
-          ? c.getAttribute('data-tag') === activeTag
-          : c.getAttribute('data-cat') === activeCat;
+        var cat = c.getAttribute('data-cat');
+        var tag = c.getAttribute('data-tag');
+        var on = cat !== null ? cat === activeCat : tag !== null && tag.toLowerCase() === activeTag.toLowerCase();
         c.classList.toggle('is-on', on);
         c.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
@@ -243,7 +248,8 @@
         var hay = li.getAttribute('data-q') || '';
         var catOk = activeCat === 'all' || li.getAttribute('data-cat') === activeCat;
         var tags = (li.getAttribute('data-tags') || '').split('|');
-        var tagOk = activeTag === 'all' || tags.indexOf(activeTag) > -1;
+        var wantTag = activeTag.toLowerCase();
+        var tagOk = wantTag === 'all' || tags.indexOf(wantTag) > -1;
         var termOk = terms.every(function (t) {
           return hay.indexOf(t) > -1;
         });
@@ -255,10 +261,11 @@
       if (empty) empty.hidden = shown !== 0;
       paintMarks(terms);
       if (status) {
+        var note = activeTag !== 'all' ? ' · 태그 "' + activeTag + '"' : '';
         status.textContent =
-          shown === total
+          (shown === total
             ? total + '편 모두 보는 중'
-            : total + '편 중 ' + shown + '편 표시';
+            : total + '편 중 ' + shown + '편 표시') + note;
       }
       paintChips();
       sortItems();
@@ -285,15 +292,10 @@
       if (input && input.value !== q) input.value = q;
       activeSort = normSort(params.get('sort'));
       if (sortSel) sortSel.value = activeSort;
-      if (tagMode) {
-        var tag = params.get('tag') || 'all';
-        activeTag = hasChip('data-tag', tag) ? tag : 'all';
-        activeCat = 'all';
-      } else {
-        var cat = params.get('cat') || 'all';
-        activeCat = hasChip('data-cat', cat) ? cat : 'all';
-        activeTag = 'all';
-      }
+      var cat = params.get('cat') || 'all';
+      activeCat = cat !== 'all' && hasChip('data-cat', cat) ? cat : 'all';
+      var tag = params.get('tag') || 'all';
+      activeTag = tag !== 'all' && knowsTag(tag) ? tag : 'all';
     };
 
     var timer = null;

@@ -169,6 +169,7 @@ faq:
 - [4대보험 보수총액 신고, 3월 15일 고용·산재와 3월 31일 건강보험](/wage-total-report-2027-four-insurances/)
 - [2027년 4~5월 달력 — 부가세 예정고지부터 5월 종합소득세까지](/april-may-2027-calendar-tax-benefit/)
 - [2027년 2~3월 달력 — 2월 10일 사업장현황신고부터 3월 31일 네 건까지](/february-march-2027-calendar-tax-benefit/)
+- [2027년 6~7월 달력 — 6월 30일 자동차세·성실신고, 7월 26일 부가세](/june-july-2027-calendar-tax-benefit/)
 - [실업급여 2027년, 하한 68,480원이 상한 68,100원보다 높아진 이유](/unemployment-benefit-2027-limits-guide/)
 
 ## 확인한 자료
