@@ -2850,11 +2850,48 @@ html[data-read="large"] .faq-item summary .faq-q {
 /* ---------------------------------------------------------- 인쇄 */
 
 @media print {
+  /* 다크 모드로 보던 화면도 인쇄는 흰 종이에 검은 글씨로 통일한다. */
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    --bg: #ffffff !important;
+    --surface: #ffffff !important;
+    --surface-2: #f5f5f5 !important;
+    --ink: #111111 !important;
+    --ink-soft: #333333 !important;
+    --muted: #555555 !important;
+    --line: #bbbbbb !important;
+    --accent: #14614b !important;
+    --accent-soft: #eef4f1 !important;
+    --accent-ink: #0f4a39 !important;
+    --warm: #8a4a12 !important;
+    --zebra: #f7f7f7 !important;
+    --shadow: none !important;
+    color-scheme: light;
+  }
+
   html,
   body {
     background: #fff !important;
     color: #111 !important;
     font-size: 11pt;
+  }
+
+  .key-points,
+  .faq,
+  .src-summary,
+  .note,
+  .prose blockquote {
+    box-shadow: none !important;
+    border-color: #ccc !important;
+  }
+
+  .key-points {
+    background: #f7f7f7 !important;
+  }
+
+  .prose tbody tr:nth-child(even) td {
+    background: #fafafa !important;
   }
 
   .site-head,
@@ -2934,6 +2971,12 @@ html[data-read="large"] .faq-item summary .faq-q {
     content: " (" attr(href) ")";
     font-size: 8.5pt;
     color: #555;
+  }
+
+  .article-head h1,
+  .prose strong,
+  .key-points li {
+    color: #111 !important;
   }
 
   .scroll-hint {
