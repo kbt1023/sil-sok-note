@@ -695,7 +695,9 @@ function build() {
       .concat(posts.filter((p) => p.slug !== post.slug && p.categorySlug !== post.categorySlug))
       .slice(0, 3);
 
-    const h2s = post.headings.filter((h) => h.level === 2);
+    const h2s = post.headings.filter(
+      (h) => h.level === 2 && !/^(확인한 자료|함께 보면 좋은 글)$/.test(h.text.trim())
+    );
     const toc =
       h2s.length >= 3
         ? `<nav class="toc" aria-label="글 목차">

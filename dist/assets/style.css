@@ -803,8 +803,12 @@ a:hover {
 .toc ol {
   margin: 0;
   padding-left: 18px;
-  display: grid;
-  gap: 6px;
+  display: block;
+}
+
+.toc li {
+  break-inside: avoid;
+  padding-block: 2px;
 }
 
 .toc li::marker {
@@ -814,9 +818,8 @@ a:hover {
 
 @media (min-width: 640px) {
   .toc ol {
-    grid-template-columns: 1fr 1fr;
+    columns: 2;
     column-gap: 26px;
-    row-gap: 7px;
   }
 }
 
