@@ -704,7 +704,7 @@ function build() {
   <header class="page-head">
     <p class="kicker">전체 글</p>
     <h1>${posts.length}편의 생활경제 정리</h1>
-    <p class="lead">최근에 확인한 순서대로 정리했습니다. 정렬을 바꾸면 마감이 가까운 글부터 볼 수 있습니다. 각 글에는 확인한 날짜와 공식 출처가 들어 있습니다.</p>
+    <p class="lead">최근에 확인한 순서대로 정리했습니다. 정렬을 '마감 임박순'으로 바꾸면 마감이 가까운 글부터, '짧은 글 먼저'로 바꾸면 짧게 읽을 글부터 볼 수 있습니다. 검색어와 겹치는 부분은 결과에서 표시됩니다. 각 글에는 확인한 날짜와 공식 출처가 들어 있습니다.</p>
   </header>
   <form class="post-filter" role="search" aria-label="글 찾기">
     <div class="filter-row">
