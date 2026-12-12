@@ -1227,6 +1227,8 @@ a:hover {
 
 .prose figure.official img {
   border-color: var(--accent);
+  max-width: 520px;
+  margin-inline: auto;
 }
 
 .fig-tag {
@@ -1360,6 +1362,11 @@ a:hover {
 
   .prose .chart-scroll img {
     min-width: 600px;
+  }
+
+  .prose figure.official .chart-scroll img {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .prose thead th,
