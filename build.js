@@ -349,6 +349,7 @@ ${extraMeta}
 <link rel="alternate" type="application/rss+xml" title="${esc(config.name)} RSS" href="${SITE_URL}/rss.xml">
 ${themeScript()}
 <link rel="stylesheet" href="/assets/style.css">
+<meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 ${adsense}
 ${ld}
 </head>
@@ -905,14 +906,13 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `
   );
 
-  // --- ads.txt (승인 후 채우는 자리)
+  // --- ads.txt
+  const pubId = config.adsenseClient ? config.adsenseClient.replace(/^ca-/, '') : '';
   writeFile(
     'ads.txt',
-    `# Google AdSense 승인 후 아래 주석을 풀고 본인의 게시자 ID로 바꾸세요.
-# 형식: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
-# (AdSense > 사이트 > ads.txt 안내에서 발급되는 값을 그대로 붙여 넣으면 됩니다.)
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
-`
+    pubId
+      ? `google.com, ${pubId}, DIRECT, f08c47fec0942fa0\n`
+      : `# Google AdSense 승인 후 아래 주석을 풀고 본인의 게시자 ID로 바꾸세요.\n# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n`
   );
 
   // --- sitemap.xml

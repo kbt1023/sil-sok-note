@@ -1,4 +1,1 @@
-# Google AdSense 승인 후 아래 주석을 풀고 본인의 게시자 ID로 바꾸세요.
-# 형식: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
-# (AdSense > 사이트 > ads.txt 안내에서 발급되는 값을 그대로 붙여 넣으면 됩니다.)
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-7862877645070914, DIRECT, f08c47fec0942fa0

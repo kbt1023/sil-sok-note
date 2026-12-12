@@ -17,8 +17,8 @@ module.exports = {
   },
   // 문의 수신 이메일 (사용자 확정: 2026-12-13 공개 주소로 지정)
   contactEmail: 'kbt1023@gmail.com',
-  // AdSense 승인 후 'ca-pub-0000000000000000' 형식으로 입력하면 광고 스크립트가 삽입됩니다.
-  adsenseClient: '',
+  // AdSense 게시자 ID (2026-12-13 silsok-note.com 심사 신청용)
+  adsenseClient: 'ca-pub-7862877645070914',
   startYear: 2026,
   categories: [
     {
