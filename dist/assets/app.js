@@ -564,7 +564,7 @@
       results = [];
       if (!q) {
         empty.hidden = true;
-        if (countEl) countEl.textContent = index ? index.length + '편에서 찾습니다' : '';
+        if (countEl) countEl.textContent = index ? index.length + '개에서 찾습니다' : '';
         return;
       }
       if (!index) {
@@ -590,7 +590,7 @@
         return;
       }
       empty.hidden = true;
-      if (countEl) countEl.textContent = scored.length + '편에서 찾음';
+      if (countEl) countEl.textContent = scored.length + '개에서 찾음';
 
       results.forEach(function (item, i) {
         var head = bestHeading(item, terms);
