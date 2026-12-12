@@ -40,7 +40,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=3062c61e1f">
+<link rel="stylesheet" href="/assets/style.css?v=a9cb77db88">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
     </a>
     <nav class="nav" aria-label="주제별 글">
       <a href="/category/tax/" aria-current="page">연말정산</a><a href="/category/benefit/">지원금</a><a href="/category/card/">카드·포인트</a><a href="/category/spend/">고정지출</a>
+      <a href="/tools/">계산기</a>
       <a href="/about/">소개</a>
       <a href="/contact/">문의</a>
     </nav>
@@ -114,6 +115,11 @@
       </div>
       <ol><li>2027년 1월 연납 신고·납부 기간은 1월 16일부터 1월 31일까지이고, 31일이 일요일이라 2월 1일(월)까지 낼 수 있습니다. 서울 차량은 이택스·STAX, 그 밖의 지역은 위택스에서 신청합니다.</li><li>공제 이자율은 연 5%지만 연세액 전체에 곱하지 않습니다. 2월 1일부터 12월 31일까지 334일치에만 적용돼 연세액의 약 4.58%가 깎입니다.</li><li>자동차세 52만원(2,000cc 1년차)이면 공제 23,790원, 납부액은 496,210원입니다. 신고만 하고 기한 안에 내지 않으면 연납 효력이 없어 6월·12월 정기분으로 다시 부과됩니다.</li></ol>
     </section>
+  <aside class="calc-promo" aria-label="계산기로 계산해 보기">
+    <p class="calc-promo-title">이 글의 숫자를 직접 넣어 보기</p>
+    <p class="calc-promo-links"><a class="btn ghost" href="/tools/#calc-cartax">자동차세 연납 할인 계산기 <span aria-hidden="true">→</span></a></p>
+    <p class="calc-promo-note">입력값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
+  </aside>
   <nav class="toc" aria-label="글 목차">
       <div class="toc-head">
         <p class="toc-title">목차</p>
@@ -252,7 +258,21 @@
 <ul><li><strong>매도·이전등록</strong>: 소유권 이전등록일을 기준으로 양도인과 양수인에게 소유기간만큼 각각 부과합니다(지방세법 제129조). 양도인이 동의하면 양도인이 낸 연세액을 양수인이 납부한 것으로 보아 승계할 수 있습니다(같은 법 제130조 제3항).</li><li><strong>폐차·말소등록</strong>: 말소등록일이 속하는 기분의 세액을 일할 계산해 징수하고, 이미 낸 금액과의 차액을 환급합니다.</li><li><strong>신청 방법</strong>: 위택스 로그인 후 환급 메뉴에서 환급계좌를 신고하거나, 서울은 이택스·STAX에서 자동차세 연납 환급을 신청합니다. 관할 구청 세무부서에 전화·방문해도 됩니다.</li><li><strong>시효</strong>: 환급금과 환급가산금을 받을 권리는 5년 동안 행사하지 않으면 사라집니다(지방세기본법 제64조). 안내문을 받았다고 시효가 멈추지는 않습니다.</li></ul>
 <p>다른 지자체로 이사해도 그해 자동차세를 다시 신고할 필요는 없습니다. 연납한 자동차의 소재지가 바뀌어도 변경된 지자체에서 같은 연도의 자동차세를 다시 부과하지 않기 때문입니다(지방세법 시행령 제125조 제4항).</p>
 <h2 id="h-9">1월 연납 체크리스트</h2>
-<ul><li>차량 등록지가 서울인지 확인 — 서울은 이택스·STAX, 그 밖의 지역은 위택스</li><li>1월 16일 이후 위택스에서 연세액납부 신청 — 마지막 날보다 1월 넷째 주에 마치기</li><li>신고 후 <strong>납부까지</strong> 완료했는지 위택스에서 확인</li><li>자동이체를 걸어 두었더라도 연납은 직접 납부</li><li>2월 1일 이후 납부하면 공제 없이 정기분으로 부과되는지 확인</li><li>연납 후 매도·폐차 계획이 있으면 환급계좌 미리 신고</li><li>지자체 조례·감면(장애인, 저공해차) 반영 여부는 고지서로 확인</li></ul>
+<div class="checklist" data-checklist="chk-car-tax-prepayment-january-2027-h-9-1">
+  <div class="checklist-bar">
+    <span class="checklist-count" data-checklist-count>0 / 7</span>
+    <button class="checklist-reset" type="button" data-checklist-reset aria-label="이 체크리스트의 체크를 모두 지웁니다">체크 초기화</button>
+  </div>
+  <ul>
+    <li><label><input type="checkbox" data-check="0"><span>차량 등록지가 서울인지 확인 — 서울은 이택스·STAX, 그 밖의 지역은 위택스</span></label></li>
+    <li><label><input type="checkbox" data-check="1"><span>1월 16일 이후 위택스에서 연세액납부 신청 — 마지막 날보다 1월 넷째 주에 마치기</span></label></li>
+    <li><label><input type="checkbox" data-check="2"><span>신고 후 <strong>납부까지</strong> 완료했는지 위택스에서 확인</span></label></li>
+    <li><label><input type="checkbox" data-check="3"><span>자동이체를 걸어 두었더라도 연납은 직접 납부</span></label></li>
+    <li><label><input type="checkbox" data-check="4"><span>2월 1일 이후 납부하면 공제 없이 정기분으로 부과되는지 확인</span></label></li>
+    <li><label><input type="checkbox" data-check="5"><span>연납 후 매도·폐차 계획이 있으면 환급계좌 미리 신고</span></label></li>
+    <li><label><input type="checkbox" data-check="6"><span>지자체 조례·감면(장애인, 저공해차) 반영 여부는 고지서로 확인</span></label></li>
+  </ul>
+</div>
 <h2 id="h-10">함께 보면 좋은 글</h2>
 <ul><li><a href="/january-2027-calendar-benefit-tax/">2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세, 2월 1일 연납</a></li><li><a href="/tax-payment-card-fee-2026/">세금 카드 납부 수수료, 0.8%는 옛말입니다</a></li><li><a href="/tax-changes-2027-household/">2027년 달라지는 연말정산, 늘어나는 공제와 끝나는 공제</a></li><li><a href="/december-2026-benefit-deadlines/">12월 31일 마감 6가지, 에너지바우처부터 혼인신고까지</a></li><li><a href="/insurance-renewal-checklist-2026/">자동차보험·실손보험 갱신, 같은 조건으로 3곳 비교</a></li><li><a href="/february-march-2027-calendar-tax-benefit/">2027년 2~3월 달력 — 3월 16일부터 자동차세 3월 연납</a></li><li><a href="/june-july-2027-calendar-tax-benefit/">2027년 6~7월 달력 — 6월 16~30일 자동차세 1기분</a></li></ul>
 
@@ -319,7 +339,7 @@
     <a class="tag-chip" href="/posts/?tag=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8">부가가치세</a>
   </div>
 </article>
-<article class="card" data-filter-item data-cat="card" data-q="지방세 국세 카드 납부 수수료 2026 — 0.8%는 옛말, 지금은 0%와 0.7% 지방세는 카드로 내도 수수료 0원, 국세는 신용 0.7%·체크 0.4%입니다. 2025년 12월 2일 인하된 요율, 300만원 납부 시 손익 계산, 부분 무이자 할부의 실제 이자, 카드로 내면 사라지는 혜택까지 정리했습니다. 카드·포인트·앱테크 지방세 카드납부 지방세 국세 카드납부 납부대행수수료 무이자 할부 재산세 종합소득세" data-tags="지방세 카드납부|지방세|국세 카드납부|납부대행수수료|무이자 할부|재산세|종합소득세" data-date="2026-12-13" data-chars="3050" data-deadline="">
+<article class="card" data-filter-item data-cat="card" data-q="지방세 국세 카드 납부 수수료 2026 — 0.8%는 옛말, 지금은 0%와 0.7% 지방세는 카드로 내도 수수료 0원, 국세는 신용 0.7%·체크 0.4%입니다. 2025년 12월 2일 인하된 요율, 300만원 납부 시 손익 계산, 부분 무이자 할부의 실제 이자, 카드로 내면 사라지는 혜택까지 정리했습니다. 카드·포인트·앱테크 지방세 카드납부 지방세 국세 카드납부 납부대행수수료 무이자 할부 재산세 종합소득세 건보 건강보험료 보수총액" data-tags="지방세 카드납부|지방세|국세 카드납부|납부대행수수료|무이자 할부|재산세|종합소득세" data-date="2026-12-13" data-chars="3050" data-deadline="">
   <a class="card-link" href="/tax-payment-card-fee-2026/">
     <span class="card-top"><span class="chip">카드·포인트·앱테크</span></span>
     <h[object Object],[object Object],[object Object]>지방세 국세 카드 납부 수수료 2026 — 0.8%는 옛말, 지금은 0%와 0.7%</h[object Object],[object Object],[object Object]>
@@ -331,7 +351,7 @@
     <a class="tag-chip" href="/posts/?tag=%EC%A2%85%ED%95%A9%EC%86%8C%EB%93%9D%EC%84%B8">종합소득세</a>
   </div>
 </article>
-<article class="card" data-filter-item data-cat="tax" data-q="2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지 2026년 귀속 연말정산은 2027년 1월 19일까지 일괄제공에 동의하고 회사는 2월 10일까지 지급명세서를 냅니다. 간소화 개통 전에 챙길 일정과 홈택스 동의 경로, 부양가족 동의·취소 방법을 국세청 12월 2일 안내로 정리했습니다. 연말정산·절세 연말정산 일괄제공 간소화서비스 홈택스 지급명세서 2026귀속" data-tags="연말정산|일괄제공|간소화서비스|홈택스|지급명세서|2026귀속" data-date="2026-12-13" data-chars="3780" data-deadline="2027-01-19">
+<article class="card" data-filter-item data-cat="tax" data-q="2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지 2026년 귀속 연말정산은 2027년 1월 19일까지 일괄제공에 동의하고 회사는 2월 10일까지 지급명세서를 냅니다. 간소화 개통 전에 챙길 일정과 홈택스 동의 경로, 부양가족 동의·취소 방법을 국세청 12월 2일 안내로 정리했습니다. 연말정산·절세 연말정산 일괄제공 간소화서비스 홈택스 지급명세서 2026귀속 근로장려금 자녀장려금 퇴직금 퇴직연금 자동차세 프리랜서 3.3% 월세 세액공제" data-tags="연말정산|일괄제공|간소화서비스|홈택스|지급명세서|2026귀속" data-date="2026-12-13" data-chars="3780" data-deadline="2027-01-19">
   <a class="card-link" href="/year-end-tax-2026-bulk-service-guide/">
     <span class="card-top"><span class="chip">연말정산·절세</span><span class="dday" title="연말정산 일괄제공 동의 1월 19일 마감">D-37</span></span>
     <h[object Object],[object Object],[object Object]>2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지</h[object Object],[object Object],[object Object]>
@@ -353,6 +373,7 @@
     </div>
     <nav class="foot-links" aria-label="사이트 안내">
       <a href="/posts/">전체 글</a>
+      <a href="/tools/">계산기</a>
       <a href="/faq/">자주 묻는 질문</a>
       <a href="/about/">소개</a>
       <a href="/contact/">문의</a>
@@ -376,7 +397,7 @@
       <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
       <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
     </form>
-    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
     <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
     <p class="search-empty" hidden>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
     <div class="search-foot">
@@ -386,6 +407,6 @@
   </div>
 </div>
 <div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
-<script src="/assets/app.js?v=89b17cb20e" defer></script>
+<script src="/assets/app.js?v=fc547118aa" defer></script>
 </body>
 </html>

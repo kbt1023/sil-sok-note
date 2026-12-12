@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const config = require('./site.config.js');
+const toolsPage = require('./lib/tools-page.js');
 
 const ROOT = __dirname;
 const DIST = path.join(ROOT, 'dist');
@@ -36,6 +37,7 @@ const assetVersion = (rel) => {
 };
 const CSS_V = assetVersion('assets/style.css');
 const JS_V = assetVersion('assets/app.js');
+const TOOLS_V = assetVersion('assets/tools.js');
 // 빌드 시점(한국 시간) 기준 날짜. 홈의 마감 안내와 글 노출을 여기에 맞춘다.
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
 
@@ -194,6 +196,39 @@ function parseFrontmatter(raw, file) {
   return { data, body: raw.slice(m[0].length) };
 }
 
+/* ---------------------------------------------------------------- search */
+
+// 검색 동의어 사전: 한 낱말을 넣어도 같은 제도를 부르는 다른 말로 찾을 수 있게 한다.
+// (예: '종소세'로 찾아도 '종합소득세' 글이 나오고, 그 반대도 된다)
+const SYNONYM_GROUPS = [
+  ['종소세', '종합소득세'],
+  ['장려금', '근로장려금', '자녀장려금'],
+  ['건보', '건강보험', '건강보험료'],
+  ['퇴직금', '퇴직연금', 'IRP'],
+  ['연납', '자동차세'],
+  ['원천징수', '프리랜서', '3.3%'],
+  ['청약', '주택청약'],
+  ['종부세', '종합부동산세'],
+  ['구직급여', '실업급여'],
+  ['고향사랑', '고향사랑기부', '고향사랑기부금'],
+  ['월세', '월세 세액공제'],
+  ['보수총액', '4대보험']
+];
+
+// 글 본문에 한 낱말이라도 있으면 같은 묶음의 다른 낱말을 검색어로 더해 둔다.
+function synonymExtras(text) {
+  const low = String(text).toLowerCase();
+  const extra = [];
+  for (const group of SYNONYM_GROUPS) {
+    const hit = group.some((t) => low.indexOf(t.toLowerCase()) > -1);
+    if (!hit) continue;
+    for (const t of group) {
+      if (low.indexOf(t.toLowerCase()) < 0 && extra.indexOf(t) < 0) extra.push(t);
+    }
+  }
+  return extra;
+}
+
 /* ---------------------------------------------------------------- markdown */
 
 function inline(text) {
@@ -227,13 +262,17 @@ const numericText = (cell) => {
   return !!m && NUM_CELL.test(m[2]);
 };
 
-function renderMarkdown(md) {
+function renderMarkdown(md, opts = {}) {
+  const slug = opts.slug || 'page';
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const out = [];
   const headings = [];
   let i = 0;
   let hid = 0;
   let figures = 0;
+  // '체크리스트' 소제목 아래의 목록은 눌러서 체크하는 상자로 만든다(글마다 브라우저에 저장).
+  let checklistKey = null;
+  let checklistSeq = 0;
   const isBlockStart = (line) =>
     /^\s*$/.test(line) ||
     /^```/.test(line) ||
@@ -271,6 +310,7 @@ function renderMarkdown(md) {
       const id = `h-${++hid}`;
       headings.push({ id, text, level });
       out.push(`<h${level} id="${id}">${inline(text)}</h${level}>`);
+      if (level === 2) checklistKey = /체크리스트|점검표/.test(text) ? `chk-${slug}-${id}` : null;
       i++;
       continue;
     }
@@ -306,6 +346,22 @@ function renderMarkdown(md) {
       while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
         buf.push(lines[i].replace(/^\s*[-*]\s+/, ''));
         i++;
+      }
+      if (checklistKey) {
+        checklistSeq++;
+        const key = `${checklistKey}-${checklistSeq}`;
+        out.push(`<div class="checklist" data-checklist="${key}">
+  <div class="checklist-bar">
+    <span class="checklist-count" data-checklist-count>0 / ${buf.length}</span>
+    <button class="checklist-reset" type="button" data-checklist-reset aria-label="이 체크리스트의 체크를 모두 지웁니다">체크 초기화</button>
+  </div>
+  <ul>
+    ${buf
+      .map((t, k) => `<li><label><input type="checkbox" data-check="${k}"><span>${inline(t)}</span></label></li>`)
+      .join('\n    ')}
+  </ul>
+</div>`);
+        continue;
       }
       out.push(`<ul>${buf.map((t) => `<li>${inline(t)}</li>`).join('')}</ul>`);
       continue;
@@ -390,6 +446,7 @@ function navHtml(active) {
     .join('');
   return `<nav class="nav" aria-label="주제별 글">
       ${items}
+      <a href="/tools/"${active === 'tools' ? ' aria-current="page"' : ''}>계산기</a>
       <a href="/about/"${active === 'about' ? ' aria-current="page"' : ''}>소개</a>
       <a href="/contact/"${active === 'contact' ? ' aria-current="page"' : ''}>문의</a>
     </nav>`;
@@ -406,7 +463,7 @@ function searchModalHtml() {
       <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
       <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
     </form>
-    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
     <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
     <p class="search-empty" hidden>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
     <div class="search-foot">
@@ -514,6 +571,7 @@ ${body}
     </div>
     <nav class="foot-links" aria-label="사이트 안내">
       <a href="/posts/">전체 글</a>
+      <a href="/tools/">계산기</a>
       <a href="/faq/">자주 묻는 질문</a>
       <a href="/about/">소개</a>
       <a href="/contact/">문의</a>
@@ -569,7 +627,9 @@ function cardTags(post, max = 2) {
 
 function postCard(post, filterable = false, level = 3) {
   const haystack = esc(
-    [post.title, post.description, post.categoryName, (post.tags || []).join(' ')].join(' ').toLowerCase()
+    [post.title, post.description, post.categoryName, (post.tags || []).join(' '), post.syn || '']
+      .join(' ')
+      .toLowerCase()
   );
   const upcoming = post.deadline && post.deadline >= TODAY;
   const attrs = filterable
@@ -681,6 +741,44 @@ function sourcesBox(post) {
       </ul>
       <p class="src-more"><a href="#sources">글 끝에서 출처별 설명과 확인일 전체 보기</a></p>
     </details>`;
+}
+
+/* 글에서 계산기로 이어지는 동선: 그 글의 숫자를 직접 넣어 볼 수 있는 계산기를 붙인다. */
+const CALC_LABELS = {
+  'calc-card': '카드 소득공제',
+  'calc-pension': '연금저축·IRP 세액공제',
+  'calc-hometown': '고향사랑기부 공제·답례품',
+  'calc-cartax': '자동차세 연납 할인'
+};
+const CALC_PROMOS = {
+  'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension'],
+  'dependent-deduction-card-mistakes-2026': ['calc-card'],
+  'card-discount-vs-spending-requirement-2026': ['calc-card'],
+  'monthly-rent-tax-credit-vs-cash-receipt': ['calc-card'],
+  'pension-savings-irp-tax-credit-2026': ['calc-pension'],
+  'retirement-pension-withdrawal-tax-2027': ['calc-pension'],
+  'isa-tax-free-2026-2027': ['calc-pension'],
+  'tax-changes-2027-household': ['calc-card', 'calc-pension', 'calc-hometown'],
+  'hometown-donation-2026-2027-tax-credit': ['calc-hometown'],
+  'car-tax-prepayment-january-2027': ['calc-cartax'],
+  'january-2027-calendar-benefit-tax': ['calc-cartax'],
+  'august-december-2027-calendar-tax-benefit': ['calc-card', 'calc-pension', 'calc-hometown'],
+  'december-2026-benefit-deadlines': ['calc-hometown']
+};
+
+function calcPromo(post) {
+  const ids = CALC_PROMOS[post.slug];
+  if (!ids || !ids.length) return '';
+  return `<aside class="calc-promo" aria-label="계산기로 계산해 보기">
+    <p class="calc-promo-title">이 글의 숫자를 직접 넣어 보기</p>
+    <p class="calc-promo-links">${ids
+      .map(
+        (id) =>
+          `<a class="btn ghost" href="/tools/#${id}">${esc(CALC_LABELS[id])} 계산기 <span aria-hidden="true">→</span></a>`
+      )
+      .join('\n      ')}</p>
+    <p class="calc-promo-note">입력값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
+  </aside>`;
 }
 
 /* 글 읽기 도구: 글자 크기, 인쇄·PDF, 링크 복사 */
@@ -805,8 +903,8 @@ function build() {
     .map((file) => {
       const raw = fs.readFileSync(path.join(postsDir, file), 'utf8');
       const { data, body } = parseFrontmatter(raw, file);
-      const rendered = renderMarkdown(body);
       const slug = data.slug || file.replace(/\.md$/, '');
+      const rendered = renderMarkdown(body, { slug });
       const plain = body
         .replace(/[#>*`|_-]/g, ' ')
         .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
@@ -825,7 +923,11 @@ function build() {
         html: rendered.html,
         headings: rendered.headings,
         charCount: plain.length,
-        reading: Math.max(1, Math.round(plain.length / 550))
+        reading: Math.max(1, Math.round(plain.length / 550)),
+        // 검색·목록 필터가 동의어로도 찾을 수 있게, 본문에 없는 같은 묶음 낱말을 따로 둔다.
+        syn: synonymExtras(
+          [data.title, data.description, (data.tags || []).join(' '), category.name, body].join(' ')
+        ).join(' ')
       };
     })
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title, 'ko')));
@@ -914,6 +1016,35 @@ function build() {
   </div>
   <div class="cards">
     ${posts.map(postCard).join('\n    ')}
+  </div>
+</section>
+
+<section class="wrap section tools-teaser">
+  <div class="section-head">
+    <h2>숫자만 넣으면 바로 — 계산기</h2>
+    <a class="more" href="/tools/">계산기 4종</a>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-card" href="/tools/#calc-card">
+      <strong>카드 소득공제</strong>
+      <span>총급여의 25% 문턱, 결제 수단별 공제율, 기본·추가한도까지</span>
+      <em>연말정산</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-pension">
+      <strong>연금저축·IRP 세액공제</strong>
+      <span>16.5%·13.2%, 600만·900만원 한도에 따른 환급액</span>
+      <em>절세</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-hometown">
+      <strong>고향사랑기부</strong>
+      <span>세액공제와 답례품 30%를 합친 실제 부담</span>
+      <em>기부·공제</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-cartax">
+      <strong>자동차세 연납</strong>
+      <span>1·3·6·9월 시기별 공제액과 납부액</span>
+      <em>지방세</em>
+    </a>
   </div>
 </section>
 
@@ -1035,7 +1166,9 @@ function build() {
     ${posts
       .map(
         (p) => `<li data-filter-item data-cat="${p.categorySlug}" data-q="${esc(
-          [p.title, p.description, p.categoryName, (p.tags || []).join(' ')].join(' ').toLowerCase()
+          [p.title, p.description, p.categoryName, (p.tags || []).join(' '), p.syn || '']
+            .join(' ')
+            .toLowerCase()
         )}" data-tags="${esc((p.tags || []).join('|').toLowerCase())}" data-date="${p.date}" data-chars="${p.charCount}" data-deadline="${p.deadline && p.deadline >= TODAY ? p.deadline : ''}">
       <a href="/${p.slug}/">
         <span class="post-list-top"><span class="chip">${esc(p.categoryName)}</span>${deadlineBadge(p)}</span>
@@ -1244,6 +1377,52 @@ function build() {
   );
   hrefs.push('/faq/');
 
+  // --- 계산기 허브: 글에서 확인한 공식 산식을 그대로 옮긴 4종 계산기.
+  // 계산은 assets/tools.js가 브라우저 안에서만 하고, 입력값을 서버로 보내지 않는다.
+  writeFile(
+    'tools/index.html',
+    layout({
+      title: toolsPage.title,
+      description: toolsPage.description,
+      canonical: `${SITE_URL}/tools/`,
+      body: toolsPage.body,
+      active: 'tools',
+      extraHead: `<script src="/assets/tools.js?v=${TOOLS_V}" defer></script>`,
+      jsonLd: [
+        breadcrumbLd([
+          { name: '홈', url: '/' },
+          { name: '계산기', url: '/tools/' }
+        ]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: '실속노트 생활경제 계산기',
+          url: `${SITE_URL}/tools/`,
+          description: toolsPage.description,
+          inLanguage: 'ko-KR',
+          applicationCategory: 'FinanceApplication',
+          applicationSubCategory: '세금·생활경제 계산기',
+          operatingSystem: '웹 브라우저',
+          browserRequirements: 'JavaScript',
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
+          featureList: toolsPage.features,
+          publisher: publisherLd
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: toolsPage.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a }
+          }))
+        }
+      ]
+    })
+  );
+  hrefs.push('/tools/');
+
   // --- post pages
   const postIndex = new Map(posts.map((p, idx) => [p.slug, idx]));
   for (const post of posts) {
@@ -1364,6 +1543,7 @@ function build() {
   </header>
   ${readToolsHtml()}
   ${keyPoints}
+  ${calcPromo(post)}
   ${toc}
   ${h2s.length >= 3 ? tocDrawerHtml(h2s) : ''}
   ${sourcesBox(post)}
@@ -1568,6 +1748,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
     pushUrl(`/category/${cat.slug}/`, list[0] ? list[0].date : posts[0].date, '0.7');
   }
   pushUrl('/faq/', posts[0].updated || posts[0].date, '0.6');
+  pushUrl('/tools/', posts[0].updated || posts[0].date, '0.8');
   for (const post of posts) {
     const img = post.image || (fs.existsSync(path.join(ROOT, 'assets', 'og', `${post.slug}.png`)) ? `/assets/og/${post.slug}.png` : null);
     pushUrl(`/${post.slug}/`, post.updated || post.date, '0.9', img, `${post.title} — ${config.name}`);
@@ -1643,6 +1824,7 @@ ${posts
     c: p.categoryName,
     cs: p.categorySlug,
     g: p.tags || [],
+    k: p.syn || '',
     dt: p.date,
     u: p.updated || p.date,
     r: p.reading,

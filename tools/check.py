@@ -276,6 +276,20 @@ def main():
         if c.th_without_scope:
             warnings.append(f"{rel}: scope 없는 th {c.th_without_scope}개")
 
+        # --- 본문 체크리스트: 눌러서 체크하는 상자에는 초기화 버튼과 저장 키가 있어야 한다.
+        if "data-checklist=" in html:
+            if "data-checklist-reset" not in html:
+                errors.append(f"{rel}: 체크리스트 초기화 버튼 없음")
+            if "data-checklist-count" not in html:
+                warnings.append(f"{rel}: 체크리스트 진행 수 표시 없음")
+            for label in re.findall(r'<div class="checklist" data-checklist="([^"]+)"', html):
+                if " " in label or "\"" in label:
+                    errors.append(f"{rel}: 체크리스트 저장 키 모양 오류 '{label}'")
+
+        # --- 계산기·헤더 연결
+        if 'href="/tools/"' not in html:
+            errors.append(f"{rel}: 헤더/푸터에 계산기(/tools/) 링크 없음")
+
         # --- 표·검색 도구 존재 여부
         stats["tables"] += c.tags.get("table", 0)
         if c.tags.get("table", 0) and 'role="region" aria-label="본문 표" tabindex="0"' not in html:
@@ -372,7 +386,7 @@ def main():
             if len(idx) != stats["posts"]:
                 warnings.append(f"search-index {len(idx)}편 != 글 페이지 {stats['posts']}개")
             for item in idx:
-                for key in ("s", "t", "d", "c", "h"):
+                for key in ("s", "t", "d", "c", "h", "k"):
                     if key not in item:
                         errors.append(f"search-index 항목에 {key} 없음 ({item.get('s')})")
                         break
@@ -398,6 +412,62 @@ def main():
             hit = pattern.search(text)
             if hit:
                 errors.append(f"{rel}: {label}로 보이는 문자열 '{hit.group(0)}'")
+
+    # --- 검색 동의어 사전이 실제로 검색 대상에 들어갔는지
+    posts_html = DIST / "posts" / "index.html"
+    if posts_html.exists():
+        list_html = posts_html.read_text(encoding="utf-8")
+        for term in ("종소세", "건보", "청약", "원천징수"):
+            if term not in list_html:
+                errors.append(f"/posts/: 동의어 '{term}'이 목록 검색어(data-q)에 없음")
+    if idx_path.exists():
+        try:
+            idx = json.loads(idx_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            idx = []
+        joined = " ".join(str(item.get("k", "")) for item in idx if isinstance(item, dict))
+        for term in ("종소세", "건보", "청약", "원천징수", "퇴직금"):
+            if term not in joined:
+                errors.append(f"search-index: 동의어 '{term}' 없음")
+
+    # --- 계산기 허브 (/tools/)
+    tools_page = DIST / "tools" / "index.html"
+    if not tools_page.exists():
+        errors.append("/tools/ 계산기 페이지 없음")
+    else:
+        html = tools_page.read_text(encoding="utf-8")
+        tblocks = []
+        for buf in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+            try:
+                tblocks.append(json.loads(buf))
+            except json.JSONDecodeError as e:
+                errors.append(f"/tools/: JSON-LD 파싱 실패 {e}")
+        ttypes = ld_types(tblocks)
+        for t in ("WebApplication", "FAQPage", "BreadcrumbList"):
+            if t not in ttypes:
+                errors.append(f"/tools/: {t} 스키마 없음")
+        for b in tblocks:
+            if b.get("@type") == "WebApplication":
+                for key in ("name", "url", "applicationCategory", "offers", "description"):
+                    if not b.get(key):
+                        errors.append(f"/tools/: WebApplication {key} 없음")
+                if not (b.get("offers") or {}).get("price") == "0":
+                    warnings.append("/tools/: WebApplication offers.price가 0이 아님")
+        for key in ("card", "pension", "hometown", "cartax"):
+            if f'data-calc="{key}"' not in html or f'data-result="{key}"' not in html:
+                errors.append(f"/tools/: '{key}' 계산기 입력/결과 영역 없음")
+        if not re.search(r'<script src="/assets/tools\.js\?v=[0-9a-f]{6,}"', html):
+            errors.append("/tools/: tools.js 캐시 버스팅 링크 없음")
+        if 'class="calc-nojs"' not in html:
+            errors.append("/tools/: 자바스크립트 꺼짐 안내(calc-nojs) 없음")
+        if "role=\"status\"" not in html:
+            warnings.append("/tools/: 계산 결과 영역에 role/status 없음")
+        for href in sorted(set(re.findall(r'href="(/[^"#?]*)', html))):
+            if href.startswith("/assets/") or href == "/":
+                continue
+            target = DIST / href.strip("/") / "index.html" if href.endswith("/") else DIST / href.lstrip("/")
+            if not target.exists():
+                errors.append(f"/tools/: 없는 페이지로 연결 {href}")
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 검사")
     shown = 0

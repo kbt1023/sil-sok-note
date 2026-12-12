@@ -492,10 +492,11 @@
       var desc = (item.d || '').toLowerCase();
       var tags = (item.g || []).join(' ').toLowerCase();
       var cat = (item.c || '').toLowerCase();
+      var keywords = (item.k || '').toLowerCase();
       var heads = (item.h || []).map(function (h) {
         return String(h[1]).toLowerCase();
       });
-      var all = [title, desc, tags, cat].concat(heads).join(' ');
+      var all = [title, desc, tags, cat, keywords].concat(heads).join(' ');
       for (var i = 0; i < terms.length; i++) {
         if (all.indexOf(terms[i]) < 0) return -1;
       }
@@ -509,8 +510,29 @@
         if (heads.join(' ').indexOf(t) > -1) score += 7;
         if (desc.indexOf(t) > -1) score += 3;
         if (cat.indexOf(t) > -1) score += 2;
+        // 동의어로만 걸린 결과는 본문 일치보다 뒤에 두되, 찾지 못하지는 않게 한다.
+        if (keywords.indexOf(t) > -1) score += 1;
       });
       return score;
+    }
+
+    // 입력한 낱말이 제목·설명·태그·소제목이 아니라 동의어 사전으로만 걸렸는지.
+    function isSynonymHit(item, terms) {
+      var natural = [
+        (item.t || '').toLowerCase(),
+        (item.d || '').toLowerCase(),
+        (item.g || []).join(' ').toLowerCase(),
+        (item.c || '').toLowerCase()
+      ]
+        .concat(
+          (item.h || []).map(function (h) {
+            return String(h[1]).toLowerCase();
+          })
+        )
+        .join(' ');
+      return terms.some(function (t) {
+        return natural.indexOf(t) < 0;
+      });
     }
 
     function bestHeading(item, terms) {
@@ -573,6 +595,7 @@
       results.forEach(function (item, i) {
         var head = bestHeading(item, terms);
         var sub = head ? head[1] : snippet(item.d, 74);
+        var syn = isSynonymHit(item, terms);
         var li = document.createElement('li');
         li.className = 'search-result';
         li.setAttribute('role', 'option');
@@ -587,6 +610,7 @@
           '<span class="search-result-top"><span class="search-result-cat">' +
           escapeHtml(item.c) +
           '</span>' +
+          (syn ? '<span class="search-result-syn">동의어</span>' : '') +
           (head ? '<span class="search-result-jump">소제목으로 이동</span>' : '') +
           '</span>' +
           '<span class="search-result-title">' +
@@ -792,6 +816,68 @@
         }
       });
     }
+  })();
+
+  /* ------------------------------------------------- 본문 체크리스트 */
+
+  (function initChecklists() {
+    var boxes = document.querySelectorAll('[data-checklist]');
+    if (!boxes.length) return;
+
+    Array.prototype.forEach.call(boxes, function (box) {
+      var key = 'sn-check:' + box.getAttribute('data-checklist');
+      var saved = [];
+      try {
+        var raw = localStorage.getItem(key);
+        var parsed = raw ? JSON.parse(raw) : [];
+        saved = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        saved = [];
+      }
+      var inputs = Array.prototype.slice.call(box.querySelectorAll('input[data-check]'));
+      var countEl = box.querySelector('[data-checklist-count]');
+
+      function save() {
+        try {
+          localStorage.setItem(key, JSON.stringify(saved));
+        } catch (e) {}
+      }
+
+      function paint() {
+        var done = 0;
+        inputs.forEach(function (input, i) {
+          var on = saved.indexOf(i) > -1;
+          input.checked = on;
+          var li = input.closest ? input.closest('li') : input.parentNode.parentNode;
+          if (li) li.classList.toggle('is-done', on);
+          if (on) done++;
+        });
+        if (countEl) countEl.textContent = done + ' / ' + inputs.length;
+        box.classList.toggle('is-complete', done > 0 && done === inputs.length);
+      }
+
+      inputs.forEach(function (input, i) {
+        input.addEventListener('change', function () {
+          var at = saved.indexOf(i);
+          if (input.checked && at < 0) saved.push(i);
+          if (!input.checked && at > -1) saved.splice(at, 1);
+          save();
+          paint();
+        });
+      });
+
+      var reset = box.querySelector('[data-checklist-reset]');
+      if (reset) {
+        reset.addEventListener('click', function () {
+          saved = [];
+          save();
+          paint();
+          toast('이 체크리스트의 체크를 모두 지웠습니다.');
+        });
+      }
+
+      paint();
+    });
   })();
 
   /* --------------------------------------------------- 모바일 목차 서랍 */

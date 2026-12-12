@@ -40,7 +40,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=3062c61e1f">
+<link rel="stylesheet" href="/assets/style.css?v=a9cb77db88">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
     </a>
     <nav class="nav" aria-label="주제별 글">
       <a href="/category/tax/" aria-current="page">연말정산</a><a href="/category/benefit/">지원금</a><a href="/category/card/">카드·포인트</a><a href="/category/spend/">고정지출</a>
+      <a href="/tools/">계산기</a>
       <a href="/about/">소개</a>
       <a href="/contact/">문의</a>
     </nav>
@@ -114,6 +115,11 @@
       </div>
       <ol><li>2026년에 낸 고향사랑기부금은 12월 31일 결제분까지 2026년 귀속 세액공제 대상입니다. 고향사랑e음 온라인 기부는 새벽 1시부터 밤 11시 30분까지만 되고, 신청만 하고 결제하지 않은 건은 그날 밤 정리됩니다.</li><li>2026년 공제율은 10만원까지 전액, 10만원 초과 20만원 이하 44%, 20만원 초과 16.5%(지방소득세 포함)입니다. 20만원을 내면 세금 14만 4,000원과 답례품 6만원어치, 합계 20만 4,000원이 돌아옵니다.</li><li>2027년 1월 1일 이후 기부분부터는 기부한 지역에 따라 10만원 초과분 공제율이 달라집니다. 지방우대지수 4권역은 55%·27.5%로 오르고 연간 최대 공제액은 341만 1,000원에서 560만원이 되지만, 어느 지자체가 어느 권역인지는 시행령으로 아직 정해지지 않았습니다.</li></ol>
     </section>
+  <aside class="calc-promo" aria-label="계산기로 계산해 보기">
+    <p class="calc-promo-title">이 글의 숫자를 직접 넣어 보기</p>
+    <p class="calc-promo-links"><a class="btn ghost" href="/tools/#calc-hometown">고향사랑기부 공제·답례품 계산기 <span aria-hidden="true">→</span></a></p>
+    <p class="calc-promo-note">입력값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
+  </aside>
   <nav class="toc" aria-label="글 목차">
       <div class="toc-head">
         <p class="toc-title">목차</p>
@@ -276,7 +282,22 @@
 <ol><li><strong>고향사랑e음 접속</strong>: ilovegohyang.go.kr이나 앱에서 본인 인증으로 가입합니다. 카카오·네이버 간편 로그인도 됩니다.</li><li><strong>지역 선택</strong>: 자치단체에 기부하기 또는 특정사업에 기부하기(지정기부) 중에 고릅니다. 세액공제는 둘 다 같습니다.</li><li><strong>금액과 답례품 여부 결정</strong>: 답례품을 받지 않고 전액 기부할 수도 있고, 세액공제는 그대로입니다.</li><li><strong>결제</strong>: 카드·계좌이체·간편결제를 씁니다. 결제 수단에 따라 공제 금액이 달라지지 않습니다. 서울에 기부하면 이택스, 그 밖의 지역은 위택스 납부 화면으로 넘어갑니다.</li><li><strong>답례품 신청</strong>: 포인트가 들어오면 마이페이지에서 그 지역 답례품몰로 이동해 고릅니다. 1월에 골라도 됩니다.</li></ol>
 <ul><li><strong>오프라인</strong>: 전국 NH농협은행 지점에서 기탁서를 쓰고 낼 수 있습니다. 영업시간 안에 가야 합니다.</li><li><strong>민간 플랫폼</strong>: 은행 앱이나 위기브·웰로 같은 플랫폼도 있습니다. 연말 이벤트는 경로별 조건이 다르니 공지로 확인하세요.</li><li><strong>사업소득자</strong>: 5월 종합소득세로 신고하는 경우 10만원까지는 같은 방식으로 공제되고, 10만원을 넘는 금액은 필요경비로 처리하는 방식이라 계산이 달라집니다(조세특례제한법 제58조 제1항 단서).</li><li><strong>본인 명의</strong>: 공제는 기부한 본인만 받습니다. 가족 이름으로 낸 기부금을 내 연말정산에 넣을 수 없습니다.</li></ul>
 <h2 id="h-8">12월에 챙길 체크리스트</h2>
-<ul><li>기부할 지역이 내 주민등록 주소지의 광역·기초 단체가 아닌지 확인</li><li>12월 넷째 주 안에 결제 완료 — 31일 밤 11시 30분 이후는 결제 불가</li><li>기부내역에서 결제 완료 상태 확인</li><li>올해 여러 지역에 낸 기부금이 연 2,000만원을 넘지 않는지 확인</li><li>답례품 포인트가 들어왔는지, 유효기간 5년인지 확인</li><li>2027년 1~2월 연말정산 간소화에서 고향사랑기부금 자료 확인</li><li>간소화에 없으면 홈택스에서 전자기부금영수증 발급</li><li>내년 기부 계획이 있으면 시행령에 담길 지방우대지수 권역 명단 확인</li></ul>
+<div class="checklist" data-checklist="chk-hometown-donation-2026-2027-tax-credit-h-8-1">
+  <div class="checklist-bar">
+    <span class="checklist-count" data-checklist-count>0 / 8</span>
+    <button class="checklist-reset" type="button" data-checklist-reset aria-label="이 체크리스트의 체크를 모두 지웁니다">체크 초기화</button>
+  </div>
+  <ul>
+    <li><label><input type="checkbox" data-check="0"><span>기부할 지역이 내 주민등록 주소지의 광역·기초 단체가 아닌지 확인</span></label></li>
+    <li><label><input type="checkbox" data-check="1"><span>12월 넷째 주 안에 결제 완료 — 31일 밤 11시 30분 이후는 결제 불가</span></label></li>
+    <li><label><input type="checkbox" data-check="2"><span>기부내역에서 결제 완료 상태 확인</span></label></li>
+    <li><label><input type="checkbox" data-check="3"><span>올해 여러 지역에 낸 기부금이 연 2,000만원을 넘지 않는지 확인</span></label></li>
+    <li><label><input type="checkbox" data-check="4"><span>답례품 포인트가 들어왔는지, 유효기간 5년인지 확인</span></label></li>
+    <li><label><input type="checkbox" data-check="5"><span>2027년 1~2월 연말정산 간소화에서 고향사랑기부금 자료 확인</span></label></li>
+    <li><label><input type="checkbox" data-check="6"><span>간소화에 없으면 홈택스에서 전자기부금영수증 발급</span></label></li>
+    <li><label><input type="checkbox" data-check="7"><span>내년 기부 계획이 있으면 시행령에 담길 지방우대지수 권역 명단 확인</span></label></li>
+  </ul>
+</div>
 <h2 id="h-9">함께 보면 좋은 글</h2>
 <ul><li><a href="/year-end-tax-2026-december-checklist/">2026년 연말정산 12월 체크리스트, 12월 31일 전에 결정되는 것</a></li><li><a href="/december-2026-benefit-deadlines/">12월 31일 마감 6가지, 에너지바우처부터 혼인신고까지</a></li><li><a href="/tax-changes-2027-household/">2027년 달라지는 연말정산, 늘어나는 공제와 끝나는 공제</a></li><li><a href="/missing-receipts-year-end-tax-2026/">연말정산 간소화에 안 뜨는 서류 6가지</a></li><li><a href="/wage-total-report-2027-four-insurances/">4대보험 보수총액 신고, 2027년 3월 15일이 마지막입니다</a></li></ul>
 
@@ -343,7 +364,7 @@
     <a class="tag-chip" href="/posts/?tag=IRP">IRP</a>
   </div>
 </article>
-<article class="card" data-filter-item data-cat="tax" data-q="연말정산 2026년 귀속, 12월 31일 전에 결정되는 5가지 2026년 귀속 연말정산은 2027년 1~2월에 하지만, 환급액을 바꿀 수 있는 건 12월 31일까지입니다. 신용카드 소득공제 한도부터 연금저축·irp 900만원, 고향사랑기부금, 혼인신고까지 실제 숫자와 계산 예시로 정리했습니다. 연말정산·절세 연말정산 신용카드 소득공제 연금저축 irp 고향사랑기부금" data-tags="연말정산|신용카드 소득공제|연금저축|irp|고향사랑기부금" data-date="2026-12-13" data-chars="4806" data-deadline="2026-12-31">
+<article class="card" data-filter-item data-cat="tax" data-q="연말정산 2026년 귀속, 12월 31일 전에 결정되는 5가지 2026년 귀속 연말정산은 2027년 1~2월에 하지만, 환급액을 바꿀 수 있는 건 12월 31일까지입니다. 신용카드 소득공제 한도부터 연금저축·irp 900만원, 고향사랑기부금, 혼인신고까지 실제 숫자와 계산 예시로 정리했습니다. 연말정산·절세 연말정산 신용카드 소득공제 연금저축 irp 고향사랑기부금 근로장려금 자녀장려금 퇴직금 퇴직연금" data-tags="연말정산|신용카드 소득공제|연금저축|irp|고향사랑기부금" data-date="2026-12-13" data-chars="4806" data-deadline="2026-12-31">
   <a class="card-link" href="/year-end-tax-2026-december-checklist/">
     <span class="card-top"><span class="chip">연말정산·절세</span><span class="dday" title="연말정산 12월 준비 12월 31일 마감">D-18</span></span>
     <h[object Object],[object Object],[object Object]>연말정산 2026년 귀속, 12월 31일 전에 결정되는 5가지</h[object Object],[object Object],[object Object]>
@@ -355,7 +376,7 @@
     <a class="tag-chip" href="/posts/?tag=IRP">IRP</a>
   </div>
 </article>
-<article class="card" data-filter-item data-cat="tax" data-q="2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지 2026년 귀속 연말정산은 2027년 1월 19일까지 일괄제공에 동의하고 회사는 2월 10일까지 지급명세서를 냅니다. 간소화 개통 전에 챙길 일정과 홈택스 동의 경로, 부양가족 동의·취소 방법을 국세청 12월 2일 안내로 정리했습니다. 연말정산·절세 연말정산 일괄제공 간소화서비스 홈택스 지급명세서 2026귀속" data-tags="연말정산|일괄제공|간소화서비스|홈택스|지급명세서|2026귀속" data-date="2026-12-13" data-chars="3780" data-deadline="2027-01-19">
+<article class="card" data-filter-item data-cat="tax" data-q="2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지 2026년 귀속 연말정산은 2027년 1월 19일까지 일괄제공에 동의하고 회사는 2월 10일까지 지급명세서를 냅니다. 간소화 개통 전에 챙길 일정과 홈택스 동의 경로, 부양가족 동의·취소 방법을 국세청 12월 2일 안내로 정리했습니다. 연말정산·절세 연말정산 일괄제공 간소화서비스 홈택스 지급명세서 2026귀속 근로장려금 자녀장려금 퇴직금 퇴직연금 자동차세 프리랜서 3.3% 월세 세액공제" data-tags="연말정산|일괄제공|간소화서비스|홈택스|지급명세서|2026귀속" data-date="2026-12-13" data-chars="3780" data-deadline="2027-01-19">
   <a class="card-link" href="/year-end-tax-2026-bulk-service-guide/">
     <span class="card-top"><span class="chip">연말정산·절세</span><span class="dday" title="연말정산 일괄제공 동의 1월 19일 마감">D-37</span></span>
     <h[object Object],[object Object],[object Object]>2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지</h[object Object],[object Object],[object Object]>
@@ -377,6 +398,7 @@
     </div>
     <nav class="foot-links" aria-label="사이트 안내">
       <a href="/posts/">전체 글</a>
+      <a href="/tools/">계산기</a>
       <a href="/faq/">자주 묻는 질문</a>
       <a href="/about/">소개</a>
       <a href="/contact/">문의</a>
@@ -400,7 +422,7 @@
       <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
       <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
     </form>
-    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
     <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
     <p class="search-empty" hidden>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
     <div class="search-foot">
@@ -410,6 +432,6 @@
   </div>
 </div>
 <div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
-<script src="/assets/app.js?v=89b17cb20e" defer></script>
+<script src="/assets/app.js?v=fc547118aa" defer></script>
 </body>
 </html>
