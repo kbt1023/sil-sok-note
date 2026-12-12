@@ -140,6 +140,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [2027년 1월 달력 — 1월 급여에서 달라지는 4대보험료와 기준 중위소득](/january-2027-calendar-benefit-tax/)
 - [청년 지원금 2026~2027 비교, 청년미래적금·청년월세는 언제 신청하나](/youth-support-2026-2027-comparison/)
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
 - [근로장려금·자녀장려금 2026, 가구별 최대 165·285·330만원](/earned-child-tax-credit-2026/)

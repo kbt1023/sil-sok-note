@@ -473,6 +473,34 @@ a:hover {
   text-decoration: none;
 }
 
+/* 카드 상단: 주제 칩 + 다가오는 마감 D-day 배지 */
+.card-top,
+.post-list-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dday {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--warm);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.dday.is-soon {
+  background: var(--warm);
+  border-color: var(--warm);
+  color: var(--bg);
+}
+
 .card h3 {
   margin: 0;
   font-family: var(--serif);

@@ -113,6 +113,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세, 2월 1일 연납](/january-2027-calendar-benefit-tax/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)
 - [연말정산 간소화에 안 뜨는 서류 6가지](/missing-receipts-year-end-tax-2026/)
 - [연금저축·IRP 900만원, 12월 31일까지 넣으면 148만 5,000원](/pension-savings-irp-tax-credit-2026/)

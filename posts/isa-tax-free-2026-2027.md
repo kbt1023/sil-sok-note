@@ -115,6 +115,7 @@ ISA 계약기간이 만료된 뒤 60일 이내에 잔액 전부 또는 일부를
 
 ## 함께 보면 좋은 글
 
+- [2027년 1월 달력 — 생산적금융 ISA 계좌 출시 전 확인할 일](/january-2027-calendar-benefit-tax/)
 - [연금저축·IRP 900만원, 12월 31일까지 넣으면 148만 5,000원](/pension-savings-irp-tax-credit-2026/)
 - [2027년 달라지는 연말정산, 늘어나는 공제와 끝나는 공제](/tax-changes-2027-household/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)

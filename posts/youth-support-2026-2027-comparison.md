@@ -116,6 +116,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [2027년 1월 달력 — 청년미래적금 3차·청년월세 준비할 일](/january-2027-calendar-benefit-tax/)
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
 - [근로장려금·자녀장려금 2026, 가구별 최대 165·285·330만원](/earned-child-tax-credit-2026/)
 - [K-패스·기후동행패스 비교, 12월 31일 사라지는 30%p](/kpass-climate-pass-comparison-2026/)

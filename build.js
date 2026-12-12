@@ -449,6 +449,15 @@ ${body}
 
 /* --------------------------------------------------------------- components */
 
+function deadlineBadge(post) {
+  // 다가오는 마감만 배지로 보여 준다. 지난 마감은 빌드 시점에 자동으로 빠진다.
+  if (!post.deadline || post.deadline < TODAY) return '';
+  const n = daysUntil(post.deadline);
+  const text = n === 0 ? '오늘 마감' : `D-${n}`;
+  const label = post.deadline_label ? `${post.deadline_label} ` : '';
+  return `<span class="dday${n <= 7 ? ' is-soon' : ''}" title="${esc(label)}${monthDay(post.deadline)} 마감">${text}</span>`;
+}
+
 function postCard(post, filterable = false) {
   const haystack = esc(
     [post.title, post.description, post.categoryName, (post.tags || []).join(' ')].join(' ').toLowerCase()
@@ -456,9 +465,10 @@ function postCard(post, filterable = false) {
   const attrs = filterable
     ? ` data-filter-item data-cat="${post.categorySlug}" data-q="${haystack}" data-tags="${esc((post.tags || []).join('|').toLowerCase())}"`
     : '';
+  const badge = deadlineBadge(post);
   return `<article class="card"${attrs}>
   <a class="card-link" href="/${post.slug}/">
-    <span class="chip">${esc(post.categoryName)}</span>
+    <span class="card-top"><span class="chip">${esc(post.categoryName)}</span>${badge}</span>
     <h3>${esc(post.title)}</h3>
     <p>${esc(post.description)}</p>
     <span class="card-meta"><time datetime="${post.date}">${formatKoDate(post.date)}</time> · ${post.reading}분</span>
@@ -696,7 +706,7 @@ function build() {
           [p.title, p.description, p.categoryName, (p.tags || []).join(' ')].join(' ').toLowerCase()
         )}">
       <a href="/${p.slug}/">
-        <span class="chip">${esc(p.categoryName)}</span>
+        <span class="post-list-top"><span class="chip">${esc(p.categoryName)}</span>${deadlineBadge(p)}</span>
         <strong>${esc(p.title)}</strong>
         <span class="post-list-desc">${esc(p.description)}</span>
         <span class="post-list-meta"><time datetime="${p.date}">${formatKoDate(p.date)}</time> · ${p.reading}분 · ${p.charCount.toLocaleString('ko-KR')}자</span>
@@ -818,9 +828,15 @@ function build() {
       { name: post.title, url: `/${post.slug}/` }
     ];
     const related = posts
-      .filter((p) => p.slug !== post.slug && p.categorySlug === post.categorySlug)
-      .concat(posts.filter((p) => p.slug !== post.slug && p.categorySlug !== post.categorySlug))
-      .slice(0, 3);
+      .filter((p) => p.slug !== post.slug)
+      .map((p) => {
+        const shared = (p.tags || []).filter((t) => (post.tags || []).includes(t)).length;
+        const sameCat = p.categorySlug === post.categorySlug ? 1 : 0;
+        return { post: p, score: shared * 3 + sameCat };
+      })
+      .sort((a, b) => b.score - a.score || (a.post.date < b.post.date ? 1 : a.post.date > b.post.date ? -1 : 0))
+      .slice(0, 3)
+      .map((x) => x.post);
 
     const h2s = post.headings.filter(
       (h) => h.level === 2 && !/^(확인한 자료|함께 보면 좋은 글)$/.test(h.text.trim())

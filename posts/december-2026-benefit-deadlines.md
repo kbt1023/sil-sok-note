@@ -140,6 +140,8 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세, 2월 1일 연납](/january-2027-calendar-benefit-tax/)
+- [자동차세 1월 연납, 5%가 아니라 4.58%인 이유](/car-tax-prepayment-january-2027/)
 - [주택청약저축·전세대출·주담대 이자, 공제 3종 비교 2026](/housing-deduction-2026-comparison/)
 - [2027년 달라지는 연말정산 12가지](/tax-changes-2027-household/)
 - [K-패스·기후동행패스 비교, 12월 31일 사라지는 30%p](/kpass-climate-pass-comparison-2026/)

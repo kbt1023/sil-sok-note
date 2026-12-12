@@ -110,6 +110,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [자동차세 1월 연납, 5%가 아니라 4.58%인 이유와 2월 1일 마감](/car-tax-prepayment-january-2027/)
 - [12월 소멸 카드포인트·마일리지, 진짜 사라지는 것만 골라내기](/expiring-points-miles-december-2026/)
 - [숨은 보험금·카드포인트·미환급금, 공식 창구 6곳](/hidden-money-official-channels/)
 - [부양가족 인적공제 실수 TOP 4](/dependent-deduction-card-mistakes-2026/)

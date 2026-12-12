@@ -73,7 +73,8 @@
 
   Array.prototype.forEach.call(document.querySelectorAll('.table-wrap, .chart-scroll'), watchOverflow);
 
-  /* 글 목록 검색·주제 필터 (자바스크립트가 없으면 목록 전체가 그대로 보임) */
+  /* 글 목록 검색·주제 필터 (자바스크립트가 없으면 목록 전체가 그대로 보임)
+     검색어와 선택한 주제·태그를 URL 쿼리에 남겨 새로고침·공유·뒤로가기에도 유지한다. */
   var form = document.querySelector('.post-filter');
   if (form) {
     var input = form.querySelector('input[type="search"]');
@@ -83,11 +84,30 @@
     var chips = Array.prototype.slice.call(form.querySelectorAll('.fchip'));
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-filter-item]'));
     var total = items.length;
+    var tagMode = chips.some(function (c) {
+      return c.hasAttribute('data-tag');
+    });
     var activeCat = 'all';
     var activeTag = 'all';
 
     var normalize = function (s) {
       return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    };
+
+    var hasChip = function (attr, value) {
+      return chips.some(function (c) {
+        return c.getAttribute(attr) === value;
+      });
+    };
+
+    var paintChips = function () {
+      chips.forEach(function (c) {
+        var on = tagMode
+          ? c.getAttribute('data-tag') === activeTag
+          : c.getAttribute('data-cat') === activeCat;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     };
 
     var apply = function () {
@@ -113,15 +133,58 @@
             ? total + '편 모두 보는 중'
             : total + '편 중 ' + shown + '편 표시';
       }
+      paintChips();
+    };
+
+    var writeUrl = function (mode) {
+      var params = new URLSearchParams();
+      var q = normalize(input ? input.value : '');
+      if (q) params.set('q', q);
+      if (activeCat !== 'all') params.set('cat', activeCat);
+      if (activeTag !== 'all') params.set('tag', activeTag);
+      var qs = params.toString();
+      var url = location.pathname + (qs ? '?' + qs : '') + location.hash;
+      try {
+        if (mode === 'push') history.pushState({ filter: qs }, '', url);
+        else history.replaceState({ filter: qs }, '', url);
+      } catch (e) {}
+    };
+
+    var readUrl = function () {
+      var params = new URLSearchParams(location.search);
+      var q = params.get('q') || '';
+      if (input && input.value !== q) input.value = q;
+      if (tagMode) {
+        var tag = params.get('tag') || 'all';
+        activeTag = hasChip('data-tag', tag) ? tag : 'all';
+        activeCat = 'all';
+      } else {
+        var cat = params.get('cat') || 'all';
+        activeCat = hasChip('data-cat', cat) ? cat : 'all';
+        activeTag = 'all';
+      }
+    };
+
+    var timer = null;
+    var onChange = function (mode) {
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        apply();
+        writeUrl(mode);
+      }, mode === 'replace' ? 120 : 0);
     };
 
     if (input) {
-      input.addEventListener('input', apply);
-      input.addEventListener('search', apply);
+      input.addEventListener('input', function () {
+        onChange('replace');
+      });
+      input.addEventListener('search', function () {
+        onChange('replace');
+      });
       input.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           input.value = '';
-          apply();
+          onChange('replace');
         }
       });
     }
@@ -132,7 +195,7 @@
           input.value = '';
           input.focus();
         }
-        apply();
+        onChange('replace');
       });
     }
 
@@ -142,22 +205,24 @@
         var tag = chip.getAttribute('data-tag');
         if (cat !== null) activeCat = cat;
         if (tag !== null) activeTag = tag;
-        chips.forEach(function (c) {
-          var sameKind = cat !== null ? c.hasAttribute('data-cat') : c.hasAttribute('data-tag');
-          if (!sameKind) return;
-          var on = c === chip;
-          c.classList.toggle('is-on', on);
-          c.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
+        if (timer) window.clearTimeout(timer);
         apply();
+        writeUrl('push');
       });
     });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       apply();
+      writeUrl('replace');
     });
 
+    window.addEventListener('popstate', function () {
+      readUrl();
+      apply();
+    });
+
+    readUrl();
     apply();
   }
 })();

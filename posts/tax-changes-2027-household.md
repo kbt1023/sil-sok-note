@@ -111,6 +111,8 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세, 2월 1일 연납](/january-2027-calendar-benefit-tax/)
+- [자동차세 1월 연납, 5%가 아니라 4.58%인 이유](/car-tax-prepayment-january-2027/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)
 - [부양가족 인적공제 실수 TOP 4](/dependent-deduction-card-mistakes-2026/)
 - [월세 세액공제와 현금영수증 소득공제, 유리한 쪽 계산](/monthly-rent-tax-credit-vs-cash-receipt/)

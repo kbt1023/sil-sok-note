@@ -127,6 +127,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [2027년 1월 달력 — 에너지캐시백·자동차세 연납까지 1월 일정](/january-2027-calendar-benefit-tax/)
 - [통신비·구독료, 12월에 한 번에 줄이는 점검표](/telecom-subscription-cost-checklist/)
 - [K-패스·기후동행패스 비교, 12월 31일 사라지는 30%p](/kpass-climate-pass-comparison-2026/)
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
