@@ -990,7 +990,7 @@ a:hover {
   -webkit-overflow-scrolling: touch;
 }
 
-.scroll-hint {
+p.scroll-hint {
   display: none;
   margin: 8px 2px 0;
   text-align: right;
