@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+# Google AdSense 크롤러
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://economy-note.pages.dev/sitemap.xml

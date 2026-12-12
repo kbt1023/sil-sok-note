@@ -1,0 +1,983 @@
+#!/usr/bin/env node
+/**
+ * 실속노트 정적 사이트 생성기
+ * posts/*.md, pages/*.md → dist/
+ * 외부 패키지 없이 Node 18+ 에서 동작합니다. (Cloudflare Pages: build command `node build.js`, output `dist`)
+ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const config = require('./site.config.js');
+
+const ROOT = __dirname;
+const DIST = path.join(ROOT, 'dist');
+const SITE_URL = (process.env.SITE_URL || config.url || '').replace(/\/+$/, '');
+
+/* ------------------------------------------------------------------ utils */
+
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const pad = (n) => String(n).padStart(2, '0');
+const unquote = (s) => String(s).trim().replace(/^["']|["']$/g, '').trim();
+const isoDay = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+function formatKoDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-');
+  return `${y}년 ${Number(m)}월 ${Number(d)}일`;
+}
+
+function rfc822(iso) {
+  const d = new Date(`${iso}T09:00:00+09:00`);
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${days[d.getUTCDay()]}, ${pad(d.getUTCDate())} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()} 00:00:00 +0900`;
+}
+
+function writeFile(rel, content) {
+  const target = path.join(DIST, rel);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, content);
+}
+
+function copyDir(from, to) {
+  if (!fs.existsSync(from)) return;
+  fs.mkdirSync(to, { recursive: true });
+  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    const src = path.join(from, entry.name);
+    const dst = path.join(to, entry.name);
+    if (entry.isDirectory()) copyDir(src, dst);
+    else fs.copyFileSync(src, dst);
+  }
+}
+
+/* ------------------------------------------------------------- frontmatter */
+
+function parseFrontmatter(raw, file) {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!m) throw new Error(`frontmatter가 없습니다: ${file}`);
+  const data = {};
+  let current = null;
+  for (const line of m[1].split(/\r?\n/)) {
+    const faqQ = line.match(/^\s*-\s*q:\s*(.*)$/);
+    if (faqQ && current === 'faq') {
+      data.faq.push({ q: unquote(faqQ[1]), a: '' });
+      continue;
+    }
+    const faqA = line.match(/^\s+a:\s*(.*)$/);
+    if (faqA && current === 'faq' && data.faq.length) {
+      data.faq[data.faq.length - 1].a = unquote(faqA[1]);
+      continue;
+    }
+    const kv = line.match(/^([A-Za-z_][\w]*):\s*(.*)$/);
+    if (kv) {
+      const key = kv[1];
+      let val = kv[2].trim();
+      if (val === '') {
+        data[key] = [];
+        current = key;
+        continue;
+      }
+      if (val.startsWith('[') && val.endsWith(']')) {
+        data[key] = val
+          .slice(1, -1)
+          .split(',')
+          .map((s) => s.trim().replace(/^["']|["']$/g, ''))
+          .filter(Boolean);
+        current = null;
+        continue;
+      }
+      data[key] = val.replace(/^["']|["']$/g, '');
+      current = null;
+      continue;
+    }
+    const li = line.match(/^\s*-\s+(.*)$/);
+    if (li && current) {
+      if (!Array.isArray(data[current])) data[current] = [];
+      data[current].push(unquote(li[1]));
+    }
+  }
+  return { data, body: raw.slice(m[0].length) };
+}
+
+/* ---------------------------------------------------------------- markdown */
+
+function inline(text) {
+  const codes = [];
+  let s = text.replace(/`([^`]+)`/g, (_, code) => {
+    codes.push(code);
+    return `\u0000C${codes.length - 1}\u0000`;
+  });
+  s = esc(s);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+    const external = /^https?:\/\//i.test(href);
+    const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const mark = external ? '<span class="ext" aria-hidden="true">↗</span>' : '';
+    return `<a href="${href}"${attrs}>${label}${mark}</a>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+  s = s.replace(/\u0000C(\d+)\u0000/g, (_, i) => `<code>${esc(codes[Number(i)])}</code>`);
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  const headings = [];
+  let i = 0;
+  let hid = 0;
+  const isBlockStart = (line) =>
+    /^\s*$/.test(line) ||
+    /^```/.test(line) ||
+    /^#{2,4}\s+/.test(line) ||
+    /^---+$/.test(line) ||
+    /^>\s?/.test(line) ||
+    /^\s*[-*]\s+/.test(line) ||
+    /^\s*\d+\.\s+/.test(line) ||
+    /^\|/.test(line);
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    if (/^\s*$/.test(line)) {
+      i++;
+      continue;
+    }
+
+    if (/^```/.test(line)) {
+      const lang = line.slice(3).trim();
+      const buf = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
+      i++;
+      out.push(
+        `<pre><code${lang ? ` class="language-${esc(lang)}"` : ''}>${esc(buf.join('\n'))}</code></pre>`
+      );
+      continue;
+    }
+
+    const h = line.match(/^(#{2,4})\s+(.*)$/);
+    if (h) {
+      const level = h[1].length;
+      const text = h[2].trim();
+      const id = `h-${++hid}`;
+      headings.push({ id, text, level });
+      out.push(`<h${level} id="${id}">${inline(text)}</h${level}>`);
+      i++;
+      continue;
+    }
+
+    if (/^---+$/.test(line)) {
+      out.push('<hr>');
+      i++;
+      continue;
+    }
+
+    if (/^>\s?/.test(line)) {
+      const buf = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
+      const inner = buf
+        .join('\n')
+        .split(/\n{2,}/)
+        .map((p) => `<p>${inline(p.replace(/\n/g, ' '))}</p>`)
+        .join('');
+      out.push(`<blockquote>${inner}</blockquote>`);
+      continue;
+    }
+
+    if (/^\s*[-*]\s+/.test(line)) {
+      const buf = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        buf.push(lines[i].replace(/^\s*[-*]\s+/, ''));
+        i++;
+      }
+      out.push(`<ul>${buf.map((t) => `<li>${inline(t)}</li>`).join('')}</ul>`);
+      continue;
+    }
+
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const buf = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        buf.push(lines[i].replace(/^\s*\d+\.\s+/, ''));
+        i++;
+      }
+      out.push(`<ol>${buf.map((t) => `<li>${inline(t)}</li>`).join('')}</ol>`);
+      continue;
+    }
+
+    if (/^\|/.test(line) && /^\|[\s:|-]+\|?\s*$/.test(lines[i + 1] || '')) {
+      const rows = [];
+      const header = line;
+      i += 2;
+      while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = (row) =>
+        row
+          .replace(/^\||\|$/g, '')
+          .split('|')
+          .map((c) => c.trim());
+      const head = cells(header);
+      out.push('<div class="table-wrap"><table>');
+      out.push(`<thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead>`);
+      out.push('<tbody>');
+      for (const r of rows) {
+        out.push(`<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`);
+      }
+      out.push('</tbody></table></div>');
+      continue;
+    }
+
+    // paragraph
+    const buf = [];
+    while (i < lines.length && !isBlockStart(lines[i])) buf.push(lines[i++]);
+    out.push(`<p>${inline(buf.join('\n').replace(/\n/g, ' '))}</p>`);
+  }
+
+  return { html: out.join('\n'), headings };
+}
+
+/* ------------------------------------------------------------------ layout */
+
+function themeScript() {
+  return `<script>
+(function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();
+</script>`;
+}
+
+function navHtml(active) {
+  const items = config.categories
+    .map(
+      (c) =>
+        `<a href="/category/${c.slug}/"${active === c.slug ? ' aria-current="page"' : ''}>${c.short}</a>`
+    )
+    .join('');
+  return `<nav class="nav" aria-label="주제별 글">
+      ${items}
+      <a href="/about/"${active === 'about' ? ' aria-current="page"' : ''}>소개</a>
+      <a href="/contact/"${active === 'contact' ? ' aria-current="page"' : ''}>문의</a>
+    </nav>`;
+}
+
+function layout({ title, description, canonical, ogType = 'website', ogImage, body, active = '', jsonLd = [], noindex = false, extraMeta = '', ogTitle }) {
+  const image = ogImage || `${SITE_URL}/assets/og/default.png`;
+  const socialTitle = ogTitle || title;
+  const ld = jsonLd.length
+    ? jsonLd.map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`).join('\n')
+    : '';
+  const adsense = config.adsenseClient
+    ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${config.adsenseClient}" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="${config.adsenseClient}">`
+    : '<!-- AdSense 승인 후 site.config.js의 adsenseClient를 채우면 이 위치에 광고 스크립트가 삽입됩니다. -->';
+
+  return `<!doctype html>
+<html lang="${config.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${canonical}">
+<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
+<meta name="author" content="${esc(config.author.name)}">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${esc(config.name)}">
+<meta property="og:locale" content="${config.locale}">
+<meta property="og:title" content="${esc(socialTitle)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(socialTitle)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${image}">
+${extraMeta}
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="${esc(config.name)} RSS" href="${SITE_URL}/rss.xml">
+${themeScript()}
+<link rel="stylesheet" href="/assets/style.css">
+${adsense}
+${ld}
+</head>
+<body${active ? ` data-section="${active}"` : ''}>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">실</span>
+      <span class="brand-text"><strong>${esc(config.name)}</strong><span>${esc(config.tagline)}</span></span>
+    </a>
+    ${navHtml(active)}
+    <button class="theme-btn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="theme-icon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-about">
+      <strong>${esc(config.name)}</strong>
+      <p>${esc(config.footerNote || config.description)}</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 안내">
+      <a href="/posts/">전체 글</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="copyright">© ${config.startYear}–${new Date().getFullYear()} ${esc(config.name)}. 이 사이트의 글은 공개된 공식 자료를 정리한 정보이며, 개별 상황에 대한 세무·법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
+`;
+}
+
+/* --------------------------------------------------------------- components */
+
+function postCard(post) {
+  return `<article class="card">
+  <a class="card-link" href="/${post.slug}/">
+    <span class="chip">${esc(post.categoryName)}</span>
+    <h3>${esc(post.title)}</h3>
+    <p>${esc(post.description)}</p>
+    <span class="card-meta"><time datetime="${post.date}">${formatKoDate(post.date)}</time> · ${post.reading}분</span>
+  </a>
+</article>`;
+}
+
+function breadcrumbHtml(items) {
+  return `<nav class="crumbs" aria-label="위치">
+    ${items
+      .map((it, idx) =>
+        idx === items.length - 1
+          ? `<spann>${esc(it.name)}</span>`
+          : `<a href="${it.url}">${esc(it.name)}</a><span class="sep" aria-hidden="true">/</span>`
+      )
+      .join('')}
+  </nav>`.replace(/<spann>/g, '<span>');
+}
+
+function breadcrumbLd(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: it.name,
+      item: `${SITE_URL}${it.url}`
+    }))
+  };
+}
+
+const publisherLd = {
+  '@type': 'Organization',
+  name: config.name,
+  url: SITE_URL,
+  logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/og/default.png` }
+};
+
+/* ------------------------------------------------------------------- build */
+
+function build() {
+  const started = Date.now();
+  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.mkdirSync(DIST, { recursive: true });
+
+  const catBySlug = Object.fromEntries(config.categories.map((c) => [c.slug, c]));
+
+  // posts
+  const postsDir = path.join(ROOT, 'posts');
+  const posts = fs
+    .readdirSync(postsDir)
+    .filter((f) => f.endsWith('.md'))
+    .map((file) => {
+      const raw = fs.readFileSync(path.join(postsDir, file), 'utf8');
+      const { data, body } = parseFrontmatter(raw, file);
+      const rendered = renderMarkdown(body);
+      const slug = data.slug || file.replace(/\.md$/, '');
+      const plain = body
+        .replace(/[#>*`|_-]/g, ' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/\s+/g, '');
+      const category = catBySlug[data.category];
+      if (!category) throw new Error(`알 수 없는 카테고리 '${data.category}' (${file})`);
+      if (!data.title || !data.description || !data.date)
+        throw new Error(`title/description/date가 필요합니다: ${file}`);
+      return {
+        ...data,
+        slug,
+        categorySlug: data.category,
+        categoryName: category.name,
+        file,
+        html: rendered.html,
+        headings: rendered.headings,
+        charCount: plain.length,
+        reading: Math.max(1, Math.round(plain.length / 550))
+      };
+    })
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title, 'ko')));
+
+  if (!posts.length) throw new Error('posts/에 글이 없습니다.');
+
+  const bySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
+  const hrefs = [];
+
+  // --- home
+  const featured = posts.slice(0, 2);
+  const homeBody = `
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">2026년 12월 · 생활경제 점검</p>
+    <h1>받을 돈은 빠짐없이,<br><em>낼 돈은 줄여서.</em></h1>
+    <p class="lead">연말정산, 숨은 환급금, 지원금, 통신비까지. 공식 자료에서 직접 확인한 숫자와 마감일만 표로 정리합니다. 확인한 날짜와 출처는 글마다 남깁니다.</p>
+    <div class="hero-cta">
+      <a class="btn" href="/${featured[0].slug}/">${esc(featured[0].title)}</a>
+      <a class="btn ghost" href="/year-end-tax-2026-december-checklist/">연말정산 12월 체크리스트</a>
+    </div>
+    <dl class="hero-facts">
+      <div><dt>지금 열려 있는 것</dt><dd>2026년 연말정산 미리보기 <span>~12월 18일</span></dd></div>
+      <div><dt>12월 31일 마감</dt><dd>연금계좌 납입·고향사랑기부·에너지바우처</dd></div>
+      <div><dt>글 작성 원칙</dt><dd>공식 자료 우선, 확인일 표기</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>최근 글</h2>
+    <a class="more" href="/posts/">전체 글 보기</a>
+  </div>
+  <div class="cards">
+    ${posts.map(postCard).join('\n    ')}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head"><h2>주제별로 찾기</h2></div>
+  <div class="cat-grid">
+    ${config.categories
+      .map(
+        (c) => `<a class="cat-card" href="/category/${c.slug}/">
+      <strong>${esc(c.name)}</strong>
+      <span>${esc(c.desc)}</span>
+      <em>${posts.filter((p) => p.categorySlug === c.slug).length}편</em>
+    </a>`
+      )
+      .join('\n    ')}
+  </div>
+</section>
+
+<section class="wrap section principles">
+  <div class="section-head"><h2>이 사이트가 숫자를 다루는 방식</h2></div>
+  <ol class="principles-list">
+    <li><strong>출처를 먼저 봅니다.</strong> 법 조문, 국세청·금융위원회·지자체 공고, 각 서비스의 공식 요금 안내를 확인하고 글 끝에 남깁니다.</li>
+    <li><strong>날짜를 적습니다.</strong> 요금과 제도는 바뀝니다. 글마다 확인한 날짜를 적고, 바뀐 내용이 확인되면 그 날짜에 맞춰 고칩니다.</li>
+    <li><strong>계산을 보여 줍니다.</strong> "많이 돌려받는다" 대신 어떤 금액에 어떤 비율을 곱해 얼마가 되는지 적습니다.</li>
+    <li><strong>대신 신청해 드리지 않습니다.</strong> 신청 창구와 순서만 안내합니다. 수수료를 받고 대행하는 곳은 공식 창구가 아닙니다.</li>
+  </ol>
+  <p class="note">글에서 다루지 못한 제도나 지역별로 다른 내용은 <a href="/contact/">문의</a>로 알려 주시면 확인해 반영합니다.</p>
+</section>
+`;
+  hrefs.push('/');
+
+  writeFile(
+    'index.html',
+    layout({
+      title: config.title,
+      description: config.description,
+      canonical: `${SITE_URL}/`,
+      body: homeBody,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: config.name,
+          url: `${SITE_URL}/`,
+          description: config.description,
+          inLanguage: 'ko-KR',
+          publisher: publisherLd
+        }
+      ]
+    })
+  );
+
+  // --- posts index
+  const postsBody = `
+<div class="wrap page">
+  <header class="page-head">
+    <p class="kicker">전체 글</p>
+    <h1>${posts.length}편의 생활경제 정리</h1>
+    <p class="lead">최근에 확인한 순서대로 정리했습니다. 각 글에는 확인한 날짜와 공식 출처가 들어 있습니다.</p>
+  </header>
+  <ul class="post-list">
+    ${posts
+      .map(
+        (p) => `<li>
+      <a href="/${p.slug}/">
+        <span class="chip">${esc(p.categoryName)}</span>
+        <strong>${esc(p.title)}</strong>
+        <span class="post-list-desc">${esc(p.description)}</span>
+        <span class="post-list-meta"><time datetime="${p.date}">${formatKoDate(p.date)}</time> · ${p.reading}분 · ${p.charCount.toLocaleString('ko-KR')}자</span>
+      </a>
+    </li>`
+      )
+      .join('\n    ')}
+  </ul>
+</div>`;
+  writeFile(
+    'posts/index.html',
+    layout({
+      title: `전체 글 | ${config.name}`,
+      description: `실속노트에 올라온 생활경제 글 전체 목록입니다. 연말정산, 지원금, 숨은 환급금, 카드포인트, 통신비와 구독료를 공식 자료로 확인해 정리한 글을 최근 확인 순서대로 모았습니다. 각 글에는 확인한 날짜와 공식 출처가 들어 있습니다.`,
+      canonical: `${SITE_URL}/posts/`,
+      body: postsBody,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: '전체 글',
+          url: `${SITE_URL}/posts/`,
+          isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
+        }
+      ]
+    })
+  );
+  hrefs.push('/posts/');
+
+  // --- categories
+  for (const cat of config.categories) {
+    const list = posts.filter((p) => p.categorySlug === cat.slug);
+    const body = `
+<div class="wrap page">
+  ${breadcrumbHtml([
+    { name: '홈', url: '/' },
+    { name: cat.name, url: `/category/${cat.slug}/` }
+  ])}
+  <header class="page-head">
+    <p class="kicker">주제</p>
+    <h1>${esc(cat.name)}</h1>
+    <p class="lead">${esc(cat.desc)}</p>
+  </header>
+  ${
+    list.length
+      ? `<div class="cards">${list.map(postCard).join('\n')}</div>`
+      : `<p class="note">이 주제의 글을 준비하고 있습니다.</p>`
+  }
+</div>`;
+    const canonical = `${SITE_URL}/category/${cat.slug}/`;
+    writeFile(
+      `category/${cat.slug}/index.html`,
+      layout({
+        title: `${cat.name} 글 모음 | ${config.name}`,
+        description: cat.metaDesc || cat.desc,
+        canonical,
+        body,
+        active: cat.slug,
+        jsonLd: [
+          breadcrumbLd([
+            { name: '홈', url: '/' },
+            { name: cat.name, url: `/category/${cat.slug}/` }
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: cat.name,
+            url: canonical,
+            isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
+          }
+        ]
+      })
+    );
+    hrefs.push(`/category/${cat.slug}/`);
+  }
+
+  // --- post pages
+  for (const post of posts) {
+    const canonical = `${SITE_URL}/${post.slug}/`;
+    const crumbs = [
+      { name: '홈', url: '/' },
+      { name: post.categoryName, url: `/category/${post.categorySlug}/` },
+      { name: post.title, url: `/${post.slug}/` }
+    ];
+    const related = posts
+      .filter((p) => p.slug !== post.slug && p.categorySlug === post.categorySlug)
+      .concat(posts.filter((p) => p.slug !== post.slug && p.categorySlug !== post.categorySlug))
+      .slice(0, 3);
+
+    const toc =
+      post.headings.filter((h) => h.level === 2).length >= 3
+        ? `<nav class="toc" aria-label="글 목차">
+      <p class="toc-title">목차</p>
+      <ol>
+        ${post.headings
+          .filter((h) => h.level === 2)
+          .map((h) => `<li><a href="#${h.id}">${inline(h.text)}</a></li>`)
+          .join('\n        ')}
+      </ol>
+    </nav>`
+        : '';
+
+    const keyPoints =
+      post.key_points && post.key_points.length
+        ? `<section class="key-points" aria-label="핵심 요약">
+      <h2>3줄 요약</h2>
+      <ul>${post.key_points.map((k) => `<li>${inline(k)}</li>`).join('')}</ul>
+    </section>`
+        : '';
+
+    const ogImage = fs.existsSync(path.join(ROOT, 'assets', 'og', `${post.slug}.png`))
+      ? `${SITE_URL}/assets/og/${post.slug}.png`
+      : undefined;
+
+    const faqHtml =
+      post.faq && post.faq.length
+        ? `<section class="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">자주 묻는 질문</h2>
+  ${post.faq
+    .map(
+      (item) => `<div class="faq-item">
+    <h3>Q. ${inline(item.q)}</h3>
+    <p>${inline(item.a)}</p>
+  </div>`
+    )
+    .join('\n  ')}
+</section>`
+        : '';
+
+    const faqLd =
+      post.faq && post.faq.length
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: post.faq.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: item.a }
+            }))
+          }
+        : null;
+
+    const body = `
+<article class="wrap article">
+  ${breadcrumbHtml(crumbs)}
+  <header class="article-head">
+    <a class="chip" href="/category/${post.categorySlug}/">${esc(post.categoryName)}</a>
+    <h1>${esc(post.title)}</h1>
+    <p class="article-desc">${esc(post.description)}</p>
+    <div class="article-meta">
+      <span>${esc(config.author.name)}</span>
+      <span>작성 <time datetime="${post.date}">${formatKoDate(post.date)}</time></span>
+      ${post.updated && post.updated !== post.date ? `<span>업데이트 <time datetime="${post.updated}">${formatKoDate(post.updated)}</time></span>` : ''}
+      <span>${post.reading}분 분량</span>
+    </div>
+  </header>
+  ${keyPoints}
+  ${toc}
+  <div class="prose">
+${post.html}
+  </div>
+  ${faqHtml}
+  <aside class="ad-slot" aria-hidden="true"><!-- AdSense 광고 단위 삽입 위치 --></aside>
+  <section class="author-box">
+    <strong>${esc(config.author.name)}</strong>
+    <p>${esc(config.author.bio)} 이 글에서 확인한 자료와 확인 날짜는 본문 마지막에 적었습니다. 바뀐 내용을 발견하시면 <a href="/contact/">문의</a>로 알려 주세요.</p>
+  </section>
+  <p class="disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 개인의 소득·가구 상황에 따라 적용 결과가 달라질 수 있으므로, 신청·신고 전에 국세청(126)이나 해당 기관에 한 번 더 확인하시기 바랍니다.</p>
+</article>
+<section class="wrap section related">
+  <div class="section-head"><h2>이어서 볼 글</h2></div>
+  <div class="cards">${related.map(postCard).join('\n')}</div>
+</section>`;
+
+    writeFile(
+      `${post.slug}/index.html`,
+      layout({
+        title: post.title,
+        description: post.description,
+        canonical,
+        ogType: 'article',
+        ogImage,
+        ogTitle: post.title,
+        body,
+        active: post.categorySlug,
+        extraMeta: `<meta property="article:published_time" content="${post.date}">
+<meta property="article:modified_time" content="${post.updated || post.date}">
+<meta property="article:section" content="${esc(post.categoryName)}">
+${(post.tags || []).map((t) => `<meta property="article:tag" content="${esc(t)}">`).join('\n')}`,
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: post.title,
+            description: post.description,
+            datePublished: post.date,
+            dateModified: post.updated || post.date,
+            inLanguage: 'ko-KR',
+            articleSection: post.categoryName,
+            keywords: (post.tags || []).join(', '),
+            wordCount: post.charCount,
+            mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+            image: [ogImage || `${SITE_URL}/assets/og/default.png`],
+            author: { '@type': 'Organization', name: config.author.name, url: `${SITE_URL}/about/` },
+            publisher: publisherLd
+          },
+          breadcrumbLd(crumbs),
+          ...(faqLd ? [faqLd] : [])
+        ]
+      })
+    );
+    hrefs.push(`/${post.slug}/`);
+  }
+
+  // --- static pages
+  const pagesDir = path.join(ROOT, 'pages');
+  const staticPages = fs
+    .readdirSync(pagesDir)
+    .filter((f) => f.endsWith('.md'))
+    .map((file) => {
+      const raw = fs.readFileSync(path.join(pagesDir, file), 'utf8');
+      const { data, body } = parseFrontmatter(raw, file);
+      const slug = file.replace(/\.md$/, '');
+      const rendered = renderMarkdown(body);
+      const contactHtml = config.contactEmail
+        ? `<a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a>`
+        : `<span class="mail-placeholder">contact@example.com</span>`;
+      const html = rendered.html.replace(/\{\{contact_email\}\}/g, contactHtml);
+      return { ...data, slug, html };
+    });
+
+  for (const page of staticPages) {
+    const canonical = `${SITE_URL}/${page.slug}/`;
+    const body = `
+<div class="wrap page">
+  ${breadcrumbHtml([
+    { name: '홈', url: '/' },
+    { name: page.title, url: `/${page.slug}/` }
+  ])}
+  <header class="page-head">
+    <p class="kicker">${esc(page.kicker || config.name)}</p>
+    <h1>${esc(page.title)}</h1>
+    ${page.description ? `<p class="lead">${esc(page.description)}</p>` : ''}
+    ${page.updated ? `<p class="page-updated">최종 업데이트 ${formatKoDate(page.updated)}</p>` : ''}
+  </header>
+  <div class="prose">
+${page.html}
+  </div>
+</div>`;
+    writeFile(
+      `${page.slug}/index.html`,
+      layout({
+        title: `${page.title} | ${config.name}`,
+        description: page.description || config.description,
+        canonical,
+        body,
+        active: page.slug,
+        jsonLd: [
+          breadcrumbLd([
+            { name: '홈', url: '/' },
+            { name: page.title, url: `/${page.slug}/` }
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': page.schemaType || 'WebPage',
+            name: page.title,
+            url: canonical,
+            description: page.description || config.description,
+            isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
+          }
+        ]
+      })
+    );
+    hrefs.push(`/${page.slug}/`);
+  }
+
+  // --- 404
+  writeFile(
+    '404.html',
+    layout({
+      title: `페이지를 찾을 수 없습니다 | ${config.name}`,
+      description: '요청한 주소의 글이 없습니다.',
+      canonical: `${SITE_URL}/404.html`,
+      noindex: true,
+      body: `<div class="wrap page">
+  <header class="page-head">
+    <p class="kicker">404</p>
+    <h1>이 주소에 글이 없습니다</h1>
+    <p class="lead">주소가 바뀌었거나 오타일 수 있습니다. 아래에서 다시 찾아보세요.</p>
+  </header>
+  <p><a class="btn" href="/posts/">전체 글 보기</a> <a class="btn ghost" href="/">홈으로</a></p>
+</div>`
+    })
+  );
+
+  // --- assets
+  copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
+
+  // --- robots.txt
+  writeFile(
+    'robots.txt',
+    `User-agent: *
+Allow: /
+Disallow: /404.html
+
+# Google AdSense 크롤러
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`
+  );
+
+  // --- ads.txt (승인 후 채우는 자리)
+  writeFile(
+    'ads.txt',
+    `# Google AdSense 승인 후 아래 주석을 풀고 본인의 게시자 ID로 바꾸세요.
+# 형식: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# (AdSense > 사이트 > ads.txt 안내에서 발급되는 값을 그대로 붙여 넣으면 됩니다.)
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+`
+  );
+
+  // --- sitemap.xml
+  const urls = [];
+  const pushUrl = (loc, lastmod, priority) => urls.push({ loc: `${SITE_URL}${loc}`, lastmod, priority });
+  pushUrl('/', posts[0].updated || posts[0].date, '1.0');
+  pushUrl('/posts/', posts[0].date, '0.8');
+  for (const cat of config.categories) {
+    const list = posts.filter((p) => p.categorySlug === cat.slug);
+    pushUrl(`/category/${cat.slug}/`, list[0] ? list[0].date : posts[0].date, '0.7');
+  }
+  for (const post of posts) pushUrl(`/${post.slug}/`, post.updated || post.date, '0.9');
+  for (const page of staticPages) pushUrl(`/${page.slug}/`, page.updated || posts[0].date, page.priority || '0.4');
+
+  writeFile(
+    'sitemap.xml',
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (u) => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${u.lastmod}</lastmod>
+    <changefreq>${u.priority === '0.9' ? 'monthly' : 'weekly'}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`
+  );
+
+  // --- rss.xml
+  writeFile(
+    'rss.xml',
+    `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${esc(config.name)}</title>
+    <link>${SITE_URL}/</link>
+    <description>${esc(config.description)}</description>
+    <language>ko-KR</language>
+    <lastBuildDate>${rfc822(posts[0].updated || posts[0].date)}</lastBuildDate>
+    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
+${posts
+  .map(
+    (p) => `    <item>
+      <title>${esc(p.title)}</title>
+      <link>${SITE_URL}/${p.slug}/</link>
+      <guid isPermaLink="true">${SITE_URL}/${p.slug}/</guid>
+      <pubDate>${rfc822(p.date)}</pubDate>
+      <category>${esc(p.categoryName)}</category>
+      <description>${esc(p.description)}</description>
+    </item>`
+  )
+  .join('\n')}
+  </channel>
+</rss>
+`
+  );
+
+  // --- _headers (Cloudflare Pages)
+  writeFile(
+    '_headers',
+    `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+`
+  );
+
+  // --- link check
+  const broken = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(p);
+      else if (entry.name.endsWith('.html')) {
+        const html = fs.readFileSync(p, 'utf8');
+        const re = /(?:href|src)="(\/[^"#?]*)"/g;
+        let m;
+        while ((m = re.exec(html))) {
+          const href = m[1];
+          if (/\.(png|jpg|jpeg|svg|css|js|xml|txt)$/.test(href)) {
+            if (!fs.existsSync(path.join(DIST, href))) broken.push({ file: path.relative(DIST, p), href });
+            continue;
+          }
+          const target = href.endsWith('/')
+            ? path.join(DIST, href, 'index.html')
+            : path.join(DIST, href);
+          if (!fs.existsSync(target)) broken.push({ file: path.relative(DIST, p), href });
+        }
+      }
+    }
+  };
+  walk(DIST);
+
+  // --- report
+  const short = posts.filter((p) => p.charCount < 1800);
+  console.log(`\n${config.name} 빌드 완료 (${Date.now() - started}ms)`);
+  console.log(`  글 ${posts.length}편, 고정 페이지 ${staticPages.length}개, URL ${urls.length}개`);
+  for (const p of posts) {
+    console.log(
+      `  · ${p.slug}  ${p.charCount.toLocaleString('ko-KR')}자  ${p.reading}분  소제목 ${p.headings.length}  FAQ ${(p.faq || []).length}  설명 ${p.description.length}자`
+    );
+  }
+  const badDesc = posts.filter((p) => p.description.length < 120 || p.description.length > 155);
+  if (badDesc.length)
+    console.log(`  ! 설명 길이(120~155자) 이탈: ${badDesc.map((p) => `${p.slug}(${p.description.length})`).join(', ')}`);
+  if (short.length) console.log(`  ! 1,800자 미만 글: ${short.map((p) => p.slug).join(', ')}`);
+  if (broken.length) {
+    console.error('\n깨진 내부 링크:');
+    for (const b of broken) console.error(`  ${b.file} → ${b.href}`);
+    process.exitCode = 1;
+  } else {
+    console.log('  내부 링크 검사: 이상 없음');
+  }
+  if (!config.contactEmail) console.log('  ! site.config.js의 contactEmail이 비어 있어 문의 페이지에 임시 주소가 표시됩니다.');
+  if (!config.adsenseClient) console.log('  · adsenseClient 비어 있음 (승인 후 입력)');
+  console.log('');
+}
+
+build();
