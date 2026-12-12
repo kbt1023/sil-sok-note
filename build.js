@@ -84,15 +84,19 @@ function imageDims(src) {
   return null;
 }
 
-function figureHtml(alt, src, caption) {
+function figureHtml(alt, src, caption, priority = false) {
   const dims = imageDims(src);
   const size = dims ? ` width="${dims.w}" height="${dims.h}"` : '';
   const official = src.indexOf('/assets/official/') === 0;
   // /assets/*는 1년 immutable 캐시라, 그림 내용이 바뀌면 URL이 바뀌도록 해시를 붙인다.
   const ver = src.indexOf('/assets/') === 0 ? `?v=${assetVersion(src.slice(1))}` : '';
+  // 글의 첫 그림은 본문에서 가장 큰 요소라 지연 로딩 대신 먼저 받아 온다(LCP 단축).
+  const load = priority
+    ? 'loading="eager" fetchpriority="high" decoding="async"'
+    : 'loading="lazy" decoding="async"';
   return `<figure class="chart${official ? ' official' : ''}">
   <div class="chart-outer">
-    <div class="chart-scroll"><img src="${src}${ver}" alt="${esc(alt)}"${size} loading="lazy" decoding="async"></div>
+    <div class="chart-scroll"><img src="${src}${ver}" alt="${esc(alt)}"${size} ${load}></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   ${caption ? `<figcaption>${official ? '<span class="fig-tag">공식 자료</span>' : ''}${inline(caption)}</figcaption>` : ''}
@@ -211,12 +215,25 @@ function inline(text) {
   return s;
 }
 
+// 표에서 금액·비율처럼 숫자만 있는 칸은 오른쪽 정렬하고 자리수를 고정한다.
+const NUM_CELL = /^[+~\-]?[\d,]+(?:\.\d+)?\s*(?:만|억|천)?\s*[\d,]*\s*(?:원|만원|억원|%|%p|명|건|개|점|회|배|일|년|개월|시간)?$/;
+const plainCell = (cell) => cell.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+const numericText = (cell) => {
+  const plain = plainCell(cell);
+  if (!plain || !/\d/.test(plain)) return false;
+  if (NUM_CELL.test(plain)) return true;
+  // '연 25만원', '최대 40만원'처럼 짧은 말머리가 붙은 금액
+  const m = plain.match(/^([가-힣]{1,4})\s+(.+)$/);
+  return !!m && NUM_CELL.test(m[2]);
+};
+
 function renderMarkdown(md) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const out = [];
   const headings = [];
   let i = 0;
   let hid = 0;
+  let figures = 0;
   const isBlockStart = (line) =>
     /^\s*$/.test(line) ||
     /^```/.test(line) ||
@@ -266,7 +283,8 @@ function renderMarkdown(md) {
 
     const fig = line.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/);
     if (fig) {
-      out.push(figureHtml(fig[1], fig[2], fig[3]));
+      out.push(figureHtml(fig[1], fig[2], fig[3], figures === 0));
+      figures++;
       i++;
       continue;
     }
@@ -314,12 +332,31 @@ function renderMarkdown(md) {
           .split('|')
           .map((c) => c.trim());
       const head = cells(header);
+      const body = rows.map(cells);
+      // 한 열의 값이 모두 숫자면 그 열 전체를 오른쪽 정렬한다(금액·비율 표 가독성).
+      // 첫 열은 항목 이름이라 오른쪽 정렬하지 않는다.
+      const numericCol = head.map((_, col) => {
+        if (col === 0) return false;
+        const values = body.map((r) => r[col] || '').filter((v) => v.trim() !== '');
+        return values.length > 0 && values.every(numericText);
+      });
+      // 첫 열이 짧은 표만 모바일에서 첫 열을 붙여 둔다(긴 문장이면 화면을 가린다).
+      const firstCol = Math.max(
+        plainCell(head[0] || '').length,
+        ...body.map((r) => plainCell(r[0] || '').length)
+      );
+      const stickyFirst = firstCol <= 14;    
+      const cls = (col) => (numericCol[col] ? ' class="num"' : '');
       out.push('<div class="table-outer">');
-      out.push('<div class="table-wrap"><table>');
-      out.push(`<thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead>`);
+      out.push(
+        `<div class="table-wrap${stickyFirst ? ' is-sticky-col' : ''}" role="region" aria-label="본문 표" tabindex="0"><table>`
+      );
+      out.push(
+        `<thead><tr>${head.map((c, col) => `<th scope="col"${cls(col)}>${inline(c)}</th>`).join('')}</tr></thead>`
+      );
       out.push('<tbody>');
-      for (const r of rows) {
-        out.push(`<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`);
+      for (const r of body) {
+        out.push(`<tr>${r.map((c, col) => `<td${cls(col)}>${inline(c)}</td>`).join('')}</tr>`);
       }
       out.push('</tbody></table></div>');
       out.push('<p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>');
@@ -340,7 +377,7 @@ function renderMarkdown(md) {
 
 function themeScript() {
   return `<script>
-(function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();
+(function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>`;
 }
 
@@ -358,9 +395,46 @@ function navHtml(active) {
     </nav>`;
 }
 
-function layout({ title, description, canonical, ogType = 'website', ogImage, body, active = '', jsonLd = [], noindex = false, extraMeta = '', ogTitle }) {
+// 모든 페이지에서 같은 검색 창을 쓴다. JS가 없으면 form이 /posts/?q=로 넘겨 기존 목록 필터가 받는다.
+function searchModalHtml() {
+  return `<div class="search-modal" id="site-search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="site-search-title">
+    <p class="sr-only" id="site-search-title">글 검색</p>
+    <form class="search-form" role="search" action="/posts/" method="get" data-search-form>
+      <svg class="search-form-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
+      <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
+    </form>
+    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
+    <p class="search-empty" hidden>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+    <div class="search-foot">
+      <a href="/posts/" data-search-all>전체 글에서 직접 찾기</a>
+      <span class="search-count" data-search-count aria-live="polite"></span>
+    </div>
+  </div>
+</div>`;
+}
+
+function layout({
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  ogImage,
+  ogImageAlt,
+  body,
+  active = '',
+  jsonLd = [],
+  noindex = false,
+  extraMeta = '',
+  extraHead = '',
+  ogTitle
+}) {
   const image = ogImage || `${SITE_URL}/assets/og/default.png`;
   const socialTitle = ogTitle || title;
+  const imageAlt = ogImageAlt || `${config.name} — ${config.tagline}`;
   const ld = jsonLd.length
     ? jsonLd.map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`).join('\n')
     : '';
@@ -388,14 +462,17 @@ function layout({ title, description, canonical, ogType = 'website', ogImage, bo
 <meta property="og:image" content="${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(socialTitle)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${image}">
-${extraMeta}
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="twitter:image:alt" content="${esc(imageAlt)}">
+${extraMeta}${extraHead}
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.name)} RSS" href="${SITE_URL}/rss.xml">
 ${themeScript()}
 <link rel="stylesheet" href="/assets/style.css?v=${CSS_V}">
@@ -414,9 +491,16 @@ ${ld}
       <span class="brand-text"><strong>${esc(config.name)}</strong><span>${esc(config.tagline)}</span></span>
     </a>
     ${navHtml(active)}
-    <button class="theme-btn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="theme-icon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
-    </button>
+    <div class="head-tools">
+      <button class="icon-btn search-open" type="button" data-search-open aria-label="글 검색" title="글 검색 (단축키 /)">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="icon-btn-label">검색</span>
+        <kbd class="icon-btn-kbd" aria-hidden="true">/</kbd>
+      </button>
+      <button class="theme-btn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="theme-icon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -444,6 +528,8 @@ ${body}
 <a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a>
+${searchModalHtml()}
+<div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
 <script src="/assets/app.js?v=${JS_V}" defer></script>
 </body>
 </html>
@@ -481,7 +567,7 @@ function cardTags(post, max = 2) {
   </div>`;
 }
 
-function postCard(post, filterable = false) {
+function postCard(post, filterable = false, level = 3) {
   const haystack = esc(
     [post.title, post.description, post.categoryName, (post.tags || []).join(' ')].join(' ').toLowerCase()
   );
@@ -493,7 +579,7 @@ function postCard(post, filterable = false) {
   return `<article class="card"${attrs}>
   <a class="card-link" href="/${post.slug}/">
     <span class="card-top"><span class="chip">${esc(post.categoryName)}</span>${badge}</span>
-    <h3>${esc(post.title)}</h3>
+    <h${level}>${esc(post.title)}</h${level}>
     <p>${esc(post.description)}</p>
     <span class="card-meta"><time datetime="${post.date}">${formatKoDate(post.date)}</time> · ${post.reading}분</span>
   </a>
@@ -597,6 +683,60 @@ function sourcesBox(post) {
     </details>`;
 }
 
+/* 글 읽기 도구: 글자 크기, 인쇄·PDF, 링크 복사 */
+function readToolsHtml() {
+  return `<div class="read-tools" role="group" aria-label="읽기 도구">
+    <span class="read-tools-label">읽기 도구</span>
+    <button class="tool-btn" type="button" data-font-size aria-pressed="false" title="본문 글자를 크게 봅니다">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 19 9.5 5h1.6L16.6 19M6.2 14.4h8.2M16.5 19l3.2-8h1.1l3.2 8M17.9 16.4h5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>글자 크게</span>
+    </button>
+    <button class="tool-btn" type="button" data-print title="인쇄하거나 PDF로 저장합니다">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 9V4h10v5M7 18H4v-7h16v7h-3M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>인쇄·PDF</span>
+    </button>
+    <button class="tool-btn" type="button" data-copy-link title="이 글 주소를 복사합니다">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.3 6.6M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.3-1.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>링크 복사</span>
+    </button>
+  </div>`;
+}
+
+/* 모바일에서 본문 목차를 접었다 펼 수 있는 서랍 */
+function tocDrawerHtml(headings) {
+  return `<button class="toc-fab" type="button" data-toc-open aria-controls="toc-drawer" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>목차</span>
+  </button>
+  <div class="toc-drawer" id="toc-drawer" hidden>
+    <div class="toc-drawer-backdrop" data-toc-close></div>
+    <div class="toc-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="toc-drawer-title">
+      <div class="toc-drawer-head">
+        <p id="toc-drawer-title">이 글의 목차</p>
+        <button class="toc-drawer-close" type="button" data-toc-close aria-label="목차 닫기">×</button>
+      </div>
+      <ol>
+        ${headings.map((h) => `<li><a href="#${h.id}">${inline(h.text)}</a></li>`).join('\n        ')}
+      </ol>
+    </div>
+  </div>`;
+}
+
+/* 같은 주제 안에서 앞뒤 글로 이어지는 링크. posts는 최신순 정렬이라 이전 글이 더 최신이다. */
+function prevNextHtml(prev, next) {
+  if (!prev && !next) return '';
+  return `<nav class="post-neighbors" aria-label="앞뒤 글">
+  ${prev ? `<a class="neighbor is-prev" href="/${prev.slug}/" rel="prev">
+    <span class="neighbor-kicker">이전 글</span>
+    <strong>${esc(prev.title)}</strong>
+  </a>` : '<span class="neighbor is-empty" aria-hidden="true"></span>'}
+  ${next ? `<a class="neighbor is-next" href="/${next.slug}/" rel="next">
+    <span class="neighbor-kicker">다음 글</span>
+    <strong>${esc(next.title)}</strong>
+  </a>` : '<span class="neighbor is-empty" aria-hidden="true"></span>'}
+</nav>`;
+}
+
 function breadcrumbHtml(items) {
   return `<nav class="crumbs" aria-label="위치">
     ${items
@@ -625,8 +765,13 @@ function breadcrumbLd(items) {
 const publisherLd = {
   '@type': 'Organization',
   name: config.name,
-  url: SITE_URL,
-  logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/og/default.png` }
+  url: `${SITE_URL}/`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}${config.logo || '/assets/logo.png'}`,
+    width: config.logoSize || 512,
+    height: config.logoSize || 512
+  }
 };
 
 const itemListLd = (list, name) => ({
@@ -728,6 +873,13 @@ function build() {
     <p class="kicker">${Number(TODAY.slice(0, 4))}년 ${Number(TODAY.slice(5, 7))}월 · 생활경제 점검</p>
     <h1>받을 돈은 빠짐없이,<br><em>낼 돈은 줄여서.</em></h1>
     <p class="lead">연말정산, 숨은 환급금, 지원금, 통신비까지. 공식 자료에서 직접 확인한 숫자와 마감일만 표로 정리합니다. 확인한 날짜와 출처는 글마다 남깁니다.</p>
+    <div class="hero-search">
+      <button class="hero-search-btn" type="button" data-search-open>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>궁금한 제도·금액으로 찾기 — 예: 연말정산, 전세보증금</span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
+    </div>
     <div class="hero-cta">
       ${
         firstGroup
@@ -834,8 +986,18 @@ function build() {
           url: `${SITE_URL}/`,
           description: config.description,
           inLanguage: 'ko-KR',
-          publisher: publisherLd
-        }
+          publisher: publisherLd,
+          // 사이트 내 검색 창이 /posts/?q=로 결과를 보여 준다.
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+              '@type': 'EntryPoint',
+              urlTemplate: `${SITE_URL}/posts/?q={search_term_string}`
+            },
+            'query-input': 'required name=search_term_string'
+          }
+        },
+        itemListLd(posts.slice(0, 10), '최근 글')
       ]
     })
   );
@@ -959,7 +1121,7 @@ function build() {
   ${categoryFilter}
   ${
     list.length
-      ? `<div class="cards">${list.map((p) => postCard(p, true)).join('\n')}</div>`
+      ? `<div class="cards">${list.map((p) => postCard(p, true, 2)).join('\n')}</div>`
       : `<p class="note">이 주제의 글을 준비하고 있습니다.</p>`
   }
   ${categoryFaqSection(cat, list)}
@@ -1083,8 +1245,12 @@ function build() {
   hrefs.push('/faq/');
 
   // --- post pages
+  const postIndex = new Map(posts.map((p, idx) => [p.slug, idx]));
   for (const post of posts) {
     const canonical = `${SITE_URL}/${post.slug}/`;
+    const idx = postIndex.get(post.slug);
+    const newerPost = idx > 0 ? posts[idx - 1] : null;
+    const olderPost = idx < posts.length - 1 ? posts[idx + 1] : null;
     const crumbs = [
       { name: '홈', url: '/' },
       { name: post.categoryName, url: `/category/${post.categorySlug}/` },
@@ -1118,6 +1284,11 @@ function build() {
       </ol>
     </nav>`
         : '';
+
+    const seoTitle =
+      post.title.length + config.name.length + 3 <= 62
+        ? `${post.title} | ${config.name}`
+        : post.title;
 
     const keyPoints =
       post.key_points && post.key_points.length
@@ -1191,8 +1362,10 @@ function build() {
       <span>${post.reading}분 분량</span>
     </div>
   </header>
+  ${readToolsHtml()}
   ${keyPoints}
   ${toc}
+  ${h2s.length >= 3 ? tocDrawerHtml(h2s) : ''}
   ${sourcesBox(post)}
   <div class="prose">
 ${postBodyHtml}
@@ -1205,6 +1378,7 @@ ${postBodyHtml}
     <p>${esc(config.author.bio)} 이 글에서 확인한 자료와 확인 날짜는 본문 마지막에 적었습니다. 바뀐 내용을 발견하시면 <a href="/contact/">문의</a>로 알려 주세요.</p>
   </section>
   <p class="disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 개인의 소득·가구 상황에 따라 적용 결과가 달라질 수 있으므로, 신청·신고 전에 국세청(126)이나 해당 기관에 한 번 더 확인하시기 바랍니다.</p>
+  ${prevNextHtml(newerPost, olderPost)}
 </article>
 <section class="wrap section related">
   <div class="section-head related-head">
@@ -1217,11 +1391,12 @@ ${postBodyHtml}
     writeFile(
       `${post.slug}/index.html`,
       layout({
-        title: post.title,
+        title: seoTitle,
         description: post.description,
         canonical,
         ogType: 'article',
         ogImage,
+        ogImageAlt: `${post.title} — ${config.name}`,
         ogTitle: post.title,
         body,
         active: post.categorySlug,
@@ -1241,10 +1416,23 @@ ${(post.tags || []).map((t) => `<meta property="article:tag" content="${esc(t)}"
             articleSection: post.categoryName,
             keywords: (post.tags || []).join(', '),
             wordCount: post.charCount,
+            isAccessibleForFree: true,
             mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-            image: [ogImage || `${SITE_URL}/assets/og/default.png`],
+            image: [
+              {
+                '@type': 'ImageObject',
+                url: ogImage || `${SITE_URL}/assets/og/default.png`,
+                width: 1200,
+                height: 630
+              }
+            ],
+            about: { '@type': 'Thing', name: post.categoryName },
             author: { '@type': 'Organization', name: config.author.name, url: `${SITE_URL}/about/` },
-            publisher: publisherLd
+            publisher: publisherLd,
+            speakable: {
+              '@type': 'SpeakableSpecification',
+              cssSelector: ['.article-head h1', '.key-points']
+            }
           },
           breadcrumbLd(crumbs),
           ...(faqLd ? [faqLd] : [])
@@ -1344,6 +1532,7 @@ ${page.html}
     `User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /search-index.json
 
 # Google AdSense 크롤러
 User-agent: Mediapartners-Google
@@ -1364,8 +1553,14 @@ Sitemap: ${SITE_URL}/sitemap.xml
 
   // --- sitemap.xml
   const urls = [];
-  const pushUrl = (loc, lastmod, priority, image) =>
-    urls.push({ loc: `${SITE_URL}${loc}`, lastmod, priority, image: image ? `${SITE_URL}${image}` : null });
+  const pushUrl = (loc, lastmod, priority, image, imageTitle) =>
+    urls.push({
+      loc: `${SITE_URL}${loc}`,
+      lastmod,
+      priority,
+      image: image ? `${SITE_URL}${image}` : null,
+      imageTitle: imageTitle || null
+    });
   pushUrl('/', posts[0].updated || posts[0].date, '1.0');
   pushUrl('/posts/', posts[0].date, '0.8');
   for (const cat of config.categories) {
@@ -1375,7 +1570,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
   pushUrl('/faq/', posts[0].updated || posts[0].date, '0.6');
   for (const post of posts) {
     const img = post.image || (fs.existsSync(path.join(ROOT, 'assets', 'og', `${post.slug}.png`)) ? `/assets/og/${post.slug}.png` : null);
-    pushUrl(`/${post.slug}/`, post.updated || post.date, '0.9', img);
+    pushUrl(`/${post.slug}/`, post.updated || post.date, '0.9', img, `${post.title} — ${config.name}`);
   }
   for (const page of staticPages) pushUrl(`/${page.slug}/`, page.updated || posts[0].date, page.priority || '0.4');
 
@@ -1389,7 +1584,7 @@ ${urls
     <loc>${u.loc}</loc>
     <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.priority === '0.9' ? 'monthly' : 'weekly'}</changefreq>
-    <priority>${u.priority}</priority>${u.image ? `\n    <image:image><image:loc>${u.image}</image:loc></image:image>` : ''}
+    <priority>${u.priority}</priority>${u.image ? `\n    <image:image><image:loc>${u.image}</image:loc>${u.imageTitle ? `<image:title>${esc(u.imageTitle)}</image:title>` : ''}</image:image>` : ''}
   </url>`
   )
   .join('\n')}
@@ -1439,6 +1634,23 @@ ${posts
   Cache-Control: public, max-age=31536000, immutable
 `
   );
+
+  // --- 검색 색인: 전역 검색 모달이 처음 열릴 때 한 번만 받아 간다.
+  const searchIndex = posts.map((p) => ({
+    s: p.slug,
+    t: p.title,
+    d: p.description,
+    c: p.categoryName,
+    cs: p.categorySlug,
+    g: p.tags || [],
+    dt: p.date,
+    u: p.updated || p.date,
+    r: p.reading,
+    h: p.headings
+      .filter((h) => h.level === 2 || h.level === 3)
+      .map((h) => [h.id, h.text])
+  }));
+  writeFile('search-index.json', JSON.stringify(searchIndex));
 
   // --- link check
   const broken = [];

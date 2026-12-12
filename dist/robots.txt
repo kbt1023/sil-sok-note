@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /search-index.json
 
 # Google AdSense 크롤러
 User-agent: Mediapartners-Google

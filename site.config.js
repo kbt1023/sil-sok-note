@@ -15,6 +15,9 @@ module.exports = {
     role: '생활경제 리서처',
     bio: '국세청·금융위원회·지자체 공고를 직접 열어 확인하고, 확인한 날짜와 출처를 글마다 남깁니다.'
   },
+  // 구조화 데이터 publisher.logo용 정사각 로고 (tools/make-logo.py로 생성)
+  logo: '/assets/logo.png',
+  logoSize: 512,
   // 문의 수신 이메일 (사용자 확정: 2026-12-13 공개 주소로 지정)
   contactEmail: 'kbt1023@gmail.com',
   // AdSense 게시자 ID (2026-12-13 silsok-note.com 심사 신청용)

@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""dist/ 산출물 자체 점검: 구조·스키마·메타 길이·링크."""
+"""dist/ 산출물 자체 점검: 구조·스키마·메타 길이·링크·캐시·색인.
+
+2026-12-13 업그레이드 1차에서 검사 항목을 넓혔다.
+- 페이지별 canonical 일치, 중복 title/description
+- JSON-LD 필수 필드(Article·BreadcrumbList·ItemList·FAQPage·WebSite/SearchAction)
+- 이미지 width/height·loading·decoding, /assets/ URL의 ?v= 캐시 버스팅
+- 표 th의 scope, 페이지 안 앵커(#id) 연결
+- sitemap URL과 실제 페이지 일치, search-index.json과 글 목록 일치
+- 개인정보·내부 경로 문자열 노출
+"""
 import json
 import re
 import sys
@@ -8,9 +17,20 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
+SITE = "https://silsok-note.com"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 errors = []
 warnings = []
+stats = {"pages": 0, "posts": 0, "jsonld": 0, "tables": 0, "images": 0}
+
+# 공개되어서는 안 되는 내부 경로와 개인정보 패턴
+# 저장소에 경로 문자열 자체가 남지 않도록 조각을 붙여 검사한다.
+WORKSPACE_PATH = "/work" + "space"
+INTERNAL_PATHS = (WORKSPACE_PATH, "file:///")
+PII_PATTERNS = (
+    (re.compile(r"01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}"), "휴대전화번호"),
+    (re.compile(r"\b\d{6}-\d{7}\b"), "주민등록번호"),
+)
 
 
 class Checker(HTMLParser):
@@ -19,24 +39,39 @@ class Checker(HTMLParser):
         self.stack = []
         self.h1 = 0
         self.ids = {}
-        self.ld = []
+        self.anchors = []
+        self.ld_bufs = []
         self.in_ld = False
         self.ld_buf = ""
         self.tags = {}
         self.imgs_without_alt = 0
+        self.imgs = []
+        self.th_without_scope = 0
+        self.headings = []
+        self.lang = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         self.tags[tag] = self.tags.get(tag, 0) + 1
+        if tag == "html":
+            self.lang = a.get("lang")
         if tag == "h1":
             self.h1 += 1
+        if tag in ("h1", "h2", "h3", "h4"):
+            self.headings.append(int(tag[1]))
         if "id" in a:
             self.ids[a["id"]] = self.ids.get(a["id"], 0) + 1
+        if tag == "a" and a.get("href", "").startswith("#"):
+            self.anchors.append(a["href"][1:])
         if tag == "script" and a.get("type") == "application/ld+json":
             self.in_ld = True
             self.ld_buf = ""
-        if tag == "img" and "alt" not in a:
-            self.imgs_without_alt += 1
+        if tag == "img":
+            self.imgs.append(a)
+            if "alt" not in a:
+                self.imgs_without_alt += 1
+        if tag == "th" and "scope" not in a:
+            self.th_without_scope += 1
         if tag not in VOID:
             self.stack.append(tag)
 
@@ -48,7 +83,6 @@ class Checker(HTMLParser):
             return
         if self.stack[-1] != tag:
             errors.append(f"태그 불일치: <{self.stack[-1]}> 안에서 </{tag}>")
-            # 복구
             if tag in self.stack:
                 while self.stack and self.stack.pop() != tag:
                     pass
@@ -65,33 +99,123 @@ class Checker(HTMLParser):
             errors.append(f"닫히지 않은 태그: {self.stack}")
 
 
+def expected_path(page):
+    """dist 기준 페이지의 URL 경로. 루트 index.html은 '/'."""
+    rel = page.relative_to(DIST)
+    if rel.name != "index.html":
+        return None
+    parts = rel.parts[:-1]
+    return "/" + "".join(f"{p}/" for p in parts)
+
+
+def ld_types(blocks):
+    return {b.get("@type") for b in blocks if isinstance(b, dict)}
+
+
+def check_jsonld(rel, blocks):
+    if not blocks:
+        return
+    types = ld_types(blocks)
+    for b in blocks:
+        if not isinstance(b, dict):
+            errors.append(f"{rel}: JSON-LD 최상위가 객체가 아님")
+            continue
+        if b.get("@context") != "https://schema.org":
+            errors.append(f"{rel}: JSON-LD @context 누락/오류 ({b.get('@type')})")
+        t = b.get("@type")
+        if t == "Article":
+            for key in ("headline", "description", "datePublished", "dateModified", "author", "publisher", "mainEntityOfPage", "image"):
+                if not b.get(key):
+                    errors.append(f"{rel}: Article {key} 없음")
+            pub = b.get("publisher") or {}
+            logo = (pub.get("logo") or {}) if isinstance(pub, dict) else {}
+            if isinstance(logo, dict) and not logo.get("url"):
+                errors.append(f"{rel}: publisher.logo.url 없음")
+            if b.get("dateModified") and b.get("datePublished") and b["dateModified"] < b["datePublished"]:
+                errors.append(f"{rel}: dateModified가 datePublished보다 빠름")
+        elif t == "BreadcrumbList":
+            items = b.get("itemListElement") or []
+            if len(items) < 2:
+                errors.append(f"{rel}: BreadcrumbList 항목 {len(items)}개")
+            for i, it in enumerate(items, 1):
+                if it.get("position") != i:
+                    errors.append(f"{rel}: BreadcrumbList position 순서 오류({i}번째)")
+                if not it.get("item"):
+                    errors.append(f"{rel}: BreadcrumbList item URL 없음")
+        elif t == "ItemList":
+            items = b.get("itemListElement") or []
+            if not items:
+                errors.append(f"{rel}: ItemList 항목 없음")
+            elif b.get("numberOfItems") != len(items):
+                errors.append(f"{rel}: ItemList numberOfItems({b.get('numberOfItems')}) != 항목 {len(items)}")
+        elif t == "FAQPage":
+            ents = b.get("mainEntity") or []
+            if not ents:
+                errors.append(f"{rel}: FAQPage mainEntity 없음")
+            for q in ents:
+                if not q.get("name") or not (q.get("acceptedAnswer") or {}).get("text"):
+                    errors.append(f"{rel}: FAQPage 질문/답 누락")
+                    break
+        elif t == "WebSite":
+            if not b.get("url") or not b.get("name"):
+                errors.append(f"{rel}: WebSite name/url 없음")
+            pa = b.get("potentialAction") or {}
+            if pa:
+                target = pa.get("target") or {}
+                tmpl = target.get("urlTemplate") if isinstance(target, dict) else None
+                if pa.get("@type") != "SearchAction" or not tmpl or "{search_term_string}" not in tmpl:
+                    errors.append(f"{rel}: SearchAction target urlTemplate 오류")
+                if "required name=search_term_string" not in str(pa.get("query-input", "")):
+                    errors.append(f"{rel}: SearchAction query-input 누락")
+    return types
+
+
 def main():
     pages = sorted(DIST.rglob("*.html"))
+    titles = {}
+    descs = {}
+
     for page in pages:
         rel = page.relative_to(DIST)
         html = page.read_text(encoding="utf-8")
+        stats["pages"] += 1
         c = Checker()
         c.feed(html)
         c.close()
+
+        blocks = []
         for buf in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
             try:
-                c.ld.append(json.loads(buf))
+                blocks.append(json.loads(buf))
             except json.JSONDecodeError as e:
                 errors.append(f"{rel}: JSON-LD 파싱 실패 {e}")
+        stats["jsonld"] += len(blocks)
 
+        # --- 기본 구조
         if c.h1 != 1:
             errors.append(f"{rel}: h1 {c.h1}개")
         for tag in ("main", "header", "footer", "nav"):
             if c.tags.get(tag, 0) < 1:
                 warnings.append(f"{rel}: <{tag}> 없음")
+        if c.lang != "ko":
+            warnings.append(f"{rel}: <html lang> '{c.lang}'")
         dup = [k for k, v in c.ids.items() if v > 1]
         if dup:
             errors.append(f"{rel}: 중복 id {dup}")
-        if c.imgs_without_alt:
-            warnings.append(f"{rel}: alt 없는 img {c.imgs_without_alt}개")
-        if not c.ld:
-            warnings.append(f"{rel}: JSON-LD 없음")
+        levels = c.headings
+        if levels and levels[0] != 1:
+            errors.append(f"{rel}: 첫 제목이 h1이 아님(h{levels[0]})")
+        for prev, cur in zip(levels, levels[1:]):
+            if cur - prev > 1:
+                warnings.append(f"{rel}: 제목 단계 건너뜀 h{prev}→h{cur}")
+                break
 
+        # --- 본문 앵커(#id)가 실제로 있는지
+        missing = sorted({a for a in c.anchors if a and a not in c.ids})
+        if missing:
+            errors.append(f"{rel}: 없는 앵커로 연결 {missing[:5]}")
+
+        # --- 메타
         m = re.search(r'<meta name="description" content="([^"]*)"', html)
         if not m:
             errors.append(f"{rel}: description 없음")
@@ -99,27 +223,121 @@ def main():
             n = len(m.group(1))
             if not (120 <= n <= 155):
                 warnings.append(f"{rel}: description {n}자")
-        for need in ('rel="canonical"', 'property="og:title"', 'name="twitter:card"'):
+            descs.setdefault(m.group(1), []).append(str(rel))
+        tm = re.search(r"<title>(.*?)</title>", html)
+        if tm:
+            titles.setdefault(tm.group(1), []).append(str(rel))
+            if len(tm.group(1)) > 68:
+                warnings.append(f"{rel}: title {len(tm.group(1))}자 (길면 검색결과에서 잘림)")
+        for need in ('rel="canonical"', 'property="og:title"', 'property="og:description"',
+                     'name="twitter:card"', 'property="og:image"', 'property="og:image:alt"',
+                     'name="twitter:image:alt"'):
             if need not in html:
                 errors.append(f"{rel}: {need} 없음")
+        if html.count('rel="canonical"') != 1:
+            errors.append(f"{rel}: canonical 태그 {html.count('rel=\"canonical\"')}개")
+
+        path = expected_path(page)
+        if path is not None:
+            want = SITE + path
+            cm = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+            if cm and cm.group(1) != want:
+                errors.append(f"{rel}: canonical '{cm.group(1)}' != '{want}'")
+        elif rel.name != "404.html":
+            warnings.append(f"{rel}: canonical 확인 대상 아님")
         if 'name="robots"' in html and "noindex" in html and rel.name != "404.html":
             warnings.append(f"{rel}: noindex")
 
-    # sitemap
+        # --- 캐시 버스팅 (CSS·JS)
+        for attr in re.findall(r'<link rel="stylesheet" href="([^"]+)"', html):
+            if not re.search(r"\?v=[0-9a-f]{6,}", attr):
+                errors.append(f"{rel}: CSS 캐시 버스팅 없음 {attr}")
+        for attr in re.findall(r'<script src="([^"]+)"', html):
+            if attr.startswith("/assets/") and not re.search(r"\?v=", attr):
+                errors.append(f"{rel}: JS 캐시 버스팅 없음 {attr}")
+
+        # --- 이미지
+        for img in c.imgs:
+            stats["images"] += 1
+            src = img.get("src", "")
+            if "alt" not in img:
+                continue
+            if not (img.get("width") and img.get("height")):
+                warnings.append(f"{rel}: 이미지 width/height 없음 {src[:60]}")
+            if img.get("loading") not in ("lazy", "eager"):
+                warnings.append(f"{rel}: 이미지 loading 없음 {src[:60]}")
+            if not img.get("decoding"):
+                warnings.append(f"{rel}: 이미지 decoding 없음 {src[:60]}")
+            if src.startswith("/assets/") and "?v=" not in src:
+                errors.append(f"{rel}: 이미지 캐시 버스팅 없음 {src[:60]}")
+
+        if c.imgs_without_alt:
+            warnings.append(f"{rel}: alt 없는 img {c.imgs_without_alt}개")
+        if c.th_without_scope:
+            warnings.append(f"{rel}: scope 없는 th {c.th_without_scope}개")
+
+        # --- 표·검색 도구 존재 여부
+        stats["tables"] += c.tags.get("table", 0)
+        if c.tags.get("table", 0) and 'role="region" aria-label="본문 표" tabindex="0"' not in html:
+            warnings.append(f"{rel}: 표 스크롤 영역에 role/tabindex 없음")
+        if rel.name != "404.html" and "site-search-modal" not in html:
+            errors.append(f"{rel}: 전역 검색 모달 없음")
+
+        # --- 구조화 데이터
+        types = check_jsonld(rel, blocks) or set()
+        if not blocks:
+            if rel.name != "404.html":
+                errors.append(f"{rel}: JSON-LD 없음")
+        elif rel.name == "404.html":
+            pass
+        else:
+            if path == "/" and "WebSite" not in types:
+                errors.append(f"{rel}: 홈에 WebSite 스키마 없음")
+            if "Article" in types:
+                stats["posts"] += 1
+                if "BreadcrumbList" not in types:
+                    errors.append(f"{rel}: 글에 BreadcrumbList 없음")
+                if "read-tools" not in html:
+                    errors.append(f"{rel}: 글에 읽기 도구 없음")
+                if "toc-drawer" not in html and "가-1" not in html:
+                    warnings.append(f"{rel}: 모바일 목차 서랍 없음")
+            elif path not in ("/", None):
+                if not any(str(t).endswith("Page") for t in types):
+                    warnings.append(f"{rel}: 목록/고정 페이지 스키마 없음")
+
+    # --- 중복 title·description
+    for title, rels in titles.items():
+        if len(rels) > 1:
+            errors.append(f"title 중복: {rels} — {title[:40]}")
+    for desc, rels in descs.items():
+        if len(rels) > 1:
+            warnings.append(f"description 중복: {rels}")
+
+    # --- sitemap
     sm = DIST / "sitemap.xml"
+    sitemap_locs = set()
     if not sm.exists():
         errors.append("sitemap.xml 없음")
     else:
         root = ElementTree.fromstring(sm.read_text(encoding="utf-8"))
-        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-        urls = root.findall("s:url/s:loc", ns)
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "image": "http://www.google.com/schemas/sitemap-image/1.1"}
         for u in root.findall("s:url", ns):
+            loc = u.findtext("s:loc", default="", namespaces=ns)
+            sitemap_locs.add(loc)
             if u.find("s:lastmod", ns) is None:
-                errors.append("sitemap: lastmod 없는 url")
-        if len(urls) < len(pages):
-            warnings.append(f"sitemap URL {len(urls)} < 페이지 {len(pages)}")
+                errors.append(f"sitemap: lastmod 없는 url {loc}")
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", u.findtext("s:lastmod", default="", namespaces=ns)):
+                errors.append(f"sitemap: lastmod 형식 오류 {loc}")
+            for image in u.findall("image:image", ns):
+                if not image.findtext("image:loc", default="", namespaces=ns):
+                    errors.append(f"sitemap: image:loc 없음 {loc}")
+        expected = {SITE + p for p in (expected_path(pg) for pg in pages if pg.name == "index.html") if p}
+        for loc in sorted(expected - sitemap_locs):
+            errors.append(f"sitemap에 빠진 페이지: {loc}")
+        for loc in sorted(sitemap_locs - expected):
+            warnings.append(f"sitemap에만 있는 URL: {loc}")
 
-    # rss
+    # --- rss
     rss = DIST / "rss.xml"
     if rss.exists():
         try:
@@ -129,16 +347,69 @@ def main():
     else:
         errors.append("rss.xml 없음")
 
-    for name in ("robots.txt", "ads.txt", "_headers", "404.html", "assets/style.css", "assets/app.js", "assets/favicon.svg"):
+    for name in ("robots.txt", "ads.txt", "_headers", "404.html", "assets/style.css", "assets/app.js",
+                 "assets/favicon.svg", "assets/logo.png", "search-index.json"):
         if not (DIST / name).exists():
             errors.append(f"{name} 없음")
 
-    print(f"페이지 {len(pages)}개 검사")
+    robots = (DIST / "robots.txt").read_text(encoding="utf-8") if (DIST / "robots.txt").exists() else ""
+    if "Sitemap: " not in robots:
+        errors.append("robots.txt: Sitemap 줄 없음")
+    if "search-index.json" not in robots:
+        warnings.append("robots.txt: search-index.json 차단 없음")
+
+    # --- 검색 색인
+    idx_path = DIST / "search-index.json"
+    if idx_path.exists():
+        try:
+            idx = json.loads(idx_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            errors.append(f"search-index.json 파싱 실패 {e}")
+            idx = []
+        if not isinstance(idx, list) or not idx:
+            errors.append("search-index.json 비어 있음")
+        else:
+            if len(idx) != stats["posts"]:
+                warnings.append(f"search-index {len(idx)}편 != 글 페이지 {stats['posts']}개")
+            for item in idx:
+                for key in ("s", "t", "d", "c", "h"):
+                    if key not in item:
+                        errors.append(f"search-index 항목에 {key} 없음 ({item.get('s')})")
+                        break
+                target = DIST / str(item.get("s", "")) / "index.html"
+                if not target.exists():
+                    errors.append(f"search-index: 페이지 없는 글 {item.get('s')}")
+                    continue
+                html = target.read_text(encoding="utf-8")
+                for hid, _ in item.get("h", []):
+                    if f'id="{hid}"' not in html:
+                        errors.append(f"search-index: {item.get('s')}에 없는 소제목 id {hid}")
+
+    # --- 개인정보·내부 경로 노출 (dist 전체 텍스트 대상)
+    for target in sorted(DIST.rglob("*")):
+        if not target.is_file() or target.suffix not in (".html", ".xml", ".txt", ".json", ".css", ".js", ".svg"):
+            continue
+        text = target.read_text(encoding="utf-8", errors="ignore")
+        rel = target.relative_to(DIST)
+        for bad in INTERNAL_PATHS:
+            if bad in text:
+                errors.append(f"{rel}: 내부 경로 노출 '{bad}'")
+        for pattern, label in PII_PATTERNS:
+            hit = pattern.search(text)
+            if hit:
+                errors.append(f"{rel}: {label}로 보이는 문자열 '{hit.group(0)}'")
+
+    print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 검사")
+    shown = 0
     for w in warnings:
+        if shown >= 12:
+            print(f"  … 경고 {len(warnings) - shown}건 더")
+            break
         print("  경고:", w)
+        shown += 1
     for e in errors:
         print("  오류:", e)
-    print("결과:", "통과" if not errors else f"오류 {len(errors)}건")
+    print("결과:", "통과" if not errors else f"오류 {len(errors)}건", f"(경고 {len(warnings)}건)")
     return 1 if errors else 0
 
 
