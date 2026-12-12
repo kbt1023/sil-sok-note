@@ -2518,6 +2518,10 @@ html[data-read="large"] .faq-item summary .faq-q {
   color: var(--accent-ink);
 }
 
+.toc-fab[hidden] {
+  display: none;
+}
+
 .toc-drawer[hidden] {
   display: none;
 }

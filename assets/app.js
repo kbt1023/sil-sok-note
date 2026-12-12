@@ -41,6 +41,7 @@
   /* 읽기 진행 바 + 목차 현재 위치 */
   var bar = document.querySelector('.read-progress span');
   var toTop = document.querySelector('.to-top');
+  var tocFab = document.querySelector('.toc-fab');
   var ticking = false;
 
   // 목차(본문 상단 목차 + 모바일 목차 서랍)의 링크를 소제목과 연결해 두고,
@@ -84,6 +85,8 @@
       var y = window.pageYOffset || doc.scrollTop || 0;
       if (bar) bar.style.width = max > 200 ? Math.min(100, (y / max) * 100) + '%' : '0';
       if (toTop) toTop.hidden = y < 700;
+      // 글 상단의 목차가 화면에서 벗어난 뒤에만 떠 있는 '목차' 버튼을 보여 준다.
+      if (tocFab) tocFab.hidden = y < 620;
       markToc();
       ticking = false;
     });
