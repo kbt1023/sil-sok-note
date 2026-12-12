@@ -24,5 +24,5 @@
 <rect class="bar" x="320" y="388" width="169" height="30" rx="6"/>
 <text class="v" x="503" y="412" font-size="21" font-weight="700">120일</text>
 <line class="rule" x1="52" y1="504" x2="848" y2="504"/>
-<text class="s" x="52" y="534" font-size="16">50세 이상과 장애인은 1년 미만 120일부터 10년 이상 270일까지로, 같은 기간에서 30일 더 깁니다.</text>
+<text class="s" x="52" y="534" font-size="16">50세 이상·장애인은 같은 기간에서 30일이 더 붙어 최대 270일입니다.</text>
 </svg>
