@@ -925,6 +925,45 @@ a:hover {
   font-weight: 600;
 }
 
+/* --------------------------------------------------------------- sources */
+
+.sources {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.sources h2 {
+  margin: 0 0 10px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.sources ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.sources li {
+  line-height: 1.75;
+}
+
+.sources a {
+  color: var(--ink-soft);
+}
+
+.sources p {
+  margin: 0;
+}
+
 /* ------------------------------------------------------------------- faq */
 
 .faq {

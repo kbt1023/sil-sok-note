@@ -675,6 +675,13 @@ function build() {
           }
         : null;
 
+    const srcIdx = post.html.search(/<h2[^>]*>확인한 자료<\/h2>/);
+    const postBodyHtml = srcIdx > -1 ? post.html.slice(0, srcIdx) : post.html;
+    const sourcesHtml =
+      srcIdx > -1
+        ? `<section class="sources" aria-label="확인한 자료">\n${post.html.slice(srcIdx)}\n</section>`
+        : '';
+
     const body = `
 <article class="wrap article">
   ${breadcrumbHtml(crumbs)}
@@ -692,9 +699,10 @@ function build() {
   ${keyPoints}
   ${toc}
   <div class="prose">
-${post.html}
+${postBodyHtml}
   </div>
   ${faqHtml}
+  ${sourcesHtml}
   <aside class="ad-slot" aria-hidden="true"><!-- AdSense 광고 단위 삽입 위치 --></aside>
   <section class="author-box">
     <strong>${esc(config.author.name)}</strong>
