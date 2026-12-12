@@ -127,6 +127,7 @@
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-filter-item]'));
     var wrap = items.length ? items[0].parentElement : null;
     var total = items.length;
+    var suggestRow = form.querySelector('[data-suggest-row]');
     // 검색어를 카드 제목·설명에서 강조할 때, 원래 글자를 잃지 않도록 한 번만 저장해 둔다.
     var marks = [];
     items.forEach(function (li) {
@@ -265,6 +266,7 @@
         if (match) shown++;
       });
       if (clearBtn) clearBtn.hidden = terms.length === 0;
+      if (suggestRow) suggestRow.hidden = terms.length > 0;
       if (empty) empty.hidden = shown !== 0;
       paintMarks(terms);
       if (status) {
@@ -360,6 +362,18 @@
       });
     });
 
+    // 인기 검색어·결과 없음 추천 낱말: 목록을 새로 고치지 않고 그 자리에서 거른다.
+    Array.prototype.forEach.call(form.querySelectorAll('[data-suggest]'), function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (input) input.value = link.getAttribute('data-suggest') || '';
+        if (timer) window.clearTimeout(timer);
+        apply();
+        writeUrl('push');
+        if (input) input.focus();
+      });
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       apply();
@@ -393,6 +407,166 @@
     }, 2600);
   }
 
+  /* ------------------------------------------------- 본문 표 열 정렬
+     비교 행이 4개 이상인 표는 열 제목을 눌러 숫자·금액·비율·날짜 순으로 정렬한다.
+     aria-sort로 지금 상태를 알리고, 같은 열을 세 번 누르면 원래 순서로 돌아온다. */
+
+  (function initTableSort() {
+    var tables = document.querySelectorAll('table[data-sortable]');
+    if (!tables.length) return;
+
+    function cellText(cell) {
+      return (cell.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    // '1,200만원' → 12000000, '4.58%' → 4.58, '2027. 1. 11.'·'1월 11일' → 날짜를 비교할 수 있는 수
+    function sortKey(text) {
+      var t = text.replace(/,/g, '').replace(/\s+/g, ' ').trim();
+      var full = t.match(/^(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/);
+      if (full) return Number(full[1]) * 10000 + Number(full[2]) * 100 + Number(full[3]);
+      var md = t.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+      if (md) return Number(md[1]) * 100 + Number(md[2]);
+      var m = t.match(/([+\-]?\d+(?:\.\d+)?)\s*(억|만|천)?/);
+      if (!m) return null;
+      var n = parseFloat(m[1]);
+      if (!isFinite(n)) return null;
+      if (m[2] === '억') n *= 100000000;
+      else if (m[2] === '만') n *= 10000;
+      else if (m[2] === '천') n *= 1000;
+      return n;
+    }
+
+    Array.prototype.forEach.call(tables, function (table) {
+      var tbody = table.tBodies[0];
+      var head = table.tHead && table.tHead.rows[0];
+      if (!tbody || !head) return;
+      var rows = Array.prototype.slice.call(tbody.rows);
+      if (rows.length < 4) return;
+      var ths = Array.prototype.slice.call(head.cells);
+      if (!ths.length) return;
+
+      var originals = rows.slice();
+      var cols = ths.map(function (th, col) {
+        var cells = rows
+          .map(function (r) {
+            return r.cells[col];
+          })
+          .filter(Boolean);
+        if (!cells.length) return null;
+        var texts = cells.map(cellText);
+        var allNum = cells.every(function (c) {
+          return c.classList.contains('num');
+        });
+        var keys = texts.map(sortKey);
+        var numeric = allNum || keys.every(function (k) {
+          return k !== null;
+        });
+        return { col: col, numeric: numeric, th: th, label: cellText(th) };
+      });
+
+      var outer = table.closest('.table-outer') || table.parentElement;
+      var reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'table-reset';
+      reset.textContent = '원래 순서로';
+      reset.hidden = true;
+      if (outer) {
+        var hint = outer.querySelector('.scroll-hint');
+        if (hint) outer.insertBefore(reset, hint);
+        else outer.appendChild(reset);
+        outer.classList.add('is-sortable');
+      }
+
+      var state = { col: -1, dir: 0 };
+
+      function paintHeaders() {
+        cols.forEach(function (info, col) {
+          if (!info) return;
+          var on = col === state.col && state.dir !== 0;
+          info.th.setAttribute('aria-sort', on ? (state.dir === 1 ? 'ascending' : 'descending') : 'none');
+          var icon = info.btn.querySelector('.th-icon');
+          if (icon) icon.textContent = on ? (state.dir === 1 ? '↑' : '↓') : '↕';
+          info.btn.setAttribute(
+            'aria-label',
+            info.label +
+              (on
+                ? state.dir === 1
+                  ? ' 열 — 오름차순으로 정렬됨. 다시 누르면 내림차순'
+                  : ' 열 — 내림차순으로 정렬됨. 다시 누르면 원래 순서'
+                : ' 열 기준으로 정렬')
+          );
+        });
+        reset.hidden = !(state.dir !== 0);
+      }
+
+      function applySort() {
+        if (state.dir === 0) {
+          originals.forEach(function (r) {
+            tbody.appendChild(r);
+          });
+          return;
+        }
+        var info = cols[state.col];
+        var dir = state.dir;
+        originals
+          .map(function (r, i) {
+            var cell = r.cells[state.col];
+            var raw = cell ? cellText(cell) : '';
+            return { r: r, i: i, key: info && info.numeric ? sortKey(raw) : raw };
+          })
+          .sort(function (a, b) {
+            var cmp;
+            if (info && info.numeric) {
+              var ka = a.key === null ? Number.NEGATIVE_INFINITY : a.key;
+              var kb = b.key === null ? Number.NEGATIVE_INFINITY : b.key;
+              cmp = ka - kb;
+            } else {
+              cmp = String(a.key).localeCompare(String(b.key), 'ko');
+            }
+            if (cmp === 0) cmp = a.i - b.i;
+            return dir === 1 ? cmp : -cmp;
+          })
+          .forEach(function (x) {
+            tbody.appendChild(x.r);
+          });
+      }
+
+      function setSort(col, dir) {
+        state.col = dir === 0 ? -1 : col;
+        state.dir = dir;
+        applySort();
+        paintHeaders();
+        if (dir === 0) {
+          toast('표를 원래 순서로 되돌렸습니다.');
+        } else {
+          toast(cols[col].label + ' 기준 ' + (dir === 1 ? '오름차순' : '내림차순') + '으로 정렬했습니다.');
+        }
+      }
+
+      cols.forEach(function (info, col) {
+        if (!info) return;
+        var labelHtml = info.th.innerHTML;
+        info.th.innerHTML = '';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'th-sort';
+        btn.innerHTML = '<span class="th-sort-label">' + labelHtml + '</span><span class="th-icon" aria-hidden="true">↕</span>';
+        btn.addEventListener('click', function () {
+          if (state.col !== col) setSort(col, 1);
+          else setSort(col, state.dir === 1 ? -1 : state.dir === -1 ? 0 : 1);
+        });
+        info.btn = btn;
+        info.th.setAttribute('aria-sort', 'none');
+        info.th.appendChild(btn);
+      });
+
+      reset.addEventListener('click', function () {
+        setSort(state.col === -1 ? 0 : state.col, 0);
+      });
+      paintHeaders();
+    });
+  })();
+
   /* ------------------------------------------------------- 전역 글 검색 */
 
   (function initSearch() {
@@ -405,6 +579,7 @@
     var empty = modal.querySelector('.search-empty');
     var countEl = modal.querySelector('[data-search-count]');
     var allLink = modal.querySelector('[data-search-all]');
+    var suggest = modal.querySelector('[data-search-suggest]');
     var lastFocus = null;
     var index = null;
     var loading = false;
@@ -564,9 +739,11 @@
       results = [];
       if (!q) {
         empty.hidden = true;
+        if (suggest) suggest.hidden = false;
         if (countEl) countEl.textContent = index ? index.length + '개에서 찾습니다' : '';
         return;
       }
+      if (suggest) suggest.hidden = true;
       if (!index) {
         empty.hidden = true;
         if (countEl) countEl.textContent = loadFailed ? '검색 목록을 불러오지 못했습니다. 아래 링크에서 전체 글을 보세요.' : '찾는 중…';
@@ -586,7 +763,7 @@
 
       if (!results.length) {
         empty.hidden = false;
-        if (countEl) countEl.textContent = '맞는 글 0편';
+        if (countEl) countEl.textContent = '맞는 결과 0개';
         return;
       }
       empty.hidden = true;
@@ -668,6 +845,15 @@
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-search-open]'), function (btn) {
       btn.addEventListener('click', open);
+    });
+    // 인기 검색어·결과 없음 추천 낱말: 누르면 검색창에 넣고 바로 찾는다.
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-suggest]'), function (chip) {
+      chip.addEventListener('click', function (e) {
+        e.preventDefault();
+        input.value = chip.getAttribute('data-suggest') || '';
+        render();
+        input.focus();
+      });
     });
     Array.prototype.forEach.call(modal.querySelectorAll('[data-search-close]'), function (btn) {
       btn.addEventListener('click', close);

@@ -25,6 +25,11 @@
     return (digits ? v.toFixed(digits) : String(Math.round(v * 100) / 100)) + '%';
   }
 
+  // 하루 금액은 '68,480원'처럼 쉼표로만 적는다(만 단위로 묶으면 읽기 어렵다).
+  function wonDay(n) {
+    return comma(Math.round(n)) + '원';
+  }
+
   function esc(s) {
     return String(s)
       .replace(/&/g, '&amp;')
@@ -47,6 +52,14 @@
   function pick(form, name, fallback) {
     var el = form.elements[name];
     return el ? el.value : fallback;
+  }
+
+  // '년차'·'시간'처럼 만원 단위가 아닌 칸은 그대로 읽는다.
+  function num(form, name) {
+    var el = form.elements[name];
+    if (!el) return 0;
+    var v = parseFloat(String(el.value).replace(/,/g, ''));
+    return isFinite(v) && v > 0 ? v : 0;
   }
 
   /* ---------- ① 신용·체크카드 소득공제 ---------- */
@@ -325,13 +338,190 @@
     return html;
   }
 
+  /* ---------- ⑤ IRP 연금수령 감면·연금수령한도 ---------- */
+
+  function calcIrp(form) {
+    var balance = man(form, 'balance');
+    var year = Math.max(1, Math.round(num(form, 'year')));
+    var tax = man(form, 'retire_tax');
+    if (!balance) {
+      return '<p class="calc-placeholder">계좌 평가액을 넣으면 올해 연금수령한도와 퇴직소득세 감면액을 계산합니다.</p>';
+    }
+
+    // 한도 = 평가액 ÷ (11 − 연금수령연차) × 120%. 11년차부터는 계산식이 없다.
+    var ratio = year <= 10 ? 1.2 / (11 - year) : null;
+    var limit = ratio === null ? balance : balance * ratio;
+    var limitOverBalance = ratio !== null && limit >= balance;
+    var cut = year <= 10 ? 0.3 : year <= 20 ? 0.4 : 0.5;
+    var saved = tax * cut;
+
+    var html =
+      '<p class="calc-big"><span>' +
+      year +
+      '년차 연금수령한도</span><strong>' +
+      won(limit) +
+      '</strong></p>' +
+      '<dl class="calc-rows">' +
+      '<div><dt>계좌 평가액</dt><dd>' +
+      won(balance) +
+      '</dd></div>' +
+      '<div><dt>연금수령연차</dt><dd>' +
+      year +
+      '년차</dd></div>' +
+      '<div><dt>한도 비율</dt><dd>' +
+      (ratio === null ? '계산식 없음(잔액까지)' : pct(ratio, 0) + ' (÷ ' + (11 - year) + ' × 120%)') +
+      '</dd></div>' +
+      '<div><dt>퇴직소득세 감면율</dt><dd>' +
+      pct(cut, 0) +
+      (year <= 10 ? ' (10년 이하)' : year <= 20 ? ' (11~20년차)' : ' (21년차 이후)') +
+      '</dd></div>';
+    if (tax > 0) {
+      html +=
+        '<div><dt>감면액</dt><dd>−' +
+        won(saved) +
+        '</dd></div>' +
+        '<div><dt>감면 후 퇴직소득세</dt><dd>' +
+        won(tax - saved) +
+        '</dd></div>';
+    }
+    html += '</dl>';
+
+    if (limitOverBalance) {
+      html +=
+        '<p class="calc-tip">' +
+        year +
+        '년차에는 계산상 한도(' +
+        won(limit) +
+        ')가 계좌 잔액을 넘으므로, 잔액 ' +
+        won(balance) +
+        '까지 연금으로 받을 수 있습니다.</p>';
+    } else if (ratio !== null) {
+      html +=
+        '<p class="calc-tip">이 금액을 넘겨 인출하면 초과분만 연금외수령으로 보아 퇴직소득세 100%가 부과되고 감면은 없습니다. 올해는 ' +
+        won(limit) +
+        '까지가 감면 대상입니다.</p>';
+    } else {
+      html += '<p class="calc-tip">11년차부터는 연금수령한도 계산식을 적용하지 않아 계좌 잔액까지 연금으로 받을 수 있습니다.</p>';
+    }
+    html +=
+      '<p class="calc-note-inline">감면은 그 해에 실제로 연금으로 받은 금액의 비율만큼 적용됩니다. 이 계산은 퇴직소득세 전액을 연금으로 받는다고 가정한 값입니다. 세액공제 받은 개인 납입금과 운용수익에는 연금소득세 3.3~5.5%가 따로 붙습니다.</p>' +
+      '<p class="calc-src">근거: <a href="/retirement-pension-withdrawal-tax-2027/">퇴직연금 수령 — 30·40·50% 감면과 연금수령한도</a> · 소득세법 제129조·시행령 제40조의2</p>';
+    return html;
+  }
+
+  /* ---------- ⑥ 실업급여(구직급여) 예상 수급액 ---------- */
+
+  // 고용보험법 별표 1: 이직일 현재 50세 미만 / 50세 이상·장애인
+  var BENEFIT_DAYS = {
+    lt1: { label: '1년 미만', under: 120, over: 120 },
+    y1to3: { label: '1~3년', under: 150, over: 180 },
+    y3to5: { label: '3~5년', under: 180, over: 210 },
+    y5to10: { label: '5~10년', under: 210, over: 240 },
+    y10: { label: '10년 이상', under: 240, over: 270 }
+  };
+
+  function calcUnemployment(form) {
+    var wage = man(form, 'wage');
+    var hours = Math.min(24, Math.max(1, num(form, 'hours') || 8));
+    var over50 = pick(form, 'age', 'under50') === 'over50';
+    var period = BENEFIT_DAYS[pick(form, 'period', 'y5to10')] || BENEFIT_DAYS.y5to10;
+    var is2027 = pick(form, 'when', '2027') === '2027';
+    if (!wage) {
+      return '<p class="calc-placeholder">월평균 임금을 넣으면 2027년 기준 하루 지급액과 예상 총액을 계산합니다.</p>';
+    }
+
+    var minWage = is2027 ? 10700 : 10320;
+    var minBase = minWage * hours;
+    var minDaily = Math.floor(minBase * 0.8);
+    var capBase = 113500;
+    var capDaily = 68100;
+
+    var avgDaily = Math.round(wage / 30);
+    var base = Math.min(avgDaily, capBase);
+    var floored = base < minBase;
+    if (floored) base = minBase;
+    var sixty = Math.floor(base * 0.6);
+    var daily = sixty;
+    if (daily > capDaily) daily = capDaily;
+    var raised = daily < minDaily;
+    if (raised) daily = minDaily;
+
+    var days = over50 ? period.over : period.under;
+    var total = daily * days;
+    var reversal = minDaily > capDaily;
+
+    var html =
+      '<p class="calc-big"><span>예상 구직급여 총액</span><strong>' +
+      won(total) +
+      '</strong></p>' +
+      '<dl class="calc-rows">' +
+      '<div><dt>1일 평균임금(월 임금 ÷ 30)</dt><dd>' +
+      wonDay(avgDaily) +
+      '</dd></div>' +
+      '<div><dt>기초일액' +
+      (avgDaily > capBase ? '(상한 113,500원 적용)' : floored ? '(최저기초일액 적용)' : '') +
+      '</dt><dd>' +
+      wonDay(base) +
+      '</dd></div>' +
+      '<div><dt>60% 금액</dt><dd>' +
+      wonDay(sixty) +
+      '</dd></div>' +
+      '<div><dt>' +
+      (is2027 ? '2027년' : '2026년') +
+      ' 하한·상한</dt><dd>' +
+      wonDay(minDaily) +
+      ' / ' +
+      wonDay(capDaily) +
+      '</dd></div>' +
+      '<div><dt>1일 구직급여일액</dt><dd>' +
+      wonDay(daily) +
+      (raised ? ' <span class="calc-mark">하한 적용</span>' : daily === capDaily ? ' <span class="calc-mark">상한 적용</span>' : '') +
+      '</dd></div>' +
+      '<div><dt>소정급여일수(' +
+      esc(period.label) +
+      ' · ' +
+      (over50 ? '50세 이상·장애인' : '50세 미만') +
+      ')</dt><dd>' +
+      days +
+      '일</dd></div></dl>';
+
+    if (reversal) {
+      html +=
+        '<p class="calc-warn">' +
+        (is2027 ? '2027년' : '2026년') +
+        '에는 하한 ' +
+        wonDay(minDaily) +
+        '이 상한 ' +
+        wonDay(capDaily) +
+        '보다 ' +
+        comma(minDaily - capDaily) +
+        '원 높습니다. 고용보험법 제46조 제2항에 따라 하한을 지급하므로, ' +
+        hours +
+        '시간 근로자는 임금 수준과 관계없이 하루 ' +
+        wonDay(daily) +
+        '을 받습니다.</p>';
+    }
+
+    html +=
+      '<p class="calc-tip">예상 총액은 하루 지급액 × 소정급여일수입니다. 실제 수급은 7일 대기와 실업인정일 수에 따라 달라지고, 이직일 다음 날부터 12개월 안에 받아야 합니다. 잔여 소정급여일수의 1/2 이상을 남기고 재취업하면 조기재취업수당을 따로 받을 수 있습니다.</p>' +
+      '<p class="calc-note-inline">' +
+      (is2027
+        ? '2027년 1월 1일 이후 이직 기준입니다. 상한을 하한의 103%(약 70,568원)로 올리는 시행령 개정안은 2026년 12월 13일 현재 공포 전이라 현행 68,100원으로 계산했습니다.'
+        : '2026년 12월 31일 이전 이직 기준(하한 66,048원)입니다. 2027년 1월 1일 이후 이직하면 하한이 68,480원으로 올라갑니다.') +
+      '</p>' +
+      '<p class="calc-src">근거: <a href="/unemployment-benefit-2027-limits-guide/">실업급여 2027년 — 하한·상한과 소정급여일수</a> · 고용보험법 제45조·제46조·제50조·별표 1</p>';
+    return html;
+  }
+
   /* ---------- 연결 ---------- */
 
   var CALCS = {
     card: calcCard,
     pension: calcPension,
     hometown: calcHometown,
-    cartax: calcCartax
+    cartax: calcCartax,
+    irp: calcIrp,
+    unemployment: calcUnemployment
   };
 
   function update(form) {
@@ -369,6 +559,101 @@
     update(form);
   });
 
+  /* ---------- 계산 결과 공유 링크 (?calc=키&입력값) ---------- */
+
+  function calcParams(form, key) {
+    var params = new URLSearchParams();
+    params.set('calc', key);
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      if (el.type === 'button' || el.type === 'submit' || el.type === 'reset') return;
+      params.set(el.name, el.value);
+    });
+    return params.toString();
+  }
+
+  function copyText(text, done, fallback) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+      return;
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {}
+    document.body.removeChild(ta);
+    if (ok) done();
+    else fallback();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-calc-share]'), function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-calc-share');
+      var form = document.querySelector('form[data-calc="' + key + '"]');
+      if (!form) return;
+      var url = location.origin + location.pathname + '?' + calcParams(form, key);
+      try {
+        history.replaceState(null, '', url);
+      } catch (e) {}
+      copyText(
+        url,
+        function () {
+          btn.textContent = '복사했습니다 — 붙여 넣어 확인하세요';
+          window.setTimeout(function () {
+            btn.textContent = label;
+          }, 2800);
+        },
+        function () {
+          btn.textContent = '주소창의 링크를 복사해 주세요';
+        }
+      );
+    });
+  });
+
+  // 공유 링크로 들어오면 그 값을 입력 칸에 되살리고 바로 계산한다.
+  (function restoreFromUrl() {
+    var params = new URLSearchParams(location.search);
+    var key = params.get('calc');
+    if (!key) return;
+    var form = document.querySelector('form[data-calc="' + key + '"]');
+    if (!form) return;
+    var changed = false;
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || !params.has(el.name)) return;
+      var value = params.get(el.name);
+      if (el.tagName === 'SELECT') {
+        var ok = Array.prototype.some.call(el.options, function (o) {
+          return o.value === value;
+        });
+        if (ok) {
+          el.value = value;
+          changed = true;
+        }
+      } else if (/^-?\d+(?:\.\d+)?$/.test(value)) {
+        el.value = value;
+        changed = true;
+      }
+    });
+    if (!changed) return;
+    update(form);
+    var section = document.getElementById('calc-' + key);
+    if (!section) return;
+    var note = section.querySelector('.calc-share-note');
+    if (note) note.textContent = '주소에 담긴 입력값으로 계산했습니다. 값을 바꾸면 바로 다시 계산됩니다.';
+    window.setTimeout(function () {
+      section.scrollIntoView({ block: 'start' });
+    }, 80);
+  })();
+
   // 빌드 점검용(브라우저에서는 module이 없어 실행되지 않는다).
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
@@ -376,6 +661,8 @@
       calcPension: calcPension,
       calcHometown: calcHometown,
       calcCartax: calcCartax,
+      calcIrp: calcIrp,
+      calcUnemployment: calcUnemployment,
       won: won
     };
   }

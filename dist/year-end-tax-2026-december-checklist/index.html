@@ -39,7 +39,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=16264cd185">
+<link rel="stylesheet" href="/assets/style.css?v=d6fc630ad9">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -178,7 +178,7 @@
 <p>연말정산이라는 말이 두 가지로 쓰입니다. 2026년 1~2월에 회사가 정산한 것은 2025년에 번 소득이고, 지금 12월에 준비하는 것은 2026년 1월 1일부터 12월 31일까지 번 소득의 정산입니다.</p>
 <p>정산 자체는 2027년 1~2월에 하지만, <strong>공제에 넣을 수 있는 지출과 납입은 2026년 12월 31일에 끊깁니다.</strong> 2027년 1월에 넣은 연금저축 납입액, 1월에 긁은 카드는 2027년 귀속으로 넘어갑니다. 12월에 결정할 수 있는 것은 정산 서류가 아니라 숫자입니다.</p>
 <div class="table-outer">
-<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table>
+<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table data-sortable>
 <thead><tr><th scope="col">시기</th><th scope="col">내용</th><th scope="col">어디서</th></tr></thead>
 <tbody>
 <tr><td>2026.10.28~12.18</td><td>연말정산 미리보기</td><td>홈택스 → 장려금·연말정산·기부금 → 편리한 연말정산</td></tr>
@@ -194,7 +194,7 @@
 <p>신용카드 등 사용금액 소득공제는 <strong>연간 사용액이 총급여의 25%를 넘는 부분</strong>부터 계산합니다. 이 25%를 최저사용금액이라고 하고, 25%까지는 공제가 0원입니다. 카드를 아무리 많이 써도 총급여의 4분의 1을 넘지 못하면 이 항목으로 돌려받는 돈은 없습니다.</p>
 <p>문턱을 넘은 사용액에는 결제 수단별로 다른 공제율이 붙습니다.</p>
 <div class="table-outer">
-<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table>
+<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table data-sortable>
 <thead><tr><th scope="col">사용분</th><th scope="col" class="num">공제율</th><th scope="col">비고</th></tr></thead>
 <tbody>
 <tr><td>신용카드</td><td class="num">15%</td><td></td></tr>
@@ -285,7 +285,7 @@
 <p>세액공제 항목은 대부분 12월 31일까지 실제로 돈이 나가야 그해 것으로 인정됩니다.</p>
 <ul><li><strong>의료비</strong>: 총급여의 3%를 넘는 금액의 15%를 세액공제합니다. 안경·콘택트렌즈는 1인당 50만원, 산후조리원은 200만원 한도로 따로 계산합니다.</li><li><strong>교육비</strong>: 취학 전·초중고 자녀는 1인당 300만원, 대학생은 1인당 900만원까지 15%를 공제합니다. 2026년 지출분부터는 9세 미만 또는 초등 2학년 이하 자녀의 예체능 학원·체육시설 수강료도 1인당 300만원 한도로 포함됩니다.</li><li><strong>월세</strong>: 무주택 세대주라면 월세액의 15% 또는 17%를 세액공제합니다. 다만 현금영수증 소득공제와 중복이 되지 않으니, 유리한 쪽을 골라야 합니다. 계산은 <a href="/monthly-rent-tax-credit-vs-cash-receipt/">월세 세액공제와 현금영수증 소득공제 비교</a>에 정리했습니다.</li><li><strong>기부금</strong>: 유형별로 공제율이 다릅니다. 정치자금은 10만원까지 전액, 초과분은 15%, 지정기부금은 1,000만원 이하 15%·초과분 30% 구조이고, 12월 31일 납부분까지 올해 것으로 봅니다.</li></ul>
 <div class="table-outer">
-<div class="table-wrap is-sticky-col" role="region" aria-label="본문 표" tabindex="0"><table>
+<div class="table-wrap is-sticky-col" role="region" aria-label="본문 표" tabindex="0"><table data-sortable>
 <thead><tr><th scope="col">항목</th><th scope="col">12월 31일까지 할 일</th><th scope="col">놓치면</th></tr></thead>
 <tbody>
 <tr><td>연금저축·IRP</td><td>금융사 마감 전 납입 완료</td><td>2027년 납입으로 넘어감</td></tr>
@@ -332,6 +332,25 @@
     <p>국세청·금융위원회·지자체 공고를 직접 열어 확인하고, 확인한 날짜와 출처를 글마다 남깁니다. 이 글에서 확인한 자료와 확인 날짜는 본문 마지막에 적었습니다. 바뀐 내용을 발견하시면 <a href="/contact/">문의</a>로 알려 주세요.</p>
   </section>
   <p class="disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 개인의 소득·가구 상황에 따라 적용 결과가 달라질 수 있으므로, 신청·신고 전에 국세청(126)이나 해당 기관에 한 번 더 확인하시기 바랍니다.</p>
+  <aside class="post-next" aria-label="이 글을 읽은 뒤에 할 일">
+    <div class="post-next-col">
+      <p class="post-next-kicker">이 글의 숫자로 계산하기</p>
+      <ul class="post-next-list">
+        <li><a href="/tools/#calc-card">카드 소득공제 <span aria-hidden="true">→</span></a></li>
+        <li><a href="/tools/#calc-pension">연금저축·IRP 세액공제 <span aria-hidden="true">→</span></a></li>
+      </ul>
+      <a class="post-next-more" href="/tools/">계산기 전체 보기</a>
+    </div>
+    <div class="post-next-col">
+      <p class="post-next-kicker">가장 가까운 마감</p>
+      <a class="post-next-deadline" href="/december-2026-benefit-deadlines/">
+        <span class="post-next-date">12월 31일 마감 <span class="dday">D-18</span></span>
+        <strong>에너지바우처 신청</strong>
+        <span class="post-next-sub">외 7건</span>
+      </a>
+      <a class="post-next-more" href="/posts/?sort=deadline">다가오는 마감 18건 마감 임박순으로 보기 →</a>
+    </div>
+  </aside>
   <nav class="post-neighbors" aria-label="앞뒤 글">
   <a class="neighbor is-prev" href="/pension-savings-irp-tax-credit-2026/" rel="prev">
     <span class="neighbor-kicker">이전 글</span>
@@ -419,8 +438,30 @@
       <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
     </form>
     <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <div class="search-suggest" data-search-suggest>
+      <p class="search-suggest-label">많이 찾는 낱말</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
     <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
-    <p class="search-empty" hidden>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+    <div class="search-empty" hidden>
+      <p>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+      <p class="search-suggest-label">이 낱말로 찾아보기</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
     <div class="search-foot">
       <a href="/posts/" data-search-all>전체 글에서 직접 찾기</a>
       <span class="search-count" data-search-count aria-live="polite"></span>
@@ -428,6 +469,6 @@
   </div>
 </div>
 <div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
-<script src="/assets/app.js?v=9c3fd25e37" defer></script>
+<script src="/assets/app.js?v=d6ef3ae9aa" defer></script>
 </body>
 </html>

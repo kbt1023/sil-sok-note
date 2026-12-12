@@ -294,8 +294,24 @@ def main():
         stats["tables"] += c.tags.get("table", 0)
         if c.tags.get("table", 0) and 'role="region" aria-label="본문 표" tabindex="0"' not in html:
             warnings.append(f"{rel}: 표 스크롤 영역에 role/tabindex 없음")
+        # 비교 행이 4개 이상인 표는 열 정렬 표시(data-sortable)가 있어야 한다.
+        for attrs, tbody in re.findall(r"<table([^>]*)>(.*?)</table>", html, re.S):
+            rows = re.search(r"<tbody>(.*?)</tbody>", tbody, re.S)
+            n = len(re.findall(r"<tr", rows.group(1))) if rows else 0
+            sortable = "data-sortable" in attrs
+            if n >= 4 and not sortable:
+                errors.append(f"{rel}: {n}행 표에 열 정렬 표시(data-sortable) 없음")
+            if sortable and n < 4:
+                errors.append(f"{rel}: 4행 미만 표에 열 정렬 표시")
         if rel.name != "404.html" and "site-search-modal" not in html:
             errors.append(f"{rel}: 전역 검색 모달 없음")
+        # 검색 모달의 인기 검색어 칩
+        if "data-search-suggest" not in html:
+            errors.append(f"{rel}: 검색 모달 추천 검색어 영역 없음")
+        elif len(re.findall(r'data-suggest="', html)) < 5:
+            errors.append(f"{rel}: 추천 검색어 칩이 5개 미만")
+        if "data-suggest-row" in html and "filter-suggest-chips" not in html:
+            warnings.append(f"{rel}: 결과 없음 안내에 추천 검색어 없음")
 
         # --- 구조화 데이터
         types = check_jsonld(rel, blocks) or set()
@@ -313,6 +329,10 @@ def main():
                     errors.append(f"{rel}: 글에 BreadcrumbList 없음")
                 if "read-tools" not in html:
                     errors.append(f"{rel}: 글에 읽기 도구 없음")
+                if 'class="post-next"' not in html:
+                    errors.append(f"{rel}: 글 끝 문맥 동선(post-next) 없음")
+                if "/posts/?sort=deadline" not in html:
+                    errors.append(f"{rel}: 글 끝에 마감 임박순 링킬 없음")
                 if "toc-drawer" not in html and "가-1" not in html:
                     warnings.append(f"{rel}: 모바일 목차 서랍 없음")
             elif path not in ("/", None):
@@ -454,9 +474,20 @@ def main():
                         errors.append(f"/tools/: WebApplication {key} 없음")
                 if not (b.get("offers") or {}).get("price") == "0":
                     warnings.append("/tools/: WebApplication offers.price가 0이 아님")
-        for key in ("card", "pension", "hometown", "cartax"):
+                feats = b.get("featureList") or []
+                for term in ("IRP", "실업급여"):
+                    if not any(term in str(x) for x in feats):
+                        errors.append(f"/tools/: WebApplication featureList에 '{term}' 없음")
+        for key in ("card", "pension", "hometown", "cartax", "irp", "unemployment"):
             if f'data-calc="{key}"' not in html or f'data-result="{key}"' not in html:
                 errors.append(f"/tools/: '{key}' 계산기 입력/결과 영역 없음")
+            if f'data-calc-share="{key}"' not in html:
+                errors.append(f"/tools/: '{key}' 계산 결과 공유 버튼 없음")
+        for label in ("IRP 연금수령", "실업급여"):
+            if label not in html:
+                errors.append(f"/tools/: 새 계산기 '{label}' 안내 없음")
+        if "계산기 6종" not in html:
+            errors.append("/tools/: 계산기 6종 표기 없음")
         if not re.search(r'<script src="/assets/tools\.js\?v=[0-9a-f]{6,}"', html):
             errors.append("/tools/: tools.js 캐시 버스팅 링크 없음")
         if 'class="calc-nojs"' not in html:
@@ -469,6 +500,40 @@ def main():
             target = DIST / href.strip("/") / "index.html" if href.endswith("/") else DIST / href.lstrip("/")
             if not target.exists():
                 errors.append(f"/tools/: 없는 페이지로 연결 {href}")
+
+    # --- 표 정렬·추천 검색어·계산기 공유가 실제로 붙었는지
+    app_js = (DIST / "assets" / "app.js").read_text(encoding="utf-8")
+    for marker in ("aria-sort", "data-sortable", "data-suggest", "suggestRow"):
+        if marker not in app_js:
+            errors.append(f"assets/app.js: '{marker}' 처리 없음")
+    css = (DIST / "assets" / "style.css").read_text(encoding="utf-8")
+    for marker in (".th-sort", ".table-reset", ".suggest-chip", ".post-next", ".calc-share"):
+        if marker not in css:
+            errors.append(f"assets/style.css: '{marker}' 스타일 없음")
+    tools_js = (DIST / "assets" / "tools.js").read_text(encoding="utf-8")
+    for marker in ("calcIrp", "calcUnemployment", "data-calc-share", "restoreFromUrl", "calcParams"):
+        if marker not in tools_js:
+            errors.append(f"assets/tools.js: '{marker}' 없음")
+
+    # --- 추천 검색어가 실제 검색 색인에서 결과를 낼 수 있는지
+    if idx_path.exists():
+        try:
+            idx = json.loads(idx_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            idx = []
+        joined_all = " ".join(json.dumps(item, ensure_ascii=False) for item in idx if isinstance(item, dict))
+        for term in ("연말정산", "근로장려금", "실업급여", "자동차세", "계산기", "전세보증금"):
+            if term not in joined_all:
+                errors.append(f"search-index: 추천 검색어 '{term}'의 결과 없음")
+        # 계산기 항목이 여섯 개 계산기를 모두 가리키는지
+        tools_item = next((item for item in idx if isinstance(item, dict) and item.get("s") == "tools"), None)
+        if tools_item:
+            heads = [h[0] for h in tools_item.get("h", [])]
+            for cid in ("calc-irp", "calc-unemployment"):
+                if cid not in heads:
+                    errors.append(f"search-index: 계산기 항목에 '{cid}' 없음")
+        else:
+            errors.append("search-index: 계산기(tools) 항목 없음")
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 검사")
     shown = 0

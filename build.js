@@ -229,6 +229,23 @@ function synonymExtras(text) {
   return extra;
 }
 
+/* 검색 창이 비어 있을 때 바로 눌러 보는 인기 검색어. 실제로 결과가 있는 낱말만 쓴다.
+   모달은 검색 색인(글+계산기 허브)을 뒤지고, 목록은 글 카드의 data-q를 거르므로
+   '계산기'는 모달에서만 검색어로 쓰고 목록에서는 계산기 허브로 바로 가는 링크로 둔다. */
+const MODAL_SUGGEST = ['연말정산', '근로장려금', '실업급여', '자동차세', '계산기', '전세보증금'];
+const LIST_SUGGEST = ['연말정산', '근로장려금', '실업급여', '자동차세', '전세보증금', '종소세'];
+
+function suggestChipsHtml(terms, scope = '') {
+  return terms
+    .map(
+      (t) =>
+        `<a class="suggest-chip" href="/posts/?q=${encodeURIComponent(t)}" data-suggest="${esc(t)}"${
+          scope ? ` data-suggest-for="${scope}"` : ''
+        }>${esc(t)}</a>`
+    )
+    .join('\n      ');
+}
+
 /* ---------------------------------------------------------------- markdown */
 
 function inline(text) {
@@ -402,10 +419,12 @@ function renderMarkdown(md, opts = {}) {
         ...body.map((r) => plainCell(r[0] || '').length)
       );
       const stickyFirst = firstCol <= 14;    
+      // 비교 행이 4개 이상인 표만 열 제목을 눌러 정렬할 수 있게 표시한다(app.js가 버튼과 aria-sort를 붙인다).
+      const sortable = body.length >= 4;
       const cls = (col) => (numericCol[col] ? ' class="num"' : '');
       out.push('<div class="table-outer">');
       out.push(
-        `<div class="table-wrap${stickyFirst ? ' is-sticky-col' : ''}" role="region" aria-label="본문 표" tabindex="0"><table>`
+        `<div class="table-wrap${stickyFirst ? ' is-sticky-col' : ''}" role="region" aria-label="본문 표" tabindex="0"><table${sortable ? ' data-sortable' : ''}>`
       );
       out.push(
         `<thead><tr>${head.map((c, col) => `<th scope="col"${cls(col)}>${inline(c)}</th>`).join('')}</tr></thead>`
@@ -464,8 +483,20 @@ function searchModalHtml() {
       <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
     </form>
     <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <div class="search-suggest" data-search-suggest>
+      <p class="search-suggest-label">많이 찾는 낱말</p>
+      <div class="search-suggest-chips">
+      ${suggestChipsHtml(MODAL_SUGGEST, 'modal')}
+      </div>
+    </div>
     <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
-    <p class="search-empty" hidden>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+    <div class="search-empty" hidden>
+      <p>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+      <p class="search-suggest-label">이 낱말로 찾아보기</p>
+      <div class="search-suggest-chips">
+      ${suggestChipsHtml(MODAL_SUGGEST, 'modal')}
+      </div>
+    </div>
     <div class="search-foot">
       <a href="/posts/" data-search-all>전체 글에서 직접 찾기</a>
       <span class="search-count" data-search-count aria-live="polite"></span>
@@ -748,22 +779,27 @@ const CALC_LABELS = {
   'calc-card': '카드 소득공제',
   'calc-pension': '연금저축·IRP 세액공제',
   'calc-hometown': '고향사랑기부 공제·답례품',
-  'calc-cartax': '자동차세 연납 할인'
+  'calc-cartax': '자동차세 연납 할인',
+  'calc-irp': 'IRP 연금수령 감면·한도',
+  'calc-unemployment': '실업급여 예상 수급액'
 };
 const CALC_PROMOS = {
   'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension'],
   'dependent-deduction-card-mistakes-2026': ['calc-card'],
   'card-discount-vs-spending-requirement-2026': ['calc-card'],
   'monthly-rent-tax-credit-vs-cash-receipt': ['calc-card'],
-  'pension-savings-irp-tax-credit-2026': ['calc-pension'],
-  'retirement-pension-withdrawal-tax-2027': ['calc-pension'],
+  'pension-savings-irp-tax-credit-2026': ['calc-pension', 'calc-irp'],
+  'retirement-pension-withdrawal-tax-2027': ['calc-irp', 'calc-pension'],
+  'unemployment-benefit-2027-limits-guide': ['calc-unemployment'],
+  'wage-total-report-2027-four-insurances': ['calc-unemployment'],
   'isa-tax-free-2026-2027': ['calc-pension'],
   'tax-changes-2027-household': ['calc-card', 'calc-pension', 'calc-hometown'],
   'hometown-donation-2026-2027-tax-credit': ['calc-hometown'],
   'car-tax-prepayment-january-2027': ['calc-cartax'],
   'january-2027-calendar-benefit-tax': ['calc-cartax'],
   'august-december-2027-calendar-tax-benefit': ['calc-card', 'calc-pension', 'calc-hometown'],
-  'december-2026-benefit-deadlines': ['calc-hometown']
+  'december-2026-benefit-deadlines': ['calc-hometown'],
+  'february-march-2027-calendar-tax-benefit': ['calc-unemployment']
 };
 
 function calcPromo(post) {
@@ -1022,7 +1058,7 @@ function build() {
 <section class="wrap section tools-teaser">
   <div class="section-head">
     <h2>숫자만 넣으면 바로 — 계산기</h2>
-    <a class="more" href="/tools/">계산기 4종</a>
+    <a class="more" href="/tools/">계산기 6종</a>
   </div>
   <div class="cat-grid">
     <a class="cat-card" href="/tools/#calc-card">
@@ -1044,6 +1080,16 @@ function build() {
       <strong>자동차세 연납</strong>
       <span>1·3·6·9월 시기별 공제액과 납부액</span>
       <em>지방세</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-irp">
+      <strong>IRP 연금수령한도</strong>
+      <span>연차별 한도와 퇴직소득세 30·40·50% 감면</span>
+      <em>퇴직연금</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-unemployment">
+      <strong>실업급여 예상액</strong>
+      <span>2027년 하한·상한과 소정급여일수 120~270일</span>
+      <em>고용보험</em>
     </a>
   </div>
 </section>
@@ -1154,13 +1200,24 @@ function build() {
       <button type="button" class="filter-clear" data-clear hidden>지우기</button>
       ${sortControl('post-sort')}
     </div>
+    <div class="filter-suggest" data-suggest-row>
+      <span class="filter-suggest-label">많이 찾는 낱말</span>
+      ${suggestChipsHtml(LIST_SUGGEST, 'list')}
+      <a class="suggest-chip is-hub" href="/tools/">계산기 <span aria-hidden="true">→</span></a>
+    </div>
     <div class="filter-chips" role="group" aria-label="주제로 좁히기">
       <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">전체 <span>${posts.length}</span></button>
       ${filterChips}
     </div>
     ${tagFilterRow(posts)}
     <p class="filter-status" id="filter-status" role="status" aria-live="polite">${posts.length}편 모두 보는 중</p>
-    <p class="filter-empty" hidden>조건에 맞는 글이 없습니다. 낱말을 짧게 바꾸거나 주제를 '전체'로 돌려 보세요.</p>
+    <div class="filter-empty" hidden>
+      <p>조건에 맞는 글이 없습니다. 낱말을 짧게 바꾸거나 주제를 '전체'로 돌려 보세요.</p>
+      <p class="filter-suggest-label">이 낱말로 찾아보기</p>
+      <div class="filter-suggest-chips">
+        ${suggestChipsHtml(LIST_SUGGEST, 'list')}
+      </div>
+    </div>
   </form>
   <ul class="post-list">
     ${posts
@@ -1449,6 +1506,47 @@ function build() {
     const h2s = post.headings.filter(
       (h) => h.level === 2 && !/^(확인한 자료|함께 보면 좋은 글)$/.test(h.text.trim())
     );
+
+    // 글을 다 읽은 뒤 바로 이어질 일: 이 글의 계산기와 가장 가까운 마감.
+    const calcIds = CALC_PROMOS[post.slug] || [];
+    const upcomingTotal = upcomingGroups.reduce((n, g) => n + g.items.length, 0);
+    const nextGroupForPost = upcomingGroups[0];
+    const postNextHtml =
+      calcIds.length || nextGroupForPost
+        ? `<aside class="post-next" aria-label="이 글을 읽은 뒤에 할 일">
+    ${
+      calcIds.length
+        ? `<div class="post-next-col">
+      <p class="post-next-kicker">이 글의 숫자로 계산하기</p>
+      <ul class="post-next-list">
+        ${calcIds
+          .map(
+            (id) =>
+              `<li><a href="/tools/#${id}">${esc(CALC_LABELS[id] || id)} <span aria-hidden="true">→</span></a></li>`
+          )
+          .join('\n        ')}
+      </ul>
+      <a class="post-next-more" href="/tools/">계산기 전체 보기</a>
+    </div>`
+        : ''
+    }
+    ${
+      nextGroupForPost
+        ? `<div class="post-next-col">
+      <p class="post-next-kicker">가장 가까운 마감</p>
+      <a class="post-next-deadline" href="/${nextGroupForPost.items[0].slug}/">
+        <span class="post-next-date">${monthDay(nextGroupForPost.date)} 마감 <span class="dday${
+            daysUntil(nextGroupForPost.date) <= 7 ? ' is-soon' : ''
+          }">D-${daysUntil(nextGroupForPost.date)}</span></span>
+        <strong>${esc(nextGroupForPost.items[0].deadline_label || nextGroupForPost.items[0].title)}</strong>
+        ${nextGroupForPost.items.length > 1 ? `<span class="post-next-sub">외 ${nextGroupForPost.items.length - 1}건</span>` : ''}
+      </a>
+      <a class="post-next-more" href="/posts/?sort=deadline">다가오는 마감 ${upcomingTotal}건 마감 임박순으로 보기 →</a>
+    </div>`
+        : ''
+    }
+  </aside>`
+        : '';
     const toc =
       h2s.length >= 3
         ? `<nav class="toc" aria-label="글 목차">
@@ -1558,6 +1656,7 @@ ${postBodyHtml}
     <p>${esc(config.author.bio)} 이 글에서 확인한 자료와 확인 날짜는 본문 마지막에 적었습니다. 바뀐 내용을 발견하시면 <a href="/contact/">문의</a>로 알려 주세요.</p>
   </section>
   <p class="disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 개인의 소득·가구 상황에 따라 적용 결과가 달라질 수 있으므로, 신청·신고 전에 국세청(126)이나 해당 기관에 한 번 더 확인하시기 바랍니다.</p>
+  ${postNextHtml}
   ${prevNextHtml(newerPost, olderPost)}
 </article>
 <section class="wrap section related">
@@ -1835,20 +1934,22 @@ ${posts
   // 계산기 허브도 검색에서 바로 나오게 한 항목 더 넣는다(글 수와 별도로 센다).
   searchIndex.push({
     s: 'tools',
-    t: '생활경제 계산기 4종 — 카드 소득공제·연금저축·IRP·고향사랑기부·자동차세 연납',
-    d: '총급여와 사용액만 넣으면 바로 계산하는 계산기 모음입니다. 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납 공제액을 브라우저 안에서 계산합니다.',
+    t: '생활경제 계산기 6종 — 카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·IRP 연금수령·실업급여',
+    d: '총급여와 사용액, 계좌 잔액과 월 임금만 넣으면 바로 계산하는 계산기 모음입니다. 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도와 퇴직소득세 감면, 2027년 실업급여 하한·상한을 브라우저 안에서 계산합니다.',
     c: '계산기',
     cs: 'tools',
-    g: ['계산기', '소득공제', '세액공제', '연납'],
-    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 절세 환급',
+    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '실업급여'],
+    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직연금 퇴직소득세 연금수령한도 감면 실업급여 구직급여 소정급여일수 절세 환급',
     dt: TODAY,
     u: TODAY,
-    r: 2,
+    r: 3,
     h: [
       ['calc-card', '신용·체크카드 소득공제'],
       ['calc-pension', '연금저축·IRP 세액공제'],
       ['calc-hometown', '고향사랑기부 세액공제·답례품'],
-      ['calc-cartax', '자동차세 연납 할인']
+      ['calc-cartax', '자동차세 연납 할인'],
+      ['calc-irp', 'IRP 연금수령 감면·연금수령한도'],
+      ['calc-unemployment', '실업급여(구직급여) 예상 수급액']
     ]
   });
   writeFile('search-index.json', JSON.stringify(searchIndex));

@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=16264cd185">
+<link rel="stylesheet" href="/assets/style.css?v=d6fc630ad9">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -89,6 +89,16 @@
       </select>
     </div>
     </div>
+    <div class="filter-suggest" data-suggest-row>
+      <span class="filter-suggest-label">많이 찾는 낱말</span>
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="list">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="list">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="list">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="list">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="list">전세보증금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A2%85%EC%86%8C%EC%84%B8" data-suggest="종소세" data-suggest-for="list">종소세</a>
+      <a class="suggest-chip is-hub" href="/tools/">계산기 <span aria-hidden="true">→</span></a>
+    </div>
     <div class="filter-chips" role="group" aria-label="주제로 좁히기">
       <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">전체 <span>36</span></button>
       <button type="button" class="fchip" data-cat="tax" aria-pressed="false">연말정산 <span>15</span></button>
@@ -112,7 +122,18 @@
       <button type="button" class="fchip" data-tag="교복 구입비" aria-pressed="false">교복 구입비 <span>2</span></button>
     </div>
     <p class="filter-status" id="filter-status" role="status" aria-live="polite">36편 모두 보는 중</p>
-    <p class="filter-empty" hidden>조건에 맞는 글이 없습니다. 낱말을 짧게 바꾸거나 주제를 '전체'로 돌려 보세요.</p>
+    <div class="filter-empty" hidden>
+      <p>조건에 맞는 글이 없습니다. 낱말을 짧게 바꾸거나 주제를 '전체'로 돌려 보세요.</p>
+      <p class="filter-suggest-label">이 낱말로 찾아보기</p>
+      <div class="filter-suggest-chips">
+        <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="list">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="list">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="list">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="list">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="list">전세보증금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A2%85%EC%86%8C%EC%84%B8" data-suggest="종소세" data-suggest-for="list">종소세</a>
+      </div>
+    </div>
   </form>
   <ul class="post-list">
     <li data-filter-item data-cat="benefit" data-q="12월 31일 마감 6가지, 에너지바우처부터 혼인신고까지 에너지바우처 신청, 문화누리카드 사용, 청년문화예술패스, 국가건강검진, 고향사랑기부금, 혼인·출산 신고까지. 2026년 12월 13일 공식 공고로 확인한 12월 31일 마감과 금액, 신청 창구를 한 표로 정리했습니다. 지원금·환급금 에너지바우처 문화누리카드 청년문화예술패스 국가건강검진 혼인세액공제 건보 월세 세액공제" data-tags="에너지바우처|문화누리카드|청년문화예술패스|국가건강검진|혼인세액공제" data-date="2026-12-13" data-chars="4707" data-deadline="2026-12-31">
@@ -343,12 +364,12 @@
     <a class="tag-chip" href="/posts/?tag=%EC%8B%A4%EC%86%90%EB%B3%B4%ED%97%98">실손보험</a>
   </div>
     </li>
-    <li data-filter-item data-cat="benefit" data-q="실업급여 2027년 — 하한 68,480원이 상한 68,100원보다 높아진 이유 2027년 1월 1일 이후 이직하면 구직급여 하한액이 하루 68,480원으로 오르고, 상한 68,100원보다 높아집니다. 최저임금 연동 계산, 180일 요건, 소정급여일수, 고용24 신청 절차와 조기재취업수당을 정리했습니다. 지원금·환급금 실업급여 구직급여 고용보험 조기재취업수당 고용24 최저임금10700원 2027년 건보 월세 세액공제" data-tags="실업급여|구직급여|고용보험|조기재취업수당|고용24|최저임금10700원|2027년" data-date="2026-12-13" data-chars="6464" data-deadline="">
+    <li data-filter-item data-cat="benefit" data-q="실업급여 2027년 — 하한 68,480원이 상한 68,100원보다 높아진 이유 2027년 1월 1일 이후 이직하면 구직급여 하한액이 하루 68,480원으로 오르고, 상한 68,100원보다 높아집니다. 최저임금 연동 계산, 180일 요건, 소정급여일수, 고용24 신청 절차와 조기재취업수당을 정리했습니다. 지원금·환급금 실업급여 구직급여 고용보험 조기재취업수당 고용24 최저임금10700원 2027년 건보 월세 세액공제" data-tags="실업급여|구직급여|고용보험|조기재취업수당|고용24|최저임금10700원|2027년" data-date="2026-12-13" data-chars="6541" data-deadline="">
       <a href="/unemployment-benefit-2027-limits-guide/">
         <span class="post-list-top"><span class="chip">지원금·환급금</span></span>
         <strong>실업급여 2027년 — 하한 68,480원이 상한 68,100원보다 높아진 이유</strong>
         <span class="post-list-desc">2027년 1월 1일 이후 이직하면 구직급여 하한액이 하루 68,480원으로 오르고, 상한 68,100원보다 높아집니다. 최저임금 연동 계산, 180일 요건, 소정급여일수, 고용24 신청 절차와 조기재취업수당을 정리했습니다.</span>
-        <span class="post-list-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 12분 · 6,464자</span>
+        <span class="post-list-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 12분 · 6,541자</span>
       </a>
       <div class="card-tags">
     <a class="tag-chip" href="/posts/?tag=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98">고용보험</a>
@@ -583,8 +604,30 @@
       <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
     </form>
     <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <div class="search-suggest" data-search-suggest>
+      <p class="search-suggest-label">많이 찾는 낱말</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
     <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
-    <p class="search-empty" hidden>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+    <div class="search-empty" hidden>
+      <p>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+      <p class="search-suggest-label">이 낱말로 찾아보기</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
     <div class="search-foot">
       <a href="/posts/" data-search-all>전체 글에서 직접 찾기</a>
       <span class="search-count" data-search-count aria-live="polite"></span>
@@ -592,6 +635,6 @@
   </div>
 </div>
 <div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
-<script src="/assets/app.js?v=9c3fd25e37" defer></script>
+<script src="/assets/app.js?v=d6ef3ae9aa" defer></script>
 </body>
 </html>

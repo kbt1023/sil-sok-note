@@ -42,7 +42,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=16264cd185">
+<link rel="stylesheet" href="/assets/style.css?v=d6fc630ad9">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -194,7 +194,7 @@
 <p>2027년 5월 31일 종합소득세 정기신고가 끝나면 잠시 숨이 트이지만, 6월과 7월에도 사업자와 집주인의 납부는 이어집니다. 6월은 자동차세와 성실신고, 7월은 부가세와 재산세가 중심입니다. 두 달 모두 마감일이 평일이라 큰 이월은 없지만, 7월 17일 제헌절이 토요일이라 대체공휴일이 생기는 점은 달력에 미리 표시해 둘 만합니다.</p>
 <p>2027년 6월 10일은 목요일, 6월 30일은 수요일입니다. 7월 10일은 토요일이라 7월 12일(월)로 밀리고, 7월 25일은 일요일이라 7월 26일(월)로 밀립니다. 7월 31일은 토요일이고 8월 1일이 일요일이라 재산세는 8월 2일(월)까지입니다.</p>
 <div class="table-outer">
-<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table>
+<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table data-sortable>
 <thead><tr><th scope="col">날짜</th><th scope="col">마감</th><th scope="col">내는 사람</th><th scope="col">근거</th></tr></thead>
 <tbody>
 <tr><td>6월 1~30일</td><td>해외금융계좌·해외신탁 신고</td><td>잔액 5억원 초과 거주자·내국법인</td><td>국제조세조정에 관한 법률 제53조</td></tr>
@@ -245,7 +245,7 @@
 <h2 id="h-10">7월 26일 — 부가세 1기 확정신고</h2>
 <p>부가세 1기 확정신고 기한은 7월 25일이고, 일요일이라 7월 26일(월)까지입니다(부가가치세법 제49조, 국세기본법 제5조). 신고 대상 과세기간은 사업자 유형에 따라 다릅니다.</p>
 <div class="table-outer">
-<div class="table-wrap is-sticky-col" role="region" aria-label="본문 표" tabindex="0"><table>
+<div class="table-wrap is-sticky-col" role="region" aria-label="본문 표" tabindex="0"><table data-sortable>
 <thead><tr><th scope="col">사업자</th><th scope="col">신고 과세기간</th><th scope="col">비고</th></tr></thead>
 <tbody>
 <tr><td>개인 일반과세자</td><td>2027년 1월 1일~6월 30일</td><td>매출·매입 실적 전체</td></tr>
@@ -341,6 +341,18 @@
     <p>국세청·금융위원회·지자체 공고를 직접 열어 확인하고, 확인한 날짜와 출처를 글마다 남깁니다. 이 글에서 확인한 자료와 확인 날짜는 본문 마지막에 적었습니다. 바뀐 내용을 발견하시면 <a href="/contact/">문의</a>로 알려 주세요.</p>
   </section>
   <p class="disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 개인의 소득·가구 상황에 따라 적용 결과가 달라질 수 있으므로, 신청·신고 전에 국세청(126)이나 해당 기관에 한 번 더 확인하시기 바랍니다.</p>
+  <aside class="post-next" aria-label="이 글을 읽은 뒤에 할 일">
+    
+    <div class="post-next-col">
+      <p class="post-next-kicker">가장 가까운 마감</p>
+      <a class="post-next-deadline" href="/december-2026-benefit-deadlines/">
+        <span class="post-next-date">12월 31일 마감 <span class="dday">D-18</span></span>
+        <strong>에너지바우처 신청</strong>
+        <span class="post-next-sub">외 7건</span>
+      </a>
+      <a class="post-next-more" href="/posts/?sort=deadline">다가오는 마감 18건 마감 임박순으로 보기 →</a>
+    </div>
+  </aside>
   <nav class="post-neighbors" aria-label="앞뒤 글">
   <a class="neighbor is-prev" href="/april-may-2027-calendar-tax-benefit/" rel="prev">
     <span class="neighbor-kicker">이전 글</span>
@@ -428,8 +440,30 @@
       <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
     </form>
     <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <div class="search-suggest" data-search-suggest>
+      <p class="search-suggest-label">많이 찾는 낱말</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
     <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
-    <p class="search-empty" hidden>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+    <div class="search-empty" hidden>
+      <p>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+      <p class="search-suggest-label">이 낱말로 찾아보기</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
     <div class="search-foot">
       <a href="/posts/" data-search-all>전체 글에서 직접 찾기</a>
       <span class="search-count" data-search-count aria-live="polite"></span>
@@ -437,6 +471,6 @@
   </div>
 </div>
 <div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
-<script src="/assets/app.js?v=9c3fd25e37" defer></script>
+<script src="/assets/app.js?v=d6ef3ae9aa" defer></script>
 </body>
 </html>

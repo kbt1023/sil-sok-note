@@ -2635,6 +2635,309 @@ html[data-read="large"] .faq-item summary .faq-q {
   }
 }
 
+/* ------------------------------------------------------ 열 정렬·계산기 공유·추천 낱말 */
+
+/* 표 열 제목: JS가 버튼을 넣으면 th 안쪽 여백은 버튼이 맡고, 누르면 정렬된다. */
+th[aria-sort] {
+  padding: 0;
+}
+
+.th-sort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+th.num .th-sort {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.th-sort:hover {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.th-sort:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.th-icon {
+  flex: none;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.42;
+}
+
+th[aria-sort="ascending"] .th-sort,
+th[aria-sort="descending"] .th-sort {
+  color: var(--accent-ink);
+}
+
+th[aria-sort="ascending"] .th-icon,
+th[aria-sort="descending"] .th-icon {
+  opacity: 1;
+}
+
+.table-reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 10px 0 0;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.table-reset:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.table-reset[hidden] {
+  display: none;
+}
+
+/* 계산기: 결과 공유 링크 (JS가 있을 때만 보인다) */
+.calc-actions {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+html.js .calc-actions {
+  display: flex;
+}
+
+.calc-actions .calc-share {
+  font-size: 14px;
+}
+
+.calc-share-note {
+  flex: 1 1 220px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* 인기 검색어·추천 낱말 */
+.search-suggest {
+  padding: 10px 18px 4px;
+}
+
+.search-suggest[hidden] {
+  display: none;
+}
+
+.search-suggest-label {
+  margin: 0 0 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.search-suggest-chips,
+.filter-suggest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.suggest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.suggest-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.suggest-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.suggest-chip.is-hub {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.search-empty p {
+  margin: 0 0 8px;
+}
+
+.search-empty .search-suggest-label {
+  margin-top: 12px;
+}
+
+.filter-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.filter-suggest[hidden] {
+  display: none;
+}
+
+.filter-suggest-label {
+  margin-right: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.filter-empty p {
+  margin: 0;
+}
+
+.filter-empty .filter-suggest-label {
+  display: block;
+  margin-top: 10px;
+}
+
+.filter-empty .filter-suggest-chips {
+  margin-top: 7px;
+}
+
+/* 글 끝 문맥 동선: 계산기 + 가장 가까운 마감 */
+.post-next {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 26px 0 0;
+}
+
+.post-next-col {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.post-next-kicker {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.post-next-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.post-next-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.post-next-list a:hover {
+  color: var(--accent);
+}
+
+.post-next-deadline {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-next-deadline strong {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+.post-next-deadline:hover strong {
+  color: var(--accent);
+}
+
+.post-next-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.post-next-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.post-next-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.post-next-more:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .suggest-chip {
+    min-height: 44px;
+  }
+
+  .post-next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
 /* --------------------------------------------------- 앞뒤 글 링크 */
 
 .post-neighbors {
@@ -3529,8 +3832,12 @@ html.js .calc-nojs {
   .related,
   .ad-slot,
   .read-progress,
-  .to-top {
-    display: none;
+  .to-top,
+  .table-reset,
+  .th-icon,
+  .calc-actions,
+  .post-next {
+    display: none !important;
   }
 
   body {

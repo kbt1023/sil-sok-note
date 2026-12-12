@@ -40,7 +40,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=16264cd185">
+<link rel="stylesheet" href="/assets/style.css?v=d6fc630ad9">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -170,7 +170,7 @@
 <h2 id="h-1">두 공제는 계산 구조가 다릅니다</h2>
 <p>교육비와 의료비는 둘 다 세액공제지만 문턱과 한도가 다릅니다. 교육비는 <strong>낸 금액에 바로 15%</strong>를 곱하고, 의료비는 <strong>총급여의 3%를 넘는 금액</strong>에만 15%를 곱합니다. 소득이 높을수록 의료비 문턱이 올라가 공제액이 줄어드는 구조입니다.</p>
 <div class="table-outer">
-<div class="table-wrap is-sticky-col" role="region" aria-label="본문 표" tabindex="0"><table>
+<div class="table-wrap is-sticky-col" role="region" aria-label="본문 표" tabindex="0"><table data-sortable>
 <thead><tr><th scope="col">구분</th><th scope="col">교육비</th><th scope="col">의료비</th></tr></thead>
 <tbody>
 <tr><td>공제율</td><td>15%</td><td>15%(난임 30%, 미숙아 20%)</td></tr>
@@ -185,7 +185,7 @@
 <h2 id="h-2">교육비 — 15%, 1명당 300만원과 900만원</h2>
 <p>교육비 세액공제는 근로자가 본인과 기본공제대상자를 위해 낸 교육비의 15%를 산출세액에서 빼 주는 제도입니다(소득세법 제59조의4 제3항).</p>
 <div class="table-outer">
-<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table>
+<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table data-sortable>
 <thead><tr><th scope="col">누구를 위해</th><th scope="col">인정 한도</th><th scope="col">최대 공제액(15%)</th></tr></thead>
 <tbody>
 <tr><td>취학 전 아동·초·중·고등학생</td><td>1명당 연 300만원</td><td>45만원</td></tr>
@@ -200,7 +200,7 @@
 <h3 id="h-3">초·중·고등학교에 낸 돈은 어디까지 들어가나</h3>
 <p>학교에 낸 돈이라고 다 되는 것은 아니고, 소득세법 시행령 제118조의6이 항목을 정해 두었습니다.</p>
 <div class="table-outer">
-<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table>
+<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table data-sortable>
 <thead><tr><th scope="col">항목</th><th scope="col">조건·한도</th></tr></thead>
 <tbody>
 <tr><td>수업료·입학금·보육비용·수강료, 그 밖의 공납금</td><td>학교·유치원·어린이집에 낸 것</td></tr>
@@ -227,7 +227,7 @@
 <h2 id="h-7">의료비 — 총급여 3% 문턱과 700만원 한도</h2>
 <p>의료비 세액공제는 근로자가 기본공제대상자를 위해 낸 의료비 가운데 <strong>총급여의 3%를 넘는 금액</strong>에 적용됩니다. 여기서 부양가족의 나이와 소득은 보지 않습니다. 다만 다른 사람의 기본공제 대상자이면 그 사람이 공제받아야 합니다.</p>
 <div class="table-outer">
-<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table>
+<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table data-sortable>
 <thead><tr><th scope="col">구분</th><th scope="col">공제 대상금액 한도</th><th scope="col" class="num">공제율</th></tr></thead>
 <tbody>
 <tr><td>일반 기본공제대상자 의료비</td><td>연 700만원</td><td class="num">15%</td></tr>
@@ -254,7 +254,7 @@
 <h3 id="h-10">계산 예시 — 총급여 5,000만원 직장인</h3>
 <p>본인 병원비 400만원을 냈고 실손보험금 180만원을 받았다고 가정하겠습니다.</p>
 <div class="table-outer">
-<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table>
+<div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table data-sortable>
 <thead><tr><th scope="col">단계</th><th scope="col">금액</th></tr></thead>
 <tbody>
 <tr><td>병원비 지출</td><td>400만원</td></tr>
@@ -310,6 +310,18 @@
     <p>국세청·금융위원회·지자체 공고를 직접 열어 확인하고, 확인한 날짜와 출처를 글마다 남깁니다. 이 글에서 확인한 자료와 확인 날짜는 본문 마지막에 적었습니다. 바뀐 내용을 발견하시면 <a href="/contact/">문의</a>로 알려 주세요.</p>
   </section>
   <p class="disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 개인의 소득·가구 상황에 따라 적용 결과가 달라질 수 있으므로, 신청·신고 전에 국세청(126)이나 해당 기관에 한 번 더 확인하시기 바랍니다.</p>
+  <aside class="post-next" aria-label="이 글을 읽은 뒤에 할 일">
+    
+    <div class="post-next-col">
+      <p class="post-next-kicker">가장 가까운 마감</p>
+      <a class="post-next-deadline" href="/december-2026-benefit-deadlines/">
+        <span class="post-next-date">12월 31일 마감 <span class="dday">D-18</span></span>
+        <strong>에너지바우처 신청</strong>
+        <span class="post-next-sub">외 7건</span>
+      </a>
+      <a class="post-next-more" href="/posts/?sort=deadline">다가오는 마감 18건 마감 임박순으로 보기 →</a>
+    </div>
+  </aside>
   <nav class="post-neighbors" aria-label="앞뒤 글">
   <a class="neighbor is-prev" href="/hometown-donation-2026-2027-tax-credit/" rel="prev">
     <span class="neighbor-kicker">이전 글</span>
@@ -397,8 +409,30 @@
       <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
     </form>
     <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <div class="search-suggest" data-search-suggest>
+      <p class="search-suggest-label">많이 찾는 낱말</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
     <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
-    <p class="search-empty" hidden>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+    <div class="search-empty" hidden>
+      <p>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+      <p class="search-suggest-label">이 낱말로 찾아보기</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
     <div class="search-foot">
       <a href="/posts/" data-search-all>전체 글에서 직접 찾기</a>
       <span class="search-count" data-search-count aria-live="polite"></span>
@@ -406,6 +440,6 @@
   </div>
 </div>
 <div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
-<script src="/assets/app.js?v=9c3fd25e37" defer></script>
+<script src="/assets/app.js?v=d6ef3ae9aa" defer></script>
 </body>
 </html>
