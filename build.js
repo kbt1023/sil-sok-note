@@ -350,6 +350,7 @@ ${extraMeta}
 ${themeScript()}
 <link rel="stylesheet" href="/assets/style.css">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
+<meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 ${adsense}
 ${ld}
 </head>
