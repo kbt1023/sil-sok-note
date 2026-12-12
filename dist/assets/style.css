@@ -2102,9 +2102,15 @@ kbd,
   }
 
   .icon-btn {
-    width: 38px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     justify-content: center;
+  }
+
+  .theme-btn {
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -2571,8 +2577,8 @@ html[data-read="large"] .faq-item summary .faq-q {
 }
 
 .toc-drawer-close {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--bg);
@@ -2585,6 +2591,7 @@ html[data-read="large"] .faq-item summary .faq-q {
 .toc-drawer ol {
   display: grid;
   gap: 2px;
+  min-height: 0;
   margin: 0;
   padding: 10px 18px 26px 34px;
   overflow-y: auto;
@@ -2596,8 +2603,10 @@ html[data-read="large"] .faq-item summary .faq-q {
 }
 
 .toc-drawer a {
-  display: block;
-  padding: 5px 2px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 2px;
   color: var(--ink-soft);
   font-size: 15px;
   line-height: 1.5;
@@ -3351,7 +3360,8 @@ html.js .calc-nojs {
 }
 
 .prose .checklist li.is-done span {
-  color: var(--muted);
+  /* 줄을 그어 완료를 표시하되, 글자 대비는 본문과 같은 수준으로 유지한다. */
+  color: var(--ink-soft);
   text-decoration: line-through;
   text-decoration-thickness: 1px;
 }
