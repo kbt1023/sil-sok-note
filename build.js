@@ -1832,6 +1832,25 @@ ${posts
       .filter((h) => h.level === 2 || h.level === 3)
       .map((h) => [h.id, h.text])
   }));
+  // 계산기 허브도 검색에서 바로 나오게 한 항목 더 넣는다(글 수와 별도로 센다).
+  searchIndex.push({
+    s: 'tools',
+    t: '생활경제 계산기 4종 — 카드 소득공제·연금저축·IRP·고향사랑기부·자동차세 연납',
+    d: '총급여와 사용액만 넣으면 바로 계산하는 계산기 모음입니다. 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납 공제액을 브라우저 안에서 계산합니다.',
+    c: '계산기',
+    cs: 'tools',
+    g: ['계산기', '소득공제', '세액공제', '연납'],
+    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 절세 환급',
+    dt: TODAY,
+    u: TODAY,
+    r: 2,
+    h: [
+      ['calc-card', '신용·체크카드 소득공제'],
+      ['calc-pension', '연금저축·IRP 세액공제'],
+      ['calc-hometown', '고향사랑기부 세액공제·답례품'],
+      ['calc-cartax', '자동차세 연납 할인']
+    ]
+  });
   writeFile('search-index.json', JSON.stringify(searchIndex));
 
   // --- link check

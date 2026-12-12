@@ -383,8 +383,9 @@ def main():
         if not isinstance(idx, list) or not idx:
             errors.append("search-index.json 비어 있음")
         else:
-            if len(idx) != stats["posts"]:
-                warnings.append(f"search-index {len(idx)}편 != 글 페이지 {stats['posts']}개")
+            expected_idx = stats["posts"] + (1 if (DIST / "tools" / "index.html").exists() else 0)
+            if len(idx) != expected_idx:
+                warnings.append(f"search-index {len(idx)}항목 != 글 {stats['posts']}편 + 계산기 허브")
             for item in idx:
                 for key in ("s", "t", "d", "c", "h", "k"):
                     if key not in item:
