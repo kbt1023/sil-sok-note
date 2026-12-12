@@ -119,6 +119,7 @@ faq:
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)
 - [부양가족 인적공제 실수 TOP 4](/dependent-deduction-card-mistakes-2026/)
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
+- [교육비·의료비 세액공제 한도와 15% 공제 조건](/education-medical-tax-credit-2026/)
 
 ## 확인한 자료
 

@@ -150,6 +150,8 @@ faq:
 - [통신비·구독료, 12월에 한 번에 줄이는 점검표](/telecom-subscription-cost-checklist/)
 - [숨은 보험금·카드포인트·미환급금, 공식 창구 6곳](/hidden-money-official-channels/)
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
+- [건강보험료 연말정산·지역가입자 조정 신청 조건과 서류](/health-insurance-premium-cut-2026/)
+- [교육비·의료비 세액공제 한도와 실손보험금 차감 규칙](/education-medical-tax-credit-2026/)
 
 ## 확인한 자료
 

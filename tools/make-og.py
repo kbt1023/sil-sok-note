@@ -96,6 +96,42 @@ CARDS = [
         "카드·포인트·앱테크",
         "지방세 0원 · 국세 신용 0.7% · 체크 0.4%",
     ),
+    (
+        "missing-receipts-year-end-tax-2026",
+        "연말정산 간소화에 안 뜨는\n서류 6가지",
+        "연말정산·절세",
+        "안경 50만원 · 교복 50만원 · 월세 1,000만원 한도",
+    ),
+    (
+        "education-medical-tax-credit-2026",
+        "교육비·의료비 세액공제,\n한도와 15% 조건",
+        "연말정산·절세",
+        "취학 전 학원비 300만원 · 실손보험금 차감",
+    ),
+    (
+        "youth-support-2026-2027-comparison",
+        "청년 지원금 2026~2027,\n도약계좌는 끝나고 적금은 넓어집니다",
+        "지원금·환급금",
+        "청년미래적금 · 청년월세 · 내일저축계좌",
+    ),
+    (
+        "health-insurance-premium-cut-2026",
+        "건강보험료 연말정산·\n지역가입자 조정 신청",
+        "지원금·환급금",
+        "4월 보수 정산 · 11월 고지 · 12월 조정",
+    ),
+    (
+        "energy-cashback-2026-winter",
+        "전기·가스요금 캐시백,\n한전 120원·가스 200원",
+        "고정지출 줄이기",
+        "절감률 구간 단가 · 검침일 마감 · 계좌 입금",
+    ),
+    (
+        "card-discount-vs-spending-requirement-2026",
+        "생활비 카드 할인,\n전월실적 제외 항목부터 따지기",
+        "카드·포인트·앱테크",
+        "알뜰교통카드 종료 · 실효 할인율 계산",
+    ),
 ]
 
 
@@ -158,7 +194,7 @@ def make(slug, title, category, sub):
     d.line((78, 536, 1122, 536), fill=(227, 222, 209), width=1)
     foot = ImageFont.truetype(SANS, 21)
     d.text((78, 556), "공식 자료로 확인한 숫자와 마감일", font=foot, fill=MUTED)
-    url = "economy-note.pages.dev"
+    url = "sil-sok-note.kbt1023.workers.dev"
     d.text((1122 - d.textlength(url, font=foot), 556), url, font=foot, fill=GREEN)
 
     img.save(OUT / f"{slug}.png", optimize=True)

@@ -113,6 +113,7 @@ faq:
 - [12월 소멸 카드포인트·마일리지, 진짜 사라지는 것만 골라내기](/expiring-points-miles-december-2026/)
 - [숨은 보험금·카드포인트·미환급금, 공식 창구 6곳](/hidden-money-official-channels/)
 - [부양가족 인적공제 실수 TOP 4](/dependent-deduction-card-mistakes-2026/)
+- [생활비 카드 할인과 전월실적 제외 항목, 세금 납부가 실적에서 빠지는 이유](/card-discount-vs-spending-requirement-2026/)
 
 ## 확인한 자료
 

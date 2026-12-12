@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="교육비·의료비 공제 한도">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">교육비·의료비 공제 한도</text>
+<text class="s" x="52" y="96" font-size="20">2026년 귀속 · 1명(1건)당 연간</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">대학생 교육비</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="395" height="30" rx="6"/>
+<text class="v" x="729" y="156" font-size="21" font-weight="700">900만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">일반 부양가족 의료비</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="307" height="30" rx="6"/>
+<text class="v" x="641" y="220" font-size="21" font-weight="700">700만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">취학 전·초중고 교육비</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="132" height="30" rx="6"/>
+<text class="v" x="466" y="284" font-size="21" font-weight="700">300만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">산후조리원(1회당)</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="88" height="30" rx="6"/>
+<text class="v" x="422" y="348" font-size="21" font-weight="700">200만원</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">안경·콘택트렌즈</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="22" height="30" rx="6"/>
+<text class="v" x="356" y="412" font-size="21" font-weight="700">50만원</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">본인 교육비·장애인 특수교육비·본인 의료비는 한도 없음. 일반 부양가족 의료비만 연 700만원 한도</text>
+</svg>

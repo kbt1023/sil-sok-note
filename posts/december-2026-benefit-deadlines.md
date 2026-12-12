@@ -126,6 +126,9 @@ faq:
 
 - [K-패스·기후동행패스 비교, 12월 31일 사라지는 30%p](/kpass-climate-pass-comparison-2026/)
 - [근로장려금·자녀장려금 2026, 가구별 최대 165·285·330만원](/earned-child-tax-credit-2026/)
+- [청년 지원금 2026~2027 비교, 청년미래적금·청년월세는 언제 신청하나](/youth-support-2026-2027-comparison/)
+- [전기·가스요금 캐시백 신청 방법과 환급액 계산](/energy-cashback-2026-winter/)
+- [건강보험료 연말정산·지역가입자 조정 신청 조건과 서류](/health-insurance-premium-cut-2026/)
 
 ## 확인한 자료
 

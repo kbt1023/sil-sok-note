@@ -114,6 +114,7 @@ faq:
 - [지방세·국세 카드 납부 수수료 2026, 0%와 0.7%](/tax-payment-card-fee-2026/)
 - [숨은 보험금·카드포인트·미환급금, 공식 창구 6곳](/hidden-money-official-channels/)
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
+- [생활비 카드 할인과 전월실적 제외 항목](/card-discount-vs-spending-requirement-2026/)
 
 ## 확인한 자료
 

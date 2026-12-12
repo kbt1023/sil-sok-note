@@ -139,6 +139,8 @@ faq:
 - [연금저축 IRP 세액공제 900만원, 12월 31일까지 넣으면 얼마 돌려받나](/pension-savings-irp-tax-credit-2026/)
 - [월세 세액공제와 현금영수증 소득공제, 둘 다 받으면 추징됩니다](/monthly-rent-tax-credit-vs-cash-receipt/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)
+- [교육비·의료비 세액공제 한도와 15% 공제 조건](/education-medical-tax-credit-2026/)
+- [연말정산 간소화에 안 뜨는 서류 6가지](/missing-receipts-year-end-tax-2026/)
 
 ## 확인한 자료
 

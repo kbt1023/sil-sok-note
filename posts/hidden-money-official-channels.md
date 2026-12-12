@@ -121,6 +121,7 @@ faq:
 
 - [12월에 진짜 사라지는 포인트·마일리지](/expiring-points-miles-december-2026/)
 - [지방세·국세 카드 납부 수수료, 0%와 0.7%](/tax-payment-card-fee-2026/)
+- [생활비 카드 할인과 전월실적 제외 항목](/card-discount-vs-spending-requirement-2026/)
 
 ## 확인한 자료
 

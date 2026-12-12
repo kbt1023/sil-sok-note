@@ -129,6 +129,8 @@ faq:
 
 - [자동차보험·실손보험 갱신 전 비교 체크리스트](/insurance-renewal-checklist-2026/)
 - [K-패스·기후동행패스 비교, 12월 31일 사라지는 30%p](/kpass-climate-pass-comparison-2026/)
+- [생활비 카드 할인과 전월실적 제외 항목](/card-discount-vs-spending-requirement-2026/)
+- [전기·가스요금 캐시백 신청 방법과 환급액 계산](/energy-cashback-2026-winter/)
 
 ## 확인한 자료
 

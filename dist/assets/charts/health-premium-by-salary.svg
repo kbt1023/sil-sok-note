@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="월 보수별 건강보험료(근로자 부담)">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">월 보수별 건강보험료(근로자 부담)</text>
+<text class="s" x="52" y="96" font-size="20">2026년 보험료율 7.19% · 장기요양보험료 포함</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">월 700만원</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="375" height="30" rx="6"/>
+<text class="v" x="709" y="156" font-size="21" font-weight="700">28.47만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">월 500만원</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="268" height="30" rx="6"/>
+<text class="v" x="602" y="220" font-size="21" font-weight="700">20.34만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">월 400만원</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="214" height="30" rx="6"/>
+<text class="v" x="548" y="284" font-size="21" font-weight="700">16.27만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">월 300만원</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="161" height="30" rx="6"/>
+<text class="v" x="495" y="348" font-size="21" font-weight="700">12.2만원</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">월 250만원</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="134" height="30" rx="6"/>
+<text class="v" x="468" y="412" font-size="21" font-weight="700">10.17만원</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">회사가 같은 금액을 부담합니다. 보수 외 소득이 연 2,000만원을 넘으면 별도 보험료가 붙습니다</text>
+</svg>

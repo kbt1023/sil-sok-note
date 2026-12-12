@@ -137,6 +137,8 @@ K-패스와 기후동행카드를 비교한 글을 찾아보면 2024년이나 20
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
 - [근로장려금·자녀장려금 2026, 가구별 최대 165·285·330만원](/earned-child-tax-credit-2026/)
 - [통신비·구독료, 12월에 한 번에 줄이는 점검표](/telecom-subscription-cost-checklist/)
+- [생활비 카드 할인과 전월실적 제외 항목, 알뜰교통카드가 사라진 자리](/card-discount-vs-spending-requirement-2026/)
+- [전기·가스요금 캐시백 신청 방법과 환급액 계산](/energy-cashback-2026-winter/)
 
 ## 확인한 자료
 
