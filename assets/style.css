@@ -799,6 +799,10 @@ html:not(.js) .post-filter {
   display: none;
 }
 
+.post-list .chip {
+  justify-self: start;
+}
+
 @media (max-width: 560px) {
   .filter-row {
     flex-wrap: wrap;
