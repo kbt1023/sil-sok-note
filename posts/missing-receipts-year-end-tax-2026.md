@@ -128,6 +128,7 @@ faq:
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)
 - [월세 세액공제와 현금영수증 소득공제, 둘 다 받으면 추징됩니다](/monthly-rent-tax-credit-vs-cash-receipt/)
 - [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지](/year-end-tax-2026-bulk-service-guide/)
+- [고향사랑기부 12월 31일 마감, 20만원이 가장 남는 이유](/hometown-donation-2026-2027-tax-credit/)
 
 ## 확인한 자료
 

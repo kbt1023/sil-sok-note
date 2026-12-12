@@ -121,6 +121,7 @@ faq:
 - [ISA 2026, 비과세 200만·400만과 2027년 생산적금융 ISA](/isa-tax-free-2026-2027/)
 - [자녀 세액공제·보육수당, 2026~2027 달라지는 기준](/child-tax-credit-childcare-allowance-2026/)
 - [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지](/year-end-tax-2026-bulk-service-guide/)
+- [고향사랑기부 2026~2027, 지방우대 55%·27.5% 조건과 12월 마감](/hometown-donation-2026-2027-tax-credit/)
 
 ## 확인한 자료
 

@@ -782,6 +782,30 @@ html:not(.js) .post-filter {
   color: var(--accent);
 }
 
+.filter-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.filter-sort select {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.filter-sort select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .filter-chips {
   display: flex;
   flex-wrap: wrap;
@@ -864,6 +888,15 @@ html:not(.js) .post-filter {
 
   .filter-label {
     width: 100%;
+  }
+
+  .filter-sort {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .filter-sort .filter-label {
+    width: auto;
   }
 }
 

@@ -150,6 +150,7 @@ faq:
 - [전기·가스요금 캐시백 신청 방법과 환급액 계산](/energy-cashback-2026-winter/)
 - [건강보험료 연말정산·지역가입자 조정 신청 조건과 서류](/health-insurance-premium-cut-2026/)
 - [전세보증금 반환보증 HUG·HF·SGI 보증료와 가입 조건 2026](/jeonse-guarantee-hug-hf-sgi-2026/)
+- [고향사랑기부 12월 31일 마감, 20만원이 가장 남는 이유](/hometown-donation-2026-2027-tax-credit/)
 
 ## 확인한 자료
 

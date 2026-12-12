@@ -144,6 +144,7 @@ faq:
 - [청년 지원금 2026~2027 비교, 청년미래적금·청년월세는 언제 신청하나](/youth-support-2026-2027-comparison/)
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
 - [근로장려금·자녀장려금 2026, 가구별 최대 165·285·330만원](/earned-child-tax-credit-2026/)
+- [4대보험 보수총액 신고, 2027년 3월 15일이 마지막입니다](/wage-total-report-2027-four-insurances/)
 
 ## 확인한 자료
 

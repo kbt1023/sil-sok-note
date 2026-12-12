@@ -462,8 +462,9 @@ function postCard(post, filterable = false) {
   const haystack = esc(
     [post.title, post.description, post.categoryName, (post.tags || []).join(' ')].join(' ').toLowerCase()
   );
+  const upcoming = post.deadline && post.deadline >= TODAY;
   const attrs = filterable
-    ? ` data-filter-item data-cat="${post.categorySlug}" data-q="${haystack}" data-tags="${esc((post.tags || []).join('|').toLowerCase())}"`
+    ? ` data-filter-item data-cat="${post.categorySlug}" data-q="${haystack}" data-tags="${esc((post.tags || []).join('|').toLowerCase())}" data-date="${post.date}" data-deadline="${upcoming ? post.deadline : ''}"`
     : '';
   const badge = deadlineBadge(post);
   return `<article class="card"${attrs}>
@@ -474,6 +475,17 @@ function postCard(post, filterable = false) {
     <span class="card-meta"><time datetime="${post.date}">${formatKoDate(post.date)}</time> · ${post.reading}분</span>
   </a>
 </article>`;
+}
+
+// 목록 정렬 선택: 최신순(기본)과 다가오는 마감이 가까운 순.
+function sortControl(id, label = '정렬') {
+  return `<div class="filter-sort">
+      <label class="filter-label" for="${id}">${esc(label)}</label>
+      <select id="${id}" name="sort">
+        <option value="new">최신순</option>
+        <option value="deadline">마감 임박순</option>
+      </select>
+    </div>`;
 }
 
 function breadcrumbHtml(items) {
@@ -594,8 +606,15 @@ function build() {
     <h1>받을 돈은 빠짐없이,<br><em>낼 돈은 줄여서.</em></h1>
     <p class="lead">연말정산, 숨은 환급금, 지원금, 통신비까지. 공식 자료에서 직접 확인한 숫자와 마감일만 표로 정리합니다. 확인한 날짜와 출처는 글마다 남깁니다.</p>
     <div class="hero-cta">
-      <a class="btn" href="/${featured[0].slug}/">${esc(featured[0].title)}</a>
-      <a class="btn ghost" href="/year-end-tax-2026-december-checklist/">연말정산 12월 체크리스트</a>
+      ${
+        firstGroup
+          ? `<a class="btn" href="/posts/?sort=deadline">다가오는 마감 ${upcomingGroups.reduce(
+              (n, g) => n + g.items.length,
+              0
+            )}건 · ${monthDay(firstGroup.date)} 마감</a>`
+          : `<a class="btn" href="/${featured[0].slug}/">${esc(featured[0].title)}</a>`
+      }
+      <a class="btn ghost" href="/${featured[0].slug}/">${esc(featured[0].title)}</a>
     </div>
     <dl class="hero-facts">
       ${
@@ -684,13 +703,14 @@ function build() {
   <header class="page-head">
     <p class="kicker">전체 글</p>
     <h1>${posts.length}편의 생활경제 정리</h1>
-    <p class="lead">최근에 확인한 순서대로 정리했습니다. 각 글에는 확인한 날짜와 공식 출처가 들어 있습니다.</p>
+    <p class="lead">최근에 확인한 순서대로 정리했습니다. 정렬을 바꾸면 마감이 가까운 글부터 볼 수 있습니다. 각 글에는 확인한 날짜와 공식 출처가 들어 있습니다.</p>
   </header>
   <form class="post-filter" role="search" aria-label="글 찾기">
     <div class="filter-row">
       <label class="filter-label" for="post-q">찾는 내용</label>
       <input id="post-q" name="q" type="search" placeholder="예: 연말정산, 전세보증금, 카드포인트" autocomplete="off" aria-describedby="filter-status">
       <button type="button" class="filter-clear" data-clear hidden>지우기</button>
+      ${sortControl('post-sort')}
     </div>
     <div class="filter-chips" role="group" aria-label="주제로 좁히기">
       <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">전체 <span>${posts.length}</span></button>
@@ -704,7 +724,7 @@ function build() {
       .map(
         (p) => `<li data-filter-item data-cat="${p.categorySlug}" data-q="${esc(
           [p.title, p.description, p.categoryName, (p.tags || []).join(' ')].join(' ').toLowerCase()
-        )}">
+        )}" data-date="${p.date}" data-deadline="${p.deadline && p.deadline >= TODAY ? p.deadline : ''}">
       <a href="/${p.slug}/">
         <span class="post-list-top"><span class="chip">${esc(p.categoryName)}</span>${deadlineBadge(p)}</span>
         <strong>${esc(p.title)}</strong>
@@ -755,6 +775,7 @@ function build() {
       <label class="filter-label" for="cat-q">이 주제에서 찾기</label>
       <input id="cat-q" type="search" placeholder="예: 월세, 연금저축, 자녀" autocomplete="off" aria-describedby="cat-status">
       <button type="button" class="filter-clear" data-clear hidden>지우기</button>
+      ${sortControl('cat-sort')}
     </div>
     ${
       tagChips.length

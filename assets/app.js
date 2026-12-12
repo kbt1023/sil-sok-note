@@ -82,13 +82,16 @@
     var status = form.querySelector('.filter-status');
     var empty = form.querySelector('.filter-empty');
     var chips = Array.prototype.slice.call(form.querySelectorAll('.fchip'));
+    var sortSel = form.querySelector('.filter-sort select');
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-filter-item]'));
+    var wrap = items.length ? items[0].parentElement : null;
     var total = items.length;
     var tagMode = chips.some(function (c) {
       return c.hasAttribute('data-tag');
     });
     var activeCat = 'all';
     var activeTag = 'all';
+    var activeSort = 'new';
 
     var normalize = function (s) {
       return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -108,6 +111,31 @@
         c.classList.toggle('is-on', on);
         c.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+    };
+
+    /* 정렬: 최신순은 날짜 내림차순, 마감 임박순은 다가오는 마감이 먼저(날짜 오름차순).
+       마감이 지났거나 없는 글은 뒤로 보내고 그 안에서는 최신순을 유지한다. */
+    var compare = function (a, b) {
+      if (activeSort === 'deadline') {
+        var da = a.getAttribute('data-deadline') || '';
+        var db = b.getAttribute('data-deadline') || '';
+        if (da && !db) return -1;
+        if (!da && db) return 1;
+        if (da && db && da !== db) return da < db ? -1 : 1;
+      }
+      var ta = a.getAttribute('data-date') || '';
+      var tb = b.getAttribute('data-date') || '';
+      return ta < tb ? 1 : ta > tb ? -1 : 0;
+    };
+
+    var sortItems = function () {
+      if (!wrap) return;
+      items
+        .slice()
+        .sort(compare)
+        .forEach(function (el) {
+          wrap.appendChild(el);
+        });
     };
 
     var apply = function () {
@@ -134,6 +162,7 @@
             : total + '편 중 ' + shown + '편 표시';
       }
       paintChips();
+      sortItems();
     };
 
     var writeUrl = function (mode) {
@@ -142,6 +171,7 @@
       if (q) params.set('q', q);
       if (activeCat !== 'all') params.set('cat', activeCat);
       if (activeTag !== 'all') params.set('tag', activeTag);
+      if (activeSort !== 'new') params.set('sort', activeSort);
       var qs = params.toString();
       var url = location.pathname + (qs ? '?' + qs : '') + location.hash;
       try {
@@ -154,6 +184,8 @@
       var params = new URLSearchParams(location.search);
       var q = params.get('q') || '';
       if (input && input.value !== q) input.value = q;
+      activeSort = params.get('sort') === 'deadline' ? 'deadline' : 'new';
+      if (sortSel) sortSel.value = activeSort;
       if (tagMode) {
         var tag = params.get('tag') || 'all';
         activeTag = hasChip('data-tag', tag) ? tag : 'all';
@@ -196,6 +228,15 @@
           input.focus();
         }
         onChange('replace');
+      });
+    }
+
+    if (sortSel) {
+      sortSel.addEventListener('change', function () {
+        activeSort = sortSel.value === 'deadline' ? 'deadline' : 'new';
+        if (timer) window.clearTimeout(timer);
+        apply();
+        writeUrl('push');
       });
     }
 

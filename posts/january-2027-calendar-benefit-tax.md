@@ -166,6 +166,7 @@ faq:
 - [2027년 달라지는 연말정산, 늘어나는 공제와 끝나는 공제](/tax-changes-2027-household/)
 - [청년 지원금 2026~2027, 도약계좌는 끝나고 적금은 넓어집니다](/youth-support-2026-2027-comparison/)
 - [건강보험료 7.19%, 4월 보수 정산과 11월 고지](/health-insurance-premium-cut-2026/)
+- [4대보험 보수총액 신고, 3월 15일 고용·산재와 3월 31일 건강보험](/wage-total-report-2027-four-insurances/)
 
 ## 확인한 자료
 
