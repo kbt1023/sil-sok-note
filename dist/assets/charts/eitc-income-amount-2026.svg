@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="홑벌이 가구, 총급여별 근로장려금">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">홑벌이 가구, 총급여별 근로장려금</text>
+<text class="s" x="52" y="96" font-size="20">2026년 귀속 · 재산 1억 7,000만원 미만, 자녀장려금 제외</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">1,000만원</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="375" height="30" rx="6"/>
+<text class="v" x="709" y="156" font-size="21" font-weight="700">285만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">1,800만원</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="292" height="30" rx="6"/>
+<text class="v" x="626" y="220" font-size="21" font-weight="700">222만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">2,400만원</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="167" height="30" rx="6"/>
+<text class="v" x="501" y="284" font-size="21" font-weight="700">127만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">3,000만원</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="42" height="30" rx="6"/>
+<text class="v" x="376" y="348" font-size="21" font-weight="700">32만원</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">700만~1,400만원 구간에서 최대 285만원을 받고, 그 위로는 소득이 늘수록 줄어 3,200만원에서 0원이 됩니다.</text>
+</svg>

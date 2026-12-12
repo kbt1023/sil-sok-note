@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 358" width="900" height="358" role="img" aria-label="반기 신청은 12월과 6월에 나눠 받습니다">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="358" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">반기 신청은 12월과 6월에 나눠 받습니다</text>
+<text class="s" x="52" y="96" font-size="20">홑벌이 · 상반기 총급여 900만원(6개월) → 연 1,800만원 환산 예시</text>
+<text class="t" x="300" y="156" font-size="19" text-anchor="end">12월 30일 상반기분(35%)</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="123" height="30" rx="6"/>
+<text class="v" x="457" y="156" font-size="21" font-weight="700">77.6만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">6월 30일 하반기 정산</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="228" height="30" rx="6"/>
+<text class="v" x="562" y="220" font-size="21" font-weight="700">144.1만원</text>
+<line class="rule" x1="52" y1="312" x2="848" y2="312"/>
+<text class="s" x="52" y="342" font-size="16">연간 산정액 221만 7,000원 기준. 12월에 35%를 먼저 받고, 하반기 실제 소득으로 정산해 6월에 차액을 받습니다.</text>
+</svg>

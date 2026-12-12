@@ -602,6 +602,13 @@ function build() {
   const firstGroup = upcomingGroups[0];
   const nextGroup = upcomingGroups[1];
   const featured = posts.slice(0, 2);
+  // 주제별로 가장 가까운 다가오는 마감 1건. 없으면 빈 상태로 두어 지난 안내가 남지 않게 한다.
+  const categoryNext = config.categories.map((c) => {
+    const upcoming = posts
+      .filter((p) => p.categorySlug === c.slug && p.deadline && p.deadline >= TODAY)
+      .sort((a, b) => (a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : 0));
+    return { category: c, post: upcoming[0] };
+  });
   const homeBody = `
 <section class="hero">
   <div class="wrap">
@@ -658,6 +665,32 @@ function build() {
       )
       .join('\n    ')}
   </div>
+</section>
+
+<section class="wrap section next-deadlines">
+  <div class="section-head">
+    <h2>주제별 가장 가까운 마감</h2>
+    <a class="more" href="/posts/?sort=deadline">마감 임박순 전체 보기</a>
+  </div>
+  <ul class="deadline-board">
+    ${categoryNext
+      .map(({ category, post }) =>
+        post
+          ? `<li>
+      <a href="/${post.slug}/">
+        <span class="deadline-cat">${esc(category.name)}</span>
+        <span class="deadline-label">${esc(post.deadline_label || post.title)}</span>
+        <span class="deadline-date">${monthDay(post.deadline)} 마감 <span class="dday${daysUntil(post.deadline) <= 7 ? ' is-soon' : ''}">D-${daysUntil(post.deadline)}</span></span>
+      </a>
+    </li>`
+          : `<li class="is-empty">
+      <span class="deadline-cat">${esc(category.name)}</span>
+      <span class="deadline-label">지금은 확인된 마감이 없습니다</span>
+      <a class="deadline-date" href="/category/${category.slug}/">${posts.filter((p) => p.categorySlug === category.slug).length}편 보기</a>
+    </li>`
+      )
+      .join('\n    ')}
+  </ul>
 </section>
 
 <section class="wrap section principles">

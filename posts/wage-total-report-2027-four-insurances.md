@@ -164,6 +164,7 @@ faq:
 - [고향사랑기부제 2026~2027 세액공제와 지방우대](/hometown-donation-2026-2027-tax-credit/)
 - [2027년 2~3월 달력 — 2월 10일 사업장현황신고부터 3월 31일 네 건까지](/february-march-2027-calendar-tax-benefit/)
 - [실업급여 2027년, 하한 68,480원이 상한보다 높아진 구조](/unemployment-benefit-2027-limits-guide/)
+- [2027년 4~5월 달력 — 4월 급여 건보 정산과 5월 31일 종합소득세](/april-may-2027-calendar-tax-benefit/)
 
 ## 확인한 자료
 

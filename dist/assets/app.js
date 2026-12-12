@@ -38,10 +38,43 @@
 
   paint();
 
-  /* 읽기 진행 바 */
+  /* 읽기 진행 바 + 목차 현재 위치 */
   var bar = document.querySelector('.read-progress span');
   var toTop = document.querySelector('.to-top');
   var ticking = false;
+
+  // 목차 링크와 연결된 소제목을 찾아, 화면 위쪽(140px)을 지난 마지막 소제목을 현재 위치로 표시한다.
+  var tocLinks = [];
+  var tocHeads = [];
+  var tocCurrent = null;
+  var toc = document.querySelector('.toc');
+  if (toc) {
+    Array.prototype.forEach.call(toc.querySelectorAll('a[href^="#"]'), function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var head = id ? document.getElementById(id) : null;
+      if (head) {
+        tocLinks.push(a);
+        tocHeads.push(head);
+      }
+    });
+  }
+
+  function markToc() {
+    if (!tocHeads.length) return;
+    var active = 0;
+    for (var i = 0; i < tocHeads.length; i++) {
+      if (tocHeads[i].getBoundingClientRect().top <= 140) active = i;
+      else break;
+    }
+    if (tocLinks[active] === tocCurrent) return;
+    if (tocCurrent) {
+      tocCurrent.classList.remove('is-current');
+      tocCurrent.removeAttribute('aria-current');
+    }
+    tocCurrent = tocLinks[active];
+    tocCurrent.classList.add('is-current');
+    tocCurrent.setAttribute('aria-current', 'location');
+  }
 
   function onScroll() {
     if (ticking) return;
@@ -52,6 +85,7 @@
       var y = window.pageYOffset || doc.scrollTop || 0;
       if (bar) bar.style.width = max > 200 ? Math.min(100, (y / max) * 100) + '%' : '0';
       if (toTop) toTop.hidden = y < 700;
+      markToc();
       ticking = false;
     });
   }

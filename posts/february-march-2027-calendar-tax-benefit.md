@@ -151,6 +151,8 @@ faq:
 ## 함께 보면 좋은 글
 
 - [2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세](/january-2027-calendar-benefit-tax/)
+- [2027년 4~5월 달력 — 4월 26일 부가세, 4월 30일 법인지방소득세, 5월 31일 종합소득세](/april-may-2027-calendar-tax-benefit/)
+- [근로장려금 2027년 신청 — 3월 반기분과 5월 정기분](/eitc-2027-application-half-year-vs-regular/)
 - [4대보험 보수총액 신고, 2027년 3월 15일이 마지막입니다](/wage-total-report-2027-four-insurances/)
 - [자동차세 1월 연납, 5%가 아니라 4.58%인 이유](/car-tax-prepayment-january-2027/)
 - [2026년 귀속 연말정산 일괄제공, 1월 19일 동의 마감](/year-end-tax-2026-bulk-service-guide/)

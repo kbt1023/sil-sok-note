@@ -150,6 +150,8 @@ faq:
 - [숨은 보험금·카드포인트·미환급금, 공식 창구 6곳](/hidden-money-official-channels/)
 - [청년 지원금 2026~2027 비교, 청년내일저축계좌·청년미래적금](/youth-support-2026-2027-comparison/)
 - [건강보험료 연말정산·지역가입자 조정 신청 조건과 서류](/health-insurance-premium-cut-2026/)
+- [근로장려금 2027년 신청 — 3월 반기분과 5월 정기분, 어느 쪽이 유리한가](/eitc-2027-application-half-year-vs-regular/)
+- [2027년 4~5월 달력 — 5월 31일 장려금 정기신청과 종합소득세](/april-may-2027-calendar-tax-benefit/)
 
 ## 확인한 자료
 
