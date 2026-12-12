@@ -662,13 +662,9 @@
             items[active >= 0 ? active : 0].click();
           }
         } else if (e.key === 'Escape') {
+          // 검색어가 있어도 Esc는 창을 닫는다(한 번 더 눌러야 닫히면 멈춘 것처럼 보인다).
           e.preventDefault();
-          if (input.value) {
-            input.value = '';
-            render();
-          } else {
-            close();
-          }
+          close();
         }
       });
     }
