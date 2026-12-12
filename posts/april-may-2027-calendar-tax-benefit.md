@@ -153,6 +153,7 @@ faq:
 - [근로장려금 자녀장려금 2026 — 가구별 최대 165·285·330만원](/earned-child-tax-credit-2026/)
 - [2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세](/january-2027-calendar-benefit-tax/)
 - [2027년 6~7월 달력 — 6월 30일 자동차세·성실신고, 7월 26일 부가세](/june-july-2027-calendar-tax-benefit/)
+- [2027년 8~12월 달력 — 주민세·재산세·종부세와 연말정산 준비](/august-december-2027-calendar-tax-benefit/)
 - [프리랜서 3.3% 환급 — 단순경비율과 기준경비율은 어디서 갈리나](/freelancer-income-tax-2027-refund-expense-rate/)
 
 ## 확인한 자료

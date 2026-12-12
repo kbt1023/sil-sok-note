@@ -160,6 +160,7 @@ faq:
 - [자동차세 1월 연납 — 4.58% 공제 계산과 신청 순서](/car-tax-prepayment-january-2027/)
 - [2027년 2~3월 달력 — 2월 10일 사업장현황신고부터 3월 31일 네 건까지](/february-march-2027-calendar-tax-benefit/)
 - [2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세](/january-2027-calendar-benefit-tax/)
+- [2027년 8~12월 달력 — 8월 31일 주민세부터 12월 15일 종부세까지](/august-december-2027-calendar-tax-benefit/)
 - [근로장려금 2027년 신청 — 3월 반기분과 5월 정기분](/eitc-2027-application-half-year-vs-regular/)
 
 ## 확인한 자료

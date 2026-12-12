@@ -157,6 +157,7 @@ faq:
 - [자동차세 1월 연납, 5%가 아니라 4.58%인 이유](/car-tax-prepayment-january-2027/)
 - [2026년 귀속 연말정산 일괄제공, 1월 19일 동의 마감](/year-end-tax-2026-bulk-service-guide/)
 - [실업급여 2027년, 하한 68,480원이 상한 68,100원보다 높아진 이유](/unemployment-benefit-2027-limits-guide/)
+- [2027년 8~12월 달력 — 9월 17일 근로장려금부터 12월 15일 종부세까지](/august-december-2027-calendar-tax-benefit/)
 - [2027년 6~7월 달력 — 6월 30일 자동차세·성실신고, 7월 26일 부가세](/june-july-2027-calendar-tax-benefit/)
 
 ## 확인한 자료
