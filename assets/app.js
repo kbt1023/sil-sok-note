@@ -426,14 +426,15 @@
       if (full) return Number(full[1]) * 10000 + Number(full[2]) * 100 + Number(full[3]);
       var md = t.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
       if (md) return Number(md[1]) * 100 + Number(md[2]);
-      var m = t.match(/([+\-]?\d+(?:\.\d+)?)\s*(억|만|천)?/);
+      var m = t.match(/([+\-−]?\d+(?:\.\d+)?)\s*(억|만|천)?/);
       if (!m) return null;
-      var n = parseFloat(m[1]);
+      var sign = m[1].charAt(0) === '−' || m[1].charAt(0) === '-' ? -1 : 1;
+      var n = parseFloat(m[1].replace(/[−\-+]/, ''));
       if (!isFinite(n)) return null;
       if (m[2] === '억') n *= 100000000;
       else if (m[2] === '만') n *= 10000;
       else if (m[2] === '천') n *= 1000;
-      return n;
+      return sign * n;
     }
 
     Array.prototype.forEach.call(tables, function (table) {
