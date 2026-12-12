@@ -20,5 +20,5 @@
 <rect class="bar" x="320" y="324" width="99" height="30" rx="6"/>
 <text class="v" x="433" y="348" font-size="21" font-weight="700">1.25%</text>
 <line class="rule" x1="52" y1="440" x2="848" y2="440"/>
-<text class="s" x="52" y="470" font-size="16">공제 이자율은 연 5%지만, 이미 지난 기간은 공제 대상에서 빠집니다. 1월은 2월 1일부터 12월 31일까지 334일치에만 적용</text>
+<text class="s" x="52" y="470" font-size="16">1월은 2월~12월 334일치에만 5% 적용. 6월·9월은 2기분만</text>
 </svg>
