@@ -4,7 +4,7 @@
 
 ## 지금 상태
 
-- 글 20편 (각 2,800~4,700자, 비교표·계산 예시·FAQ 3~6개, 본문 데이터 차트 23종 포함)
+- 글 24편 (각 2,800~5,600자, 비교표·계산 예시·FAQ 3~6개, 본문 데이터 차트 30종 포함)
 - 고정 페이지: 소개 `/about/`, 문의 `/contact/`, 개인정보처리방침 `/privacy/`, 이용약관 `/terms/`
 - 홈, 전체 글 `/posts/`, 카테고리 4개, 404
 - `sitemap.xml`(lastmod 포함), `robots.txt`, `rss.xml`, `ads.txt`(주석 자리)
@@ -18,7 +18,7 @@
 sites/economy-note/
 ├── build.js              # 생성기 (Node 18+, 의존성 없음)
 ├── site.config.js        # 사이트 이름·설명·카테고리·문의 이메일·AdSense ID
-├── posts/                # 글 20편 (frontmatter + 마크다운)
+├── posts/                # 글 24편 (frontmatter + 마크다운)
 ├── pages/                # about, contact, privacy, terms
 ├── assets/               # style.css, app.js, favicon.svg, og/*.png, charts/*.svg
 ├── tools/
@@ -120,7 +120,7 @@ Cloudflare Pages → Create → Upload assets → `dist` 폴더를 통째로 올
 
 ## 애드센스 승인 순서 (참고)
 
-1. 사이트를 도메인에 올리고 **글 15~20편**까지 늘립니다. 지금은 20편이라 승인 신청 기준을 넘겼고, 추가 발행으로 밀도를 높입니다.
+1. 사이트를 도메인에 올리고 **글 15~20편**까지 늘립니다. 지금은 24편이라 승인 신청 기준을 넘겼고, 추가 발행으로 밀도를 높입니다.
 2. 필수 페이지(소개·문의·개인정보처리방침·이용약관)와 `ads.txt`가 열리는지 확인합니다.
 3. AdSense → 사이트 → 새 사이트 추가 → 도메인 입력 → 소유권 확인(코드 또는 ads.txt).
 4. 승인 신청 후 보통 며칠~2주. 거절되면 사유(가치 없는 콘텐츠, 정책 위반, 사이트 접근 불가)를 확인해 보완합니다.

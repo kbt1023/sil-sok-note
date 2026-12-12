@@ -5,6 +5,8 @@ date: 2026-12-13
 updated: 2026-12-13
 image: /assets/og/year-end-tax-2026-december-checklist.png
 category: tax
+deadline: 2026-12-31
+deadline_label: "연말정산 12월 준비"
 tags: [연말정산, 신용카드 소득공제, 연금저축, IRP, 고향사랑기부금]
 key_points:
   - "2026년에 쓴 돈만 2026년 귀속 공제 대상입니다. 12월 31일이 지나면 카드·의료비·기부금·연금계좌 납입을 2026년으로 소급해 넣을 수 없습니다."
@@ -170,6 +172,8 @@ faq:
 - [주택청약저축·전세대출·주담대 이자, 공제 3종 비교](/housing-deduction-2026-comparison/)
 - [2027년 달라지는 연말정산 12가지](/tax-changes-2027-household/)
 - [ISA 2026, 비과세 200만·400만과 2027년 생산적금융 ISA](/isa-tax-free-2026-2027/)
+- [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지](/year-end-tax-2026-bulk-service-guide/)
+- [자녀 세액공제·보육수당, 2026~2027 달라지는 기준](/child-tax-credit-childcare-allowance-2026/)
 
 ## 확인한 자료
 

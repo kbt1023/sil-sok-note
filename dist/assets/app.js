@@ -76,14 +76,15 @@
   /* 글 목록 검색·주제 필터 (자바스크립트가 없으면 목록 전체가 그대로 보임) */
   var form = document.querySelector('.post-filter');
   if (form) {
-    var input = document.getElementById('post-q');
+    var input = form.querySelector('input[type="search"]');
     var clearBtn = form.querySelector('.filter-clear');
     var status = form.querySelector('.filter-status');
     var empty = form.querySelector('.filter-empty');
     var chips = Array.prototype.slice.call(form.querySelectorAll('.fchip'));
-    var items = Array.prototype.slice.call(document.querySelectorAll('.post-list > li'));
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-filter-item]'));
     var total = items.length;
     var activeCat = 'all';
+    var activeTag = 'all';
 
     var normalize = function (s) {
       return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -95,10 +96,12 @@
       items.forEach(function (li) {
         var hay = li.getAttribute('data-q') || '';
         var catOk = activeCat === 'all' || li.getAttribute('data-cat') === activeCat;
+        var tags = (li.getAttribute('data-tags') || '').split(' ');
+        var tagOk = activeTag === 'all' || tags.indexOf(activeTag) > -1;
         var termOk = terms.every(function (t) {
           return hay.indexOf(t) > -1;
         });
-        var match = catOk && termOk;
+        var match = catOk && tagOk && termOk;
         li.hidden = !match;
         if (match) shown++;
       });
@@ -135,8 +138,13 @@
 
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
-        activeCat = chip.getAttribute('data-cat') || 'all';
+        var cat = chip.getAttribute('data-cat');
+        var tag = chip.getAttribute('data-tag');
+        if (cat !== null) activeCat = cat;
+        if (tag !== null) activeTag = tag;
         chips.forEach(function (c) {
+          var sameKind = cat !== null ? c.hasAttribute('data-cat') : c.hasAttribute('data-tag');
+          if (!sameKind) return;
           var on = c === chip;
           c.classList.toggle('is-on', on);
           c.setAttribute('aria-pressed', on ? 'true' : 'false');

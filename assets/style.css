@@ -689,7 +689,7 @@ html:not(.js) .post-filter {
   white-space: nowrap;
 }
 
-#post-q {
+.post-filter input[type="search"] {
   flex: 1 1 auto;
   min-width: 0;
   padding: 10px 12px;
@@ -702,13 +702,13 @@ html:not(.js) .post-filter {
   line-height: 1.4;
 }
 
-#post-q:focus {
+.post-filter input[type="search"]:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
   border-color: var(--accent);
 }
 
-#post-q::placeholder {
+.post-filter input[type="search"]::placeholder {
   color: var(--muted);
 }
 
@@ -795,7 +795,8 @@ html:not(.js) .post-filter {
   font-size: 14px;
 }
 
-.post-list > li[hidden] {
+.post-list > li[hidden],
+.cards > .card[hidden] {
   display: none;
 }
 

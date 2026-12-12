@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 422" width="900" height="422" role="img" aria-label="보육수당 비과세 한도(연간)">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="422" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">보육수당 비과세 한도(연간)</text>
+<text class="s" x="52" y="96" font-size="20">2026년 지급분 · 자녀 1명당 월 20만원</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">자녀 3명</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="356" height="30" rx="6"/>
+<text class="v" x="690" y="156" font-size="21" font-weight="700">720만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">자녀 2명</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="196" width="237" height="30" rx="6"/>
+<text class="v" x="571" y="220" font-size="21" font-weight="700">480만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">자녀 1명</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="118" height="30" rx="6"/>
+<text class="v" x="452" y="284" font-size="21" font-weight="700">240만원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">과세기간 개시일 기준 6세 이하 자녀. 회사가 주는 금액이 한도보다 적으면 받은 금액까지만 비과세</text>
+</svg>

@@ -153,6 +153,7 @@ faq:
 - [연말정산 간소화에 안 뜨는 서류 6가지](/missing-receipts-year-end-tax-2026/)
 - [부양가족 인적공제 실수 TOP 4](/dependent-deduction-card-mistakes-2026/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)
+- [자녀 세액공제·보육수당, 2026~2027 달라지는 기준](/child-tax-credit-childcare-allowance-2026/)
 
 ## 확인한 자료
 

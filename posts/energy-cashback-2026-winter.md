@@ -4,6 +4,8 @@ description: "한전 에너지캐시백은 2026년 12월 검침분까지 1%만 �
 date: 2026-12-13
 updated: 2026-12-13
 category: spend
+deadline: 2026-12-31
+deadline_label: "에너지캐시백 12월 검침분"
 image: /assets/og/energy-cashback-2026-winter.png
 tags: [에너지캐시백, 한전 캐시백, 도시가스 캐시백, K-가스캐시백, 전기요금 절약, 난방비 환급]
 key_points:

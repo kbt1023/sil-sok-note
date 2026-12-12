@@ -127,6 +127,7 @@ faq:
 - [교육비·의료비 세액공제 한도와 15% 공제 조건](/education-medical-tax-credit-2026/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)
 - [월세 세액공제와 현금영수증 소득공제, 둘 다 받으면 추징됩니다](/monthly-rent-tax-credit-vs-cash-receipt/)
+- [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지](/year-end-tax-2026-bulk-service-guide/)
 
 ## 확인한 자료
 

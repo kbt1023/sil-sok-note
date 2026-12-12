@@ -6,6 +6,8 @@ updated: 2026-12-13
 image: /assets/og/pension-savings-irp-tax-credit-2026.png
 category: tax
 category_label: "연말정산·절세"
+deadline: 2026-12-31
+deadline_label: "연금저축·IRP 납입"
 tags: [연금저축, IRP, 세액공제, 연말정산, 납입연도 전환, ISA 전환]
 key_points:
   - "연금저축은 연 600만원, IRP 등 퇴직연금을 합치면 연 900만원까지 세액공제 대상입니다. 900만원을 채우면 총급여 5,500만원 이하는 148만 5,000원, 초과는 118만 8,000원이 줄어듭니다."
@@ -123,6 +125,7 @@ faq:
 - [청년 IRP 15%, 2027년부터 달라지는 연금 공제](/tax-changes-2027-household/)
 - [청약·전세대출·주담대 공제 3종 비교](/housing-deduction-2026-comparison/)
 - [ISA 2026, 일반형 200만원·서민형 400만원 비과세와 2027년 생산적금융 ISA](/isa-tax-free-2026-2027/)
+- [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지](/year-end-tax-2026-bulk-service-guide/)
 
 ## 확인한 자료
 

@@ -29,7 +29,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=1a2ade9bc6">
+<link rel="stylesheet" href="/assets/style.css?v=70ac3519f0">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -68,7 +68,17 @@
     <h1>지원금·환급금</h1>
     <p class="lead">정부·지자체 지원금과 환급 제도의 신청 기간, 대상, 금액, 신청 창구를 한 표로 모읍니다.</p>
   </header>
-  <div class="cards"><article class="card">
+  <form class="post-filter" role="search" aria-label="지원금·환급금 글 찾기">
+    <div class="filter-row">
+      <label class="filter-label" for="cat-q">이 주제에서 찾기</label>
+      <input id="cat-q" type="search" placeholder="예: 월세, 연금저축, 자녀" autocomplete="off" aria-describedby="cat-status">
+      <button type="button" class="filter-clear" data-clear hidden>지우기</button>
+    </div>
+    
+    <p class="filter-status" id="cat-status" role="status" aria-live="polite">6편 모두 보는 중</p>
+    <p class="filter-empty" hidden>조건에 맞는 글이 없습니다. 낱말을 짧게 바꾸거나 태그를 '전체'로 돌려 보세요.</p>
+  </form>
+  <div class="cards"><article class="card" data-filter-item data-cat="benefit" data-q="12월 31일 마감 6가지, 에너지바우처부터 혼인신고까지 에너지바우처 신청, 문화누리카드 사용, 청년문화예술패스, 국가건강검진, 고향사랑기부금, 혼인·출산 신고까지. 2026년 12월 13일 공식 공고로 확인한 12월 31일 마감과 금액, 신청 창구를 한 표로 정리했습니다. 지원금·환급금 에너지바우처 문화누리카드 청년문화예술패스 국가건강검진 혼인세액공제" data-tags="에너지바우처 문화누리카드 청년문화예술패스 국가건강검진 혼인세액공제">
   <a class="card-link" href="/december-2026-benefit-deadlines/">
     <span class="chip">지원금·환급금</span>
     <h3>12월 31일 마감 6가지, 에너지바우처부터 혼인신고까지</h3>
@@ -76,7 +86,7 @@
     <span class="card-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 8분</span>
   </a>
 </article>
-<article class="card">
+<article class="card" data-filter-item data-cat="benefit" data-q="건강보험료 연말정산·지역가입자 조정 신청 — 4월 보수 정산과 12월에 줄이는 조건·서류 직장가입자 건강보험료는 2027년 3월 31일까지 보수총액을 통보하고 4월부터 새 보수월액으로 정산합니다. 지역가입자는 11월부터 2025년 소득으로 고지되며, 소득이 줄었다면 조정 신청으로 12월분부터 낮출 수 있습니다. 2026년 보험료율과 서류를 정리했습니다. 지원금·환급금 건강보험료 건강보험료 연말정산 지역가입자 보험료 조정 신청 피부양자 보수외소득" data-tags="건강보험료 건강보험료 연말정산 지역가입자 보험료 조정 신청 피부양자 보수외소득">
   <a class="card-link" href="/health-insurance-premium-cut-2026/">
     <span class="chip">지원금·환급금</span>
     <h3>건강보험료 연말정산·지역가입자 조정 신청 — 4월 보수 정산과 12월에 줄이는 조건·서류</h3>
@@ -84,7 +94,7 @@
     <span class="card-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 7분</span>
   </a>
 </article>
-<article class="card">
+<article class="card" data-filter-item data-cat="benefit" data-q="근로장려금 자녀장려금 2026 — 가구별 최대 165·285·330만원, 재산 2.4억 기준 2026년 근로장려금은 단독 165만원, 홑벌이 285만원, 맞벌이 330만원이 최대입니다. 총소득 기준과 재산 2억 4,000만원 요건, 산정표 실제 금액, 자녀장려금 1명당 100만원, 2027년 인상안까지 정리했습니다. 지원금·환급금 근로장려금 자녀장려금 eitc 반기신청 재산요건 국세청" data-tags="근로장려금 자녀장려금 eitc 반기신청 재산요건 국세청">
   <a class="card-link" href="/earned-child-tax-credit-2026/">
     <span class="chip">지원금·환급금</span>
     <h3>근로장려금 자녀장려금 2026 — 가구별 최대 165·285·330만원, 재산 2.4억 기준</h3>
@@ -92,7 +102,7 @@
     <span class="card-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 6분</span>
   </a>
 </article>
-<article class="card">
+<article class="card" data-filter-item data-cat="benefit" data-q="전세보증금 반환보증 2026, hug·hf·sgi 보증료와 가입 조건 비교 전세보증금 반환보증 보증료는 hug 연 0.097~0.211%, hf 0.04~0.18%, sgi 0.229~0.260%입니다. 공시가격 126% 룰, 계약기간 절반 신청 기한, 2026년 10월에 바뀐 가입 규칙과 최대 40만원 보증료 지원까지 정리했습니다. 지원금·환급금 전세보증금반환보증 hug 전세지킴보증 sgi 보증료지원 전세사기" data-tags="전세보증금반환보증 hug 전세지킴보증 sgi 보증료지원 전세사기">
   <a class="card-link" href="/jeonse-guarantee-hug-hf-sgi-2026/">
     <span class="chip">지원금·환급금</span>
     <h3>전세보증금 반환보증 2026, HUG·HF·SGI 보증료와 가입 조건 비교</h3>
@@ -100,7 +110,7 @@
     <span class="card-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 8분</span>
   </a>
 </article>
-<article class="card">
+<article class="card" data-filter-item data-cat="benefit" data-q="청년 지원금 2026~2027 비교 — 청년도약계좌는 끝났고 청년미래적금·청년월세는 언제 신청하나 청년도약계좌는 2025년 12월 신규 가입이 끝났고 청년미래적금 3차 모집은 2027년 1분기로 넘어갔습니다. 청년월세는 2026년 접수가 마감됐고 2027년에는 소득 기준이 중위 100%로 넓어집니다. 지금 신청 가능한 제도와 2027년 달라지는 숫자를 비교했습니다. 지원금·환급금 청년 지원금 청년도약계좌 청년미래적금 청년월세 청년내일저축계좌 구직촉진수당" data-tags="청년 지원금 청년도약계좌 청년미래적금 청년월세 청년내일저축계좌 구직촉진수당">
   <a class="card-link" href="/youth-support-2026-2027-comparison/">
     <span class="chip">지원금·환급금</span>
     <h3>청년 지원금 2026~2027 비교 — 청년도약계좌는 끝났고 청년미래적금·청년월세는 언제 신청하나</h3>
@@ -108,7 +118,7 @@
     <span class="card-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 6분</span>
   </a>
 </article>
-<article class="card">
+<article class="card" data-filter-item data-cat="benefit" data-q="k-패스 기후동행패스 비교 2026 — 환급률 20~53.3%와 12월 31일 사라지는 30%p 2026년 12월 k-패스는 모두의카드로 바뀌었고 기후동행카드는 8월 29일로 끝났습니다. 정률형과 정액형 손익분기 7만 7,500원, 시차출퇴근 30%p 특례, 청년·저소득 유형별 월 교통비 환급액을 직접 계산했습니다. 지원금·환급금 k-패스 모두의카드 기후동행패스 교통비 환급 청년 교통비 시차출퇴근" data-tags="k-패스 모두의카드 기후동행패스 교통비 환급 청년 교통비 시차출퇴근">
   <a class="card-link" href="/kpass-climate-pass-comparison-2026/">
     <span class="chip">지원금·환급금</span>
     <h3>K-패스 기후동행패스 비교 2026 — 환급률 20~53.3%와 12월 31일 사라지는 30%p</h3>
@@ -139,6 +149,6 @@
 <a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a>
-<script src="/assets/app.js?v=b72b3aa2d1" defer></script>
+<script src="/assets/app.js?v=4a23f763f3" defer></script>
 </body>
 </html>

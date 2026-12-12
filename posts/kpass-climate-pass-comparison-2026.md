@@ -6,6 +6,8 @@ updated: 2026-12-13
 image: /assets/og/kpass-climate-pass-comparison-2026.png
 category: benefit
 category_label: "지원금·환급금"
+deadline: 2026-12-31
+deadline_label: "K-패스 시차 할인 30%p"
 tags: [K-패스, 모두의카드, 기후동행패스, 교통비 환급, 청년 교통비, 시차출퇴근]
 key_points:
   - "2026년 12월 K-패스의 공식 이름은 모두의카드입니다. 월 이용액의 20%(청년·2자녀·어르신 30%, 3자녀 50%, 저소득 53.3%)를 환급하고, 기준금액을 넘긴 금액을 전액 돌려주는 정액형 중 유리한 쪽이 자동 적용됩니다."

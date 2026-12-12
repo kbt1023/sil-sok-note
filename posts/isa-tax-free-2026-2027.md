@@ -5,6 +5,8 @@ date: 2026-12-13
 updated: 2026-12-13
 image: /assets/og/isa-tax-free-2026-2027.png
 category: tax
+deadline: 2026-12-31
+deadline_label: "ISA 납입·만기 전환"
 tags: [ISA, 개인종합자산관리계좌, 생산적금융ISA, 비과세, 서민형ISA, 연금계좌전환]
 key_points:
   - "2026년 ISA 비과세 한도는 일반형 200만원, 서민형·농어민형 400만원입니다. 넘는 금액은 9.9%로 분리과세되고, 손실은 수익과 통산됩니다."

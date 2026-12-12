@@ -5,6 +5,8 @@ date: 2026-12-13
 updated: 2026-12-13
 image: /assets/og/december-2026-benefit-deadlines.png
 category: benefit
+deadline: 2026-12-31
+deadline_label: "에너지바우처 신청"
 tags: [에너지바우처, 문화누리카드, 청년문화예술패스, 국가건강검진, 혼인세액공제]
 key_points:
   - "12월 31일에는 '신청 마감'과 '이미 받은 돈의 사용 마감'이 섞여 있습니다. 신청이 남은 것은 에너지바우처와 연탄전환 바우처, 나머지는 쓰는 일과 조건을 만드는 일입니다."

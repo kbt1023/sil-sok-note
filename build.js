@@ -36,6 +36,8 @@ const assetVersion = (rel) => {
 };
 const CSS_V = assetVersion('assets/style.css');
 const JS_V = assetVersion('assets/app.js');
+// 빌드 시점(한국 시간) 기준 날짜. 홈의 마감 안내와 글 노출을 여기에 맞춘다.
+const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
 
 // YAML 값·목록 항목의 앞뒤 따옴표를 '한 쌍'만 제거한다.
 // 예) key_points 의 `- "요약 문장"` → `요약 문장` (따옴표가 남지 않도록)
@@ -100,6 +102,17 @@ function formatKoDate(iso) {
   if (!iso) return '';
   const [y, m, d] = iso.split('-');
   return `${y}년 ${Number(m)}월 ${Number(d)}일`;
+}
+
+function monthDay(iso) {
+  if (!iso) return '';
+  return `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`;
+}
+
+function daysUntil(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const [ty, tm, td] = TODAY.split('-').map(Number);
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 86400000);
 }
 
 function rfc822(iso) {
@@ -436,8 +449,14 @@ ${body}
 
 /* --------------------------------------------------------------- components */
 
-function postCard(post) {
-  return `<article class="card">
+function postCard(post, filterable = false) {
+  const haystack = esc(
+    [post.title, post.description, post.categoryName, (post.tags || []).join(' ')].join(' ').toLowerCase()
+  );
+  const attrs = filterable
+    ? ` data-filter-item data-cat="${post.categorySlug}" data-q="${haystack}" data-tags="${esc((post.tags || []).join(' ').toLowerCase())}"`
+    : '';
+  return `<article class="card"${attrs}>
   <a class="card-link" href="/${post.slug}/">
     <span class="chip">${esc(post.categoryName)}</span>
     <h3>${esc(post.title)}</h3>
@@ -540,11 +559,28 @@ function build() {
   const hrefs = [];
 
   // --- home
+  // 글 frontmatter의 deadline/deadline_label에서 다가오는 마감만 모아 홈 상단을 만든다.
+  // 날짜가 지난 글은 빌드할 때 자동으로 빠지므로, 지난 안내가 홈에 남지 않는다.
+  const deadlineMap = new Map();
+  for (const p of posts) {
+    if (!p.deadline || p.deadline < TODAY) continue;
+    if (!deadlineMap.has(p.deadline)) deadlineMap.set(p.deadline, []);
+    deadlineMap.get(p.deadline).push(p);
+  }
+  const upcomingGroups = Array.from(deadlineMap.entries())
+    .sort((a, b) => (a[0] < b[0] ? -1 : 1))
+    .map(([date, items]) => ({ date, items }));
+  const groupSummary = (g) => {
+    const labels = g.items.map((p) => esc(p.deadline_label || p.title));
+    return labels[0] + (labels.length > 1 ? ` 외 ${labels.length - 1}건` : '');
+  };
+  const firstGroup = upcomingGroups[0];
+  const nextGroup = upcomingGroups[1];
   const featured = posts.slice(0, 2);
   const homeBody = `
 <section class="hero">
   <div class="wrap">
-    <p class="kicker">2026년 12월 · 생활경제 점검</p>
+    <p class="kicker">${Number(TODAY.slice(0, 4))}년 ${Number(TODAY.slice(5, 7))}월 · 생활경제 점검</p>
     <h1>받을 돈은 빠짐없이,<br><em>낼 돈은 줄여서.</em></h1>
     <p class="lead">연말정산, 숨은 환급금, 지원금, 통신비까지. 공식 자료에서 직접 확인한 숫자와 마감일만 표로 정리합니다. 확인한 날짜와 출처는 글마다 남깁니다.</p>
     <div class="hero-cta">
@@ -552,9 +588,17 @@ function build() {
       <a class="btn ghost" href="/year-end-tax-2026-december-checklist/">연말정산 12월 체크리스트</a>
     </div>
     <dl class="hero-facts">
-      <div><dt>지금 열려 있는 것</dt><dd>2026년 연말정산 미리보기 <span>~12월 18일</span></dd></div>
-      <div><dt>12월 31일 마감</dt><dd>연금계좌 납입·고향사랑기부·에너지바우처</dd></div>
-      <div><dt>글 작성 원칙</dt><dd>공식 자료 우선, 확인일 표기</dd></div>
+      ${
+        firstGroup
+          ? `<div><dt>지금 열려 있는 것</dt><dd>${groupSummary(firstGroup)} <span>~${monthDay(firstGroup.date)} · D-${daysUntil(firstGroup.date)}</span></dd></div>`
+          : `<div><dt>지금 열려 있는 것</dt><dd>확인된 마감이 없습니다</dd></div>`
+      }
+      ${
+        nextGroup
+          ? `<div><dt>그다음 마감</dt><dd>${groupSummary(nextGroup)} <span>~${monthDay(nextGroup.date)} · D-${daysUntil(nextGroup.date)}</span></dd></div>`
+          : `<div><dt>다음 확인</dt><dd>새 마감이 확인되면 이 자리에 표시됩니다</dd></div>`
+      }
+      <div><dt>확인일 기준</dt><dd>${formatKoDate(TODAY)} · 글 ${posts.length}편</dd></div>
     </dl>
   </div>
 </section>
@@ -648,7 +692,7 @@ function build() {
   <ul class="post-list">
     ${posts
       .map(
-        (p) => `<li data-cat="${p.categorySlug}" data-q="${esc(
+        (p) => `<li data-filter-item data-cat="${p.categorySlug}" data-q="${esc(
           [p.title, p.description, p.categoryName, (p.tags || []).join(' ')].join(' ').toLowerCase()
         )}">
       <a href="/${p.slug}/">
@@ -686,6 +730,39 @@ function build() {
   // --- categories
   for (const cat of config.categories) {
     const list = posts.filter((p) => p.categorySlug === cat.slug);
+    // 카테고리 안에서 다시 좁힐 수 있도록, 이 주제에서 두 편 이상 겹치는 태그만 칩으로 보여 준다.
+    const tagStats = new Map();
+    for (const p of list) {
+      for (const t of p.tags || []) tagStats.set(t, (tagStats.get(t) || 0) + 1);
+    }
+    const tagChips = Array.from(tagStats.entries())
+      .filter(([, n]) => n >= 2)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'))
+      .slice(0, 8);
+    const categoryFilter = list.length
+      ? `<form class="post-filter" role="search" aria-label="${esc(cat.name)} 글 찾기">
+    <div class="filter-row">
+      <label class="filter-label" for="cat-q">이 주제에서 찾기</label>
+      <input id="cat-q" type="search" placeholder="예: 월세, 연금저축, 자녀" autocomplete="off" aria-describedby="cat-status">
+      <button type="button" class="filter-clear" data-clear hidden>지우기</button>
+    </div>
+    ${
+      tagChips.length
+        ? `<div class="filter-chips" role="group" aria-label="태그로 좁히기">
+      <button type="button" class="fchip is-on" data-tag="all" aria-pressed="true">전체 <span>${list.length}</span></button>
+      ${tagChips
+        .map(
+          ([t, n]) =>
+            `<button type="button" class="fchip" data-tag="${esc(t)}" aria-pressed="false">${esc(t)} <span>${n}</span></button>`
+        )
+        .join('\n      ')}
+    </div>`
+        : ''
+    }
+    <p class="filter-status" id="cat-status" role="status" aria-live="polite">${list.length}편 모두 보는 중</p>
+    <p class="filter-empty" hidden>조건에 맞는 글이 없습니다. 낱말을 짧게 바꾸거나 태그를 '전체'로 돌려 보세요.</p>
+  </form>`
+      : '';
     const body = `
 <div class="wrap page">
   ${breadcrumbHtml([
@@ -697,9 +774,10 @@ function build() {
     <h1>${esc(cat.name)}</h1>
     <p class="lead">${esc(cat.desc)}</p>
   </header>
+  ${categoryFilter}
   ${
     list.length
-      ? `<div class="cards">${list.map(postCard).join('\n')}</div>`
+      ? `<div class="cards">${list.map((p) => postCard(p, true)).join('\n')}</div>`
       : `<p class="note">이 주제의 글을 준비하고 있습니다.</p>`
   }
 </div>`;
