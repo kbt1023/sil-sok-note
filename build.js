@@ -8,6 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const config = require('./site.config.js');
 
 const ROOT = __dirname;
@@ -24,6 +25,17 @@ const esc = (s) =>
     .replace(/"/g, '&quot;');
 
 const pad = (n) => String(n).padStart(2, '0');
+
+// /assets/*는 1년 immutable 캐시라, 내용이 바뀔 때만 URL이 바뀌도록 해시를 붙인다.
+const assetVersion = (rel) => {
+  try {
+    return crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 10);
+  } catch (err) {
+    return '1';
+  }
+};
+const CSS_V = assetVersion('assets/style.css');
+const JS_V = assetVersion('assets/app.js');
 
 // YAML 값·목록 항목의 앞뒤 따옴표를 '한 쌍'만 제거한다.
 // 예) key_points 의 `- "요약 문장"` → `요약 문장` (따옴표가 남지 않도록)
@@ -371,7 +383,7 @@ ${extraMeta}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.name)} RSS" href="${SITE_URL}/rss.xml">
 ${themeScript()}
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=${CSS_V}">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 ${adsense}
@@ -416,7 +428,7 @@ ${body}
 <a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=${JS_V}" defer></script>
 </body>
 </html>
 `;
