@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://economy-note.pages.dev/</loc>
     <lastmod>2026-12-13</lastmod>
@@ -41,30 +41,35 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://economy-note.pages.dev/assets/og/december-2026-benefit-deadlines.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://economy-note.pages.dev/hidden-money-official-channels/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://economy-note.pages.dev/assets/og/hidden-money-official-channels.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://economy-note.pages.dev/year-end-tax-2026-december-checklist/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://economy-note.pages.dev/assets/og/year-end-tax-2026-december-checklist.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://economy-note.pages.dev/monthly-rent-tax-credit-vs-cash-receipt/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://economy-note.pages.dev/assets/og/monthly-rent-tax-credit-vs-cash-receipt.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://economy-note.pages.dev/telecom-subscription-cost-checklist/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://economy-note.pages.dev/assets/og/telecom-subscription-cost-checklist.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://economy-note.pages.dev/about/</loc>

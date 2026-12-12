@@ -25,6 +25,34 @@ const esc = (s) =>
 
 const pad = (n) => String(n).padStart(2, '0');
 const unquote = (s) => String(s).trim().replace(/^["']|["']$/g, '').trim();
+
+function imageDims(src) {
+  const file = path.join(ROOT, src.replace(/^\//, ''));
+  try {
+    const buf = fs.readFileSync(file);
+    if (src.endsWith('.svg')) {
+      const head = buf.slice(0, 500).toString('utf8');
+      const w = head.match(/width="(\d+)"/);
+      const h = head.match(/height="(\d+)"/);
+      if (w && h) return { w: Number(w[1]), h: Number(h[1]) };
+      const vb = head.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+      if (vb) return { w: Math.round(Number(vb[1])), h: Math.round(Number(vb[2])) };
+    }
+    if (src.endsWith('.png')) return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  } catch (err) {
+    /* 파일이 없으면 크기 생략 */
+  }
+  return null;
+}
+
+function figureHtml(alt, src, caption) {
+  const dims = imageDims(src);
+  const size = dims ? ` width="${dims.w}" height="${dims.h}"` : '';
+  return `<figure class="chart">
+  <div class="chart-scroll"><img src="${src}" alt="${esc(alt)}"${size} loading="lazy" decoding="async"></div>
+  ${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}
+</figure>`;
+}
 const isoDay = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
 function formatKoDate(iso) {
@@ -176,6 +204,13 @@ function renderMarkdown(md) {
 
     if (/^---+$/.test(line)) {
       out.push('<hr>');
+      i++;
+      continue;
+    }
+
+    const fig = line.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/);
+    if (fig) {
+      out.push(figureHtml(fig[1], fig[2], fig[3]));
       i++;
       continue;
     }
@@ -643,9 +678,16 @@ function build() {
     </section>`
         : '';
 
-    const ogImage = fs.existsSync(path.join(ROOT, 'assets', 'og', `${post.slug}.png`))
-      ? `${SITE_URL}/assets/og/${post.slug}.png`
+    const repImage = post.image
+      ? /^https?:\/\//.test(post.image)
+        ? post.image
+        : `${SITE_URL}${post.image}`
       : undefined;
+    const ogImage =
+      repImage ||
+      (fs.existsSync(path.join(ROOT, 'assets', 'og', `${post.slug}.png`))
+        ? `${SITE_URL}/assets/og/${post.slug}.png`
+        : undefined);
 
     const faqHtml =
       post.faq && post.faq.length
@@ -866,27 +908,31 @@ Sitemap: ${SITE_URL}/sitemap.xml
 
   // --- sitemap.xml
   const urls = [];
-  const pushUrl = (loc, lastmod, priority) => urls.push({ loc: `${SITE_URL}${loc}`, lastmod, priority });
+  const pushUrl = (loc, lastmod, priority, image) =>
+    urls.push({ loc: `${SITE_URL}${loc}`, lastmod, priority, image: image ? `${SITE_URL}${image}` : null });
   pushUrl('/', posts[0].updated || posts[0].date, '1.0');
   pushUrl('/posts/', posts[0].date, '0.8');
   for (const cat of config.categories) {
     const list = posts.filter((p) => p.categorySlug === cat.slug);
     pushUrl(`/category/${cat.slug}/`, list[0] ? list[0].date : posts[0].date, '0.7');
   }
-  for (const post of posts) pushUrl(`/${post.slug}/`, post.updated || post.date, '0.9');
+  for (const post of posts) {
+    const img = post.image || (fs.existsSync(path.join(ROOT, 'assets', 'og', `${post.slug}.png`)) ? `/assets/og/${post.slug}.png` : null);
+    pushUrl(`/${post.slug}/`, post.updated || post.date, '0.9', img);
+  }
   for (const page of staticPages) pushUrl(`/${page.slug}/`, page.updated || posts[0].date, page.priority || '0.4');
 
   writeFile(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls
   .map(
     (u) => `  <url>
     <loc>${u.loc}</loc>
     <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.priority === '0.9' ? 'monthly' : 'weekly'}</changefreq>
-    <priority>${u.priority}</priority>
+    <priority>${u.priority}</priority>${u.image ? `\n    <image:image><image:loc>${u.image}</image:loc></image:image>` : ''}
   </url>`
   )
   .join('\n')}

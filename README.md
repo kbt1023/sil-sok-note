@@ -39,6 +39,14 @@ python3 tools/check.py # 산출물 구조·JSON-LD·메타 길이 점검
 
 Node가 없다면 `dist/`가 이미 커밋되어 있으므로 그대로 배포해도 됩니다. 글을 고쳤을 때만 다시 빌드하면 됩니다.
 
+## 이미지와 차트
+
+- **글 대표 이미지**: `posts/*.md`의 `image:` 값. 비워 두면 `assets/og/<slug>.png`를 자동으로 씁니다. 이 이미지가 `og:image`, Twitter 카드, Article 스키마 `image`, 사이트맵 `image:loc`에 들어갑니다.
+- **본문 그림**: 글 안에 `![대체텍스트](/assets/charts/파일.svg "캡션")` 한 줄을 넣으면 `<figure>` + `figcaption`으로 렌더링되고 `loading="lazy"`, `decoding="async"`, 원본 크기(width/height)가 자동으로 붙습니다.
+- **차트**: `python3 tools/make-charts.py`로 생성합니다. 공식 보도자료·요금표의 수치를 직접 막대로 그린 자체 제작 SVG이고, 다크 모드 색상이 SVG 안에 들어 있습니다. 외부 이미지를 가져오지 않습니다.
+- **모바일**: 600px 이하에서는 차트를 가로로 넘겨 볼 수 있게 두어 글자가 작아지지 않습니다.
+- **OG 이미지**: `python3 tools/make-og.py` (Pillow + Noto Serif CJK). 문구를 바꾸려면 스크립트의 `CARDS`를 고칩니다.
+
 ## 새 글 쓰기
 
 `posts/`에 `.md` 파일을 추가합니다. 파일명이 URL이 됩니다(`my-post.md` → `/my-post/`).
@@ -49,6 +57,7 @@ title: "핵심 키워드를 앞에 둔 제목"
 description: "검색 결과에 보일 설명. 120~155자"
 date: 2026-12-13
 updated: 2026-12-13
+image: /assets/og/파일.png
 category: tax        # tax | benefit | card | spend
 tags: [연말정산, 소득공제]
 key_points:
