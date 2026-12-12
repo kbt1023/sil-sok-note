@@ -149,6 +149,7 @@ faq:
 - [2027년 달라지는 연말정산, 늘어나는 공제와 끝나는 공제](/tax-changes-2027-household/)
 - [12월 31일 마감 6가지, 에너지바우처부터 혼인신고까지](/december-2026-benefit-deadlines/)
 - [자동차보험·실손보험 갱신, 같은 조건으로 3곳 비교](/insurance-renewal-checklist-2026/)
+- [2027년 2~3월 달력 — 3월 16일부터 자동차세 3월 연납](/february-march-2027-calendar-tax-benefit/)
 
 ## 확인한 자료
 

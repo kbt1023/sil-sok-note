@@ -86,12 +86,22 @@
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-filter-item]'));
     var wrap = items.length ? items[0].parentElement : null;
     var total = items.length;
+    // 검색어를 카드 제목·설명에서 강조할 때, 원래 글자를 잃지 않도록 한 번만 저장해 둔다.
+    var marks = [];
+    items.forEach(function (li) {
+      Array.prototype.forEach.call(li.querySelectorAll('strong, .post-list-desc, h3, p'), function (el) {
+        marks.push({ el: el, text: el.textContent });
+      });
+    });
     var tagMode = chips.some(function (c) {
       return c.hasAttribute('data-tag');
     });
     var activeCat = 'all';
     var activeTag = 'all';
     var activeSort = 'new';
+    var normSort = function (value) {
+      return value === 'deadline' || value === 'short' ? value : 'new';
+    };
 
     var normalize = function (s) {
       return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -113,8 +123,9 @@
       });
     };
 
-    /* 정렬: 최신순은 날짜 내림차순, 마감 임박순은 다가오는 마감이 먼저(날짜 오름차순).
-       마감이 지났거나 없는 글은 뒤로 보내고 그 안에서는 최신순을 유지한다. */
+    /* 정렬: 최신순은 날짜 내림차순, 마감 임박순은 다가오는 마감이 먼저(날짜 오름차순),
+       짧은 글 먼저는 글자수가 적은 순이다. 마감이 지났거나 없는 글은 뒤로 보내고
+       그 안에서는 최신순을 유지한다. */
     var compare = function (a, b) {
       if (activeSort === 'deadline') {
         var da = a.getAttribute('data-deadline') || '';
@@ -123,9 +134,62 @@
         if (!da && db) return 1;
         if (da && db && da !== db) return da < db ? -1 : 1;
       }
+      if (activeSort === 'short') {
+        var ca = Number(a.getAttribute('data-chars')) || 0;
+        var cb = Number(b.getAttribute('data-chars')) || 0;
+        if (ca !== cb) return ca - cb;
+      }
       var ta = a.getAttribute('data-date') || '';
       var tb = b.getAttribute('data-date') || '';
       return ta < tb ? 1 : ta > tb ? -1 : 0;
+    };
+
+    /* 검색어 강조: 결과 카드의 제목·설명에서 입력한 낱말을 mark로 감싼다.
+       원래 글자는 marks에 보관해 두고 결과를 다시 그릴 때마다 되돌린 뒤 다시 칠한다. */
+    var paintMarks = function (terms) {
+      marks.forEach(function (m) {
+        m.el.textContent = m.text;
+      });
+      var list = terms.filter(function (t) {
+        return t.length >= 2;
+      });
+      if (!list.length) return;
+      marks.forEach(function (m) {
+        var lower = m.text.toLowerCase();
+        var ranges = [];
+        list.forEach(function (t) {
+          var from = 0;
+          var idx = lower.indexOf(t, from);
+          while (idx > -1) {
+            ranges.push([idx, idx + t.length]);
+            from = idx + t.length;
+            idx = lower.indexOf(t, from);
+          }
+        });
+        if (!ranges.length) return;
+        ranges.sort(function (x, y) {
+          return x[0] - y[0];
+        });
+        var merged = [];
+        ranges.forEach(function (r) {
+          var last = merged[merged.length - 1];
+          if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+          else merged.push([r[0], r[1]]);
+        });
+        var frag = document.createDocumentFragment();
+        var pos = 0;
+        merged.forEach(function (r) {
+          if (r[0] > pos) frag.appendChild(document.createTextNode(m.text.slice(pos, r[0])));
+          var mark = document.createElement('mark');
+          mark.className = 'q-hit';
+          mark.textContent = m.text.slice(r[0], r[1]);
+          frag.appendChild(mark);
+          pos = r[1];
+        });
+        if (pos < m.text.length) frag.appendChild(document.createTextNode(m.text.slice(pos)));
+        m.el.textContent = '';
+        m.el.appendChild(frag);
+      });
     };
 
     var sortItems = function () {
@@ -155,6 +219,7 @@
       });
       if (clearBtn) clearBtn.hidden = terms.length === 0;
       if (empty) empty.hidden = shown !== 0;
+      paintMarks(terms);
       if (status) {
         status.textContent =
           shown === total
@@ -184,7 +249,7 @@
       var params = new URLSearchParams(location.search);
       var q = params.get('q') || '';
       if (input && input.value !== q) input.value = q;
-      activeSort = params.get('sort') === 'deadline' ? 'deadline' : 'new';
+      activeSort = normSort(params.get('sort'));
       if (sortSel) sortSel.value = activeSort;
       if (tagMode) {
         var tag = params.get('tag') || 'all';
@@ -233,7 +298,7 @@
 
     if (sortSel) {
       sortSel.addEventListener('change', function () {
-        activeSort = sortSel.value === 'deadline' ? 'deadline' : 'new';
+        activeSort = normSort(sortSel.value);
         if (timer) window.clearTimeout(timer);
         apply();
         writeUrl('push');

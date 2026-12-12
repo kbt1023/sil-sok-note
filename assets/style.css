@@ -881,6 +881,28 @@ html:not(.js) .post-filter {
   justify-self: start;
 }
 
+/* 검색어 강조 */
+mark.q-hit {
+  background: #fbe7a1;
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+:root[data-theme="dark"] mark.q-hit {
+  background: #6f5a17;
+  color: #f6f4ea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) mark.q-hit {
+    background: #6f5a17;
+    color: #f6f4ea;
+  }
+}
+
 @media (max-width: 560px) {
   .filter-row {
     flex-wrap: wrap;

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 422" width="900" height="422" role="img" aria-label="2027년 구직급여 하루 금액, 상한이 하한보다 낮다">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="422" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">2027년 구직급여 하루 금액, 상한이 하한보다 낮다</text>
+<text class="s" x="52" y="96" font-size="20">이직일 2027년 1월 1일 이후 · 1일 8시간 기준</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">현행 상한</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="359" height="30" rx="6"/>
+<text class="v" x="693" y="156" font-size="21" font-weight="700">68,100원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">하한(최저임금 연동)</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="196" width="361" height="30" rx="6"/>
+<text class="v" x="695" y="220" font-size="21" font-weight="700">68,480원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">개정안 상한(103%)</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="372" height="30" rx="6"/>
+<text class="v" x="706" y="284" font-size="21" font-weight="700">70,568원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">상한은 시행령 제68조 기초일액 113,500원의 60%, 연동 개정안은 최저임금×8시간×1,374/1,000의 60%입니다. 개정안은 2026년 12월 13일 확인 시 공포 전입니다.</text>
+</svg>

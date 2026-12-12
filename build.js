@@ -464,7 +464,7 @@ function postCard(post, filterable = false) {
   );
   const upcoming = post.deadline && post.deadline >= TODAY;
   const attrs = filterable
-    ? ` data-filter-item data-cat="${post.categorySlug}" data-q="${haystack}" data-tags="${esc((post.tags || []).join('|').toLowerCase())}" data-date="${post.date}" data-deadline="${upcoming ? post.deadline : ''}"`
+    ? ` data-filter-item data-cat="${post.categorySlug}" data-q="${haystack}" data-tags="${esc((post.tags || []).join('|').toLowerCase())}" data-date="${post.date}" data-chars="${post.charCount}" data-deadline="${upcoming ? post.deadline : ''}"`
     : '';
   const badge = deadlineBadge(post);
   return `<article class="card"${attrs}>
@@ -477,13 +477,14 @@ function postCard(post, filterable = false) {
 </article>`;
 }
 
-// 목록 정렬 선택: 최신순(기본)과 다가오는 마감이 가까운 순.
+// 목록 정렬 선택: 최신순(기본), 다가오는 마감이 가까운 순, 짧은 글 먼저.
 function sortControl(id, label = '정렬') {
   return `<div class="filter-sort">
       <label class="filter-label" for="${id}">${esc(label)}</label>
       <select id="${id}" name="sort">
         <option value="new">최신순</option>
         <option value="deadline">마감 임박순</option>
+        <option value="short">짧은 글 먼저</option>
       </select>
     </div>`;
 }
@@ -724,7 +725,7 @@ function build() {
       .map(
         (p) => `<li data-filter-item data-cat="${p.categorySlug}" data-q="${esc(
           [p.title, p.description, p.categoryName, (p.tags || []).join(' ')].join(' ').toLowerCase()
-        )}" data-date="${p.date}" data-deadline="${p.deadline && p.deadline >= TODAY ? p.deadline : ''}">
+        )}" data-date="${p.date}" data-chars="${p.charCount}" data-deadline="${p.deadline && p.deadline >= TODAY ? p.deadline : ''}">
       <a href="/${p.slug}/">
         <span class="post-list-top"><span class="chip">${esc(p.categoryName)}</span>${deadlineBadge(p)}</span>
         <strong>${esc(p.title)}</strong>
