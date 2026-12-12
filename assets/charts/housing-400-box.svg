@@ -20,5 +20,5 @@
 <rect class="bar" x="320" y="324" width="105" height="30" rx="6"/>
 <text class="v" x="439" y="348" font-size="21" font-weight="700">120만원</text>
 <line class="rule" x1="52" y1="440" x2="848" y2="440"/>
-<text class="s" x="52" y="470" font-size="16">전세대출 원리금이 연 1,000만원을 넘으면 400만원을 혼자 채워, 청약 납입분 120만원은 공제되지 않습니다</text>
+<text class="s" x="52" y="470" font-size="16">전세대출 원리금이 연 1,000만원 이상이면 400만원을 혼자 채워, 청약 납입분 120만원은 공제되지 않습니다</text>
 </svg>
