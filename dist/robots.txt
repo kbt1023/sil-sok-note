@@ -6,4 +6,4 @@ Disallow: /404.html
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://sil-sok-note.kbt1023.workers.dev/sitemap.xml
+Sitemap: https://silsok-note.com/sitemap.xml

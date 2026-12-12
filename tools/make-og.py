@@ -194,7 +194,7 @@ def make(slug, title, category, sub):
     d.line((78, 536, 1122, 536), fill=(227, 222, 209), width=1)
     foot = ImageFont.truetype(SANS, 21)
     d.text((78, 556), "공식 자료로 확인한 숫자와 마감일", font=foot, fill=MUTED)
-    url = "sil-sok-note.kbt1023.workers.dev"
+    url = "silsok-note.com"
     d.text((1122 - d.textlength(url, font=foot), 556), url, font=foot, fill=GREEN)
 
     img.save(OUT / f"{slug}.png", optimize=True)

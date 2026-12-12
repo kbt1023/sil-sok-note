@@ -7,7 +7,7 @@ module.exports = {
   description:
     '연말정산과 절세, 정부 지원금, 숨은 환급금과 카드포인트, 통신비·구독료까지. 생활경제 제도를 공식 자료에서 확인한 숫자와 마감일로 정리해 표로 보여 주는 정보 사이트입니다. 매달 확인할 것과 12월에 끝나는 것을 구분해 알려 드립니다.',
   footerNote: '공식 자료에서 확인한 숫자와 마감일로 생활경제를 정리합니다. 세무·법률 자문이 아닙니다.',
-  url: process.env.SITE_URL || 'https://sil-sok-note.kbt1023.workers.dev',
+  url: process.env.SITE_URL || 'https://silsok-note.com',
   lang: 'ko',
   locale: 'ko_KR',
   author: {
