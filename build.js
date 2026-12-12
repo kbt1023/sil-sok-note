@@ -479,6 +479,20 @@ const publisherLd = {
   logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/og/default.png` }
 };
 
+const itemListLd = (list, name) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name,
+  numberOfItems: list.length,
+  itemListOrder: 'https://schema.org/ItemListOrderDescending',
+  itemListElement: list.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.title,
+    url: `${SITE_URL}/${p.slug}/`
+  }))
+});
+
 /* ------------------------------------------------------------------- build */
 
 function build() {
@@ -605,6 +619,12 @@ function build() {
   );
 
   // --- posts index
+  const filterChips = config.categories
+    .map(
+      (c) =>
+        `<button type="button" class="fchip" data-cat="${c.slug}" aria-pressed="false">${esc(c.short)} <span>${posts.filter((p) => p.categorySlug === c.slug).length}</span></button>`
+    )
+    .join('\n      ');
   const postsBody = `
 <div class="wrap page">
   <header class="page-head">
@@ -612,10 +632,25 @@ function build() {
     <h1>${posts.length}편의 생활경제 정리</h1>
     <p class="lead">최근에 확인한 순서대로 정리했습니다. 각 글에는 확인한 날짜와 공식 출처가 들어 있습니다.</p>
   </header>
+  <form class="post-filter" role="search" aria-label="글 찾기">
+    <div class="filter-row">
+      <label class="filter-label" for="post-q">찾는 내용</label>
+      <input id="post-q" name="q" type="search" placeholder="예: 연말정산, 전세보증금, 카드포인트" autocomplete="off" aria-describedby="filter-status">
+      <button type="button" class="filter-clear" data-clear hidden>지우기</button>
+    </div>
+    <div class="filter-chips" role="group" aria-label="주제로 좁히기">
+      <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">전체 <span>${posts.length}</span></button>
+      ${filterChips}
+    </div>
+    <p class="filter-status" id="filter-status" role="status" aria-live="polite">${posts.length}편 모두 보는 중</p>
+    <p class="filter-empty" hidden>조건에 맞는 글이 없습니다. 낱말을 짧게 바꾸거나 주제를 '전체'로 돌려 보세요.</p>
+  </form>
   <ul class="post-list">
     ${posts
       .map(
-        (p) => `<li>
+        (p) => `<li data-cat="${p.categorySlug}" data-q="${esc(
+          [p.title, p.description, p.categoryName, (p.tags || []).join(' ')].join(' ').toLowerCase()
+        )}">
       <a href="/${p.slug}/">
         <span class="chip">${esc(p.categoryName)}</span>
         <strong>${esc(p.title)}</strong>
@@ -641,7 +676,8 @@ function build() {
           name: '전체 글',
           url: `${SITE_URL}/posts/`,
           isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
-        }
+        },
+        itemListLd(posts, '전체 글')
       ]
     })
   );
@@ -687,7 +723,8 @@ function build() {
             name: cat.name,
             url: canonical,
             isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
-          }
+          },
+          ...(list.length ? [itemListLd(list, cat.name)] : [])
         ]
       })
     );

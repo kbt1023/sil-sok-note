@@ -1,5 +1,6 @@
 (function () {
   var root = document.documentElement;
+  root.classList.add('js');
   var btn = document.querySelector('.theme-btn');
   var icon = document.getElementById('theme-icon');
 
@@ -71,4 +72,84 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.table-wrap, .chart-scroll'), watchOverflow);
+
+  /* 글 목록 검색·주제 필터 (자바스크립트가 없으면 목록 전체가 그대로 보임) */
+  var form = document.querySelector('.post-filter');
+  if (form) {
+    var input = document.getElementById('post-q');
+    var clearBtn = form.querySelector('.filter-clear');
+    var status = form.querySelector('.filter-status');
+    var empty = form.querySelector('.filter-empty');
+    var chips = Array.prototype.slice.call(form.querySelectorAll('.fchip'));
+    var items = Array.prototype.slice.call(document.querySelectorAll('.post-list > li'));
+    var total = items.length;
+    var activeCat = 'all';
+
+    var normalize = function (s) {
+      return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    };
+
+    var apply = function () {
+      var terms = normalize(input ? input.value : '').split(' ').filter(Boolean);
+      var shown = 0;
+      items.forEach(function (li) {
+        var hay = li.getAttribute('data-q') || '';
+        var catOk = activeCat === 'all' || li.getAttribute('data-cat') === activeCat;
+        var termOk = terms.every(function (t) {
+          return hay.indexOf(t) > -1;
+        });
+        var match = catOk && termOk;
+        li.hidden = !match;
+        if (match) shown++;
+      });
+      if (clearBtn) clearBtn.hidden = terms.length === 0;
+      if (empty) empty.hidden = shown !== 0;
+      if (status) {
+        status.textContent =
+          shown === total
+            ? total + '편 모두 보는 중'
+            : total + '편 중 ' + shown + '편 표시';
+      }
+    };
+
+    if (input) {
+      input.addEventListener('input', apply);
+      input.addEventListener('search', apply);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          input.value = '';
+          apply();
+        }
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+        apply();
+      });
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        activeCat = chip.getAttribute('data-cat') || 'all';
+        chips.forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('is-on', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        apply();
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      apply();
+    });
+
+    apply();
+  }
 })();

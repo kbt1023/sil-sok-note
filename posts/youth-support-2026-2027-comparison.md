@@ -119,6 +119,7 @@ faq:
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
 - [근로장려금·자녀장려금 2026, 가구별 최대 165·285·330만원](/earned-child-tax-credit-2026/)
 - [K-패스·기후동행패스 비교, 12월 31일 사라지는 30%p](/kpass-climate-pass-comparison-2026/)
+- [전세보증금 반환보증 HUG·HF·SGI 보증료와 가입 조건 2026](/jeonse-guarantee-hug-hf-sgi-2026/)
 
 ## 확인한 자료
 

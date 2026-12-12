@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 422" width="900" height="422" role="img" aria-label="ISA 납입한도, 연 2,000만원씩 쌓으면">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="422" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">ISA 납입한도, 연 2,000만원씩 쌓으면</text>
+<text class="s" x="52" y="96" font-size="20">일반 ISA 기준 · 미사용 한도는 다음 해로 이월</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">5년 (한도 도달)</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="343" height="30" rx="6"/>
+<text class="v" x="677" y="156" font-size="21" font-weight="700">10000만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">3년</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="206" height="30" rx="6"/>
+<text class="v" x="540" y="220" font-size="21" font-weight="700">6000만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">1년</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="69" height="30" rx="6"/>
+<text class="v" x="403" y="284" font-size="21" font-weight="700">2000만원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">총 1억원에서 멈춥니다. 생산적금융 ISA는 총 2억원까지 넣을 수 있습니다</text>
+</svg>

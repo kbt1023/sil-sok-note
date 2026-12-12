@@ -145,6 +145,7 @@ faq:
 - [청년 지원금 2026~2027 비교, 청년미래적금·청년월세는 언제 신청하나](/youth-support-2026-2027-comparison/)
 - [전기·가스요금 캐시백 신청 방법과 환급액 계산](/energy-cashback-2026-winter/)
 - [건강보험료 연말정산·지역가입자 조정 신청 조건과 서류](/health-insurance-premium-cut-2026/)
+- [전세보증금 반환보증 HUG·HF·SGI 보증료와 가입 조건 2026](/jeonse-guarantee-hug-hf-sgi-2026/)
 
 ## 확인한 자료
 

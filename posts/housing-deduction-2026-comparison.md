@@ -147,6 +147,7 @@ faq:
 - [연금저축·IRP 900만원, 12월 31일까지 넣으면 148만 5,000원](/pension-savings-irp-tax-credit-2026/)
 - [2027년 달라지는 연말정산, 늘어나는 공제와 끝나는 공제](/tax-changes-2027-household/)
 - [연말정산 간소화에 안 뜨는 서류 6가지](/missing-receipts-year-end-tax-2026/)
+- [전세보증금 반환보증 HUG·HF·SGI 보증료와 가입 조건 2026](/jeonse-guarantee-hug-hf-sgi-2026/)
 
 ## 확인한 자료
 
