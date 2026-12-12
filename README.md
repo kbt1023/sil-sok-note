@@ -4,7 +4,7 @@
 
 ## 지금 상태
 
-- 글 18편 (각 2,800~4,600자, 비교표·계산 예시·FAQ 3~6개, 본문 데이터 차트 19종 포함)
+- 글 20편 (각 2,800~4,700자, 비교표·계산 예시·FAQ 3~6개, 본문 데이터 차트 23종 포함)
 - 고정 페이지: 소개 `/about/`, 문의 `/contact/`, 개인정보처리방침 `/privacy/`, 이용약관 `/terms/`
 - 홈, 전체 글 `/posts/`, 카테고리 4개, 404
 - `sitemap.xml`(lastmod 포함), `robots.txt`, `rss.xml`, `ads.txt`(주석 자리)
@@ -18,7 +18,7 @@
 sites/economy-note/
 ├── build.js              # 생성기 (Node 18+, 의존성 없음)
 ├── site.config.js        # 사이트 이름·설명·카테고리·문의 이메일·AdSense ID
-├── posts/                # 글 18편 (frontmatter + 마크다운)
+├── posts/                # 글 20편 (frontmatter + 마크다운)
 ├── pages/                # about, contact, privacy, terms
 ├── assets/               # style.css, app.js, favicon.svg, og/*.png, charts/*.svg
 ├── tools/
@@ -44,6 +44,7 @@ Node가 없다면 `dist/`가 이미 커밋되어 있으므로 그대로 배포�
 
 - **글 대표 이미지**: `posts/*.md`의 `image:` 값. 비워 두면 `assets/og/<slug>.png`를 자동으로 씁니다. 이 이미지가 `og:image`, Twitter 카드, Article 스키마 `image`, 사이트맵 `image:loc`에 들어갑니다.
 - **본문 그림**: 글 안에 `![대체텍스트](/assets/charts/파일.svg "캡션")` 한 줄을 넣으면 `<figure>` + `figcaption`으로 렌더링되고 `loading="lazy"`, `decoding="async"`, 원본 크기(width/height)가 자동으로 붙습니다.
+- **공식 자료 이미지**: `assets/official/`에 공공기관이 공개한 홍보 포스터·리플릿을 출처와 함께 두고, 본문에서는 `![대체텍스트](/assets/official/파일.jpg "자료: 기관명·게시일")`로 넣습니다. 그림 위에 `공식 자료` 표시가 붙고, 캡션에 출처가 남습니다. AI 생성 이미지는 쓰지 않습니다.
 - **차트**: `python3 tools/make-charts.py`로 생성합니다. 공식 보도자료·요금표의 수치를 직접 막대로 그린 자체 제작 SVG이고, 다크 모드 색상이 SVG 안에 들어 있습니다. 외부 이미지를 가져오지 않습니다.
 - **모바일**: 600px 이하에서는 차트를 가로로 넘겨 볼 수 있게 두어 글자가 작아지지 않습니다.
 - **OG 이미지**: `python3 tools/make-og.py` (Pillow + Noto Serif CJK). 문구를 바꾸려면 스크립트의 `CARDS`를 고칩니다.
@@ -119,7 +120,7 @@ Cloudflare Pages → Create → Upload assets → `dist` 폴더를 통째로 올
 
 ## 애드센스 승인 순서 (참고)
 
-1. 사이트를 도메인에 올리고 **글 15~20편**까지 늘립니다. 지금은 18편이라 승인 신청 기준을 채웠고, 추가 발행으로 밀도를 높입니다.
+1. 사이트를 도메인에 올리고 **글 15~20편**까지 늘립니다. 지금은 20편이라 승인 신청 기준을 넘겼고, 추가 발행으로 밀도를 높입니다.
 2. 필수 페이지(소개·문의·개인정보처리방침·이용약관)와 `ads.txt`가 열리는지 확인합니다.
 3. AdSense → 사이트 → 새 사이트 추가 → 도메인 입력 → 소유권 확인(코드 또는 ads.txt).
 4. 승인 신청 후 보통 며칠~2주. 거절되면 사유(가치 없는 콘텐츠, 정책 위반, 사이트 접근 불가)를 확인해 보완합니다.

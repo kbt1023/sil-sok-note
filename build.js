@@ -48,6 +48,22 @@ function imageDims(src) {
       if (vb) return { w: Math.round(Number(vb[1])), h: Math.round(Number(vb[2])) };
     }
     if (src.endsWith('.png')) return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+    if (src.endsWith('.jpg') || src.endsWith('.jpeg')) {
+      // SOF0~SOF15 마커에서 높이·너비를 읽는다 (프로그레시브 JPEG 포함)
+      let i = 2;
+      while (i < buf.length - 9) {
+        if (buf[i] !== 0xff) {
+          i++;
+          continue;
+        }
+        const marker = buf[i + 1];
+        const len = buf.readUInt16BE(i + 2);
+        if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+          return { h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) };
+        }
+        i += 2 + len;
+      }
+    }
   } catch (err) {
     /* 파일이 없으면 크기 생략 */
   }
@@ -57,9 +73,13 @@ function imageDims(src) {
 function figureHtml(alt, src, caption) {
   const dims = imageDims(src);
   const size = dims ? ` width="${dims.w}" height="${dims.h}"` : '';
-  return `<figure class="chart">
-  <div class="chart-scroll"><img src="${src}" alt="${esc(alt)}"${size} loading="lazy" decoding="async"></div>
-  ${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}
+  const official = src.indexOf('/assets/official/') === 0;
+  return `<figure class="chart${official ? ' official' : ''}">
+  <div class="chart-outer">
+    <div class="chart-scroll"><img src="${src}" alt="${esc(alt)}"${size} loading="lazy" decoding="async"></div>
+    <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
+  </div>
+  ${caption ? `<figcaption>${official ? '<span class="fig-tag">공식 자료</span>' : ''}${inline(caption)}</figcaption>` : ''}
 </figure>`;
 }
 const isoDay = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -267,6 +287,7 @@ function renderMarkdown(md) {
           .split('|')
           .map((c) => c.trim());
       const head = cells(header);
+      out.push('<div class="table-outer">');
       out.push('<div class="table-wrap"><table>');
       out.push(`<thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead>`);
       out.push('<tbody>');
@@ -274,6 +295,8 @@ function renderMarkdown(md) {
         out.push(`<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`);
       }
       out.push('</tbody></table></div>');
+      out.push('<p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>');
+      out.push('</div>');
       continue;
     }
 
@@ -354,8 +377,9 @@ ${themeScript()}
 ${adsense}
 ${ld}
 </head>
-<body${active ? ` data-section="${active}"` : ''}>
+<body${active ? ` data-section="${active}"` : ''} id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="/">
@@ -389,6 +413,9 @@ ${body}
     <p class="copyright">© ${config.startYear}–${new Date().getFullYear()} ${esc(config.name)}. 이 사이트의 글은 공개된 공식 자료를 정리한 정보이며, 개별 상황에 대한 세무·법률 자문이 아닙니다.</p>
   </div>
 </footer>
+<a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>
@@ -668,13 +695,16 @@ function build() {
       .concat(posts.filter((p) => p.slug !== post.slug && p.categorySlug !== post.categorySlug))
       .slice(0, 3);
 
+    const h2s = post.headings.filter((h) => h.level === 2);
     const toc =
-      post.headings.filter((h) => h.level === 2).length >= 3
+      h2s.length >= 3
         ? `<nav class="toc" aria-label="글 목차">
-      <p class="toc-title">목차</p>
+      <div class="toc-head">
+        <p class="toc-title">목차</p>
+        <span class="toc-count">${h2s.length}개 항목</span>
+      </div>
       <ol>
-        ${post.headings
-          .filter((h) => h.level === 2)
+        ${h2s
           .map((h) => `<li><a href="#${h.id}">${inline(h.text)}</a></li>`)
           .join('\n        ')}
       </ol>
@@ -684,8 +714,11 @@ function build() {
     const keyPoints =
       post.key_points && post.key_points.length
         ? `<section class="key-points" aria-label="핵심 요약">
-      <h2>3줄 요약</h2>
-      <ul>${post.key_points.map((k) => `<li>${inline(k)}</li>`).join('')}</ul>
+      <div class="key-points-head">
+        <h2>3줄 요약</h2>
+        <span class="key-points-date">${formatKoDate(post.updated || post.date)} 확인</span>
+      </div>
+      <ol>${post.key_points.map((k) => `<li>${inline(k)}</li>`).join('')}</ol>
     </section>`
         : '';
 
@@ -764,8 +797,11 @@ ${postBodyHtml}
   <p class="disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 개인의 소득·가구 상황에 따라 적용 결과가 달라질 수 있으므로, 신청·신고 전에 국세청(126)이나 해당 기관에 한 번 더 확인하시기 바랍니다.</p>
 </article>
 <section class="wrap section related">
-  <div class="section-head"><h2>이어서 볼 글</h2></div>
-  <div class="cards">${related.map(postCard).join('\n')}</div>
+  <div class="section-head related-head">
+    <h2>이어서 볼 글</h2>
+    <a class="more" href="/posts/">전체 글 ${posts.length}편</a>
+  </div>
+  <div class="cards related-grid">${related.map(postCard).join('\n')}</div>
 </section>`;
 
     writeFile(

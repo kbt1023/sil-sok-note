@@ -46,8 +46,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"고정지출 줄이기","item":"https://silsok-note.com/category/spend/"},{"@type":"ListItem","position":3,"name":"실손보험 자동차보험 갱신 전 비교 — 보험다모아로 연 10~20만원 아끼는 체크리스트","item":"https://silsok-note.com/insurance-renewal-checklist-2026/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"다이렉트가 설계사보다 항상 싼가요?","acceptedAnswer":{"@type":"Answer","text":"같은 보험사 상품이라도 판매 채널만 다른 경우가 많아 다이렉트가 유리한 경우가 일반적입니다. 다만 여러 보험사를 묶어 특약을 조합하거나, 사고 이력이 복잡해 인수 심사가 필요한 경우에는 설계사 채널이 나을 수 있습니다. 설계사에게 비교를 맡길 때도 \"다이렉트 견적과 같은 담보로\"라고 요청해야 차이를 알 수 있습니다."}},{"@type":"Question","name":"주행거리를 줄여 신고하면 보험료가 내려가나요?","acceptedAnswer":{"@type":"Answer","text":"후정산형 특약은 가입 시 예상 주행거리로 할인하고, 만기 후 실제 주행거리를 신고해 정산합니다. 실제 거리가 예상보다 길면 환급이 줄거나 없습니다. 반대로 짧으면 환급이 늘어납니다."}},{"@type":"Question","name":"실손보험을 4세대에서 5세대로 바꾸면 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"비중증 비급여 자기부담이 30%에서 50%로 올라가는 대신 보험료가 낮아집니다. 병원 이용이 적고 보험료 부담이 크다면 검토할 만하지만, 도수치료·비급여 주사를 자주 쓰는 사람은 자기부담이 늘어 오히려 손해일 수 있습니다. 최근 3년 청구 내역을 먼저 확인하세요."}},{"@type":"Question","name":"자동차보험을 만기 당일에 가입하면 어떤 문제가 있나요?","acceptedAnswer":{"@type":"Answer","text":"비교할 시간이 없어 가장 비싼 견적으로 가입하게 됩니다. 또 보험 기간이 하루라도 비면 무보험 운행이 되어 과태료와 사고 보장 문제가 생깁니다. 새 계약 시작일을 기존 만기일에 맞춰야 합니다."}},{"@type":"Question","name":"보험다모아 금액과 보험사 금액이 다릅니다. 어느 쪽이 맞나요?","acceptedAnswer":{"@type":"Answer","text":"최종 계약 금액은 보험사 청약 화면이 기준입니다. 보험다모아는 비교를 쉽게 하려고 특약과 요율을 일부 표준화하므로, 담보 구성이 같다면 차이는 크지 않습니다. 차이가 크면 운전자 범위, 자기부담금, 특약 중 무엇이 달라졌는지 대조해야 합니다."}}]}</script>
 </head>
-<body data-section="spend">
+<body data-section="spend" id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="/">
@@ -82,11 +83,17 @@
     </div>
   </header>
   <section class="key-points" aria-label="핵심 요약">
-      <h2>3줄 요약</h2>
-      <ul><li>자동차보험은 만기 30일 전부터 갱신 견적이 열리고, 보험사는 계약 종료 75~30일 전과 30~10일 전에 두 번 만기를 알려야 합니다. 첫 안내가 오면 비교를 시작할 시점입니다.</li><li>2026년 공시 기준 마일리지 특약 할인율은 연 2,000km 이하 34~37%, 5,000km 이하 23~29%, 1만km 이하 12~20%입니다. 주행거리가 짧다면 이것 하나로 10만원 이상이 갈립니다.</li><li>실손보험은 가입 시기로 1~5세대가 갈립니다. 2026년 5월 6일부터 5세대만 신규 판매되고, 4세대는 판매가 끝났습니다. 갱신 전에 내 증권의 가입일부터 확인해야 합니다.</li></ul>
+      <div class="key-points-head">
+        <h2>3줄 요약</h2>
+        <span class="key-points-date">2026년 12월 13일 확인</span>
+      </div>
+      <ol><li>자동차보험은 만기 30일 전부터 갱신 견적이 열리고, 보험사는 계약 종료 75~30일 전과 30~10일 전에 두 번 만기를 알려야 합니다. 첫 안내가 오면 비교를 시작할 시점입니다.</li><li>2026년 공시 기준 마일리지 특약 할인율은 연 2,000km 이하 34~37%, 5,000km 이하 23~29%, 1만km 이하 12~20%입니다. 주행거리가 짧다면 이것 하나로 10만원 이상이 갈립니다.</li><li>실손보험은 가입 시기로 1~5세대가 갈립니다. 2026년 5월 6일부터 5세대만 신규 판매되고, 4세대는 판매가 끝났습니다. 갱신 전에 내 증권의 가입일부터 확인해야 합니다.</li></ol>
     </section>
   <nav class="toc" aria-label="글 목차">
-      <p class="toc-title">목차</p>
+      <div class="toc-head">
+        <p class="toc-title">목차</p>
+        <span class="toc-count">8개 항목</span>
+      </div>
       <ol>
         <li><a href="#h-1">실손보험 자동차보험 갱신, 비교 전에 같은 조건부터 맞춥니다</a></li>
         <li><a href="#h-2">자동차보험 — 마일리지 특약이 가장 큰 숫자입니다</a></li>
@@ -102,6 +109,7 @@
 <h2 id="h-1">실손보험 자동차보험 갱신, 비교 전에 같은 조건부터 맞춥니다</h2>
 <p>자동차보험과 실손보험은 매년 갱신되지만, 갱신 때 보험료가 왜 올랐는지 따지기 전에 해야 할 일이 있습니다. <strong>작년 증권과 같은 조건을 만드는 것</strong>입니다. 보험료가 싸 보이는 견적은 대개 담보가 다릅니다. 자기부담금을 높이고, 대물 한도를 낮추고, 특약을 빼면 얼마든지 싸집니다.</p>
 <p>비교할 때 고정해야 할 항목은 네 가지입니다.</p>
+<div class="table-outer">
 <div class="table-wrap"><table>
 <thead><tr><th>고정할 항목</th><th>기준 예시</th></tr></thead>
 <tbody>
@@ -110,9 +118,12 @@
 <tr><td>특약</td><td>긴급출동, 마일리지, 블랙박스, 자녀 할인 포함 여부</td></tr>
 <tr><td>운전자 범위</td><td>본인만, 부부 한정, 가족 한정, 누구나</td></tr>
 </tbody></table></div>
+<p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
+</div>
 <p>자동차보험은 보통 만기 30일 전부터 갱신 견적을 받을 수 있습니다. 자동차손해배상 보장법 제6조 제1항은 보험사가 계약 종료 75일 전부터 30일 전, 그리고 30일 전부터 10일 전에 각각 만기를 알리도록 정하고 있습니다. 첫 안내가 오면 비교를 시작하고, 두 번째 안내 전까지 결정하면 여유가 있습니다. 만기 당일에는 비교할 시간이 없습니다.</p>
 <h2 id="h-2">자동차보험 — 마일리지 특약이 가장 큰 숫자입니다</h2>
 <p>2026년 공시 기준 주행거리 특약 할인율입니다. 가입 후 주행거리를 다시 신고해 환급받는 후정산형이 많습니다.</p>
+<div class="table-outer">
 <div class="table-wrap"><table>
 <thead><tr><th>연간 주행거리</th><th>할인율(공시 범위)</th></tr></thead>
 <tbody>
@@ -121,8 +132,13 @@
 <tr><td>1만km 이하</td><td>12~20%</td></tr>
 <tr><td>1만5,000km 이하</td><td>1~8%</td></tr>
 </tbody></table></div>
+<p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
+</div>
 <figure class="chart">
-  <div class="chart-scroll"><img src="/assets/charts/mileage-discount.svg" alt="주행거리별 마일리지 특약 할인율 막대 차트: 2,000km 이하 37%, 5,000km 이하 29%, 1만km 이하 20%, 1만5,000km 이하 8%" width="900" height="486" loading="lazy" decoding="async"></div>
+  <div class="chart-outer">
+    <div class="chart-scroll"><img src="/assets/charts/mileage-discount.svg" alt="주행거리별 마일리지 특약 할인율 막대 차트: 2,000km 이하 37%, 5,000km 이하 29%, 1만km 이하 20%, 1만5,000km 이하 8%" width="900" height="486" loading="lazy" decoding="async"></div>
+    <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
+  </div>
   <figcaption>자료: 손해보험협회 공시실 자동차보험 할인형 특별약관. 공시 범위의 상한이며 보험사와 특약에 따라 다릅니다.</figcaption>
 </figure>
 <p>출퇴근이 가깝거나 차를 거의 두는 사람에게 효과가 큽니다. 연 8,000km를 타는 사람이 1만km 이하 구간에 들어가면 12~20% 할인이 붙습니다. 보험료 70만원 기준으로 8만 4,000원에서 14만원입니다.</p>
@@ -134,16 +150,20 @@
 <p>물적사고 할증기준금액을 200만원으로 정했다면, 200만원 이하 물적사고 1건은 등급이 유지되고 2건이면 1등급 할증됩니다. 등급이 그대로여도 직전 3년 사고 건수로 매기는 특성요율 때문에 보험료가 오를 수 있습니다. 만기 직전 석 달 안에 난 사고는 이번 갱신이 아니라 다음 갱신 평가에 들어갑니다.</p>
 <h2 id="h-4">보험다모아, '조회'와 '참고'를 구분하세요</h2>
 <p>보험다모아는 손해보험협회와 생명보험협회가 운영하는 공식 비교 서비스입니다. 자동차보험 메뉴에는 성격이 다른 두 가지가 있습니다.</p>
+<div class="table-outer">
 <div class="table-wrap"><table>
 <thead><tr><th>메뉴</th><th>용도</th><th>특징</th></tr></thead>
 <tbody>
 <tr><td>개인용자동차보험(조회)</td><td>내 차의 실제 갱신 보험료</td><td>본인인증, 차량번호, 가입 조건 입력</td></tr>
 <tr><td>개인용자동차보험(참고)</td><td>회사별 가격 수준 비교</td><td>표준 조건 고정, 본인인증 불필요</td></tr>
 </tbody></table></div>
+<p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
+</div>
 <p>갱신 차량이라면 '조회'로 내 조건을 반영한 금액을 봅니다. 화면의 보험료와 보험사 최종 견적이 다를 수 있는 이유는 세 가지입니다. 보험사마다 다른 특약과 요율을 일부 표준화해 계산하고, 최근 계약 변경이 반영되기까지 시일이 걸리며(조회되는 가입조건은 3개월 이전 기준), 개인별 가입경력·사고경력이 회사마다 다르게 적용됩니다.</p>
 <p>그래서 순서는 이렇게 잡습니다. 보험다모아에서 후보 2~3곳을 고르고, 각 보험사 다이렉트 화면에서 같은 조건으로 다시 계산합니다. 업무용·영업용 차량과 출고 후 20년이 넘은 차량은 보험다모아 조회 대상이 아니므로 보험사에 직접 문의해야 합니다.</p>
 <h2 id="h-5">실손보험 — 세대부터 확인합니다</h2>
 <p>실손보험은 가입 시기로 세대가 갈리고, 세대마다 자기부담률과 갱신 주기가 다릅니다. 내 것이 몇 세대인지 모르면 보험료가 왜 오르는지 판단할 수 없습니다.</p>
+<div class="table-outer">
 <div class="table-wrap"><table>
 <thead><tr><th>세대</th><th>가입 시기</th><th>자기부담률</th><th>갱신 주기</th></tr></thead>
 <tbody>
@@ -153,6 +173,8 @@
 <tr><td>4세대</td><td>2021년 7월~2026년 5월</td><td>급여 20%, 비급여 30%</td><td>1년</td></tr>
 <tr><td>5세대</td><td>2026년 5월 6일 이후</td><td>급여 20%, 중증 비급여 30%, 비중증 50%</td><td>1년</td></tr>
 </tbody></table></div>
+<p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
+</div>
 <p>1세대는 보장이 넓고 자기부담이 적어 보험료가 빠르게 오릅니다. 4세대는 직전 1년 비급여 보험금에 따라 비급여 특약 보험료가 바뀝니다. 비급여 보험금이 0원이면 약 5% 할인, 100만원 미만이면 유지, 100만~150만원은 100% 할증, 150만~300만원은 200% 할증, 300만원 이상은 300% 할증입니다. 청구 내역이 없는 해에는 오히려 보험료가 내려가는 구조입니다.</p>
 <p>5세대는 급여 20%, 중증 비급여 30%, 비중증 비급여 50%를 본인이 부담하는 대신 보험료가 4세대보다 낮게 책정됩니다. 한도는 중증 비급여 입원·통원 합산 5,000만원, 비중증 1,000만원입니다. 4세대 신규 판매는 끝났으므로 새 계약이나 전환은 5세대 조건으로 비교해야 합니다.</p>
 <p>기존 세대에서 갈아타는 것은 보험다모아의 '계약전환제도' 안내로 확인할 수 있습니다. 다만 전환은 재가입에 가까워 보장이 줄고, 그동안의 가입 기간이 끊깁니다. 보험료 차액이 크다고 무조건 전환하는 것이 아니라, 최근 3년 청구 내역과 가족력까지 놓고 판단해야 합니다.</p>
@@ -160,6 +182,7 @@
 <h2 id="h-6">실제로 얼마나 줄어드나</h2>
 <h3 id="h-7">자동차보험 — 결제액과 환급액을 같이 봅니다</h3>
 <p>보장과 운전자 조건이 같고, 마일리지 환급이 결제액에 포함되지 않은 가상 견적입니다.</p>
+<div class="table-outer">
 <div class="table-wrap"><table>
 <thead><tr><th>비교 항목</th><th>A사</th><th>B사</th></tr></thead>
 <tbody>
@@ -167,9 +190,12 @@
 <tr><td>만기 후 예상 마일리지 환급</td><td>6만원</td><td>2만원</td></tr>
 <tr><td>환급 후 예상 비용</td><td>56만원</td><td>57만원</td></tr>
 </tbody></table></div>
+<p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
+</div>
 <p>가입할 때는 B사가 3만원 적지만, 환급까지 받으면 A사가 1만원 유리합니다. 주행거리를 제때 등록하지 못하면 환급액이 달라지므로, 결제액과 조건 충족 시 예상 비용을 둘 다 적어 두는 편이 좋습니다.</p>
 <h3 id="h-8">특약 세 개를 챙긴 경우</h3>
 <p>보험료 80만원, 연 4,000km 주행, 블랙박스 장착, 자녀 1명인 가정입니다.</p>
+<div class="table-outer">
 <div class="table-wrap"><table>
 <thead><tr><th>항목</th><th>가정한 할인율</th><th>보험료</th></tr></thead>
 <tbody>
@@ -178,10 +204,13 @@
 <tr><td>블랙박스</td><td>4%</td><td>576,000원</td></tr>
 <tr><td>자녀 할인</td><td>5%</td><td>547,200원</td></tr>
 </tbody></table></div>
+<p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
+</div>
 <p>약 25만원이 줄어듭니다. 실제 할인은 특약마다 적용 담보가 달라 이보다 작을 수 있고, 할인율은 보험사·채널별로 다릅니다. 계산 화면에 이미 반영된 할인을 예상 비용에서 다시 빼지 않도록 주의해야 합니다.</p>
 <h3 id="h-9">실손보험 — 작년 고지서와 나란히 놓습니다</h3>
 <p>실손은 갱신 때마다 보험료가 다시 계산됩니다. 작년 고지서와 올해 고지서를 나란히 놓고 인상률을 확인하면 유지할지 전환할지 판단이 빨라집니다. 4세대 가입자라면 직전 1년 비급여 청구액이 특약 보험료를 좌우하므로, 청구 내역과 갱신 안내를 함께 봐야 합니다.</p>
 <h2 id="h-10">갱신 한 달 전 체크리스트</h2>
+<div class="table-outer">
 <div class="table-wrap"><table>
 <thead><tr><th>순서</th><th>할 일</th><th>기록할 것</th></tr></thead>
 <tbody>
@@ -192,6 +221,8 @@
 <tr><td>5</td><td>실손 세대·갱신일 확인</td><td>가입일, 보험료 인상 폭, 자기부담률</td></tr>
 <tr><td>6</td><td>보험료 납입일 정리</td><td>자동이체 금액과 출금일</td></tr>
 </tbody></table></div>
+<p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
+</div>
 <h2 id="h-11">함께 보면 좋은 글</h2>
 <ul><li><a href="/telecom-subscription-cost-checklist/">통신비·구독료, 12월에 한 번에 줄이는 점검표</a></li><li><a href="/hidden-money-official-channels/">숨은 보험금·카드포인트·미환급금, 공식 창구 6곳</a></li><li><a href="/december-2026-benefit-deadlines/">12월 31일 전에 신청·사용해야 하는 생활 지원금 6개</a></li><li><a href="/health-insurance-premium-cut-2026/">건강보험료 연말정산·지역가입자 조정 신청 조건과 서류</a></li><li><a href="/education-medical-tax-credit-2026/">교육비·의료비 세액공제 한도와 실손보험금 차감 규칙</a></li></ul>
 
@@ -231,8 +262,11 @@
   <p class="disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 개인의 소득·가구 상황에 따라 적용 결과가 달라질 수 있으므로, 신청·신고 전에 국세청(126)이나 해당 기관에 한 번 더 확인하시기 바랍니다.</p>
 </article>
 <section class="wrap section related">
-  <div class="section-head"><h2>이어서 볼 글</h2></div>
-  <div class="cards"><article class="card">
+  <div class="section-head related-head">
+    <h2>이어서 볼 글</h2>
+    <a class="more" href="/posts/">전체 글 20편</a>
+  </div>
+  <div class="cards related-grid"><article class="card">
   <a class="card-link" href="/energy-cashback-2026-winter/">
     <span class="chip">고정지출 줄이기</span>
     <h3>전기·가스요금 캐시백 신청 방법 — 한전 에너지캐시백·도시가스 절약캐시백 환급액 계산</h3>
@@ -253,7 +287,7 @@
     <span class="chip">지원금·환급금</span>
     <h3>12월 31일 마감 지원금 6개, 에너지바우처부터 문화누리카드까지</h3>
     <p>에너지바우처 신청과 문화누리카드 사용, 청년문화예술패스, 국가건강검진, 고향사랑기부금, 중소기업 취업자 소득세 감면까지. 2026년 12월 13일 공식 공고로 확인한 12월 31일 마감과 금액, 신청 창구를 표로 정리했습니다.</p>
-    <span class="card-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 6분</span>
+    <span class="card-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 8분</span>
   </a>
 </article></div>
 </section>
@@ -276,6 +310,9 @@
     <p class="copyright">© 2026–2026 실속노트. 이 사이트의 글은 공개된 공식 자료를 정리한 정보이며, 개별 상황에 대한 세무·법률 자문이 아닙니다.</p>
   </div>
 </footer>
+<a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>

@@ -167,6 +167,8 @@ faq:
 - [지방세·국세 카드 납부 수수료, 0%와 0.7%](/tax-payment-card-fee-2026/)
 - [연말정산 간소화에 안 뜨는 서류 6가지](/missing-receipts-year-end-tax-2026/)
 - [교육비·의료비 세액공제 한도와 15% 공제 조건](/education-medical-tax-credit-2026/)
+- [주택청약저축·전세대출·주담대 이자, 공제 3종 비교](/housing-deduction-2026-comparison/)
+- [2027년 달라지는 연말정산 12가지](/tax-changes-2027-household/)
 
 ## 확인한 자료
 

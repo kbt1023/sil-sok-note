@@ -120,6 +120,8 @@ faq:
 - [부양가족 인적공제 실수 TOP 4](/dependent-deduction-card-mistakes-2026/)
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
 - [교육비·의료비 세액공제 한도와 15% 공제 조건](/education-medical-tax-credit-2026/)
+- [청년 IRP 15%, 2027년부터 달라지는 연금 공제](/tax-changes-2027-household/)
+- [청약·전세대출·주담대 공제 3종 비교](/housing-deduction-2026-comparison/)
 
 ## 확인한 자료
 

@@ -36,4 +36,39 @@
   });
 
   paint();
+
+  /* 읽기 진행 바 */
+  var bar = document.querySelector('.read-progress span');
+  var toTop = document.querySelector('.to-top');
+  var ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      if (bar) bar.style.width = max > 200 ? Math.min(100, (y / max) * 100) + '%' : '0';
+      if (toTop) toTop.hidden = y < 700;
+      ticking = false;
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* 넘쳐나 흐르는 표·차트에만 안내 문구 표시 */
+  function watchOverflow(el) {
+    var box = el.parentElement;
+    if (!box) return;
+    var check = function () {
+      box.classList.toggle('is-scrollable', el.scrollWidth > el.clientWidth + 4);
+    };
+    check();
+    window.addEventListener('resize', check);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.table-wrap, .chart-scroll'), watchOverflow);
 })();

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="청약과 전세대출은 400만원을 나눠 씁니다">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">청약과 전세대출은 400만원을 나눠 씁니다</text>
+<text class="s" x="52" y="96" font-size="20">두 공제를 합친 인정 금액 · 총급여 5,000만원 예시</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">전세 1,000만 상환</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="351" height="30" rx="6"/>
+<text class="v" x="685" y="156" font-size="21" font-weight="700">400만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">전세 700만 상환</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="196" width="351" height="30" rx="6"/>
+<text class="v" x="685" y="220" font-size="21" font-weight="700">400만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">전세 400만 상환</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="246" height="30" rx="6"/>
+<text class="v" x="580" y="284" font-size="21" font-weight="700">280만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">전세대출 없음</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="105" height="30" rx="6"/>
+<text class="v" x="439" y="348" font-size="21" font-weight="700">120만원</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">전세대출 원리금이 연 1,000만원을 넘으면 400만원을 혼자 채워, 청약 납입분 120만원은 공제되지 않습니다</text>
+</svg>

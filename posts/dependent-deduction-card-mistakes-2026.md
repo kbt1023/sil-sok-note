@@ -141,6 +141,7 @@ faq:
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)
 - [교육비·의료비 세액공제 한도와 15% 공제 조건](/education-medical-tax-credit-2026/)
 - [연말정산 간소화에 안 뜨는 서류 6가지](/missing-receipts-year-end-tax-2026/)
+- [부양가족 소득요건 300만원, 2027년부터 달라지는 것](/tax-changes-2027-household/)
 
 ## 확인한 자료
 
