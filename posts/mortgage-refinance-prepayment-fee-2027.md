@@ -129,6 +129,7 @@ faq:
 ## 함께 보면 좋은 글
 
 - [전세대출 이자 vs 월세 세액공제, 2년 총비용 손익 비교](/jeonse-loan-vs-rent-credit-2026/)
+- [버팀목·청년·신혼 전세대출 자격·금리·한도와 시중은행 비교](/jeonse-loan-bultimmok-vs-bank-2026/)
 - [주택청약저축·전세대출·주담대 이자, 연말정산 공제 3종 비교 2026](/housing-deduction-2026-comparison/)
 - [2027년 달라지는 연말정산, 늘어나는 공제와 끝나는 공제](/tax-changes-2027-household/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)

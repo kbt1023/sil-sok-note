@@ -2738,6 +2738,24 @@ html.js .calc-actions {
   font-size: 14px;
 }
 
+.calc-actions .calc-copy,
+.calc-actions .calc-share {
+  min-height: 44px;
+}
+
+@media (max-width: 560px) {
+  .calc-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calc-actions .calc-copy,
+  .calc-actions .calc-share {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 .calc-share-note {
   flex: 1 1 220px;
   font-size: 12px;

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 422" width="900" height="422" role="img" aria-label="연소득 5,000만원의 주담대 한도(DSR 40%)">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="422" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">연소득 5,000만원의 주담대 한도(DSR 40%)</text>
+<text class="s" x="52" y="96" font-size="20">30년 원리금군등 · 금리 4.3% · 스트레스 금리를 더해 심사</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">스트레스 미적용</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="380" height="30" rx="6"/>
+<text class="v" x="714" y="156" font-size="21" font-weight="700">3.37억원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">3단계 기본 1.5%</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="321" height="30" rx="6"/>
+<text class="v" x="655" y="220" font-size="21" font-weight="700">2.84억원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">수도권·규제지역 3.0%</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="274" height="30" rx="6"/>
+<text class="v" x="608" y="284" font-size="21" font-weight="700">2.43억원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">스트레스 금리는 실제로 내는 금리가 아니라 상환능력 심사에만 더해지는 금리입니다(2026년 12월 기준).</text>
+</svg>

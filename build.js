@@ -801,7 +801,8 @@ const CALC_LABELS = {
   'calc-refinance': '주담대 갈아타기 손익분기',
   'calc-take_home': '2026~2027 연봉 실수령액',
   'calc-buy_vs_rent': '매매 vs 전세 vs 월세 3-way',
-  'calc-health_insurance': '건강보험 피부양자·지역 vs 임의계속'
+  'calc-health_insurance': '건강보험 피부양자·지역 vs 임의계속',
+  'calc-jeonse_loan': '버팀목 vs 시중은행 전세대출'
 };
 const CALC_PROMOS = {
   'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension'],
@@ -836,7 +837,9 @@ const CALC_PROMOS = {
   'health-insurance-premium-cut-2026': ['calc-health_insurance'],
   'freelancer-income-tax-2027-refund-expense-rate': ['calc-health_insurance', 'calc-take_home'],
   'severance-vs-retirement-pension-irp-2026': ['calc-irp', 'calc-pension', 'calc-health_insurance'],
-  'wage-total-report-2027-four-insurances': ['calc-unemployment', 'calc-health_insurance']
+  'wage-total-report-2027-four-insurances': ['calc-unemployment', 'calc-health_insurance'],
+  'jeonse-loan-bultimmok-vs-bank-2026': ['calc-jeonse_loan', 'calc-jeonse_vs_rent'],
+  'credit-score-dsr-loan-rate-2026': ['calc-jeonse_loan', 'calc-refinance']
 };
 
 function calcPromo(post) {
@@ -978,7 +981,8 @@ const itemListLd = (list, name) => ({
 const CALC_SEARCH = [
   ['calc-take_home', '2026~2027 연봉 실수령액 시뮬레이터', '4대보험·소득세·지방소득세, 2026 vs 2027 비교, 한계 실수령률', '연봉 월급 실수령 실수령액 4대보험 국민연금 건강보험 장기요양 고용보험 소득세 지방소득세 비과세 식대 부양가족 자녀 연금저축 IRP'],
   ['calc-buy_vs_rent', '매매 vs 전세 vs 월세 3-way 총비용 시뮬레이터', '취득세·주담대 이자·보유세·집값 변동 vs 전세대출·월세 세액공제, 중개보수 포함', '매매 전세 월세 내집마련 취득세 생애최초 보유세 재산세 주담대 이자소득공제 집값 상승률 기회비용 3way 손익분기 중개보수 복비'],
-  ['calc-health_insurance', '건강보험 피부양자 탈락·지역가입자 vs 임의계속가입', '소득 2,000만원·재산 과표 5.4억원 판정, 소득월액 7.19%·재산 211.5원', '건강보험 건보료 피부양자 지역가입자 임의계속가입 소득월액 재산 과표 재산보험료 장기요양 퇴직 건강보험료'],
+  ['calc-health_insurance', '건강보험 피부양자 탈락·지역가입자 vs 임의계속가입', '소득 2,000만원·재산 과표 5.4억원 판정, 소득월액 7.19%·재산 211.5원', '건강보험 건보료 피부양자 지역가입자 임의계속가입 소득월액 재산 과표 재산보험료 장기요양 퇴직 건강보험료 주택금융부채'],
+  ['calc-jeonse_loan', '버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교', '소득 5,000만·순자산 3.45억·보증금 3억 자격 판정, 연 1.9~3.5% 금리와 한도', '버팀목 전세대출 청년버팀목 신혼부부버팀목 전세자금대출 주택도시기금 기금e든든 전세대출 금리 전세대출 한도 순자산 보증금 임차보증금'],
   ['calc-card', '신용·체크카드 소득공제', '25% 문턱, 기본한도, 전통시장·대중교통 추가한도', '카드 소득공제 체크카드 현금영수증 전통시장 대중교통 연말정산'],
   ['calc-pension', '연금저축·IRP 세액공제', '16.5%·13.2%, 600만·900만원 한도', '연금저축 IRP 세액공제 900만 600만 환급'],
   ['calc-hometown', '고향사랑기부 세액공제·답례품', '10만원 전액, 20만원 44%, 답례품 30%', '고향사랑 기부 답례품 세액공제 10만원 20만원'],
@@ -1037,7 +1041,7 @@ function searchPageBody(posts, faqGroups, faqTotal) {
   ])}
   <header class="page-head">
     <p class="kicker">통합 검색</p>
-    <h1>글 ${posts.length}편, 계산기 11종, 질문 ${faqTotal}개를 한 번에</h1>
+    <h1>글 ${posts.length}편, 계산기 12종, 질문 ${faqTotal}개를 한 번에</h1>
     <p class="lead">제목·소제목·태그·본문 질문까지 한 화면에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글과 계산기를 함께 보여 주고, 질문은 답을 펼쳐 그 자리에서 읽을 수 있습니다. 검색어는 주소(?q=)에 남아 새로고침·공유·뒤로가기에도 유지됩니다.</p>
   </header>
   <form class="search-page-form" role="search" action="/search/" method="get" aria-label="통합 검색">
@@ -1057,7 +1061,7 @@ function searchPageBody(posts, faqGroups, faqTotal) {
       <div class="recent-chips" data-recent-chips></div>
       <button type="button" class="recent-clear" data-recent-clear>전체 삭제</button>
     </div>
-    <p class="filter-status" id="search-page-status" role="status" aria-live="polite">글 ${posts.length}편 · 계산기 11종 · 질문 ${faqTotal}개</p>
+    <p class="filter-status" id="search-page-status" role="status" aria-live="polite">글 ${posts.length}편 · 계산기 12종 · 질문 ${faqTotal}개</p>
   </form>
   <div class="search-empty" data-search-page-empty hidden>
     <p>맞는 결과가 없습니다. 낱말을 짧게 바꾸거나 아래 낱말로 찾아보세요.</p>
@@ -1068,7 +1072,7 @@ function searchPageBody(posts, faqGroups, faqTotal) {
     </div>
   </div>
   <section class="search-group" data-search-group="calc" aria-labelledby="search-calc-title">
-    <h2 id="search-calc-title">계산기 <span class="search-group-count" data-search-group-count>10</span></h2>
+    <h2 id="search-calc-title">계산기 <span class="search-group-count" data-search-group-count>12</span></h2>
     <ul class="search-hits">${calcItems}</ul>
   </section>
   <section class="search-group" data-search-group="post" aria-labelledby="search-post-title">
@@ -1219,7 +1223,7 @@ function build() {
 <section class="wrap section tools-teaser">
   <div class="section-head">
     <h2>숫자만 넣으면 바로 — 계산기</h2>
-    <a class="more" href="/tools/">계산기 11종</a>
+    <a class="more" href="/tools/">계산기 12종</a>
   </div>
   <div class="cat-grid">
     <a class="cat-card" href="/tools/#calc-card">
@@ -1276,6 +1280,11 @@ function build() {
       <strong>건강보험 피부양자</strong>
       <span>탈락 기준 판정과 지역가입자 vs 임의계속가입 36개월 비교</span>
       <em>건강보험</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-jeonse_loan">
+      <strong>버팀목 vs 시중은행</strong>
+      <span>소득·순자산·보증금 자격 판정과 정책대출 금리·한도, 이자 차이</span>
+      <em>전세대출</em>
     </a>
   </div>
 </section>
@@ -1644,8 +1653,8 @@ function build() {
   writeFile(
     'search/index.html',
     layout({
-      title: `통합 검색 — 글 ${posts.length}편·계산기 11종·질문 ${faqTotal}개 | ${config.name}`,
-      description: `실속노트의 글 ${posts.length}편, 계산기 11종, 자주 묻는 질문 ${faqTotal}개를 한 화면에서 찾습니다. 제목·소제목·태그·질문을 함께 뒤지고 동의어도 인식하며, 질문은 답을 펼쳐 바로 읽을 수 있습니다. 검색어는 주소에 남아 새로고침·공유에도 유지됩니다.`,
+      title: `통합 검색 — 글 ${posts.length}편·계산기 12종·질문 ${faqTotal}개 | ${config.name}`,
+      description: `실속노트의 글 ${posts.length}편, 계산기 12종, 자주 묻는 질문 ${faqTotal}개를 한 화면에서 찾습니다. 제목·소제목·태그·질문을 함께 뒤지고 동의어도 인식하며, 질문은 답을 펼쳐 바로 읽을 수 있습니다. 검색어는 주소에 남아 새로고침·공유에도 유지됩니다.`,
       canonical: `${SITE_URL}/search/`,
       body: searchPageBody(posts, faqGroups, faqTotal),
       active: 'search',
@@ -1660,7 +1669,7 @@ function build() {
           name: '통합 검색',
           url: `${SITE_URL}/search/`,
           inLanguage: 'ko-KR',
-          description: `글 ${posts.length}편, 계산기 11종, 질문 ${faqTotal}개를 한 화면에서 찾습니다.`,
+          description: `글 ${posts.length}편, 계산기 12종, 질문 ${faqTotal}개를 한 화면에서 찾습니다.`,
           isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
         }
       ]
@@ -2170,12 +2179,12 @@ ${posts
   // 계산기 허브도 검색에서 바로 나오게 한 항목 더 넣는다(글 수와 별도로 센다).
   searchIndex.push({
     s: 'tools',
-    t: '생활경제 계산기 11종 — 매매 vs 전세 vs 월세·건강보험 피부양자·연봉 실수령액·카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·실업급여·주담대 갈아타기',
-    d: '매매가·전세보증금·월세, 세전 연봉, 총급여와 사용액, 계좌 잔액, 월 임금, 대출 잔액과 금리만 넣으면 바로 계산하는 계산기 모음입니다. 매매 vs 전세 vs 월세 3-way 총비용, 2026·2027년 연봉 실수령액, 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도와 퇴직소득세 감면, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용, 주담대 갈아타기 vs 중도상환수수료 손익분기를 브라우저 안에서 계산합니다.',
+    t: '생활경제 계산기 12종 — 버팀목 전세대출·매매 vs 전세 vs 월세·건강보험 피부양자·연봉 실수령액·카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·실업급여·주담대 갈아타기',
+    d: '매매가·전세보증금·월세, 임차보증금과 소득·순자산, 세전 연봉, 총급여와 사용액, 계좌 잔액, 월 임금, 대출 잔액과 금리만 넣으면 바로 계산하는 계산기 모음입니다. 버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교, 매매 vs 전세 vs 월세 3-way 총비용, 2026·2027년 연봉 실수령액, 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도와 퇴직소득세 감면, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용, 주담대 갈아타기 vs 중도상환수수료 손익분기, 건강보험 피부양자와 지역가입자·임의계속가입 비교를 브라우저 안에서 계산합니다.',
     c: '계산기',
     cs: 'tools',
-    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '실업급여', '전세', '월세', '매매', '취득세', '보유세', '주담대', '중도상환수수료', '실수령액', '연봉', '건강보험', '피부양자'],
-    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직연금 퇴직소득세 연금수령한도 감면 실업급여 구직급여 소정급여일수 전세 월세 매매 내집마련 취득세 생애최초 지방교육세 보유세 재산세 공정시장가액비율 집값 상승률 전세대출 보증료 기회비용 손익분기 절세 환급 주담대 대환대출 갈아타기 중도상환수수료 금리인하 부대비용 인지세 근저당 연봉 실수령 실수령액 월급 4대보험 국민연금 건강보험 장기요양 고용보험 소득세 지방소득세 비과세 식대 부양가족 자녀세액공제 근로소득세액공제 표준세액공제 건강보험 건보료 피부양자 지역가입자 임의계속가입 소득월액 재산 과표 재산보험료 장기요양 퇴직 중개보수',
+    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '실업급여', '전세', '월세', '매매', '취득세', '보유세', '주담대', '중도상환수수료', '실수령액', '연봉', '건강보험', '피부양자', '버팀목', '전세대출'],
+    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직연금 퇴직소득세 연금수령한도 감면 실업급여 구직급여 소정급여일수 전세 월세 매매 내집마련 취득세 생애최초 지방교육세 보유세 재산세 공정시장가액비율 집값 상승률 전세대출 보증료 기회비용 손익분기 절세 환급 주담대 대환대출 갈아타기 중도상환수수료 금리인하 부대비용 인지세 근저당 연봉 실수령 실수령액 월급 4대보험 국민연금 건강보험 장기요양 고용보험 소득세 지방소득세 비과세 식대 부양가족 자녀세액공제 근로소득세액공제 표준세액공제 건강보험 건보료 피부양자 지역가입자 임의계속가입 소득월액 재산 과표 재산보험료 장기요양 퇴직 중개보수 버팀목 청년버팀목 신혼부부버팀목 전세자금대출 주택도시기금 기금e든든 순자산 임차보증금 전세대출금리',
     dt: TODAY,
     u: TODAY,
     r: 3,
@@ -2190,7 +2199,8 @@ ${posts
       ['calc-refinance', '주담대 갈아타기 vs 중도상환수수료 손익분기 시뮬레이터'],
       ['calc-take_home', '2026~2027 연봉 실수령액·비과세·절세 시뮬레이터'],
       ['calc-buy_vs_rent', '내 집 마련(매매) vs 전세 vs 월세 3-way 총비용 시뮬레이터'],
-      ['calc-health_insurance', '건강보험 피부양자 탈락·지역가입자 vs 임의계속가입 비교 시뮬레이터']
+      ['calc-health_insurance', '건강보험 피부양자 탈락·지역가입자 vs 임의계속가입 비교 시뮬레이터'],
+      ['calc-jeonse_loan', '버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교 시뮬레이터']
     ]
   });
   writeFile('search-index.json', JSON.stringify(searchIndex));

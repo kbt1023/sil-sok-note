@@ -2462,6 +2462,9 @@
     if (months !== 12 && months !== 24 && months !== 36) months = 36;
     var family = pick(form, 'family', 'yes') === 'yes';
     var year = pick(form, 'year', '2026') === '2027' ? '2027' : '2026';
+    var housingDebt = man(form, 'housing_debt');
+    var housingKind = pick(form, 'housing_kind', 'none');
+    if (housingKind !== 'own' && housingKind !== 'rent') housingKind = 'none';
     var careRate = (year === '2027' ? 0.9994 : 0.9448) / 7.19;
 
     if (!retirePay) {
@@ -2480,12 +2483,18 @@
       reasons.push('재산 과표 ' + wonBig(property) + '은 소득 1,000만원 이하일 때만 인정 — 소득 ' + won(income));
     var dependentOk = reasons.length === 0;
 
+    // --- 주택금융부채 공제: 1세대 1주택은 잔액×공정시장가액비율(최대 5,000만원·과표 이내), 무주택 임차는 잔액×30%
+    var debtDed = 0;
+    if (housingKind === 'own') debtDed = Math.min(housingDebt * 0.44, 50000000, property);
+    else if (housingKind === 'rent') debtDed = housingDebt * 0.3;
+    debtDed = Math.floor(debtDed / 10000) * 10000;
+
     // --- 지역가입자: 소득월액×7.19% + 재산점수×211.5원, 장기요양은 건보료의 13.14%
     var other = Math.max(0, income - pension);
     var evalYear = other + pension * 0.5;
     var monthlyEval = evalYear / 12;
     var incomePremium = monthlyEval <= 280000 ? HI_FLOOR : monthlyEval * HI_RATE;
-    var netProperty = Math.max(0, property - 100000000);
+    var netProperty = Math.max(0, property - 100000000 - debtDed);
     var point = hiPoint(netProperty / 10000);
     var propertyPremium = point * HI_POINT;
     var regionHealth = Math.max(HI_FLOOR, Math.min(HI_CAP, incomePremium + propertyPremium));
@@ -2559,6 +2568,13 @@
       '년 요율로 계산한 월 보험료 — 지역가입자 vs 임의계속가입</caption>' +
       '<thead><tr><th scope="col">항목</th><th scope="col">지역가입자</th><th scope="col">임의계속가입</th></tr></thead><tbody>' +
       row('기준', '소득 ' + won(income) + ' + 재산 과표 ' + wonBig(property), '퇴직 전 보수월액 ' + won(retirePay)) +
+      (debtDed
+        ? row(
+            '주택금융부채 공제',
+            '−' + won(debtDed) + (housingKind === 'own' ? ' (잔액×공정시장가액비율, 최대 5,000만원)' : ' (잔액×30%)'),
+            '— (재산을 부과하지 않음)'
+          )
+        : '') +
       row(
         '소득분',
         won(incomePremium) + (monthlyEval <= 280000 ? ' (최저보험료)' : ''),
@@ -2580,10 +2596,348 @@
       hiLine(regionTotal, volTotal, months);
 
     html +=
-      '<p class="calc-note-inline">지역가입자 보험료는 소득월액(사업·이자·배당·기타 100%, 근로·연금 50%)×7.19%에 재산등급 점수×211.5원을 더하고, 월 20,160원에서 4,591,740원 사이로 맞춘 뒤 장기요양보험료(건보료의 ' +
+      '<p class="calc-note-inline">지역가입자 보험료는 세대 단위로 매깁니다. 소득월액(사업·이자·배당·기타 100%, 근로·연금 50%)×7.19%에 재산등급 점수×211.5원을 더하고, 월 20,160원에서 4,591,740원 사이로 맞춘 뒤 장기요양보험료(건보료의 ' +
       (careRate * 100).toFixed(2) +
-      '%)를 붙입니다. 재산은 과세표준에서 1억원을 뺀 금액으로 점수를 정합니다. 임의계속가입은 퇴직 전 12개월 보수월액 평균의 7.19%에서 경감 50%를 적용해 3.595%만 내고, 연 2,000만원을 넘는 소득에는 보수 외 소득월액보험료가 따로 붙습니다.</p>' +
+      '%)를 붙입니다. 재산은 과세표준에서 기본공제 1억원과 주택금융부채 공제액을 뺀 금액으로 점수를 정합니다. 임의계속가입은 퇴직 전 12개월 보수월액 평균의 7.19%에서 경감 50%를 적용해 3.595%만 내고, 연 2,000만원을 넘는 소득에는 보수 외 소득월액보험료가 따로 붙습니다.</p>' +
       '<p class="calc-src">근거: <a href="/health-insurance-dependent-voluntary-2026/">건강보험 피부양자 탈락 · 지역 vs 임의계속가입</a> · <a href="/health-insurance-premium-cut-2026/">건강보험료 연말정산·지역가입자 조정 신청</a> · 국민건강보험법 제69조·제71조·제110조, 시행령 제41조·제42조·별표 4, 시행규칙 별표 1의2, 보험료 경감고시 제9조</p>';
+    return html;
+  }
+
+  /* ---------- ⑫ 버팀목(일반·청년·신혼) vs 시중은행 전세대출 ---------- */
+
+  // 순자산 기준은 통계청 가계금융복지조사 소득 3분위 전체가구 평균값(2026년 3억 4,500만원).
+  var JL_ASSET_CAP = 345000000;
+  var JL_MIN_RATE = 0.01;
+  // 정책대출 보증료 참고 범위(연) — 비교표에는 넣지 않고 안내만 한다.
+  var JL_FEE_NOTE = 'HF 0.12%(보증금 1억 이하)·0.15~0.22%(1억 초과~4억) · HUG 0.05%+반환보증 0.128~0.154%';
+
+  // 국토교통부 고시 변동금리(2026년 10월 19일 기준). 소득·보증금 구간으로 기본금리가 갈린다.
+  function jlBaseRate(type, income, deposit) {
+    var m = income / 10000;
+    var d = deposit / 10000;
+    if (type === 'youth') {
+      if (m <= 2000) return 0.022;
+      if (m <= 4000) return 0.025;
+      if (m <= 6000) return 0.029;
+      return 0.033;
+    }
+    if (type === 'newlywed') {
+      var add = d <= 5000 ? 0 : d <= 10000 ? 0.001 : d <= 15000 ? 0.002 : 0.003;
+      if (m <= 2000) return 0.019 + add;
+      if (m <= 4000) return 0.022 + add;
+      if (m <= 6000) return 0.026 + add;
+      return 0.030 + add;
+    }
+    if (m <= 2000) return d <= 5000 ? 0.025 : d <= 10000 ? 0.026 : 0.027;
+    if (m <= 4000) return d <= 5000 ? 0.027 : d <= 10000 ? 0.028 : 0.029;
+    if (m <= 6000) return d <= 5000 ? 0.030 : d <= 10000 ? 0.031 : 0.032;
+    return d <= 5000 ? 0.033 : d <= 10000 ? 0.034 : 0.035;
+  }
+
+  function jlPolicy(o) {
+    var kids2 = o.kids >= 2;
+    var p = { reasons: [] };
+    if (o.type === 'youth') {
+      p.label = '청년전용 버팀목';
+      p.incomeCap = kids2 ? 60000000 : 50000000;
+      p.depositCap = 300000000;
+      p.limitCap = 150000000;
+      p.ratio = 0.8;
+    } else if (o.type === 'newlywed') {
+      p.label = '신혼부부전용 버팀목';
+      p.incomeCap = 75000000;
+      p.depositCap = o.region === 'cap' ? 400000000 : 300000000;
+      p.limitCap = o.region === 'cap' ? 250000000 : 160000000;
+      p.ratio = 0.8;
+    } else {
+      p.label = '일반 버팀목';
+      p.incomeCap = kids2 ? 60000000 : 50000000;
+      p.depositCap = kids2
+        ? o.region === 'cap'
+          ? 400000000
+          : 300000000
+        : o.region === 'cap'
+        ? 300000000
+        : 200000000;
+      p.limitCap = kids2
+        ? o.region === 'cap'
+          ? 250000000
+          : 160000000
+        : o.region === 'cap'
+        ? 120000000
+        : 80000000;
+      p.ratio = kids2 ? 0.8 : 0.7;
+    }
+    if (!o.deposit) p.reasons.push('임차보증금을 넣어야 한도를 계산할 수 있습니다');
+    if (o.income > p.incomeCap)
+      p.reasons.push('부부합산 연소득 ' + won(o.income) + ' — 기준 ' + won(p.incomeCap) + ' 초과');
+    if (o.asset > JL_ASSET_CAP)
+      p.reasons.push('합산 순자산 ' + wonBig(o.asset) + ' — 기준 3억 4,500만원 초과');
+    if (o.deposit > p.depositCap)
+      p.reasons.push(
+        '임차보증금 ' + wonBig(o.deposit) + ' — ' + (o.region === 'cap' ? '수도권' : '수도권 외') + ' 기준 ' + wonBig(p.depositCap) + ' 초과'
+      );
+    p.ok = p.reasons.length === 0;
+
+    p.baseRate = jlBaseRate(o.type, o.income, o.deposit);
+    // 자녀 우대 0.3·0.5·0.7%p(우대 상한 0.5%p, 다자녀 0.7%p), 지방 주택 0.2%p 인하.
+    p.kidsCut = o.kids >= 3 ? 0.007 : o.kids === 2 ? 0.005 : o.kids === 1 ? 0.003 : 0;
+    p.regionCut = o.region === 'local' ? 0.002 : 0;
+    var rate = p.baseRate - p.kidsCut - p.regionCut;
+    p.rate = Math.max(JL_MIN_RATE, Math.round(rate * 10000) / 10000);
+
+    p.limitByRatio = Math.floor((o.deposit * p.ratio) / 10000) * 10000;
+    p.limit = Math.min(p.limitByRatio, p.limitCap);
+    p.limitHit = p.limitByRatio > p.limitCap;
+    p.amount = p.limit;
+
+    p.months = o.term * 12;
+    p.interest = p.amount * p.rate * o.term;
+    p.month = (p.amount * p.rate) / 12;
+    p.bankRate = o.bankRate;
+    p.bInterest = p.amount * o.bankRate * o.term;
+    p.bMonth = (p.amount * o.bankRate) / 12;
+    p.save = p.bInterest - p.interest;
+    p.saveMonth = p.bMonth - p.month;
+    p.diffRate = o.bankRate - p.rate;
+    return p;
+  }
+
+  function jlBar(p) {
+    var max = Math.max(p.interest, p.bInterest, 1);
+    var w = 250;
+    var pw = Math.max(4, Math.round((w * p.interest) / max));
+    var bw = Math.max(4, Math.round((w * p.bInterest) / max));
+    var man = function (n) {
+      return comma(Math.round(n / 10000)) + '만원';
+    };
+    return (
+      '<figure class="calc-chart">' +
+      '<figcaption>' +
+      p.months / 12 +
+      '년 이자 합계 — 같은 금액을 빌렸을 때</figcaption>' +
+      '<svg viewBox="0 0 420 132" role="img" aria-label="버팀목 이자 ' +
+      esc(man(p.interest)) +
+      ', 시중은행 이자 ' +
+      esc(man(p.bInterest)) +
+      '">' +
+      '<text class="cc-label" x="0" y="30">버팀목</text>' +
+      '<rect class="cc-track" x="52" y="12" width="' +
+      w +
+      '" height="28" rx="6"/>' +
+      '<rect class="cc-bar is-hi" x="52" y="12" width="' +
+      pw +
+      '" height="28" rx="6"/>' +
+      '<text class="cc-value" x="' +
+      Math.min(52 + pw + 10, 352) +
+      '" y="31">' +
+      esc(man(p.interest)) +
+      '</text>' +
+      '<text class="cc-label" x="0" y="88">시중은행</text>' +
+      '<rect class="cc-track" x="52" y="70" width="' +
+      w +
+      '" height="28" rx="6"/>' +
+      '<rect class="cc-bar" x="52" y="70" width="' +
+      bw +
+      '" height="28" rx="6"/>' +
+      '<text class="cc-value" x="' +
+      Math.min(52 + bw + 10, 352) +
+      '" y="89">' +
+      esc(man(p.bInterest)) +
+      '</text>' +
+      '<text class="cc-axis" x="52" y="124">연 ' +
+      pct(p.rate, 2) +
+      ' vs 연 ' +
+      pct(p.bankRate, 2) +
+      ' · 월 ' +
+      esc(man(p.month)) +
+      ' vs ' +
+      esc(man(p.bMonth)) +
+      '</text>' +
+      '</svg></figure>'
+    );
+  }
+
+  // 월별 누적 이자 절감액 — 대출 기간 동안 차이가 얼마나 쌓이는지 보여 준다.
+  function jlLine(p) {
+    var months = p.months;
+    var max = Math.max(Math.abs(p.save), 1);
+    var x0 = 40;
+    var x1 = 400;
+    var y0 = 150;
+    var y1 = 22;
+    var X = function (m) {
+      return x0 + ((x1 - x0) * m) / months;
+    };
+    var Y = function (v) {
+      return y0 - ((y0 - y1) * v) / max;
+    };
+    var pts = [];
+    for (var m = 0; m <= months; m++) pts.push(X(m).toFixed(1) + ',' + Y((p.save * m) / months).toFixed(1));
+    var marks = [0, Math.round(months / 2), months];
+    var labels = marks
+      .map(function (m) {
+        return (
+          '<text class="cc-axis" x="' +
+          X(m).toFixed(1) +
+          '" y="168" text-anchor="middle">' +
+          (m === 0 ? '계약' : m + '개월') +
+          '</text>'
+        );
+      })
+      .join('');
+    return (
+      '<figure class="calc-chart">' +
+      '<figcaption>월별 누적 이자 차이 — ' +
+      months +
+      '개월에 ' +
+      esc(won(p.save)) +
+      '</figcaption>' +
+      '<svg viewBox="0 0 420 180" role="img" aria-label="월별 누적 이자 절감액 선 그래프">' +
+      '<text class="cc-axis" x="0" y="' +
+      (y1 + 4) +
+      '">' +
+      esc(comma(Math.round(max / 10000))) +
+      '만</text>' +
+      '<text class="cc-axis" x="0" y="' +
+      (y0 + 4) +
+      '">0</text>' +
+      '<line class="cc-grid" x1="' +
+      x0 +
+      '" y1="' +
+      y1 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y1 +
+      '"/>' +
+      '<line class="cc-grid" x1="' +
+      x0 +
+      '" y1="' +
+      y0 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y0 +
+      '"/>' +
+      '<polyline class="cc-line is-jeonse" points="' +
+      pts.join(' ') +
+      '"/>' +
+      '<circle class="cc-dot" cx="' +
+      X(months).toFixed(1) +
+      '" cy="' +
+      Y(p.save).toFixed(1) +
+      '" r="4.5"/>' +
+      labels +
+      '</svg></figure>'
+    );
+  }
+
+  function calcJeonseLoan(form) {
+    var o = {
+      type: pick(form, 'type', 'normal'),
+      region: pick(form, 'region', 'cap') === 'local' ? 'local' : 'cap',
+      deposit: man(form, 'deposit'),
+      income: man(form, 'income'),
+      asset: Math.round(num(form, 'asset') * 100000000),
+      kids: parseInt(pick(form, 'kids', '0'), 10) || 0,
+      bankRate: num(form, 'bank_rate') / 100,
+      term: pick(form, 'term', '2') === '4' ? 4 : 2
+    };
+    if (o.type !== 'youth' && o.type !== 'newlywed') o.type = 'normal';
+
+    if (!o.deposit) {
+      return '<p class="calc-placeholder">대상 유형과 임차보증금·소득·순자산을 넣으면 버팀목 자격과 한도, 시중은행과의 이자 차이를 계산합니다.</p>';
+    }
+
+    var p = jlPolicy(o);
+    var html = '';
+    if (p.ok) {
+      html +=
+        '<p class="calc-big"><span>' +
+        p.label +
+        ' 자격 판정</span><strong>신청 가능 — 연 ' +
+        pct(p.rate, 2) +
+        ', 최대 ' +
+        wonBig(p.limit) +
+        '</strong></p>' +
+        '<p class="calc-sub">부부합산 소득 ' +
+        won(o.income) +
+        ' · 순자산 ' +
+        wonBig(o.asset) +
+        ' · 임차보증금 ' +
+        wonBig(o.deposit) +
+        ' 기준입니다. 실제 승인액은 소득·신용도·보증기관 심사에 따라 한도보다 줄어들 수 있습니다.</p>';
+    } else {
+      html +=
+        '<p class="calc-big"><span>' +
+        p.label +
+        ' 자격 판정</span><strong>대출 불가 — 사유 확인</strong></p>' +
+        '<ul class="calc-reasons">' +
+        p.reasons
+          .map(function (r) {
+            return '<li>' + esc(r) + '</li>';
+          })
+          .join('') +
+        '</ul>' +
+        '<p class="calc-sub">조건을 채웠다면 대출 가능액은 ' +
+        wonBig(p.limit) +
+        '(연 ' +
+        pct(p.rate, 2) +
+        ')이었습니다. 아래 비교는 그 금액을 빌렸다고 가정한 값이니, 자격을 갖춘 뒤 다시 확인하세요.</p>';
+    }
+
+    html +=
+      '<p class="calc-big"><span>' +
+      o.term +
+      '년 이자 차이</span><strong>' +
+      (p.save > 0 ? '버팀목이 ' + won(p.save) + ' 적음' : '차이가 없습니다') +
+      '</strong></p>' +
+      '<p class="calc-sub">월 이자 버팀목 ' +
+      won(p.month) +
+      ' · 시중은행 ' +
+      won(p.bMonth) +
+      ' (월 ' +
+      won(p.saveMonth) +
+      ' 차) · 금리차 연 ' +
+      (Math.round(p.diffRate * 10000) / 100).toFixed(2) +
+      '%p</p>';
+
+    var row = function (label, a, b, cls) {
+      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td>' + a + '</td><td>' + b + '</td></tr>';
+    };
+    html +=
+      '<table class="calc-table"><caption>버팀목 vs 시중은행 — 대출 ' +
+      wonBig(p.amount) +
+      ', ' +
+      o.term +
+      '년 만기일시상환 기준</caption>' +
+      '<thead><tr><th scope="col">항목</th><th scope="col">' +
+      p.label +
+      '</th><th scope="col">시중은행 전세대출</th></tr></thead><tbody>' +
+      row('적용 금리(연)', '<strong>' + pct(p.rate, 2) + '</strong>', pct(p.bankRate, 2)) +
+      (p.kidsCut || p.regionCut
+        ? row(
+            '금리 조정',
+            (p.kidsCut ? '자녀 우대 −' + (p.kidsCut * 100).toFixed(1) + '%p' : '') +
+              (p.kidsCut && p.regionCut ? ' · ' : '') +
+              (p.regionCut ? '지방 −0.2%p' : ''),
+            '—'
+          )
+        : '') +
+      row('대출금액', wonBig(p.amount), wonBig(p.amount)) +
+      row('월 이자', won(p.month), won(p.bMonth)) +
+      row('연 이자', won(p.month * 12), won(p.bMonth * 12)) +
+      row(o.term + '년 총이자', '<strong>' + won(p.interest) + '</strong>', '<strong>' + won(p.bInterest) + '</strong>', 'is-now') +
+      row('보증료(연, 참고)', 'HF·HUG 별도 — 금리에 포함되지 않음', '같음') +
+      row(o.term + '년 절감액', '<strong>' + won(p.save) + '</strong>', '—') +
+      '</tbody></table>' +
+      jlBar(p) +
+      jlLine(p);
+
+    html +=
+      '<p class="calc-note-inline">버팀목 기본금리는 국토교통부 고시 변동금리(2026년 10월 19일 기준)로, 부부합산 소득과 임차보증금 구간에 따라 정해집니다. 여기서 자녀 우대(1자녀 0.3%p·2자녀 0.5%p·3자녀 0.7%p)와 지방 주택 인하(0.2%p)를 반영했고, 우대 적용 후 금리가 연 1.0%보다 낮아지면 1.0%로 맞췄습니다. 시중은행 금리는 2026년 10월 신규 취급 평균 4.63%를 기본값으로 넣었습니다(5대 은행 12월 4일 창구 금리 3.85~6.55%).</p>' +
+      '<p class="calc-src">근거: <a href="/jeonse-loan-bultimmok-vs-bank-2026/">버팀목·청년·신혼 전세대출 자격·금리·한도와 시중은행 비교</a> · <a href="/jeonse-loan-vs-rent-credit-2026/">전세대출 이자 vs 월세 세액공제</a> · 주택도시기금 버팀목전세자금대출 상품안내(2026.10.19 고시), 국민건강보험공단·한국은행 ECOS·금융감독원 금융상품통합비교공시</p>';
     return html;
   }
 
@@ -2600,7 +2954,8 @@
     refinance: calcRefinance,
     take_home: calcTakeHome,
     buy_vs_rent: calcBuyVsRent,
-    health_insurance: calcHealthInsurance
+    health_insurance: calcHealthInsurance,
+    jeonse_loan: calcJeonseLoan
   };
 
   function update(form) {
@@ -2753,6 +3108,69 @@
     });
   });
 
+  /* ---------- 계산 결과 요약 복사 (카톡·메모에 붙여넣기) ---------- */
+
+  function textOfNode(el) {
+    return (el && el.textContent ? el.textContent : '').replace(/\s+/g, ' ').trim();
+  }
+
+  // 결과 영역에서 큰 숫자·요약 문장·표를 뽑아 줄바꿈 글자로 만든다.
+  function summaryText(key) {
+    var out = document.querySelector('[data-result="' + key + '"]');
+    var section = document.getElementById('calc-' + key);
+    if (!out || !section) return '';
+    var title = section.querySelector('h2');
+    var parts = ['[실속노트 계산기] ' + textOfNode(title)];
+    Array.prototype.forEach.call(out.querySelectorAll('.calc-big'), function (big) {
+      var label = big.querySelector('span');
+      var value = big.querySelector('strong');
+      parts.push((label ? textOfNode(label) + ': ' : '') + (value ? textOfNode(value) : ''));
+    });
+    Array.prototype.forEach.call(out.querySelectorAll('.calc-sub'), function (sub) {
+      parts.push(textOfNode(sub));
+    });
+    Array.prototype.forEach.call(out.querySelectorAll('table'), function (table) {
+      var cap = table.querySelector('caption');
+      if (cap) parts.push('· ' + textOfNode(cap));
+      Array.prototype.forEach.call(table.querySelectorAll('tr'), function (tr) {
+        var cells = Array.prototype.map.call(tr.children, textOfNode).filter(Boolean);
+        if (cells.length) parts.push(cells.join(' | '));
+      });
+    });
+    parts.push('확인일 2026-12-14 · silsok-note.com/tools/#' + key);
+    return parts.join('\n');
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-calc-copy]'), function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-calc-copy');
+      var text = summaryText(key);
+      if (!text) {
+        btn.textContent = '결과가 없습니다';
+        window.setTimeout(function () {
+          btn.textContent = label;
+        }, 2000);
+        return;
+      }
+      copyText(
+        text,
+        function () {
+          btn.textContent = '결과 요약을 복사했습니다';
+          window.setTimeout(function () {
+            btn.textContent = label;
+          }, 2800);
+        },
+        function () {
+          btn.textContent = '복사할 수 없습니다 — 결과를 직접 선택해 주세요';
+          window.setTimeout(function () {
+            btn.textContent = label;
+          }, 2800);
+        }
+      );
+    });
+  });
+
   // 공유 링크로 들어오면 그 값을 입력 칸에 되살리고 바로 계산한다.
   (function restoreFromUrl() {
     var params = new URLSearchParams(location.search);
@@ -2803,6 +3221,7 @@
       calcTakeHome: calcTakeHome,
       calcBuyVsRent: calcBuyVsRent,
       calcHealthInsurance: calcHealthInsurance,
+      calcJeonseLoan: calcJeonseLoan,
       acquisitionTax: acquisitionTax,
       propertyTax: propertyTax,
       salaryScenario: salaryScenario,

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="같은 1억 2,000만원, 2년 이자">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">같은 1억 2,000만원, 2년 이자</text>
+<text class="s" x="52" y="96" font-size="20">만기일시상환 · 버팀목 일반 2.9%(소득 4,500만·보증금 2억·자녀 1명)</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">시중은행 전세대출</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="366" height="30" rx="6"/>
+<text class="v" x="700" y="156" font-size="21" font-weight="700">1,111만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">일반 버팀목</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="196" width="229" height="30" rx="6"/>
+<text class="v" x="563" y="220" font-size="21" font-weight="700">696만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">청년 버팀목 2.5%</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="198" height="30" rx="6"/>
+<text class="v" x="532" y="284" font-size="21" font-weight="700">600만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">신혼 버팀목 1.9%</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="324" width="150" height="30" rx="6"/>
+<text class="v" x="484" y="348" font-size="21" font-weight="700">456만원</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">시중은행은 2026년 10월 신규 취급 평균 4.63%로 계산했습니다. 보증료는 별도입니다.</text>
+</svg>

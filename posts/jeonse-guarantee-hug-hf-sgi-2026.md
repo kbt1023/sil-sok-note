@@ -144,6 +144,7 @@ HUG에는 할인도 있습니다. 무주택 저소득 가구는 60%, 신혼부�
 - [12월 31일 마감 6가지, 에너지바우처부터 혼인신고까지](/december-2026-benefit-deadlines/)
 - [청년 지원금 2026~2027, 도약계좌는 끝나고 적금은 넓어집니다](/youth-support-2026-2027-comparison/)
 - [숨은 보험금 조회, 카드포인트·미환급금까지 공식 창구 6곳](/hidden-money-official-channels/)
+- [버팀목·청년·신혼 전세대출 자격·금리·한도와 시중은행 비교](/jeonse-loan-bultimmok-vs-bank-2026/)
 
 ## 확인한 자료
 
