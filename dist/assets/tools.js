@@ -559,10 +559,12 @@
       oppJ2: oppJY * 2,
       dedJY: dedJY,
       creditJ2: creditJY * 2,
+      grossJ2: (interestY + feeY + oppJY) * 2,
       costJ2: costJY * 2,
       rent2: rentY * 2,
       oppR2: oppRY * 2,
       creditR2: creditRY * 2,
+      grossR2: (rentY + oppRY) * 2,
       rentRate: rRate,
       creditRY: creditRY,
       rentCapHit: rentY > RENT_CAP_YEAR,
@@ -586,7 +588,7 @@
 
   function jeonseChart(a) {
     var max = Math.max(a.costJ2, a.costR2, 1);
-    var w = 300;
+    var w = 250;
     var jw = Math.max(4, Math.round((w * a.costJ2) / max));
     var rw = Math.max(4, Math.round((w * a.costR2) / max));
     var jHi = a.costJ2 <= a.costR2 ? ' is-hi' : '';
@@ -641,8 +643,8 @@
 
   // 24개월 누적 손익 그래프. 두 선이 뒤집히면 그 개월을 짚어 준다.
   function jeonseLine(a) {
-    var j = cumulative(a.costJ2 / 24, a.creditJ2 / 2);
-    var r = cumulative(a.costR2 / 24, a.creditR2 / 2);
+    var j = cumulative(a.grossJ2 / 24, a.creditJ2 / 2);
+    var r = cumulative(a.grossR2 / 24, a.creditR2 / 2);
     var max = Math.max(j[24], r[24], 1);
     var x0 = 40;
     var x1 = 400;
