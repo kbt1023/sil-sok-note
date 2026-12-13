@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 421" width="380" height="421" role="img" aria-label="항목별로 돌려받는 금액">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 438" width="380" height="438" role="img" aria-label="항목별로 돌려받는 금액">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
-<rect class="bg" x="0" y="0" width="380" height="421" rx="12"/>
+<rect class="bg" x="0" y="0" width="380" height="438" rx="12"/>
 <text class="t" x="18" y="36" font-size="20" font-weight="700">항목별로 돌려받는 금액</text>
 <text class="s" x="18" y="62" font-size="13">위 사례에서 5월 신고로 되찾은 204만 2,150원의</text>
 <text class="s" x="18" y="80" font-size="13">구성· 지방세 포함</text>
@@ -30,5 +30,6 @@
 <rect class="bar" x="18" y="342" width="42" height="8" rx="4"/>
 <line class="rule" x1="18" y1="367" x2="362" y2="367"/>
 <text class="s" x="18" y="384" font-size="13">배우자·자녀 기본공제 300만원은 15% 소득공제 효과로</text>
-<text class="s" x="18" y="401" font-size="13">계산했습니다. 항목 합은 환급액과 같습니다.</text>
+<text class="s" x="18" y="401" font-size="13">계산했습니다. 항목을 더하면 환급액 204만</text>
+<text class="s" x="18" y="418" font-size="13">2,150원입니다.</text>
 </svg>
