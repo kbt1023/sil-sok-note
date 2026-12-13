@@ -4070,3 +4070,10 @@ html.js .calc-nojs {
 html:not(.js) .faq-filter {
   display: none;
 }
+
+/* 질문 허브 주제 칩은 손가락으로 누르기 쉽게 조금 더 높인다 */
+.faq-filter .fchip {
+  min-height: 40px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
