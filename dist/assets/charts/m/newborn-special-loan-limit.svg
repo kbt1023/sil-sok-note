@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 353" width="380" height="353" role="img" aria-label="보증금별 대출 한도, 2.4억원에서 멈춘다">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="353" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">보증금별 대출 한도, 2.4억원에서</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">멈춘다</text>
+<text class="s" x="18" y="87" font-size="13">임차보증금의 80%와 호당 한도 중 작은 금액</text>
+<text class="t" x="18" y="111" font-size="15">보증금 2억원</text>
+<text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">16,000만원</text>
+<rect class="track" x="18" y="119" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="119" width="183" height="8" rx="4"/>
+<text class="t" x="18" y="157" font-size="15">보증금 3억원</text>
+<text class="v" x="362" y="157" font-size="15" font-weight="700" text-anchor="end">24,000만원</text>
+<rect class="track" x="18" y="165" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="165" width="275" height="8" rx="4"/>
+<text class="t" x="18" y="203" font-size="15">보증금 4억원</text>
+<text class="v" x="362" y="203" font-size="15" font-weight="700" text-anchor="end">24,000만원</text>
+<rect class="track" x="18" y="211" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="211" width="275" height="8" rx="4"/>
+<text class="t" x="18" y="249" font-size="15">보증금 5억원</text>
+<text class="v" x="362" y="249" font-size="15" font-weight="700" text-anchor="end">24,000만원</text>
+<rect class="track" x="18" y="257" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="257" width="275" height="8" rx="4"/>
+<line class="rule" x1="18" y1="282" x2="362" y2="282"/>
+<text class="s" x="18" y="299" font-size="13">보증금 3억원이면 80%가 2.4억원이라 호당 한도를 꽉</text>
+<text class="s" x="18" y="316" font-size="13">채웁니다. 4억·5억원은 80%가 3.2억·4억원이지만</text>
+<text class="s" x="18" y="333" font-size="13">한도2.4억원까지만 나옵니다.</text>
+</svg>

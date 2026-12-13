@@ -892,7 +892,8 @@ const CALC_LABELS = {
   'calc-jeonse_loan': '버팀목 vs 시중은행 전세대출',
   'calc-dsr_limit': '스트레스 DSR 주담대 한도',
   'calc-severance_tax': '퇴직금·퇴직소득세·IRP 연금',
-  'calc-parental_leave': '육아휴직 급여·6+6 부모육아휴직제'
+  'calc-parental_leave': '육아휴직 급여·6+6 부모육아휴직제',
+  'calc-gift_tax': '증여세 vs 가족 간 차용증'
 };
 const CALC_PROMOS = {
   'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension'],
@@ -937,7 +938,9 @@ const CALC_PROMOS = {
   'mid-year-resignation-tax-refund-2026': ['calc-take_home', 'calc-severance_tax'],
   'parental-leave-benefit-2026-2027': ['calc-parental_leave', 'calc-take_home'],
   'childbirth-parental-allowance-2026-2027': ['calc-parental_leave', 'calc-health_insurance'],
-  'gift-tax-family-loan-2026-2027': ['calc-buy_vs_rent', 'calc-jeonse_loan']
+  'gift-tax-family-loan-2026-2027': ['calc-gift_tax'],
+  'temporary-two-home-capital-gains-2026': ['calc-gift_tax', 'calc-buy_vs_rent'],
+  'newborn-jeonse-loan-vs-guarantee-2026': ['calc-jeonse_loan']
 };
 
 function calcPromo(post) {
@@ -1091,7 +1094,8 @@ const CALC_SEARCH = [
   ['calc-jeonse_vs_rent', '전세 vs 월세 2년 총비용 시뮬레이터', '전세대출 이자·보증료·기회비용 vs 월세 세액공제', '전세 월세 전세대출 보증료 기회비용 세액공제'],
   ['calc-refinance', '주담대 갈아타기 손익분기 시뮬레이터', '중도상환수수료·부대비용 회수 개월, 은행 프리셋', '주담대 대환 갈아타기 중도상환수수료 금리 부대비용'],
   ['calc-severance_tax', '퇴직금 · 퇴직소득세 실수령액 & IRP 연금 수령 절세', '근속연수공제·환산급여공제 5단계, 30·40·50% 감면과 절세액', '퇴직금 퇴직소득세 퇴직연금 IRP 연금수령 감면 근속연수공제 환산급여공제 세후 실수령액 절세 연금소득세'],
-  ['calc-parental_leave', '육아휴직 급여 · 6+6 부모육아휴직제 실수령액', '본인·배우자 통상임금과 휴직 개월 수, 250·200·160만원 상한과 6+6 450만원', '육아휴직 육아휴직급여 6+6 부모육아휴직제 부모함께육아휴직제 한부모 통상임금 사후지급금 배우자출산휴가 출산휴가 육아수당']
+  ['calc-parental_leave', '육아휴직 급여 · 6+6 부모육아휴직제 실수령액', '본인·배우자 통상임금과 휴직 개월 수, 250·200·160만원 상한과 6+6 450만원', '육아휴직 육아휴직급여 6+6 부모육아휴직제 부모함께육아휴직제 한부모 통상임금 사후지급금 배우자출산휴가 출산휴가 육아수당'],
+  ['calc-gift_tax', '증여세 · 혼인·출산 공제 & 가족 간 차용증(4.6%) 비교', '배우자 6억·자녀 5,000만·미성년 2,000만원 공제, 무이자 2억 1,739만원, 원천징수 27.5%', '증여세 증여재산공제 차용증 적정이자율 4.6% 무이자 1,000만원 혼인출산공제 신고세액공제 원천징수 가족간계좌이체 대여']
 ];
 
 const SEARCH_SUGGEST = ['연말정산', '실수령', '양도세', '퇴직연금', '건보료', '전세보증금'];
@@ -1142,7 +1146,7 @@ function searchPageBody(posts, faqGroups, faqTotal) {
   ])}
   <header class="page-head">
     <p class="kicker">통합 검색</p>
-    <h1>글 ${posts.length}편, 계산기 15종, 질문 ${faqTotal}개를 한 번에</h1>
+    <h1>글 ${posts.length}편, 계산기 16종, 질문 ${faqTotal}개를 한 번에</h1>
     <p class="lead">제목·소제목·태그·본문 질문까지 한 화면에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글과 계산기를 함께 보여 주고, 질문은 답을 펼쳐 그 자리에서 읽을 수 있습니다. 검색어는 주소(?q=)에 남아 새로고침·공유·뒤로가기에도 유지됩니다.</p>
   </header>
   <form class="search-page-form" role="search" action="/search/" method="get" aria-label="통합 검색">
@@ -1162,7 +1166,7 @@ function searchPageBody(posts, faqGroups, faqTotal) {
       <div class="recent-chips" data-recent-chips></div>
       <button type="button" class="recent-clear" data-recent-clear>전체 삭제</button>
     </div>
-    <p class="filter-status" id="search-page-status" role="status" aria-live="polite">글 ${posts.length}편 · 계산기 15종 · 질문 ${faqTotal}개</p>
+    <p class="filter-status" id="search-page-status" role="status" aria-live="polite">글 ${posts.length}편 · 계산기 16종 · 질문 ${faqTotal}개</p>
   </form>
   <div class="search-empty" data-search-page-empty hidden>
     <p>맞는 결과가 없습니다. 낱말을 짧게 바꾸거나 아래 낱말로 찾아보세요.</p>
@@ -1325,7 +1329,7 @@ function build() {
 <section class="wrap section tools-teaser">
   <div class="section-head">
     <h2>숫자만 넣으면 바로 — 계산기</h2>
-    <a class="more" href="/tools/">계산기 15종</a>
+    <a class="more" href="/tools/">계산기 16종</a>
   </div>
   <div class="cat-grid">
     <a class="cat-card" href="/tools/#calc-card">
@@ -1402,6 +1406,11 @@ function build() {
       <strong>육아휴직 급여·6+6</strong>
       <span>본인·배우자 통상임금과 휴직 개월 수로 부부 합산 수령액과 월별 급여</span>
       <em>육아·지원금</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-gift_tax">
+      <strong>증여세 vs 차용증</strong>
+      <span>관계별 증여공제·혼인출산 1억 vs 적정이자 4.6%·1,000만원 기준</span>
+      <em>증여·절세</em>
     </a>
   </div>
 </section>
@@ -1794,8 +1803,8 @@ function build() {
   writeFile(
     'search/index.html',
     layout({
-      title: `통합 검색 — 글 ${posts.length}편·계산기 15종·질문 ${faqTotal}개 | ${config.name}`,
-      description: `실속노트의 글 ${posts.length}편, 계산기 15종, 자주 묻는 질문 ${faqTotal}개를 한 화면에서 찾습니다. 제목·소제목·태그·질문을 함께 뒤지고 동의어도 인식하며, 질문은 답을 펼쳐 바로 읽을 수 있습니다. 검색어는 주소에 남아 새로고침·공유에도 유지됩니다.`,
+      title: `통합 검색 — 글 ${posts.length}편·계산기 16종·질문 ${faqTotal}개 | ${config.name}`,
+      description: `실속노트의 글 ${posts.length}편, 계산기 16종, 자주 묻는 질문 ${faqTotal}개를 한 화면에서 찾습니다. 제목·소제목·태그·질문을 함께 뒤지고 동의어도 인식하며, 질문은 답을 펼쳐 바로 읽을 수 있습니다. 검색어는 주소에 남아 새로고침·공유에도 유지됩니다.`,
       canonical: `${SITE_URL}/search/`,
       body: searchPageBody(posts, faqGroups, faqTotal),
       active: 'search',
@@ -1810,7 +1819,7 @@ function build() {
           name: '통합 검색',
           url: `${SITE_URL}/search/`,
           inLanguage: 'ko-KR',
-          description: `글 ${posts.length}편, 계산기 15종, 질문 ${faqTotal}개를 한 화면에서 찾습니다.`,
+          description: `글 ${posts.length}편, 계산기 16종, 질문 ${faqTotal}개를 한 화면에서 찾습니다.`,
           isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
         }
       ]
@@ -2174,7 +2183,7 @@ ${page.html}
     layout({
       title: `페이지를 찾을 수 없습니다 | ${config.name}`,
       description:
-        '요청한 주소에 있는 글이 없습니다. 주소가 바뀌었거나 오타일 수 있으니, 생활경제 계산기 15종과 연말정산·지원금·환급금 글 목록, 통합 검색에서 다시 찾아보세요. 홈의 상황별 빠른 찾기로도 원하는 글을 찾을 수 있습니다.',
+        '요청한 주소에 있는 글이 없습니다. 주소가 바뀌었거나 오타일 수 있으니, 생활경제 계산기 16종과 연말정산·지원금·환급금 글 목록, 통합 검색에서 다시 찾아보세요. 홈의 상황별 빠른 찾기로도 원하는 글을 찾을 수 있습니다.',
       canonical: `${SITE_URL}/404.html`,
       noindex: true,
       body: `<div class="wrap page">
@@ -2321,12 +2330,12 @@ ${posts
   // 계산기 허브도 검색에서 바로 나오게 한 항목 더 넣는다(글 수와 별도로 센다).
   searchIndex.push({
     s: 'tools',
-    t: '생활경제 계산기 15종 — 육아휴직·6+6 부모육아휴직제·퇴직소득세·IRP 연금·스트레스 DSR 주담대 한도·버팀목 전세대출·매매 vs 전세 vs 월세·건강보험 피부양자·연봉 실수령액·카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·실업급여·주담대 갈아타기',
-    d: '매매가·전세보증금·월세, 임차보증금과 소득·순자산, 세전 연봉, 퇴직금과 근속연수, 월 통상임금과 휴직 개월 수, 총급여와 사용액, 계좌 잔액, 월 임금, 대출 잔액과 금리만 넣으면 바로 계산하는 계산기 모음입니다. 육아휴직 급여와 6+6 부모육아휴직제 부부 합산 수령액, 퇴직금 실수령액과 IRP 연금 30·40·50% 감면·연금수령한도 초과 경고, 버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교, 매매 vs 전세 vs 월세 3-way 총비용, 2026·2027년 연봉 실수령액, 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용, 주담대 갈아타기 손익분기, 건강보험 피부양자와 지역가입자·임의계속가입 비교, 스트레스 DSR 3단계 주담대 한도까지 브라우저 안에서 계산합니다.',
+    t: '생활경제 계산기 16종 — 증여세 vs 차용증·육아휴직·6+6 부모육아휴직제·퇴직소득세·IRP 연금·스트레스 DSR 주담대 한도·버팀목 전세대출·매매 vs 전세 vs 월세·건강보험 피부양자·연봉 실수령액·카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·실업급여·주담대 갈아타기',
+    d: '매매가·전세보증금·월세, 임차보증금과 소득·순자산, 세전 연봉, 퇴직금과 근속연수, 월 통상임금과 휴직 개월 수, 총급여와 사용액, 계좌 잔액, 월 임금, 대출 잔액과 금리, 증여·대여 금액만 넣으면 바로 계산하는 계산기 모음입니다. 증여세와 가족 간 차용증(적정이자율 4.6%·무이자 한도 2억 1,739만원·원천징수 27.5%) 비교, 육아휴직 급여와 6+6 부모육아휴직제 부부 합산 수령액, 퇴직금 실수령액과 IRP 연금 30·40·50% 감면·연금수령한도 초과 경고, 버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교, 매매 vs 전세 vs 월세 3-way 총비용, 2026·2027년 연봉 실수령액, 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용, 주담대 갈아타기 손익분기, 건강보험 피부양자와 지역가입자·임의계속가입 비교, 스트레스 DSR 3단계 주담대 한도까지 브라우저 안에서 계산합니다.',
     c: '계산기',
     cs: 'tools',
-    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '퇴직소득세', '퇴직금', 'IRP', '실업급여', '전세', '월세', '매매', '취득세', '보유세', '주담대', '중도상환수수료', '실수령액', '연봉', '건강보험', '피부양자', '버팀목', '전세대출', '스트레스DSR', 'DSR', '육아휴직', '6+6'],
-    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직금 퇴직연금 퇴직소득세 연금수령한도 감면 연금소득세 실업급여 구직급여 소정급여일수 전세 월세 매매 내집마련 취득세 생애최초 지방교육세 보유세 재산세 공정시장가액비율 집값 상승률 전세대출 보증료 기회비용 손익분기 절세 환급 주담대 대환대출 갈아타기 중도상환수수료 금리인하 부대비용 인지세 근저당 연봉 실수령 실수령액 월급 4대보험 국민연금 건강보험 장기요양 고용보험 소득세 지방소득세 비과세 식대 부양가족 자녀세액공제 근로소득세액공제 표준세액공제 건강보험 건보료 피부양자 지역가입자 임의계속가입 소득월액 재산 과표 재산보험료 장기요양 퇴직 중개보수 버팀목 청년버팀목 신혼부부버팀목 전세자금대출 주택도시기금 기금e든든 순자산 임차보증금 전세대출금리 스트레스DSR 스트레스DSR3단계 DSR 주담대한도 수도권 규제지역 지방 변동형 혼합형 주기형 원리금균등 원금균등 LTV DTI 근속연수공제 환산급여 환산급여공제 연분연승 세후실수령액 연금수령 육아휴직 육아휴직급여 육아휴직수당 6+6 부모육아휴직제 부모함께육아휴직제 한부모 통상임금 사후지급금 배우자출산휴가',
+    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '퇴직소득세', '퇴직금', 'IRP', '실업급여', '전세', '월세', '매매', '취득세', '보유세', '주담대', '중도상환수수료', '실수령액', '연봉', '건강보험', '피부양자', '버팀목', '전세대출', '스트레스DSR', 'DSR', '육아휴직', '6+6', '증여세', '차용증', '적정이자율'],
+    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직금 퇴직연금 퇴직소득세 연금수령한도 감면 연금소득세 실업급여 구직급여 소정급여일수 전세 월세 매매 내집마련 취득세 생애최초 지방교육세 보유세 재산세 공정시장가액비율 집값 상승률 전세대출 보증료 기회비용 손익분기 절세 환급 주담대 대환대출 갈아타기 중도상환수수료 금리인하 부대비용 인지세 근저당 연봉 실수령 실수령액 월급 4대보험 국민연금 건강보험 장기요양 고용보험 소득세 지방소득세 비과세 식대 부양가족 자녀세액공제 근로소득세액공제 표준세액공제 건강보험 건보료 피부양자 지역가입자 임의계속가입 소득월액 재산 과표 재산보험료 장기요양 퇴직 중개보수 버팀목 청년버팀목 신혼부부버팀목 전세자금대출 주택도시기금 기금e든든 순자산 임차보증금 전세대출금리 스트레스DSR 스트레스DSR3단계 DSR 주담대한도 수도권 규제지역 지방 변동형 혼합형 주기형 원리금균등 원금균등 LTV DTI 근속연수공제 환산급여 환산급여공제 연분연승 세후실수령액 연금수령 육아휴직 육아휴직급여 육아휴직수당 6+6 부모육아휴직제 부모함께육아휴직제 한부모 통상임금 사후지급금 배우자출산휴가 증여세 증여재산공제 차용증 적정이자율 무이자 가족간계좌이체 혼인출산공제 신고세액공제 원천징수',
     dt: TODAY,
     u: TODAY,
     r: 3,
@@ -2345,7 +2354,8 @@ ${posts
       ['calc-jeonse_loan', '버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교 시뮬레이터'],
       ['calc-dsr_limit', '스트레스 DSR 3단계 · 연봉별 주담대 최대 한도 시뮬레이터'],
       ['calc-severance_tax', '퇴직금 · 퇴직소득세 실수령액 & IRP 연금 수령 절세 시뮬레이터'],
-      ['calc-parental_leave', '육아휴직 급여 · 6+6 부모육아휴직제 실수령액 시뮬레이터']
+      ['calc-parental_leave', '육아휴직 급여 · 6+6 부모육아휴직제 실수령액 시뮬레이터'],
+      ['calc-gift_tax', '증여세 · 혼인·출산 공제 & 가족 간 차용증(4.6%) 적정이자 비교 시뮬레이터']
     ]
   });
   writeFile('search-index.json', JSON.stringify(searchIndex));

@@ -3800,6 +3800,228 @@
     return html;
   }
 
+  /* ---------- ⑯ 증여세 vs 가족 간 차용증(적정이자 4.6%) ---------- */
+
+  // 상속세 및 증여세법 제53조 — 수증자(받는 사람) 기준 10년 누적 증여재산공제.
+  var GIFT_DEDUCTION = {
+    spouse: 600000000,
+    adult_child: 50000000,
+    minor_child: 20000000,
+    parent: 50000000,
+    other: 10000000
+  };
+  var GIFT_REL_LABEL = {
+    spouse: '배우자',
+    adult_child: '성년 자녀',
+    minor_child: '미성년 자녀',
+    parent: '부모·조부모',
+    other: '기타친족'
+  };
+  var GIFT_BRACKETS = [
+    [100000000, 0.1, 0],
+    [500000000, 0.2, 10000000],
+    [1000000000, 0.3, 60000000],
+    [3000000000, 0.4, 160000000],
+    [Infinity, 0.5, 460000000]
+  ];
+  var GIFT_FAIR_RATE = 0.046; // 상증세법 시행규칙 제10조의5 — 연 1,000분의 46
+  var GIFT_THRESHOLD = 10000000; // 같은 법 시행령 제31조의4 — 기준금액 1,000만원
+
+  // 증여세 산출세액 — 과세표준 × 세율 − 누진공제(10~50%).
+  function giftTaxOn(basis) {
+    if (!isFinite(basis) || basis <= 0) return 0;
+    for (var i = 0; i < GIFT_BRACKETS.length; i++) {
+      if (basis <= GIFT_BRACKETS[i][0]) {
+        return Math.max(0, basis * GIFT_BRACKETS[i][1] - GIFT_BRACKETS[i][2]);
+      }
+    }
+    return 0;
+  }
+
+  // 두 막대(바로 증여 / 차용증)를 세로로 그린다.
+  function giftBar(items) {
+    var max = 1;
+    items.forEach(function (it) {
+      if (it.value > max) max = it.value;
+    });
+    var x0 = 46;
+    var x1 = 400;
+    var y0 = 26;
+    var y1 = 142;
+    var slot = (x1 - x0) / items.length;
+    var bw = Math.min(64, Math.round(slot * 0.46));
+    var out = '';
+    out += '<line class="cc-axis" x1="' + x0 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + y1 + '"/>';
+    out += '<text class="cc-axis" x="0" y="' + (y0 + 4) + '">' + shortWon(max) + '</text>';
+    out += '<text class="cc-axis" x="0" y="' + (y1 + 4) + '">0원</text>';
+    items.forEach(function (it, i) {
+      var cx = x0 + slot * (i + 0.5);
+      var h = it.value > 0 ? Math.max(3, Math.round(((y1 - y0) * it.value) / max)) : 0;
+      if (h > 0) {
+        out +=
+          '<rect class="cc-bar' +
+          (it.hi ? ' is-spouse' : ' is-mine') +
+          '" x="' +
+          Math.round(cx - bw / 2) +
+          '" y="' +
+          (y1 - h) +
+          '" width="' +
+          bw +
+          '" height="' +
+          h +
+          '" rx="3"><title>' +
+          esc(it.label) +
+          ' ' +
+          won(it.value) +
+          '</title></rect>';
+        out +=
+          '<text class="cc-axis" x="' +
+          Math.round(cx) +
+          '" y="' +
+          (y1 - h - 6) +
+          '" text-anchor="middle">' +
+          shortWon(it.value) +
+          '</text>';
+      } else {
+        out +=
+          '<text class="cc-axis" x="' + Math.round(cx) + '" y="' + (y1 - 8) + '" text-anchor="middle">0원</text>';
+      }
+      out += '<text class="cc-axis" x="' + Math.round(cx) + '" y="' + (y1 + 16) + '" text-anchor="middle">' + esc(it.label) + '</text>';
+    });
+    return (
+      '<figure class="calc-chart"><figcaption>바로 증여 vs 차용증 — 한 해 세금 부담(증여세+원천징수)</figcaption>' +
+      '<svg viewBox="0 0 420 178" role="img" aria-label="바로 증여와 차용증 대여의 세금 부담 막대 그래프">' +
+      out +
+      '</svg></figure>'
+    );
+  }
+
+  function calcGiftTax(form) {
+    var amount = man(form, 'amount');
+    var relation = pick(form, 'relation', 'adult_child');
+    if (!GIFT_DEDUCTION.hasOwnProperty(relation)) relation = 'adult_child';
+    var prior = man(form, 'prior');
+    var marriageWanted = pick(form, 'marriage', 'no') === 'yes';
+    var ratePct = num(form, 'rate') / 100;
+    if (!amount) {
+      return '<p class="calc-placeholder">이체할 금액을 넣으면 바로 증여할 때의 증여세와 차용증으로 빌릴 때의 이자·원천징수를 나란히 계산합니다.</p>';
+    }
+
+    var limit = GIFT_DEDUCTION[relation];
+    // 혼인·출산 공제는 직계존속(부모·조부모)에게 받을 때만 — 받는 사람이 자녀인 경우.
+    var marriageOk = relation === 'adult_child' || relation === 'minor_child';
+    var marriageDed = marriageWanted && marriageOk ? 100000000 : 0;
+    var dedTotal = limit + marriageDed;
+    var remaining = Math.max(0, dedTotal - prior);
+
+    /* ① 바로 증여 */
+    var aggregate = prior + amount;
+    var basisAgg = Math.max(0, aggregate - dedTotal);
+    var basisPrior = Math.max(0, prior - dedTotal);
+    var giftTaxRaw = Math.max(0, giftTaxOn(basisAgg) - giftTaxOn(basisPrior));
+    var giftCredit = giftTaxRaw * 0.03;
+    var giftTax = Math.max(0, giftTaxRaw - giftCredit);
+    var giftBasis = Math.max(0, basisAgg - basisPrior);
+
+    /* ② 차용증 대여 */
+    var fair = amount * GIFT_FAIR_RATE;
+    var actual = amount * ratePct;
+    var diff = Math.max(0, fair - actual);
+    var over = diff >= GIFT_THRESHOLD;
+    var loanValue = over ? diff : 0;
+    var loanTaxRaw = 0;
+    var loanGiftTax = 0;
+    if (loanValue > 0) {
+      loanTaxRaw = Math.max(0, giftTaxOn(prior + loanValue - dedTotal) - giftTaxOn(basisPrior));
+      loanGiftTax = Math.max(0, loanTaxRaw * 0.97);
+    }
+    var wh = Math.round(actual * 0.275);
+    var loanTotal = loanGiftTax + wh;
+    var saving = giftTax - loanTotal;
+    var freeLimit = GIFT_THRESHOLD / GIFT_FAIR_RATE;
+
+    var html = '';
+    html +=
+      '<p class="calc-big"><span>바로 증여하면 증여세</span><strong>' +
+      wonBig(giftTax) +
+      '</strong></p>' +
+      '<p class="calc-sub">차용증으로 빌리면 증여세 ' +
+      wonBig(loanGiftTax) +
+      ' + 이자소득 원천징수 ' +
+      won(wh) +
+      ' = <strong>' +
+      wonBig(loanTotal) +
+      '</strong>' +
+      (saving > 0 ? ' — 차이가 ' + wonBig(saving) + '입니다.' : saving < 0 ? ' — 차용증 쪽 부담이 ' + wonBig(-saving) + ' 더 큽니다.' : '') +
+      '</p>';
+
+    if (marriageWanted && !marriageOk) {
+      html +=
+        '<p class="calc-warn">혼인·출산 증여재산공제 1억원은 직계존속(부모·조부모)에게 받을 때만 적용됩니다. 이 관계에서는 기본 공제 ' +
+        wonBig(limit) +
+        '만 반영했습니다.</p>';
+    }
+
+    if (over) {
+      html +=
+        '<p class="calc-warn">이자 차액 ' +
+        won(diff) +
+        '이 기준금액 1,000만원을 넘어 <strong>전액</strong>이 증여재산가액입니다. 초과분만 과세하는 것이 아닙니다. 무이자로 빌려도 과세되지 않는 금액은 ' +
+        wonBig(freeLimit) +
+        '까지입니다.</p>';
+    } else if (diff > 0) {
+      html +=
+        '<p class="calc-tip">이자 차액 ' +
+        won(diff) +
+        '이 기준금액 1,000만원 미만이라 증여세 과세 대상이 아닙니다. 다만 문턱을 넘으면 초과분이 아니라 차액 전체가 증여재산가액이 되니, 무이자 한도(' +
+        wonBig(freeLimit) +
+        ')를 넘지 않게 맞추는 편이 안전합니다.</p>';
+    }
+    if (ratePct > GIFT_FAIR_RATE) {
+      html +=
+        '<p class="calc-tip">약정이자율이 적정이자율 4.6%보다 높아 이자 상당액의 증여 문제는 없습니다. 대신 받는 이자 전액이 이자소득이라 27.5%가 원천징수됩니다.</p>';
+    }
+
+    var row = function (label, a, b, strong) {
+      return (
+        '<tr><td>' +
+        label +
+        '</td><td>' +
+        (strong ? '<strong>' + a + '</strong>' : a) +
+        '</td><td>' +
+        (strong ? '<strong>' + b + '</strong>' : b) +
+        '</td></tr>'
+      );
+    };
+    html +=
+      '<table class="calc-table"><caption>바로 증여 vs 차용증 대여 — 한 해 기준, 신고세액공제 3% 반영</caption>' +
+      '<thead><tr><th scope="col">항목</th><th scope="col">바로 증여</th><th scope="col">차용증 대여</th></tr></thead><tbody>' +
+      row('오간 금액', wonBig(amount) + ' 증여', wonBig(amount) + ' 대여') +
+      row('증여재산가액', wonBig(amount), over ? wonBig(loanValue) + ' (이자 차액)' : '과세 제외(1,000만원 미만)') +
+      row('공제 반영 후 과세표준', wonBig(giftBasis), over ? wonBig(Math.max(0, loanValue - remaining)) : '0원') +
+      row('산출세액', wonBig(giftTaxRaw), over ? wonBig(loanTaxRaw) : '0원') +
+      row('신고세액공제 3%', giftCredit > 0 ? '−' + won(giftCredit) : '0원', loanTaxRaw > 0 ? '−' + won(loanTaxRaw * 0.03) : '0원') +
+      row('증여세', wonBig(giftTax), wonBig(loanGiftTax), true) +
+      row('적정이자(연 4.6%) / 약정이자', '—', won(fair) + ' / ' + won(actual)) +
+      row('이자소득 원천징수 27.5%', '0원', won(wh)) +
+      row('합계 부담', wonBig(giftTax), wonBig(loanTotal), true) +
+      '</tbody></table>';
+
+    // 표는 3열이라 모바일에서도 그대로 읽힌다. 막대는 두 값의 크기를 눈으로 비교한다.
+    html += giftBar([
+      { label: '바로 증여', value: giftTax, hi: false },
+      { label: '차용증 대여', value: loanTotal, hi: true }
+    ]);
+
+    html +=
+      '<p class="calc-note-inline">무이자로 빌려도 증여세가 붙지 않는 한도는 1,000만원 ÷ 4.6% = <strong>' +
+      wonBig(freeLimit) +
+      '</strong>입니다. 차용증은 원금·이자율·이자 지급일·상환 기일·상환 계좌·작성일·서명을 갖추고, 돈이 오가기 전후에 작성해 공증이나 확정일자로 시점을 남겨야 실제 차입으로 인정됩니다. 이자를 받으면 27.5%를 떼어 다음 달 10일까지 신고·납부해야 하고, 그 기록 자체가 차입의 증빙이 됩니다.</p>' +
+      '<p class="calc-src">근거: <a href="/gift-tax-family-loan-2026-2027/">가족 간 계좌이체·차용증 — 적정이자율 4.6%와 증여재산공제</a> · <a href="/temporary-two-home-capital-gains-2026/">일시적 1세대 2주택 비과세·취득세·양도세</a> · 상속세 및 증여세법 제26조·제53조·제53조의2·제69조, 시행령 제31조의4, 시행규칙 제10조의5, 소득세법 제16조·제127조·제129조</p>';
+
+    return html;
+  }
+
   /* ---------- 연결 ---------- */
 
   var CALCS = {
@@ -3817,7 +4039,8 @@
     jeonse_loan: calcJeonseLoan,
     dsr_limit: calcDsrLimit,
     severance_tax: calcSeveranceTax,
-    parental_leave: calcParentalLeave
+    parental_leave: calcParentalLeave,
+    gift_tax: calcGiftTax
   };
 
   // 계산기 결과의 표가 모바일에서 눌려 읽기 어렵지 않게, 5열 이상은 가로 스크롤 상자에 담는다.
@@ -4108,6 +4331,8 @@
       calcDsrLimit: calcDsrLimit,
       calcSeveranceTax: calcSeveranceTax,
       calcParentalLeave: calcParentalLeave,
+      calcGiftTax: calcGiftTax,
+      giftTaxOn: giftTaxOn,
       plCap: plCap,
       plPay: plPay,
       sevTax: sevTax,

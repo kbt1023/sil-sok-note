@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 572" width="900" height="572" role="img" aria-label="신생아 특례 버팀목 특례금리">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="572" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">신생아 특례 버팀목 특례금리</text>
+<text class="s" x="52" y="96" font-size="20">부부합산 소득 구간별 · 보증금 1.5억원 초과 기준</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">2,000만원 이하</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="126" height="30" rx="6"/>
+<text class="v" x="460" y="156" font-size="21" font-weight="700">1.6%</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">4,000만원 이하</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="150" height="30" rx="6"/>
+<text class="v" x="484" y="220" font-size="21" font-weight="700">1.9%</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">6,000만원 이하</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="174" height="30" rx="6"/>
+<text class="v" x="508" y="284" font-size="21" font-weight="700">2.2%</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">1억 3,000만원 이하</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="253" height="30" rx="6"/>
+<text class="v" x="587" y="348" font-size="21" font-weight="700">3.2%</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">2억원 이하(맞벌이)</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="340" height="30" rx="6"/>
+<text class="v" x="674" y="412" font-size="21" font-weight="700">4.3%</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">2026년 11월 26일 국토교통부 고시. 보증금이 작을수록 0.1%p씩 낮고, 지방 주택은 0.2%p 인하되며</text>
+<text class="s" x="52" y="556" font-size="16">우대금리는 최대 0.5%p입니다.</text>
+</svg>
