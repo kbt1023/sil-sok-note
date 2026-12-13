@@ -3117,6 +3117,21 @@ html.js .calc-actions {
     min-width: 540px;
   }
 
+  /* 4열 이하 표는 머리글도 줄바꾸고 여백을 줄여 화면 폭에 맞춘다(5열 이상은 그대로 넘겨 본다). */
+  .prose table:not(:has(thead th:nth-child(5))) thead th {
+    white-space: normal;
+  }
+
+  .prose table:not(:has(thead th:nth-child(5))) th.num,
+  .prose table:not(:has(thead th:nth-child(5))) td.num {
+    white-space: normal;
+  }
+
+  .prose table:not(:has(thead th:nth-child(5))) th,
+  .prose table:not(:has(thead th:nth-child(5))) td {
+    padding: 9px 9px;
+  }
+
   /* 한국어가 단어 중간에서 끊기지 않도록 띄어쓰기 단위로 줄을 바꾼다. */
   .prose th,
   .prose td {
