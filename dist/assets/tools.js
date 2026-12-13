@@ -1895,7 +1895,6 @@
       years +
       '년 순비용 막대 비교">' +
       bars +
-      '" y="184">0원</text>' +
       '</svg></figure>'
     );
   }
@@ -2075,6 +2074,7 @@
       '</p>';
 
     var row = function (label, value, strong) {
+      if (label === ' ') return '<div class="is-blank" aria-hidden="true"><dt></dt><dd></dd></div>';
       return '<div><dt>' + label + '</dt><dd>' + (strong ? '<strong>' + value + '</strong>' : value) + '</dd></div>';
     };
     var colBuy =

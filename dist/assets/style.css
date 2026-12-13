@@ -4620,3 +4620,10 @@ html:not(.js) .faq-filter {
     display: none !important;
   }
 }
+
+/* 3-way 비교표에서 항목 수를 맞추기 위한 빈 줄은 선 없이 자리만 차지한다 */
+.calc-rows > div.is-blank {
+  border-top: 0;
+  padding: 7px 0;
+  min-height: 30px;
+}
