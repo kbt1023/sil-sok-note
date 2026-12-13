@@ -3226,7 +3226,7 @@ html.js .calc-actions {
 
   .calc-jump .fchip {
     flex: 0 0 auto;
-    min-height: 40px;
+    min-height: 44px;
     white-space: nowrap;
   }
 }
@@ -4776,5 +4776,28 @@ html:not(.js) .faq-filter {
   .theme-chips .fchip {
     font-size: 12.5px;
     padding: 6px 10px;
+  }
+}
+
+/* 좁은 화면에서는 테마 칩도 한 줄 가로 스크롤로 두어 목록이 화면 아래로 밀리지 않게 한다(터치 영역 44px). */
+@media (max-width: 560px) {
+  .theme-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 2px 6px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+
+  .theme-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .theme-chips .fchip {
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
   }
 }

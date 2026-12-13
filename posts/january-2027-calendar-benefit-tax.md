@@ -162,6 +162,8 @@ faq:
 
 - [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지](/year-end-tax-2026-bulk-service-guide/)
 - [자동차세 1월 연납, 5%가 아니라 4.58%인 이유와 2월 1일 마감](/car-tax-prepayment-january-2027/)
+- [중도퇴사·이직자 연말정산과 5월 종합소득세 환급](/mid-year-resignation-tax-refund-2026/)
+- [육아휴직 급여 2026~2027 — 첫 3개월 250만원](/parental-leave-benefit-2026-2027/)
 - [12월 31일 마감 6가지, 에너지바우처부터 혼인신고까지](/december-2026-benefit-deadlines/)
 - [2027년 달라지는 연말정산, 늘어나는 공제와 끝나는 공제](/tax-changes-2027-household/)
 - [청년 지원금 2026~2027, 도약계좌는 끝나고 적금은 넓어집니다](/youth-support-2026-2027-comparison/)

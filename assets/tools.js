@@ -1255,8 +1255,8 @@
     [150000000, 0.35, 15440000],
     [300000000, 0.38, 19940000],
     [500000000, 0.4, 25940000],
-    [1000000000, 0.42, 45940000],
-    [Infinity, 0.45, 95940000]
+    [1000000000, 0.42, 35940000],
+    [Infinity, 0.45, 65940000]
   ];
 
   function baseTax(base) {
@@ -3227,6 +3227,354 @@
     return html;
   }
 
+  /* ---------- ⑭ 퇴직금 · 퇴직소득세 실수령액 & IRP 연금 수령 절세 ---------- */
+
+  // 근속연수공제 — 2023년 1월 1일 이후 퇴직분(소득세법 제48조, 시행령 제148조)
+  function sevServiceDeduction(years) {
+    if (years <= 5) return 1000000 * years;
+    if (years <= 10) return 5000000 + (years - 5) * 2000000;
+    if (years <= 20) return 15000000 + (years - 10) * 2500000;
+    return 40000000 + (years - 20) * 3000000;
+  }
+
+  function sevConvertedDeduction(converted) {
+    if (converted <= 8000000) return converted;
+    if (converted <= 70000000) return 8000000 + (converted - 8000000) * 0.6;
+    if (converted <= 100000000) return 45200000 + (converted - 70000000) * 0.55;
+    if (converted <= 300000000) return 61700000 + (converted - 100000000) * 0.45;
+    return 151700000 + (converted - 300000000) * 0.35;
+  }
+
+  // 연분연승 방식 다섯 단계. 국세는 원 단위, 지방소득세는 10원 미만 버림.
+  function sevTax(pay, years) {
+    var service = Math.min(pay, sevServiceDeduction(years));
+    var afterService = Math.max(0, pay - service);
+    var converted = years > 0 ? (afterService * 12) / years : 0;
+    var convDed = Math.min(converted, sevConvertedDeduction(converted));
+    var base = Math.max(0, converted - convDed);
+    var convertedTax = baseTax(base);
+    var tax = (convertedTax / 12) * years;
+    var national = Math.round(tax);
+    var local = Math.floor((national * 0.1) / 10) * 10;
+    return {
+      service: service,
+      afterService: afterService,
+      converted: converted,
+      convDed: convDed,
+      base: base,
+      convertedTax: convertedTax,
+      national: national,
+      local: local,
+      total: national + local
+    };
+  }
+
+  // 연금 실제 수령연차별 감면율 — 1~10년차 30%, 11~20년차 40%, 21년차~ 50%
+  function sevCut(year) {
+    if (year <= 10) return 0.3;
+    if (year <= 20) return 0.4;
+    return 0.5;
+  }
+
+  // 매년 같은 금액을 받아 잔액이 0이 되는 연금(연말 인출), 잔액은 연 rate로 운용.
+  function sevPension(pay, taxTotal, period, rate) {
+    var n = period;
+    var annual = rate > 0 ? (pay * rate) / (1 - Math.pow(1 + rate, -n)) : pay / n;
+    var tax = 0;
+    var saved = 0;
+    var cum = [];
+    var running = 0;
+    for (var y = 1; y <= n; y++) {
+      var baseAmt = (annual / pay) * taxTotal;
+      var cut = sevCut(y);
+      tax += baseAmt * (1 - cut);
+      saved += baseAmt * cut;
+      running += baseAmt * cut;
+      cum.push(running);
+    }
+    var total = annual * n;
+    return {
+      annual: annual,
+      total: total,
+      tax: tax,
+      saved: saved,
+      afterTax: total - tax,
+      cutRate: tax + saved > 0 ? saved / (tax + saved) : 0,
+      cum: cum
+    };
+  }
+
+  function shortWon(n) {
+    n = Math.round(n);
+    if (n >= 100000000) {
+      var eok = Math.round(n / 1000000) / 100;
+      return (eok % 1 === 0 ? comma(eok) : comma(Math.floor(eok)) + '.' + Math.round((eok - Math.floor(eok)) * 100)) + '억';
+    }
+    if (n >= 10000) {
+      var man = Math.round(n / 1000) / 10;
+      return (man % 1 === 0 ? comma(man) : comma(Math.floor(man)) + '.' + Math.round((man - Math.floor(man)) * 10)) + '만';
+    }
+    return comma(n) + '원';
+  }
+
+  function sevBar(rows) {
+    var max = 1;
+    rows.forEach(function (r) {
+      if (r.value > max) max = r.value;
+    });
+    var w = 236;
+    var out = '';
+    rows.forEach(function (r, i) {
+      var y = 14 + i * 44;
+      var bw = Math.max(4, Math.round((w * r.value) / max));
+      out +=
+        '<text class="cc-label" x="0" y="' +
+        (y + 17) +
+        '">' +
+        esc(r.label) +
+        '</text>' +
+        '<rect class="cc-track" x="92" y="' +
+        y +
+        '" width="' +
+        w +
+        '" height="24" rx="6"/>' +
+        '<rect class="cc-bar' +
+        (r.hi ? ' is-hi' : '') +
+        '" x="92" y="' +
+        y +
+        '" width="' +
+        bw +
+        '" height="24" rx="6"/>' +
+        '<text class="cc-value" x="' +
+        Math.min(92 + bw + 8, 340) +
+        '" y="' +
+        (y + 17) +
+        '">' +
+        esc(shortWon(r.value)) +
+        '</text>';
+    });
+    var h = 14 + rows.length * 44 + 10;
+    return (
+      '<figure class="calc-chart"><figcaption>받는 방식별 퇴직소득세 — 지방소득세 포함</figcaption>' +
+      '<svg viewBox="0 0 420 ' +
+      h +
+      '" role="img" aria-label="일시금과 연금 수령 기간별 퇴직소득세 막대 그래프">' +
+      out +
+      '</svg></figure>'
+    );
+  }
+
+  function sevLine(series, period) {
+    var max = 1;
+    series.forEach(function (v) {
+      if (v > max) max = v;
+    });
+    var x0 = 58;
+    var x1 = 396;
+    var y0 = 22;
+    var y1 = 128;
+    var pts = series.map(function (v, i) {
+      var x = x0 + ((x1 - x0) * i) / Math.max(1, series.length - 1);
+      var y = y1 - ((y1 - y0) * v) / max;
+      return Math.round(x * 10) / 10 + ',' + Math.round(y * 10) / 10;
+    });
+    var out = '';
+    out +=
+      '<line class="cc-axis" x1="' +
+      x0 +
+      '" y1="' +
+      y1 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y1 +
+      '"/>';
+    out += '<text class="cc-axis" x="0" y="' + (y0 + 4) + '">' + shortWon(max) + '</text>';
+    out += '<text class="cc-axis" x="0" y="' + (y1 + 4) + '">0원</text>';
+    // 감면율이 바뀌는 11년차·21년차 경계
+    [10, 20].forEach(function (y) {
+      if (y < period) {
+        var x = x0 + ((x1 - x0) * y) / Math.max(1, series.length - 1);
+        out +=
+          '<line class="cc-axis" x1="' +
+          Math.round(x * 10) / 10 +
+          '" y1="' +
+          y0 +
+          '" x2="' +
+          Math.round(x * 10) / 10 +
+          '" y2="' +
+          y1 +
+          '" stroke-dasharray="3 4"/>';
+      }
+    });
+    out +=
+      '<polyline class="cc-line" fill="none" points="' +
+      [x0 + ',' + y1]
+        .concat(pts)
+        .join(' ') +
+      '"/>';
+    out += '<text class="cc-axis" x="' + x0 + '" y="' + (y1 + 20) + '">1년차</text>';
+    out += '<text class="cc-axis" x="' + (x1 - 26) + '" y="' + (y1 + 20) + '">' + period + '년차</text>';
+    out += '<text class="cc-value" x="' + (x1 - 2) + '" y="' + (y0 + 4) + '" text-anchor="end">누적 ' + shortWon(series[series.length - 1]) + '</text>';
+    return (
+      '<figure class="calc-chart"><figcaption>연차별 누적 절세액 — 감면 30%→40%→50% 구간</figcaption>' +
+      '<svg viewBox="0 0 420 158" role="img" aria-label="연금 수령 연차별 누적 절세액 선 그래프">' +
+      out +
+      '</svg></figure>'
+    );
+  }
+
+  function calcSeveranceTax(form) {
+    var pay = man(form, 'pay');
+    var years = Math.min(40, Math.max(1, Math.round(num(form, 'years'))));
+    var period = parseInt(pick(form, 'period', '10'), 10);
+    if ([10, 15, 21].indexOf(period) < 0) period = 10;
+    var rate = num(form, 'rate') / 100; // 0이면 세금만 비교
+    if (!isFinite(rate) || rate < 0) rate = 0;
+
+    if (!pay) {
+      return '<p class="calc-placeholder">세전 퇴직금과 근속연수를 넣으면 일시금 퇴직소득세와 연금 수령 시 절세액을 계산합니다.</p>';
+    }
+
+    var lum = sevTax(pay, years);
+    var plans = [10, 15, 21].map(function (n) {
+      return { period: n, p: sevPension(pay, lum.total, n, rate) };
+    });
+    var chosen = plans.filter(function (x) {
+      return x.period === period;
+    })[0];
+
+    var html = '';
+    html +=
+      '<p class="calc-big"><span>IRP 연금 ' +
+      period +
+      '년 수령 시 퇴직소득세 감면액</span><strong>' +
+      wonBig(chosen.p.saved) +
+      '</strong></p>' +
+      '<p class="calc-sub">일시금이면 ' +
+      wonBig(lum.total) +
+      '을 내고 ' +
+      wonBig(pay - lum.total) +
+      '을 받습니다. 연금으로 ' +
+      period +
+      '년에 나눠 받으면 세금이 ' +
+      wonBig(chosen.p.tax) +
+      '으로 줄어 ' +
+      wonBig(chosen.p.saved) +
+      '이 남고, 세후 ' +
+      wonBig(chosen.p.afterTax) +
+      '을 받습니다(평균 감면 ' +
+      pct(chosen.p.cutRate, 1) +
+      ').</p>';
+
+    if (rate > 0) {
+      html +=
+        '<p class="calc-note-inline">연 ' +
+        pct(rate, 1) +
+        ' 운용수익을 가정하면 매년 ' +
+        won(chosen.p.annual) +
+        '씩 받아 ' +
+        period +
+        '년 동안 세전 ' +
+        wonBig(chosen.p.total) +
+        '을 받습니다. 늘어난 운용수익도 연금으로 받을 때 같은 비율로 퇴직소득세가 붙어, 세금 총액은 일시금보다 커질 수 있습니다.</p>';
+    } else {
+      html +=
+        '<p class="calc-note-inline">운용수익률을 0%로 두면 세금만 비교합니다. 매년 세전 ' +
+        won(chosen.p.annual) +
+        '씩 ' +
+        period +
+        '년에 나눠 받는 셈입니다. IRP 안에서 운용수익이 나면 그만큼 과세이연되어 세후 금액이 더 커집니다.</p>';
+    }
+
+    var row = function (label, a, b, cls) {
+      return (
+        '<tr' +
+        (cls ? ' class="' + cls + '"' : '') +
+        '><td>' +
+        label +
+        '</td><td>' +
+        a +
+        '</td><td>' +
+        b +
+        '</td></tr>'
+      );
+    };
+
+    html +=
+      '<table class="calc-table"><caption>일시금 퇴직소득세 5단계 — 퇴직금 ' +
+      wonBig(pay) +
+      ' · 근속 ' +
+      years +
+      '년</caption><thead><tr><th scope="col">단계</th><th scope="col">계산</th><th scope="col">금액</th></tr></thead><tbody>' +
+      row('① 퇴직소득금액', '비과세 소득 없음', wonBig(pay)) +
+      row('② 근속연수공제', years + '년 구간', '−' + won(lum.service)) +
+      row('③ 환산급여', '(' + shortWon(pay) + '−' + shortWon(lum.service) + ')×12÷' + years, wonBig(lum.converted)) +
+      row('④ 환산급여공제', '구간별 공제율', '−' + won(lum.convDed)) +
+      row('⑤ 과세표준', '③−④', wonBig(lum.base)) +
+      row('⑥ 환산산출세액', '과세표준×기본세율', won(lum.convertedTax)) +
+      row('⑦ 퇴직소득세', '⑥÷12×' + years + '년', won(lum.national)) +
+      row('⑧ 지방소득세', '⑦×10%(10원 미만 버림)', won(lum.local)) +
+      row('합계', '⑦+⑧', '<strong>' + wonBig(lum.total) + '</strong>', 'is-now') +
+      row('세후 실수령액', '퇴직금−합계', '<strong>' + wonBig(pay - lum.total) + '</strong>') +
+      '</tbody></table>';
+
+    html +=
+      '<table class="calc-table"><caption>일시금 vs IRP 연금 수령 — 퇴직금 ' +
+      wonBig(pay) +
+      ' · 운용수익률 연 ' +
+      pct(rate, 1) +
+      '</caption><thead><tr><th scope="col">받는 방식</th><th scope="col">세전 총 수령</th><th scope="col">퇴직소득세</th><th scope="col">세후 총 수령</th><th scope="col">절세액</th></tr></thead><tbody>' +
+      '<tr><td>일시금</td><td>' +
+      wonBig(pay) +
+      '</td><td>' +
+      wonBig(lum.total) +
+      '</td><td>' +
+      wonBig(pay - lum.total) +
+      '</td><td>—</td></tr>' +
+      plans
+        .map(function (x) {
+          return (
+            '<tr' +
+            (x.period === period ? ' class="is-now"' : '') +
+            '><td>연금 ' +
+            x.period +
+            '년(연 ' +
+            shortWon(x.p.annual) +
+            ')</td><td>' +
+            wonBig(x.p.total) +
+            '</td><td>' +
+            wonBig(x.p.tax) +
+            '</td><td>' +
+            (x.period === period ? '<strong>' : '') +
+            wonBig(x.p.afterTax) +
+            (x.period === period ? '</strong>' : '') +
+            '</td><td>' +
+            wonBig(x.p.saved) +
+            '</td></tr>'
+          );
+        })
+        .join('') +
+      '</tbody></table>';
+
+    html += sevBar(
+      [{ label: '일시금', value: lum.total, hi: false }]
+        .concat(
+          plans.map(function (x) {
+            return { label: '연금 ' + x.period + '년', value: x.p.tax, hi: x.period === period };
+          })
+        )
+    );
+
+    html += sevLine(chosen.p.cum, period);
+
+    html +=
+      '<p class="calc-note-inline">감면은 그해 연금으로 실제 받은 금액 비율만큼만 적용됩니다. 연금수령한도(평가액÷(11−연금수령연차)×120%)를 넘겨 꺼낸 금액은 감면 없이 퇴직소득세 100%가 붙고, 55세 이전 해지나 개시 신청 없는 인출도 연금외수령입니다. 근속연수공제는 2023년 1월 1일 이후 퇴직분 기준입니다.</p>' +
+      '<p class="calc-src">근거: <a href="/severance-vs-retirement-pension-irp-2026/">퇴직금 vs 퇴직연금(IRP) — 일시금·연금 실수령 비교</a> · <a href="/retirement-pension-withdrawal-tax-2027/">퇴직연금 수령 — 30·40·50% 감면과 연금수령한도</a> · 소득세법 제48조·제55조·제129조, 시행령 제148조·제40조의2</p>';
+
+    return html;
+  }
+
   /* ---------- 연결 ---------- */
 
   var CALCS = {
@@ -3242,7 +3590,8 @@
     buy_vs_rent: calcBuyVsRent,
     health_insurance: calcHealthInsurance,
     jeonse_loan: calcJeonseLoan,
-    dsr_limit: calcDsrLimit
+    dsr_limit: calcDsrLimit,
+    severance_tax: calcSeveranceTax
   };
 
   function update(form) {
@@ -3510,6 +3859,9 @@
       calcHealthInsurance: calcHealthInsurance,
       calcJeonseLoan: calcJeonseLoan,
       calcDsrLimit: calcDsrLimit,
+      calcSeveranceTax: calcSeveranceTax,
+      sevTax: sevTax,
+      sevPension: sevPension,
       dsrAddon: dsrAddon,
       dsrLimit: dsrLimit,
       acquisitionTax: acquisitionTax,

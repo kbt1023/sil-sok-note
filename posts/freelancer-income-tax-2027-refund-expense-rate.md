@@ -157,6 +157,7 @@ faq:
 
 - [직장인 투잡·N잡러의 3.3% 환급과 건보료 보수 외 소득 2,000만원](/side-job-freelancer-tax-health-2026/)
 - [2027년 4~5월 달력 — 4월 26일 부가세, 5월 31일 종합소득세](/april-may-2027-calendar-tax-benefit/)
+- [중도퇴사·이직자 연말정산과 5월 종합소득세 환급](/mid-year-resignation-tax-refund-2026/)
 - [2027년 6~7월 달력 — 6월 30일 자동차세·성실신고, 7월 26일 부가세](/june-july-2027-calendar-tax-benefit/)
 - [연말정산 2026년 귀속, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)
 - [간소화에 안 뜨는 서류 6가지](/missing-receipts-year-end-tax-2026/)

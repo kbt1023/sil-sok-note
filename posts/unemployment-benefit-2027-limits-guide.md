@@ -188,6 +188,8 @@ faq:
 
 - [2027년 1월 달력 — 최저임금 10,700원과 4대보험료 변화](/january-2027-calendar-benefit-tax/)
 - [4대보험 보수총액 신고, 2027년 3월 15일이 마지막입니다](/wage-total-report-2027-four-insurances/)
+- [중도퇴사·이직자 연말정산과 5월 종합소득세 환급](/mid-year-resignation-tax-refund-2026/)
+- [육아휴직 급여 2026~2027 — 첫 3개월 250만원](/parental-leave-benefit-2026-2027/)
 - [2027년 2~3월 달력 — 2월 10일 사업장현황신고부터 3월 31일 네 건까지](/february-march-2027-calendar-tax-benefit/)
 - [청년 지원금 2026~2027 비교, 청년미래적금과 청년월세](/youth-support-2026-2027-comparison/)
 - [건강보험료 7.19%, 4월 보수 정산에서 달라지는 것](/health-insurance-premium-cut-2026/)

@@ -291,6 +291,7 @@ const THEME_MAP = {
     'year-end-tax-2026-bulk-service-guide',
     'year-end-tax-2026-december-checklist',
     'yellow-umbrella-vs-irp-tax-2026',
+    'mid-year-resignation-tax-refund-2026',
     'freelancer-income-tax-2027-refund-expense-rate'
   ],
   home: [
@@ -310,6 +311,7 @@ const THEME_MAP = {
     'freelancer-income-tax-2027-refund-expense-rate',
     'health-insurance-dependent-voluntary-2026',
     'health-insurance-premium-cut-2026',
+    'mid-year-resignation-tax-refund-2026',
     'severance-vs-retirement-pension-irp-2026',
     'side-job-freelancer-tax-health-2026',
     'unemployment-benefit-2027-limits-guide',
@@ -328,11 +330,13 @@ const THEME_MAP = {
     'january-2027-calendar-benefit-tax',
     'june-july-2027-calendar-tax-benefit',
     'kpass-climate-pass-comparison-2026',
+    'parental-leave-benefit-2026-2027',
     'youth-support-2026-2027-comparison'
   ],
   retire: [
     'insurance-renewal-checklist-2026',
     'isa-tax-free-2026-2027',
+    'mid-year-resignation-tax-refund-2026',
     'pension-savings-irp-tax-credit-2026',
     'retirement-pension-withdrawal-tax-2027',
     'severance-vs-retirement-pension-irp-2026',
@@ -886,7 +890,8 @@ const CALC_LABELS = {
   'calc-buy_vs_rent': '매매 vs 전세 vs 월세 3-way',
   'calc-health_insurance': '건강보험 피부양자·지역 vs 임의계속',
   'calc-jeonse_loan': '버팀목 vs 시중은행 전세대출',
-  'calc-dsr_limit': '스트레스 DSR 주담대 한도'
+  'calc-dsr_limit': '스트레스 DSR 주담대 한도',
+  'calc-severance_tax': '퇴직금·퇴직소득세·IRP 연금'
 };
 const CALC_PROMOS = {
   'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension'],
@@ -925,7 +930,11 @@ const CALC_PROMOS = {
   'jeonse-loan-bultimmok-vs-bank-2026': ['calc-jeonse_loan', 'calc-jeonse_vs_rent'],
   'credit-score-dsr-loan-rate-2026': ['calc-dsr_limit', 'calc-jeonse_loan'],
   'didimdol-vs-newborn-special-loan-2026': ['calc-dsr_limit', 'calc-jeonse_loan'],
-  'yellow-umbrella-vs-irp-tax-2026': ['calc-pension', 'calc-irp']
+  'yellow-umbrella-vs-irp-tax-2026': ['calc-pension', 'calc-irp'],
+  'retirement-pension-withdrawal-tax-2027': ['calc-severance_tax', 'calc-irp'],
+  'severance-vs-retirement-pension-irp-2026': ['calc-severance_tax', 'calc-irp', 'calc-health_insurance'],
+  'mid-year-resignation-tax-refund-2026': ['calc-take_home', 'calc-severance_tax'],
+  'parental-leave-benefit-2026-2027': ['calc-take_home', 'calc-health_insurance']
 };
 
 function calcPromo(post) {
@@ -1077,7 +1086,8 @@ const CALC_SEARCH = [
   ['calc-irp', 'IRP 연금수령 감면·연금수령한도', '연차별 한도와 퇴직소득세 30·40·50% 감면', 'IRP 연금수령한도 퇴직소득세 감면 퇴직연금'],
   ['calc-unemployment', '실업급여(구직급여) 예상 수급액', '2027년 하한·상한과 소정급여일수 120~270일', '실업급여 구직급여 소정급여일수 고용보험 2027'],
   ['calc-jeonse_vs_rent', '전세 vs 월세 2년 총비용 시뮬레이터', '전세대출 이자·보증료·기회비용 vs 월세 세액공제', '전세 월세 전세대출 보증료 기회비용 세액공제'],
-  ['calc-refinance', '주담대 갈아타기 손익분기 시뮬레이터', '중도상환수수료·부대비용 회수 개월, 은행 프리셋', '주담대 대환 갈아타기 중도상환수수료 금리 부대비용']
+  ['calc-refinance', '주담대 갈아타기 손익분기 시뮬레이터', '중도상환수수료·부대비용 회수 개월, 은행 프리셋', '주담대 대환 갈아타기 중도상환수수료 금리 부대비용'],
+  ['calc-severance_tax', '퇴직금 · 퇴직소득세 실수령액 & IRP 연금 수령 절세', '근속연수공제·환산급여공제 5단계, 30·40·50% 감면과 절세액', '퇴직금 퇴직소득세 퇴직연금 IRP 연금수령 감면 근속연수공제 환산급여공제 세후 실수령액 절세 연금소득세']
 ];
 
 const SEARCH_SUGGEST = ['연말정산', '실수령', '양도세', '퇴직연금', '건보료', '전세보증금'];
@@ -1128,7 +1138,7 @@ function searchPageBody(posts, faqGroups, faqTotal) {
   ])}
   <header class="page-head">
     <p class="kicker">통합 검색</p>
-    <h1>글 ${posts.length}편, 계산기 13종, 질문 ${faqTotal}개를 한 번에</h1>
+    <h1>글 ${posts.length}편, 계산기 14종, 질문 ${faqTotal}개를 한 번에</h1>
     <p class="lead">제목·소제목·태그·본문 질문까지 한 화면에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글과 계산기를 함께 보여 주고, 질문은 답을 펼쳐 그 자리에서 읽을 수 있습니다. 검색어는 주소(?q=)에 남아 새로고침·공유·뒤로가기에도 유지됩니다.</p>
   </header>
   <form class="search-page-form" role="search" action="/search/" method="get" aria-label="통합 검색">
@@ -1148,7 +1158,7 @@ function searchPageBody(posts, faqGroups, faqTotal) {
       <div class="recent-chips" data-recent-chips></div>
       <button type="button" class="recent-clear" data-recent-clear>전체 삭제</button>
     </div>
-    <p class="filter-status" id="search-page-status" role="status" aria-live="polite">글 ${posts.length}편 · 계산기 13종 · 질문 ${faqTotal}개</p>
+    <p class="filter-status" id="search-page-status" role="status" aria-live="polite">글 ${posts.length}편 · 계산기 14종 · 질문 ${faqTotal}개</p>
   </form>
   <div class="search-empty" data-search-page-empty hidden>
     <p>맞는 결과가 없습니다. 낱말을 짧게 바꾸거나 아래 낱말로 찾아보세요.</p>
@@ -1159,7 +1169,7 @@ function searchPageBody(posts, faqGroups, faqTotal) {
     </div>
   </div>
   <section class="search-group" data-search-group="calc" aria-labelledby="search-calc-title">
-    <h2 id="search-calc-title">계산기 <span class="search-group-count" data-search-group-count>12</span></h2>
+    <h2 id="search-calc-title">계산기 <span class="search-group-count" data-search-group-count>14</span></h2>
     <ul class="search-hits">${calcItems}</ul>
   </section>
   <section class="search-group" data-search-group="post" aria-labelledby="search-post-title">
@@ -1311,7 +1321,7 @@ function build() {
 <section class="wrap section tools-teaser">
   <div class="section-head">
     <h2>숫자만 넣으면 바로 — 계산기</h2>
-    <a class="more" href="/tools/">계산기 13종</a>
+    <a class="more" href="/tools/">계산기 14종</a>
   </div>
   <div class="cat-grid">
     <a class="cat-card" href="/tools/#calc-card">
@@ -1378,6 +1388,11 @@ function build() {
       <strong>스트레스 DSR 한도</strong>
       <span>연봉별 주담대 한도, DSR 40% vs 50%, 금리 유형별 가산금리</span>
       <em>대출·한도</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-severance_tax">
+      <strong>퇴직소득세·IRP 연금</strong>
+      <span>퇴직금 실수령액과 연금 10·15·21년 수령 시 30·40·50% 감면</span>
+      <em>퇴직·연금</em>
     </a>
   </div>
 </section>
@@ -1770,8 +1785,8 @@ function build() {
   writeFile(
     'search/index.html',
     layout({
-      title: `통합 검색 — 글 ${posts.length}편·계산기 13종·질문 ${faqTotal}개 | ${config.name}`,
-      description: `실속노트의 글 ${posts.length}편, 계산기 13종, 자주 묻는 질문 ${faqTotal}개를 한 화면에서 찾습니다. 제목·소제목·태그·질문을 함께 뒤지고 동의어도 인식하며, 질문은 답을 펼쳐 바로 읽을 수 있습니다. 검색어는 주소에 남아 새로고침·공유에도 유지됩니다.`,
+      title: `통합 검색 — 글 ${posts.length}편·계산기 14종·질문 ${faqTotal}개 | ${config.name}`,
+      description: `실속노트의 글 ${posts.length}편, 계산기 14종, 자주 묻는 질문 ${faqTotal}개를 한 화면에서 찾습니다. 제목·소제목·태그·질문을 함께 뒤지고 동의어도 인식하며, 질문은 답을 펼쳐 바로 읽을 수 있습니다. 검색어는 주소에 남아 새로고침·공유에도 유지됩니다.`,
       canonical: `${SITE_URL}/search/`,
       body: searchPageBody(posts, faqGroups, faqTotal),
       active: 'search',
@@ -1786,7 +1801,7 @@ function build() {
           name: '통합 검색',
           url: `${SITE_URL}/search/`,
           inLanguage: 'ko-KR',
-          description: `글 ${posts.length}편, 계산기 13종, 질문 ${faqTotal}개를 한 화면에서 찾습니다.`,
+          description: `글 ${posts.length}편, 계산기 14종, 질문 ${faqTotal}개를 한 화면에서 찾습니다.`,
           isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
         }
       ]
@@ -2149,7 +2164,8 @@ ${page.html}
     '404.html',
     layout({
       title: `페이지를 찾을 수 없습니다 | ${config.name}`,
-      description: '요청한 주소의 글이 없습니다.',
+      description:
+        '요청한 주소에 있는 글이 없습니다. 주소가 바뀌었거나 오타일 수 있으니, 생활경제 계산기 14종과 연말정산·지원금·환급금 글 목록, 통합 검색에서 다시 찾아보세요. 홈의 상황별 빠른 찾기로도 원하는 글을 찾을 수 있습니다.',
       canonical: `${SITE_URL}/404.html`,
       noindex: true,
       body: `<div class="wrap page">
@@ -2296,12 +2312,12 @@ ${posts
   // 계산기 허브도 검색에서 바로 나오게 한 항목 더 넣는다(글 수와 별도로 센다).
   searchIndex.push({
     s: 'tools',
-    t: '생활경제 계산기 13종 — 스트레스 DSR 주담대 한도·버팀목 전세대출·매매 vs 전세 vs 월세·건강보험 피부양자·연봉 실수령액·카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·실업급여·주담대 갈아타기',
-    d: '매매가·전세보증금·월세, 임차보증금과 소득·순자산, 세전 연봉, 총급여와 사용액, 계좌 잔액, 월 임금, 대출 잔액과 금리만 넣으면 바로 계산하는 계산기 모음입니다. 버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교, 매매 vs 전세 vs 월세 3-way 총비용, 2026·2027년 연봉 실수령액, 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도와 퇴직소득세 감면, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용, 주담대 갈아타기 vs 중도상환수수료 손익분기, 건강보험 피부양자와 지역가입자·임의계속가입 비교, 스트레스 DSR 3단계 주담대 한도(DSR 40%·50%)까지 브라우저 안에서 계산합니다.',
+    t: '생활경제 계산기 14종 — 퇴직소득세·IRP 연금·스트레스 DSR 주담대 한도·버팀목 전세대출·매매 vs 전세 vs 월세·건강보험 피부양자·연봉 실수령액·카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·실업급여·주담대 갈아타기',
+    d: '매매가·전세보증금·월세, 임차보증금과 소득·순자산, 세전 연봉, 퇴직금과 근속연수, 총급여와 사용액, 계좌 잔액, 월 임금, 대출 잔액과 금리만 넣으면 바로 계산하는 계산기 모음입니다. 퇴직금 실수령액과 IRP 연금 30·40·50% 감면, 버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교, 매매 vs 전세 vs 월세 3-way 총비용, 2026·2027년 연봉 실수령액, 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용, 주담대 갈아타기 손익분기, 건강보험 피부양자와 지역가입자·임의계속가입 비교, 스트레스 DSR 3단계 주담대 한도까지 브라우저 안에서 계산합니다.',
     c: '계산기',
     cs: 'tools',
-    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '실업급여', '전세', '월세', '매매', '취득세', '보유세', '주담대', '중도상환수수료', '실수령액', '연봉', '건강보험', '피부양자', '버팀목', '전세대출', '스트레스DSR', 'DSR'],
-    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직연금 퇴직소득세 연금수령한도 감면 실업급여 구직급여 소정급여일수 전세 월세 매매 내집마련 취득세 생애최초 지방교육세 보유세 재산세 공정시장가액비율 집값 상승률 전세대출 보증료 기회비용 손익분기 절세 환급 주담대 대환대출 갈아타기 중도상환수수료 금리인하 부대비용 인지세 근저당 연봉 실수령 실수령액 월급 4대보험 국민연금 건강보험 장기요양 고용보험 소득세 지방소득세 비과세 식대 부양가족 자녀세액공제 근로소득세액공제 표준세액공제 건강보험 건보료 피부양자 지역가입자 임의계속가입 소득월액 재산 과표 재산보험료 장기요양 퇴직 중개보수 버팀목 청년버팀목 신혼부부버팀목 전세자금대출 주택도시기금 기금e든든 순자산 임차보증금 전세대출금리 스트레스DSR 스트레스DSR3단계 DSR 주담대한도 수도권 규제지역 지방 변동형 혼합형 주기형 원리금균등 원금균등 LTV DTI',
+    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '퇴직소득세', '퇴직금', 'IRP', '실업급여', '전세', '월세', '매매', '취득세', '보유세', '주담대', '중도상환수수료', '실수령액', '연봉', '건강보험', '피부양자', '버팀목', '전세대출', '스트레스DSR', 'DSR'],
+    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직금 퇴직연금 퇴직소득세 연금수령한도 감면 연금소득세 실업급여 구직급여 소정급여일수 전세 월세 매매 내집마련 취득세 생애최초 지방교육세 보유세 재산세 공정시장가액비율 집값 상승률 전세대출 보증료 기회비용 손익분기 절세 환급 주담대 대환대출 갈아타기 중도상환수수료 금리인하 부대비용 인지세 근저당 연봉 실수령 실수령액 월급 4대보험 국민연금 건강보험 장기요양 고용보험 소득세 지방소득세 비과세 식대 부양가족 자녀세액공제 근로소득세액공제 표준세액공제 건강보험 건보료 피부양자 지역가입자 임의계속가입 소득월액 재산 과표 재산보험료 장기요양 퇴직 중개보수 버팀목 청년버팀목 신혼부부버팀목 전세자금대출 주택도시기금 기금e든든 순자산 임차보증금 전세대출금리 스트레스DSR 스트레스DSR3단계 DSR 주담대한도 수도권 규제지역 지방 변동형 혼합형 주기형 원리금균등 원금균등 LTV DTI 근속연수공제 환산급여 환산급여공제 연분연승 세후실수령액 연금수령',
     dt: TODAY,
     u: TODAY,
     r: 3,
@@ -2318,7 +2334,8 @@ ${posts
       ['calc-buy_vs_rent', '내 집 마련(매매) vs 전세 vs 월세 3-way 총비용 시뮬레이터'],
       ['calc-health_insurance', '건강보험 피부양자 탈락·지역가입자 vs 임의계속가입 비교 시뮬레이터'],
       ['calc-jeonse_loan', '버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교 시뮬레이터'],
-      ['calc-dsr_limit', '스트레스 DSR 3단계 · 연봉별 주담대 최대 한도 시뮬레이터']
+      ['calc-dsr_limit', '스트레스 DSR 3단계 · 연봉별 주담대 최대 한도 시뮬레이터'],
+      ['calc-severance_tax', '퇴직금 · 퇴직소득세 실수령액 & IRP 연금 수령 절세 시뮬레이터']
     ]
   });
   writeFile('search-index.json', JSON.stringify(searchIndex));

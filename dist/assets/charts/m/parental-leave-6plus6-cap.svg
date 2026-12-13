@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 403" width="380" height="403" role="img" aria-label="6+6 부모육아휴직제 월 상한">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="403" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">6+6 부모육아휴직제 월 상한</text>
+<text class="s" x="18" y="62" font-size="13">2026년 기준 · 부모가 공통으로 쓴 기간의 첫 6개월</text>
+<text class="t" x="18" y="86" font-size="15">6개월차</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">450만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="344" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">5개월차</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">400만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="306" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">4개월차</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">350만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="268" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">3개월차</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">300만원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="229" height="8" rx="4"/>
+<text class="t" x="18" y="270" font-size="15">2개월차</text>
+<text class="v" x="362" y="270" font-size="15" font-weight="700" text-anchor="end">250만원</text>
+<rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="278" width="191" height="8" rx="4"/>
+<text class="t" x="18" y="316" font-size="15">1개월차</text>
+<text class="v" x="362" y="316" font-size="15" font-weight="700" text-anchor="end">250만원</text>
+<rect class="track" x="18" y="324" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="324" width="191" height="8" rx="4"/>
+<line class="rule" x1="18" y1="349" x2="362" y2="349"/>
+<text class="s" x="18" y="366" font-size="13">1·2개월차 250만원, 이후 50만원씩 올라 6개월차</text>
+<text class="s" x="18" y="383" font-size="13">450만원입니다. 하한은 부모 각각 월 70만원입니다.</text>
+</svg>

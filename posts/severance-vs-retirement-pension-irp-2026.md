@@ -144,6 +144,7 @@ IRP로 들어간 퇴직급여는 해지하거나 연금을 받을 때까지 퇴�
 
 - [퇴직연금 수령 — 퇴직소득세 30·40·50% 감면과 연금수령한도](/retirement-pension-withdrawal-tax-2027/)
 - [연금저축·IRP 900만원 — 12월 31일까지 넣으면 148만 5,000원](/pension-savings-irp-tax-credit-2026/)
+- [중도퇴사·이직자 연말정산과 5월 종합소득세 환급](/mid-year-resignation-tax-refund-2026/)
 - [2026~2027 연봉별 실수령액 — 4대보험·세율 점프 구간](/salary-take-home-2026-2027/)
 - [건강보험료 7.19%, 4월 보수 정산과 줄이는 방법](/health-insurance-premium-cut-2026/)
 - [2027년 1월 달력 — 1월 급여에서 달라지는 4대보험료](/january-2027-calendar-benefit-tax/)

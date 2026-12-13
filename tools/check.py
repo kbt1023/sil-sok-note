@@ -478,18 +478,18 @@ def main():
                 for term in ("IRP", "실업급여", "전세", "실수령", "매매", "건강보험", "DSR"):
                     if not any(term in str(x) for x in feats):
                         errors.append(f"/tools/: WebApplication featureList에 '{term}' 없음")
-        for key in ("card", "pension", "hometown", "cartax", "irp", "unemployment", "jeonse_vs_rent", "refinance", "take_home", "buy_vs_rent", "health_insurance", "jeonse_loan", "dsr_limit"):
+        for key in ("card", "pension", "hometown", "cartax", "irp", "unemployment", "jeonse_vs_rent", "refinance", "take_home", "buy_vs_rent", "health_insurance", "jeonse_loan", "dsr_limit", "severance_tax"):
             if f'data-calc="{key}"' not in html or f'data-result="{key}"' not in html:
                 errors.append(f"/tools/: '{key}' 계산기 입력/결과 영역 없음")
             if f'data-calc-share="{key}"' not in html:
                 errors.append(f"/tools/: '{key}' 계산 결과 공유 버튼 없음")
             if f'data-calc-copy="{key}"' not in html:
                 errors.append(f"/tools/: '{key}' 결과 요약 복사 버튼 없음")
-        for label in ("IRP 연금수령", "실업급여", "전세 vs 월세", "주담대 갈아타기", "연봉 실수령액", "매매 vs 전세 vs 월세", "건강보험 피부양자", "버팀목", "스트레스 DSR"):
+        for label in ("IRP 연금수령", "실업급여", "전세 vs 월세", "주담대 갈아타기", "연봉 실수령액", "매매 vs 전세 vs 월세", "건강보험 피부양자", "버팀목", "스트레스 DSR", "퇴직소득세"):
             if label not in html:
                 errors.append(f"/tools/: 새 계산기 '{label}' 안내 없음")
-        if "계산기 13종" not in html:
-            errors.append("/tools/: 계산기 13종 표기 없음")
+        if "계산기 14종" not in html:
+            errors.append("/tools/: 계산기 14종 표기 없음")
         # 슬라이더·비교 차트가 새 시뮬레이터에 붙었는지
         if html.count('class="calc-range"') < 42:
             errors.append(f"/tools/: 시뮬레이터 슬라이더(calc-range) {html.count('class=\"calc-range\"')}개 (42개 미만)")
@@ -501,8 +501,8 @@ def main():
             errors.append("/tools/: 연봉 시뮬레이터 슬라이더(data-sync) 없음")
         if "월 실수령액" not in html or "한계 실수령률" not in html:
             errors.append("/tools/: 연봉 시뮬레이터 결과 항목(실수령·한계 실수령률) 없음")
-        if html.count('class="calc-related"') < 13:
-            errors.append(f"/tools/: 계산기별 관련 글 상자 {html.count('class=\"calc-related\"')}개 (13개 필요)")
+        if html.count('class="calc-related"') < 14:
+            errors.append(f"/tools/: 계산기별 관련 글 상자 {html.count('class=\"calc-related\"')}개 (14개 필요)")
         for pid in ("jeonse-loan-vs-rent-credit-2026", "mortgage-refinance-prepayment-fee-2027"):
             if f'href="/{pid}/"' not in html:
                 errors.append(f"/tools/: '{pid}' 근거 글 링크 없음")
@@ -608,8 +608,8 @@ def main():
         calc_hits = len(re.findall(r'data-search-item data-kind="calc"', s_html))
         post_hits = len(re.findall(r'data-search-item data-kind="post"', s_html))
         faq_hits = len(re.findall(r'data-search-item data-kind="faq"', s_html))
-        if calc_hits != 13:
-            errors.append(f"/search/: 계산기 항목 {calc_hits}개 (13개 필요)")
+        if calc_hits != 14:
+            errors.append(f"/search/: 계산기 항목 {calc_hits}개 (14개 필요)")
         if post_hits != stats["posts"]:
             errors.append(f"/search/: 글 항목 {post_hits}개 != 글 {stats['posts']}편")
         if faq_hits < 126:
@@ -687,7 +687,7 @@ def main():
         tools_item = next((item for item in idx if isinstance(item, dict) and item.get("s") == "tools"), None)
         if tools_item:
             heads = [h[0] for h in tools_item.get("h", [])]
-            for cid in ("calc-irp", "calc-unemployment", "calc-jeonse_vs_rent", "calc-refinance", "calc-take_home", "calc-buy_vs_rent", "calc-health_insurance", "calc-jeonse_loan", "calc-dsr_limit"):
+            for cid in ("calc-irp", "calc-unemployment", "calc-jeonse_vs_rent", "calc-refinance", "calc-take_home", "calc-buy_vs_rent", "calc-health_insurance", "calc-jeonse_loan", "calc-dsr_limit", "calc-severance_tax"):
                 if cid not in heads:
                     errors.append(f"search-index: 계산기 항목에 '{cid}' 없음")
         else:
@@ -909,6 +909,72 @@ def main():
         page = DIST / slug / "index.html"
         if page.exists() and '/jeonse-loan-bultimmok-vs-bank-2026/' not in page.read_text(encoding="utf-8"):
             errors.append(f"{slug}: 버팀목 전세대출 글 링크 없음")
+
+    # --- 11차 풀가동: 퇴직금·퇴직소득세 시뮬레이터·신규 글 2편·404 설명
+    if tools_html:
+        for marker in ('href="#calc-severance_tax"', 'data-sync="pay"', 'data-sync="years"', 'data-sync="rate"',
+                       'name="pay"', 'name="years"', 'name="period"', 'name="rate"'):
+            if marker not in tools_html:
+                errors.append(f"/tools/: 퇴직소득세 시뮬레이터 '{marker}' 없음")
+        for marker in ("근속연수공제", "환산급여공제", "과세표준", "세후 실수령액", "절세액", "IRP 연금 수령 기간"):
+            if marker not in tools_html:
+                errors.append(f"/tools/: 퇴직소득세 결과 항목 '{marker}' 없음")
+        if tools_html.count("결과 요약 복사") < 14:
+            errors.append(f"/tools/: 결과 요약 복사 버튼 {tools_html.count('결과 요약 복사')}개 (14개 필요)")
+    for marker in ("calcSeveranceTax", "sevTax", "sevPension", "sevBar", "sevLine", "sevServiceDeduction", "sevCut"):
+        if marker not in tools_js:
+            errors.append(f"assets/tools.js: '{marker}' 없음")
+
+    for slug in ("parental-leave-benefit-2026-2027", "mid-year-resignation-tax-refund-2026"):
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        if "FAQPage" not in html:
+            errors.append(f"/{slug}/: FAQPage 스키마 없음")
+        if html.count("<table") < 2:
+            errors.append(f"/{slug}/: 비교표 2개 미만")
+        if html.count("/assets/charts/") < 2:
+            errors.append(f"/{slug}/: 본문 차트 2개 미만")
+        if f"/assets/og/{slug}.png" not in html:
+            errors.append(f"/{slug}/: OG 카드 없음")
+        if "data-calc-bar" not in html:
+            errors.append(f"/{slug}/: 50% 지점 계산기 추천 바 없음")
+        if html.count("<h2") < 6:
+            errors.append(f"/{slug}/: 소제목이 6개 미만")
+    par = DIST / "parental-leave-benefit-2026-2027" / "index.html"
+    mid = DIST / "mid-year-resignation-tax-refund-2026" / "index.html"
+    if par.exists():
+        ph = par.read_text(encoding="utf-8")
+        if "/mid-year-resignation-tax-refund-2026/" not in ph:
+            errors.append("육아휴직 글: 중도퇴사 글 링크 없음")
+        if "/tools/#calc-health_insurance" not in ph or "/tools/#calc-take_home" not in ph:
+            errors.append("육아휴직 글: 계산기 링크 없음")
+        for marker in ("250만원", "450만원", "2,310만원", "5,920만원", "사후지급금", "1년 6개월"):
+            if marker not in ph:
+                errors.append(f"육아휴직 글: '{marker}' 없음")
+    if mid.exists():
+        mh = mid.read_text(encoding="utf-8")
+        if "/parental-leave-benefit-2026-2027/" not in mh:
+            errors.append("중도퇴사 글: 육아휴직 글 링크 없음")
+        if "/tools/#calc-severance_tax" not in mh:
+            errors.append("중도퇴사 글: 퇴직소득세 시뮬레이터 링크 없음")
+        for marker in ("322만 4,650원", "118만 2,500원", "204만 2,150원", "경정청구", "소득세법 제137조"):
+            if marker not in mh:
+                errors.append(f"중도퇴사 글: '{marker}' 없음")
+    # 기존 글이 신규 글로 이어지는지(양방향 내부 링크)
+    for slug, expect in (("child-tax-credit-childcare-allowance-2026", "parental-leave-benefit-2026-2027"),
+                         ("wage-total-report-2027-four-insurances", "parental-leave-benefit-2026-2027"),
+                         ("unemployment-benefit-2027-limits-guide", "mid-year-resignation-tax-refund-2026"),
+                         ("freelancer-income-tax-2027-refund-expense-rate", "mid-year-resignation-tax-refund-2026"),
+                         ("severance-vs-retirement-pension-irp-2026", "mid-year-resignation-tax-refund-2026"),
+                         ("year-end-tax-2026-december-checklist", "mid-year-resignation-tax-refund-2026"),
+                         ("january-2027-calendar-benefit-tax", "parental-leave-benefit-2026-2027"),
+                         ("retirement-pension-withdrawal-tax-2027", "mid-year-resignation-tax-refund-2026")):
+        page = DIST / slug / "index.html"
+        if page.exists() and f'href="/{expect}/"' not in page.read_text(encoding="utf-8"):
+            errors.append(f"{slug}: '{expect}' 링크 없음")
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 검사")
 
