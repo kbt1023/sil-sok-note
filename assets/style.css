@@ -3091,7 +3091,18 @@ html.js .calc-actions {
 /* 모바일: 첫 열(항목 이름)을 붙여 두고 숫자 열을 좌우로 넘겨 본다 */
 @media (max-width: 760px) {
   .prose table {
-    min-width: 440px;
+    min-width: 420px;
+  }
+
+  /* 열이 둘뿐인 표는 넘길 것이 없으므로 화면 폭에 그대로 맞춘다(불필요한 스크롤 제거). */
+  .prose table:not(:has(thead th:nth-child(3))) {
+    min-width: 0;
+  }
+
+  /* 한국어가 단어 중간에서 끊기지 않도록 띄어쓰기 단위로 줄을 바꾼다. */
+  .prose th,
+  .prose td {
+    word-break: keep-all;
   }
 
   .table-wrap.is-sticky-col thead th:first-child,
