@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 466" width="380" height="466" role="img" aria-label="매매가별 취득세 + 지방교육세">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="466" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">매매가별 취득세 + 지방교육세</text>
+<text class="s" x="18" y="62" font-size="13">1주택 · 중과 없음 · 전용 85㎡ 이하 · 감면 없음</text>
+<text class="t" x="18" y="86" font-size="15">12억원</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">3,960만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="341" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">9억원</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">2,970만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="140" width="255" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">8억원</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">2,053만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="177" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">7억원</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">1,283만원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="110" height="8" rx="4"/>
+<text class="t" x="18" y="270" font-size="15">6억원</text>
+<text class="v" x="362" y="270" font-size="15" font-weight="700" text-anchor="end">660만원</text>
+<rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="278" width="57" height="8" rx="4"/>
+<text class="t" x="18" y="316" font-size="15">5억원</text>
+<text class="v" x="362" y="316" font-size="15" font-weight="700" text-anchor="end">550만원</text>
+<rect class="track" x="18" y="324" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="324" width="47" height="8" rx="4"/>
+<text class="t" x="18" y="362" font-size="15">3억원</text>
+<text class="v" x="362" y="362" font-size="15" font-weight="700" text-anchor="end">330만원</text>
+<rect class="track" x="18" y="370" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="370" width="28" height="8" rx="4"/>
+<line class="rule" x1="18" y1="395" x2="362" y2="395"/>
+<text class="s" x="18" y="412" font-size="13">6억원을 1원이라도 넘기면 1%가 아니라 비례세율이 집</text>
+<text class="s" x="18" y="429" font-size="13">값 전체에 붙어, 6억원과 7억원의 세금 차이가 623만원</text>
+<text class="s" x="18" y="446" font-size="13">까지 벌어집니다.</text>
+</svg>

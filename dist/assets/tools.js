@@ -1653,6 +1653,570 @@
     return html;
   }
 
+  /* ---------- ⑩ 내 집 마련(매매) vs 전세 vs 월세 3-way ---------- */
+
+  var DEPOSIT_TAX_RATE = 0.154; // 예금 이자소득세(지방소득세 포함) — 기회비용은 세후로 본다.
+
+  // 부호가 있는 비율 입력(집값 상승률 −2~+5%)은 음수를 그대로 읽는다.
+  function signed(form, name) {
+    var el = form.elements[name];
+    if (!el) return 0;
+    var v = parseFloat(String(el.value).replace(/,/g, ''));
+    return isFinite(v) ? v : 0;
+  }
+
+  // 취득세: 6억 이하 1%, 6억 초과~9억 (가액÷3억×2−3)%, 9억 초과 3%(지방세법 제11조 제1항 제8호).
+  // 지방교육세는 취득세의 10%다(같은 법 제151조).
+  function acquisitionTax(price, firstHome) {
+    var eok = price / 100000000;
+    var rate;
+    if (price <= 600000000) rate = 0.01;
+    else if (price <= 900000000) rate = Math.round((eok / 3 * 2 - 3) * 10000) / 1000000;
+    else rate = 0.03;
+    var tax = Math.round(price * rate);
+    var edu = Math.round(tax * 0.1);
+    var cut = 0;
+    if (firstHome && price <= 1200000000) {
+      // 생애최초 취득세 감면: 산출세액에서 200만원(소형·인구감소지역 300만원)을 뺀다.
+      if (tax <= 2000000) {
+        cut = tax;
+        tax = 0;
+        edu = 0;
+      } else {
+        cut = 2000000;
+        tax -= 2000000;
+      }
+    }
+    return { rate: rate, tax: tax, edu: edu, cut: cut, total: tax + edu };
+  }
+
+  // 재산세(주택): 공시가격(매매가의 70%로 가정) × 공정시장가액비율 × 누진세율 + 도시지역분 0.14% + 지방교육세 20%.
+  // 1세대 1주택은 공시 9억 이하까지 공정시장가액비율 43~45%·특례세율 0.05~0.35%를 적용한다(2026년).
+  function propertyTax(price) {
+    var appraised = price * 0.7;
+    var ratio = appraised <= 300000000 ? 0.43 : appraised <= 600000000 ? 0.44 : 0.45;
+    var base = appraised * ratio;
+    var oneHome = appraised <= 900000000;
+    var tax;
+    if (oneHome) {
+      if (base <= 60000000) tax = base * 0.0005;
+      else if (base <= 150000000) tax = 30000 + (base - 60000000) * 0.001;
+      else if (base <= 300000000) tax = 120000 + (base - 150000000) * 0.002;
+      else tax = 420000 + (base - 300000000) * 0.0035;
+    } else {
+      if (base <= 60000000) tax = base * 0.001;
+      else if (base <= 150000000) tax = 60000 + (base - 60000000) * 0.0015;
+      else if (base <= 300000000) tax = 195000 + (base - 150000000) * 0.0025;
+      else tax = 570000 + (base - 300000000) * 0.004;
+    }
+    var urban = base * 0.0014;
+    var edu = tax * 0.2;
+    return { appraised: appraised, base: base, tax: tax, urban: urban, edu: edu, total: tax + urban + edu, oneHome: oneHome };
+  }
+
+  // 원리금균등(30년) 상환이면 연도별 이자와 1년치 원금 상환액이 달라진다.
+  function amortYears(loan, ratePct, years) {
+    var out = [];
+    if (!loan) return out;
+    var i = ratePct / 100 / 12;
+    var n = 360;
+    var pay = i > 0 ? (loan * i) / (1 - Math.pow(1 + i, -n)) : loan / n;
+    var bal = loan;
+    for (var y = 0; y < years; y++) {
+      var start = bal;
+      for (var m = 0; m < 12; m++) {
+        var it = bal * i;
+        bal = bal + it - pay;
+        if (bal < 0) bal = 0;
+      }
+      out.push({ interest: 12 * pay - (start - bal), end: bal });
+    }
+    return out;
+  }
+
+  // 한 조건의 매매 총비용. 집값 변동은 보유 기간 말의 평가차익으로 반영한다.
+  function bvBuy(o) {
+    var equity = Math.min(o.cash, o.price);
+    var loan = Math.max(0, o.price - equity);
+    var acq = acquisitionTax(o.price, o.firstHome);
+    var yearsArr = o.payoff === 'amort' ? amortYears(loan, o.mortgage, o.years) : null;
+    var interest = 0;
+    var principalPaid = 0;
+    var yInt = [];
+    for (var y = 0; y < o.years; y++) {
+      var it = yearsArr ? yearsArr[y].interest : (loan * o.mortgage) / 100;
+      yInt.push(it);
+      interest += it;
+    }
+    if (yearsArr) principalPaid = loan - yearsArr[o.years - 1].end;
+    var pt = propertyTax(o.price);
+    var propYears = pt.total * o.years;
+    var opp = equity * o.saveRate * (1 - DEPOSIT_TAX_RATE) * o.years;
+    // 장기주택저당차입금 이자상환액 소득공제: 취득 당시 기준시가 6억 이하 + 무주택·1주택 세대주.
+    var dedOk = loan > 0 && pt.appraised <= 600000000;
+    var dedTotal = 0;
+    if (dedOk) {
+      for (var k = 0; k < yInt.length; k++) dedTotal += Math.min(yInt[k], o.dedLimit);
+    }
+    var credit = dedTotal * marginalRate(o.salary);
+    var appreciation = o.price * (Math.pow(1 + o.grow, o.years) - 1);
+    var total = acq.total + interest + propYears + opp - credit - appreciation;
+    return {
+      equity: equity,
+      loan: loan,
+      acq: acq,
+      interest: interest,
+      principalPaid: principalPaid,
+      propYears: propYears,
+      propYear: pt.total,
+      opp: opp,
+      dedOk: dedOk,
+      dedTotal: dedTotal,
+      credit: credit,
+      appreciation: appreciation,
+      total: total,
+      yInt: yInt,
+      endBalance: yearsArr ? yearsArr[o.years - 1].end : loan
+    };
+  }
+
+  function bvJeonse(o) {
+    var loan = Math.max(0, o.deposit - o.cash);
+    var equity = Math.min(o.cash, o.deposit);
+    var interest = (loan * o.jeonseRate * o.years) / 100;
+    var fee = loan * o.feeRate * o.years;
+    var opp = equity * o.saveRate * (1 - DEPOSIT_TAX_RATE) * o.years;
+    // 전세자금대출 원리금 상환액의 40%, 연 400만원 한도(무주택 세대주). 만기일시상환이면 이자가 원리금이 된다.
+    var dedY = Math.min((interest / o.years) * 0.4, 4000000);
+    var credit = dedY * marginalRate(o.salary) * o.years;
+    return {
+      loan: loan,
+      equity: equity,
+      interest: interest,
+      fee: fee,
+      opp: opp,
+      dedY: dedY,
+      credit: credit,
+      total: interest + fee + opp - credit
+    };
+  }
+
+  function bvRent(o) {
+    var dep = Math.min(o.cash, o.rentDeposit);
+    var rentY = o.rent * 12;
+    var opp = dep * o.saveRate * (1 - DEPOSIT_TAX_RATE) * o.years;
+    var rate = rentCreditRate(o.salary);
+    var credit = Math.min(rentY, RENT_CAP_YEAR) * rate * o.years;
+    return {
+      rentYears: rentY * o.years,
+      deposit: dep,
+      opp: opp,
+      rate: rate,
+      credit: credit,
+      total: rentY * o.years + opp - credit
+    };
+  }
+
+  // 월별 누적 비용. 매매는 집값 변동을 매월 평가액으로 나눠 반영하고, 세제혜택은 연말에 한 번 반영한다.
+  function bvSeries(o, b, j, r) {
+    var months = o.years * 12;
+    var buy = [b.acq.total];
+    var jeon = [0];
+    var rent = [0];
+    var buyMonthFixed = (b.interest + b.propYears + b.opp) / months;
+    var jeonMonth = (j.interest + j.fee + j.opp) / months;
+    var rentMonth = r.rentYears / months + r.opp / months;
+    var cumB = b.acq.total;
+    var cumJ = 0;
+    var cumR = 0;
+    for (var m = 1; m <= months; m++) {
+      cumB += buyMonthFixed - b.appreciation / months;
+      if (m % 12 === 0) cumB -= b.credit / o.years;
+      buy.push(cumB);
+      cumJ += jeonMonth;
+      if (m % 12 === 0) cumJ -= j.credit / o.years;
+      jeon.push(cumJ);
+      cumR += rentMonth;
+      if (m % 12 === 0) cumR -= r.credit / o.years;
+      rent.push(cumR);
+    }
+    return { buy: buy, jeon: jeon, rent: rent, months: months };
+  }
+
+  function bvBar(a, years) {
+    var items = [
+      ['매매', a.buy.total, a.buy.total <= a.jeonse.total && a.buy.total <= a.rent.total],
+      ['전세', a.jeonse.total, a.jeonse.total < a.buy.total && a.jeonse.total <= a.rent.total],
+      ['월세', a.rent.total, a.rent.total < a.buy.total && a.rent.total < a.jeonse.total]
+    ];
+    var max = 1;
+    items.forEach(function (it) {
+      max = Math.max(max, Math.abs(it[1]));
+    });
+    var w = 250;
+    var bars = items
+      .map(function (it, idx) {
+        var bw = Math.max(4, Math.round((w * Math.abs(it[1])) / max));
+        var y = 12 + idx * 56;
+        return (
+          '<text class="cc-label" x="0" y="' +
+          (y + 19) +
+          '">' +
+          it[0] +
+          '</text>' +
+          '<rect class="cc-track" x="52" y="' +
+          y +
+          '" width="' +
+          w +
+          '" height="28" rx="6"/>' +
+          '<rect class="cc-bar' +
+          (it[2] ? ' is-hi' : '') +
+          '" x="52" y="' +
+          y +
+          '" width="' +
+          bw +
+          '" height="28" rx="6"/>' +
+          '<text class="cc-value" x="' +
+          Math.min(52 + bw + 10, 306) +
+          '" y="' +
+          (y + 19) +
+          '">' +
+          esc(wonBig(it[1])) +
+          '</text>'
+        );
+      })
+      .join('');
+    return (
+      '<figure class="calc-chart">' +
+      '<figcaption>' +
+      years +
+      '년 순비용 비교 — 집값 변동·세제혜택 반영</figcaption>' +
+      '<svg viewBox="0 0 420 190" role="img" aria-label="매매·전세·월세 ' +
+      years +
+      '년 순비용 막대 비교">' +
+      bars +
+      '" y="184">0원</text>' +
+      '</svg></figure>'
+    );
+  }
+
+  function bvLine(o, s) {
+    var max = 1;
+    var min = 0;
+    [s.buy, s.jeon, s.rent].forEach(function (arr) {
+      arr.forEach(function (v) {
+        max = Math.max(max, v);
+        min = Math.min(min, v);
+      });
+    });
+    var x0 = 44;
+    var x1 = 402;
+    var y0 = 152;
+    var y1 = 30;
+    var X = function (m) {
+      return x0 + ((x1 - x0) * m) / s.months;
+    };
+    var Y = function (v) {
+      return y0 - ((y0 - y1) * (v - min)) / (max - min);
+    };
+    var path = function (arr) {
+      var out = [];
+      for (var m = 0; m < arr.length; m++) out.push(X(m).toFixed(1) + ',' + Y(arr[m]).toFixed(1));
+      return out.join(' ');
+    };
+    // 매매와 다른 쪽의 누적 비용이 처음 뒤집히는 달을 짚어 준다.
+    var cross = function (a, b) {
+      for (var m = 1; m < a.length; m++) {
+        var d0 = a[m - 1] - b[m - 1];
+        var d1 = a[m] - b[m];
+        if (d0 === 0) continue;
+        if (d0 * d1 < 0) return m;
+      }
+      return null;
+    };
+    var dots = '';
+    var cb = cross(s.buy, s.jeon);
+    var cr = cross(s.buy, s.rent);
+    if (cb !== null)
+      dots +=
+        '<circle class="cc-dot" cx="' +
+        X(cb).toFixed(1) +
+        '" cy="' +
+        Y((s.buy[cb] + s.jeon[cb]) / 2).toFixed(1) +
+        '" r="4"/>';
+    if (cr !== null)
+      dots +=
+        '<circle class="cc-dot" cx="' +
+        X(cr).toFixed(1) +
+        '" cy="' +
+        Y((s.buy[cr] + s.rent[cr]) / 2).toFixed(1) +
+        '" r="4"/>';
+    var step = s.months === 24 ? 6 : 12;
+    var labels = [];
+    for (var m = 0; m <= s.months; m += step) {
+      labels.push(
+        '<text class="cc-axis" x="' + X(m).toFixed(1) + '" y="170" text-anchor="middle">' + (m === 0 ? '계약' : m + '개월') + '</text>'
+      );
+    }
+    return (
+      '<figure class="calc-chart">' +
+      '<figcaption>' +
+      s.months +
+      '개월 누적 순비용 — 집값 변동은 매월, 세제혜택은 연말정산 뒤에 반영</figcaption>' +
+      '<svg viewBox="0 0 420 186" role="img" aria-label="매매·전세·월세 누적 비용 선 그래프">' +
+      '<text class="cc-axis" x="0" y="' +
+      (y1 + 4) +
+      '">' +
+      esc(comma(max / 10000)) +
+      '만</text>' +
+      '<text class="cc-axis" x="0" y="' +
+      (y0 + 4) +
+      '">' +
+      (min === 0 ? '0' : esc(comma(min / 10000)) + '만') +
+      '</text>' +
+      '<line class="cc-grid" x1="' +
+      x0 +
+      '" y1="' +
+      y1 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y1 +
+      '"/>' +
+      '<line class="cc-grid" x1="' +
+      x0 +
+      '" y1="' +
+      y0 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y0 +
+      '"/>' +
+      '<polyline class="cc-line is-buy" points="' +
+      path(s.buy) +
+      '"/>' +
+      '<polyline class="cc-line is-jeonse" points="' +
+      path(s.jeon) +
+      '"/>' +
+      '<polyline class="cc-line is-rent" points="' +
+      path(s.rent) +
+      '"/>' +
+      dots +
+      labels.join('') +
+      '<text class="cc-legend is-buy" x="44" y="20">매매</text>' +
+      '<text class="cc-legend is-jeonse" x="92" y="20">전세</text>' +
+      '<text class="cc-legend is-rent" x="140" y="20">월세</text>' +
+      '</svg></figure>'
+    );
+  }
+
+  function calcBuyVsRent(form) {
+    var price = man(form, 'price');
+    var deposit = man(form, 'deposit');
+    var rentDeposit = man(form, 'rent_deposit');
+    var rent = man(form, 'rent');
+    var cash = man(form, 'cash');
+    if (!price || !deposit || !rent) {
+      return '<p class="calc-placeholder">매매가·전세보증금·월세액을 넣으면 세제혜택과 집값 변동까지 반영한 2년·5년 순비용을 비교합니다.</p>';
+    }
+    var years = pick(form, 'years', '2') === '5' ? 5 : 2;
+    var o = {
+      price: price,
+      deposit: deposit,
+      rentDeposit: rentDeposit,
+      rent: rent,
+      cash: cash,
+      mortgage: Math.min(15, Math.max(0, num(form, 'mortgage'))),
+      jeonseRate: Math.min(15, Math.max(0, num(form, 'jeonse_rate'))),
+      saveRate: Math.min(15, Math.max(0, num(form, 'save') / 100)),
+      feeRate: Math.min(1, Math.max(0, num(form, 'fee') / 100)),
+      grow: Math.max(-0.3, Math.min(0.3, signed(form, 'grow') / 100)),
+      years: years,
+      firstHome: pick(form, 'first', 'no') === 'yes',
+      payoff: pick(form, 'payoff', 'amort'),
+      dedLimit: man(form, 'ded'),
+      salary: man(form, 'salary')
+    };
+
+    var b = bvBuy(o);
+    var j = bvJeonse(o);
+    var r = bvRent(o);
+    var s = bvSeries(o, b, j, r);
+    var rows = [
+      ['매매', b.total],
+      ['전세', j.total],
+      ['월세', r.total]
+    ].sort(function (x, y) {
+      return x[1] - y[1];
+    });
+    var best = rows[0];
+    var gap = rows[2][1] - rows[0][1];
+    var a = { buy: b, jeonse: j, rent: r };
+
+    var head =
+      '<p class="calc-big"><span>' +
+      years +
+      '년 순비용이 가장 낮은 쪽</span><strong>' +
+      best[0] +
+      (gap > 0 ? ' (' + wonBig(best[1]) + ', 가장 비싼 쪽보다 ' + wonBig(gap) + ' 적음)' : '') +
+      '</strong></p>' +
+      '<p class="calc-sub">매매 ' +
+      wonBig(b.total) +
+      ' · 전세 ' +
+      wonBig(j.total) +
+      ' · 월세 ' +
+      wonBig(r.total) +
+      ' · 월 환산 ' +
+      wonBig(b.total / (years * 12)) +
+      ' / ' +
+      wonBig(j.total / (years * 12)) +
+      ' / ' +
+      wonBig(r.total / (years * 12)) +
+      '</p>';
+
+    var row = function (label, value, strong) {
+      return '<div><dt>' + label + '</dt><dd>' + (strong ? '<strong>' + value + '</strong>' : value) + '</dd></div>';
+    };
+    var colBuy =
+      row('취득세·지방교육세' + (b.acq.cut ? ' (생애최초 −' + wonBig(b.acq.cut) + ')' : ''), wonBig(b.acq.total)) +
+      row('주담대 이자(' + (o.payoff === 'amort' ? '원리금균등 30년' : '이자만') + ')', wonBig(b.interest)) +
+      row('보유세(재산세·도시지역분·교육세)', wonBig(b.propYears)) +
+      row('자기자본 ' + wonBig(b.equity) + ' 기회비용(세후)', wonBig(b.opp)) +
+      row('주담대 이자 소득공제 절세', b.credit ? '−' + wonBig(b.credit) : b.loan ? '0원(요건 미충족)' : '0원(대출 없음)') +
+      row('집값 변동(' + (o.grow * 100).toFixed(1) + '%씩)', b.appreciation ? '−' + wonBig(b.appreciation) : '0원') +
+      row(years + '년 합계', wonBig(b.total), true);
+    var colJeonse =
+      row('전세대출 이자', wonBig(j.interest)) +
+      row('보증료(연 ' + (o.feeRate * 100).toFixed(2) + '%)', wonBig(j.fee)) +
+      row('자기자본 ' + wonBig(j.equity) + ' 기회비용(세후)', wonBig(j.opp)) +
+      row('전세대출 40% 소득공제 절세', j.credit ? '−' + wonBig(j.credit) : '0원(대출 없음)') +
+      row(' ', '') +
+      row(' ', '') +
+      row(years + '년 합계', wonBig(j.total), true);
+    var colRent =
+      row('월세 ' + years * 12 + '개월', wonBig(r.rentYears)) +
+      row('보증금 ' + wonBig(r.deposit) + ' 기회비용(세후)', wonBig(r.opp)) +
+      row('월세 세액공제(' + pct(r.rate, 0) + ')', r.credit ? '−' + wonBig(r.credit) : '0원(요건 미충족)') +
+      row(' ', '') +
+      row(' ', '') +
+      row(' ', '') +
+      row(years + '년 합계', wonBig(r.total), true);
+
+    var html =
+      head +
+      '<div class="calc-grid3">' +
+      '<dl class="calc-rows"><div class="is-head"><dt>매매</dt><dd>' +
+      wonBig(price) +
+      ' · 대출 ' +
+      wonBig(b.loan) +
+      ' · ' +
+      (b.acq.rate * 100).toFixed(2) +
+      '%</dd></div>' +
+      colBuy +
+      '</dl>' +
+      '<dl class="calc-rows"><div class="is-head"><dt>전세</dt><dd>' +
+      wonBig(deposit) +
+      ' · 대출 ' +
+      wonBig(j.loan) +
+      ' · ' +
+      (o.jeonseRate).toFixed(1) +
+      '%</dd></div>' +
+      colJeonse +
+      '</dl>' +
+      '<dl class="calc-rows"><div class="is-head"><dt>월세</dt><dd>월 ' +
+      wonBig(rent) +
+      ' · 보증금 ' +
+      wonBig(rentDeposit) +
+      '</dd></div>' +
+      colRent +
+      '</dl></div>' +
+      bvBar(a, years) +
+      bvLine(o, s);
+
+    // 손익분기 상승률: 매매가 전세·월세와 같아지는 연 집값 상승률.
+    var fixedBuy = b.acq.total + b.interest + b.propYears + b.opp - b.credit;
+    var breakEven = function (other) {
+      var x = 1 + (fixedBuy - other) / price;
+      if (x <= 0) return null;
+      return Math.pow(x, 1 / years) - 1;
+    };
+    var beJ = breakEven(j.total);
+    var beR = breakEven(r.total);
+    var beText = function (v) {
+      if (v === null) return '집값이 내려도 매매가 유리';
+      return '연 ' + (v * 100).toFixed(1) + '% 이상';
+    };
+    html +=
+      '<p class="calc-tip">집값 상승률 <strong>손익분기</strong> — 매매가 전세보다 유리해지려면 집값이 ' +
+      beText(beJ) +
+      ' 올라야 하고, 월세보다 유리해지려면 ' +
+      beText(beR) +
+      ' 올라야 합니다. 지금 넣은 가정은 연 ' +
+      (o.grow * 100).toFixed(1) +
+      '%입니다.</p>';
+
+    // 집값 변동 시나리오
+    var scen = [0, 0.02, 0.04, -0.02];
+    var sRows = scen
+      .map(function (g) {
+        var oo = {};
+        for (var k in o) oo[k] = o[k];
+        oo.grow = g;
+        var bb = bvBuy(oo);
+        var list = [
+          ['매매', bb.total],
+          ['전세', j.total],
+          ['월세', r.total]
+        ].sort(function (x, y) {
+          return x[1] - y[1];
+        });
+        var win = Math.abs(list[2][1] - list[0][1]) < 10000 ? '비슷함' : list[0][0] + ' ' + comma((list[2][1] - list[0][1]) / 10000) + '만원 유리';
+        return (
+          '<tr' +
+          (Math.abs(g - o.grow) < 0.0001 ? ' class="is-now"' : '') +
+          '><td>' +
+          (g === 0 ? '0%' : (g > 0 ? '+' : '−') + Math.abs(g * 100) + '%') +
+          '</td><td>' +
+          wonBig(bb.total) +
+          '</td><td>' +
+          wonBig(j.total) +
+          '</td><td>' +
+          wonBig(r.total) +
+          '</td><td>' +
+          win +
+          '</td></tr>'
+        );
+      })
+      .join('');
+    html +=
+      '<table class="calc-table"><caption>집값이 이렇게 움직이면 어느 쪽이 유리한가 (' +
+      years +
+      '년 순비용)</caption><thead><tr><th scope="col">연 상승률</th><th scope="col">매매</th><th scope="col">전세</th><th scope="col">월세</th><th scope="col">가장 유리한 쪽</th></tr></thead><tbody>' +
+      sRows +
+      '</tbody></table>';
+
+    if (!b.dedOk && b.loan > 0) {
+      html +=
+        '<p class="calc-warn">공시가격을 매매가의 70%(' +
+        wonBig(propertyTax(price).appraised) +
+        ')로 보면 기준시가 6억원을 넘어, 장기주택저당차입금 이자 소득공제를 0원으로 두었습니다. 실제 공시가격이 6억원 이하라면 공제를 받을 수 있습니다.</p>';
+    }
+    if (o.payoff === 'amort' && b.loan > 0) {
+      html +=
+        '<p class="calc-note-inline">원리금균등은 ' +
+        years +
+        '년 동안 원금 ' +
+        wonBig(b.principalPaid) +
+        '을 갚고 남은 잔액이 ' +
+        wonBig(b.endBalance) +
+        '이 되는 조건입니다. 갚은 원금은 자산으로 남지만, 이 계산은 순수하게 나간 돈과 집값 변동만 비교합니다.</p>';
+    }
+    html +=
+      '<p class="calc-note-inline">매매의 보유세는 공시가격을 매매가의 70%로 가정해 1세대 1주택 공정시장가액비율(43~45%)과 특례세율(0.05~0.35%), 도시지역분 0.14%, 지방교육세 20%로 계산했습니다. 취득세는 지방세법 제11조 세율에 지방교육세 10%를 더했고, 생애최초 감면은 12억원 이하 주택에 200만원을 뺍니다. 기회비용은 예금 이자소득세 15.4%를 뺀 세후 값입니다.</p>' +
+      '<p class="calc-src">근거: <a href="/buy-vs-jeonse-vs-rent-2026/">매매 vs 전세·월세 총비용 손익분기</a> · <a href="/housing-deduction-2026-comparison/">주택 공제 3종 비교</a> · 지방세법 제11조·제111조·제151조, 소득세법 제52조, 조세특례제한법 제87조·제95조의2</p>';
+    return html;
+  }
+
   /* ---------- 연결 ---------- */
 
   var CALCS = {
@@ -1664,7 +2228,8 @@
     unemployment: calcUnemployment,
     jeonse_vs_rent: calcJeonse,
     refinance: calcRefinance,
-    take_home: calcTakeHome
+    take_home: calcTakeHome,
+    buy_vs_rent: calcBuyVsRent
   };
 
   function update(form) {
@@ -1865,6 +2430,9 @@
       calcJeonse: calcJeonse,
       calcRefinance: calcRefinance,
       calcTakeHome: calcTakeHome,
+      calcBuyVsRent: calcBuyVsRent,
+      acquisitionTax: acquisitionTax,
+      propertyTax: propertyTax,
       salaryScenario: salaryScenario,
       won: won
     };

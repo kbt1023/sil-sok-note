@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 311" width="380" height="311" role="img" aria-label="청약통장 납입액별 소득공제">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="311" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">청약통장 납입액별 소득공제</text>
+<text class="s" x="18" y="62" font-size="13">납입액의 40% · 연 300만원 납입 한도 · 최대 120만원</text>
+<text class="t" x="18" y="86" font-size="15">400만원 납입</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">120만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="94" width="295" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">300만원 납입</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">120만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="140" width="295" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">200만원 납입</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">80만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="197" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">100만원 납입</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">40만원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="98" height="8" rx="4"/>
+<line class="rule" x1="18" y1="257" x2="362" y2="257"/>
+<text class="s" x="18" y="274" font-size="13">300만원을 넘겨 넣어도 공제는 120만원에서 멈춥니다. </text>
+<text class="s" x="18" y="291" font-size="13">월 25만원씩 12개월이면 한도를 채웁니다.</text>
+</svg>

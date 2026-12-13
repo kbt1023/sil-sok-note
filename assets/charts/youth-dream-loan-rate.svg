@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="청년 주택드림 디딤돌대출 금리(30년)">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">청년 주택드림 디딤돌대출 금리(30년)</text>
+<text class="s" x="52" y="96" font-size="20">2026년 11월 주택도시기금 고시 · 변동금리 기준</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">신혼 8,500만~1억</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="328" height="30" rx="6"/>
+<text class="v" x="662" y="156" font-size="21" font-weight="700">4.15%</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">신혼 7,000~8,500만</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="304" height="30" rx="6"/>
+<text class="v" x="638" y="220" font-size="21" font-weight="700">3.85%</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">4,000~7,000만</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="276" height="30" rx="6"/>
+<text class="v" x="610" y="284" font-size="21" font-weight="700">3.5%</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">2,000~4,000만</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="245" height="30" rx="6"/>
+<text class="v" x="579" y="348" font-size="21" font-weight="700">3.1%</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">2,000만 이하</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="213" height="30" rx="6"/>
+<text class="v" x="547" y="412" font-size="21" font-weight="700">2.7%</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">소득이 낮을수록, 만기가 짧을수록 금리가 낮습니다. 지방 주택은 0.2%포인트 인하됩니다.</text>
+</svg>

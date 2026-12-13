@@ -143,6 +143,8 @@ faq:
 ## 함께 보면 좋은 글
 
 - [1세대 1주택 양도세 비과세 — 12억·2년과 일시적 2주택](/one-house-capital-gains-first-home-2026/)
+- [매매 vs 전세 vs 월세, 2년·5년 총비용과 손익분기](/buy-vs-jeonse-vs-rent-2026/)
+- [청약통장 소득공제·청년주택드림 전환과 대출](/housing-subscription-dream-2026-2027/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)
 - [월세 세액공제와 현금영수증 소득공제, 중복해서 받을 수 없습니다](/monthly-rent-tax-credit-vs-cash-receipt/)
 - [연금저축·IRP 900만원, 12월 31일까지 넣으면 148만 5,000원](/pension-savings-irp-tax-credit-2026/)

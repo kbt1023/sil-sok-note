@@ -4079,6 +4079,38 @@ html.js .calc-nojs {
   background: var(--bg);
 }
 
+/* 3-way 비교(매매·전세·월세)는 넓은 화면에서 세 열로 놓는다. */
+.calc-grid3 {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (min-width: 960px) {
+  .calc-grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.calc-grid3 .calc-rows {
+  margin-top: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.calc-grid3 .calc-rows dd {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 559px) {
+  .calc-grid3 .calc-rows dd {
+    white-space: normal;
+  }
+}
+
 .calc-rows > div.is-head {
   border-top: 0;
   padding-top: 0;
@@ -4243,6 +4275,10 @@ html.js .calc-nojs {
   stroke: var(--accent);
 }
 
+.cc-line.is-buy {
+  stroke: var(--ink);
+}
+
 .cc-line.is-rent {
   stroke: var(--warm);
 }
@@ -4254,6 +4290,10 @@ html.js .calc-nojs {
 
 .cc-legend.is-jeonse {
   fill: var(--accent);
+}
+
+.cc-legend.is-buy {
+  fill: var(--ink);
 }
 
 .cc-legend.is-rent {
@@ -4346,4 +4386,237 @@ html:not(.js) .faq-filter {
   min-height: 40px;
   padding-top: 8px;
   padding-bottom: 8px;
+}
+
+/* ---------- /search/ 최근 검색어 ---------- */
+
+.recent-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.recent-search[hidden] {
+  display: none;
+}
+
+.recent-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.recent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.recent-item {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.recent-item .suggest-chip {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 6px 0 12px;
+  min-height: 40px;
+}
+
+.recent-item .suggest-chip:hover,
+.recent-item .suggest-chip:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.recent-del {
+  width: 34px;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.recent-del:hover,
+.recent-del:focus-visible {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.recent-clear {
+  margin-left: auto;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.recent-clear:hover,
+.recent-clear:focus-visible {
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .recent-search {
+    padding: 8px 10px;
+  }
+
+  .recent-clear {
+    margin-left: 0;
+    min-height: 44px;
+  }
+
+  .recent-del {
+    width: 40px;
+    min-height: 44px;
+  }
+
+  .recent-item .suggest-chip {
+    min-height: 44px;
+  }
+}
+
+/* ---------- 글 50% 지점 — 관련 계산기 추천 바 ---------- */
+
+.calc-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 47;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(680px, calc(100% - 24px));
+  transform: translateX(-50%);
+  padding: 8px 10px 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.calc-bar[hidden] {
+  display: none;
+}
+
+.calc-bar-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-bar-text strong {
+  color: var(--ink);
+}
+
+.calc-bar-link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.calc-bar-link:hover,
+.calc-bar-link:focus-visible {
+  filter: brightness(1.08);
+}
+
+.calc-bar-close {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.calc-bar-close:hover,
+.calc-bar-close:focus-visible {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .calc-bar {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    transform: none;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) 14px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .calc-bar-text {
+    font-size: 12.5px;
+  }
+
+  /* 모바일 목차 버튼·맨 위로 버튼이 바와 겹치지 않게 위로 비켜 준다. */
+  body.has-calc-bar .toc-fab {
+    bottom: 72px;
+  }
+
+  body.has-calc-bar .to-top {
+    bottom: 132px;
+  }
+}
+
+@media (max-width: 400px) {
+  .calc-bar-text {
+    font-size: 12px;
+  }
+
+  .calc-bar-link {
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+}
+
+@media print {
+  .calc-bar {
+    display: none !important;
+  }
 }

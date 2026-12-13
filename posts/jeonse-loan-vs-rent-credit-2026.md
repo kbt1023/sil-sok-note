@@ -133,6 +133,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [매매 vs 전세 vs 월세, 2년·5년 총비용과 손익분기](/buy-vs-jeonse-vs-rent-2026/)
 - [주택청약저축·전세대출·주담대 이자, 연말정산 공제 3종 비교 2026](/housing-deduction-2026-comparison/)
 - [월세 세액공제와 현금영수증 소득공제, 중복해서 받을 수 없습니다](/monthly-rent-tax-credit-vs-cash-receipt/)
 - [전세보증금 반환보증 HUG·HF·SGI 보증료와 가입 조건 2026](/jeonse-guarantee-hug-hf-sgi-2026/)

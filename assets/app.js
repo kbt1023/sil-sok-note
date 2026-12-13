@@ -1311,6 +1311,63 @@
     });
   })();
 
+  /* --------------------------------------- 글 50% 지점 — 관련 계산기 추천 바 */
+
+  // 본문을 절반 넘게 읽으면 그 글의 계산기로 바로 가는 슬림 바를 띄운다.
+  // 닫으면 그 세션에서는 다시 나타나지 않고, 모바일 목차 버튼과 겹치지 않게 body 클래스로 자리를 비켜 준다.
+  (function initCalcBar() {
+    var bar = document.querySelector('[data-calc-bar]');
+    if (!bar) return;
+    var slug = bar.getAttribute('data-slug') || '';
+    var key = 'sn-calc-bar:' + slug;
+    var dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem(key) === '1';
+    } catch (e) {}
+    var article = document.querySelector('.article');
+    var shown = false;
+    var tick = false;
+
+    function paint() {
+      if (!article || dismissed) return;
+      var rect = article.getBoundingClientRect();
+      var span = rect.height - window.innerHeight;
+      var p = span > 120 ? -rect.top / span : 0;
+      var next = p >= 0.5;
+      if (next === shown) return;
+      shown = next;
+      bar.hidden = !next;
+      document.body.classList.toggle('has-calc-bar', next);
+    }
+
+    var close = bar.querySelector('[data-calc-bar-close]');
+    if (close)
+      close.addEventListener('click', function () {
+        dismissed = true;
+        shown = false;
+        bar.hidden = true;
+        document.body.classList.remove('has-calc-bar');
+        try {
+          sessionStorage.setItem(key, '1');
+        } catch (e) {}
+      });
+
+    function onScrollBar() {
+      if (tick) return;
+      tick = true;
+      window.requestAnimationFrame(function () {
+        paint();
+        tick = false;
+      });
+    }
+
+    if (!dismissed) {
+      window.addEventListener('scroll', onScrollBar, { passive: true });
+      window.addEventListener('resize', onScrollBar);
+      paint();
+    }
+  })();
+
   /* ------------------------------------------------- 통합 검색 페이지 (/search/) */
 
   // 글·계산기·질문을 한 화면에서 거른다. 모든 항목이 HTML에 들어 있어 JS가 없어도 읽힌다.
@@ -1328,6 +1385,89 @@
       total[g.getAttribute('data-search-group')] = g.querySelectorAll('[data-search-item]').length;
     });
     var timer = null;
+
+    /* 최근 검색어 — 이 브라우저에 최대 6개를 저장하고, 칩으로 보여 주며 개별·전체 삭제를 지원한다. */
+    var recentBox = root.querySelector('[data-recent-search]');
+    var recentChips = root.querySelector('[data-recent-chips]');
+    var recentClear = root.querySelector('[data-recent-clear]');
+    var RECENT_KEY = 'sn-search-recent';
+    var RECENT_MAX = 6;
+
+    function readRecent() {
+      try {
+        var raw = localStorage.getItem(RECENT_KEY);
+        var list = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(list)) return [];
+        return list
+          .filter(function (t) {
+            return typeof t === 'string' && t.trim();
+          })
+          .slice(0, RECENT_MAX);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function paintRecent() {
+      if (!recentBox || !recentChips) return;
+      var list = readRecent();
+      recentBox.hidden = !list.length;
+      recentChips.textContent = '';
+      list.forEach(function (t) {
+        var wrap = document.createElement('span');
+        wrap.className = 'recent-item';
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'suggest-chip';
+        chip.setAttribute('data-recent-term', t);
+        chip.textContent = t;
+        chip.addEventListener('click', function () {
+          input.value = t;
+          apply(normalize(t), 'push');
+          input.focus();
+        });
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'recent-del';
+        del.setAttribute('data-recent-del', t);
+        del.setAttribute('aria-label', t + ' 삭제');
+        del.textContent = '×';
+        del.addEventListener('click', function () {
+          writeRecent(
+            readRecent().filter(function (v) {
+              return v !== t;
+            })
+          );
+        });
+        wrap.appendChild(chip);
+        wrap.appendChild(del);
+        recentChips.appendChild(wrap);
+      });
+    }
+
+    function writeRecent(list) {
+      try {
+        localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX)));
+      } catch (e) {}
+      paintRecent();
+    }
+
+    function rememberRecent(q) {
+      q = String(q || '').trim();
+      if (q.length < 2) return;
+      var list = readRecent().filter(function (t) {
+        return t !== q;
+      });
+      list.unshift(q);
+      writeRecent(list);
+    }
+
+    if (recentClear)
+      recentClear.addEventListener('click', function () {
+        writeRecent([]);
+        input.focus();
+      });
+    paintRecent();
 
     function normalize(s) {
       return String(s || '')
@@ -1440,13 +1580,21 @@
       timer = window.setTimeout(function () {
         apply(normalize(input.value), 'replace');
       }, 120);
+      // 입력이 멈춘 뒤에만 최근 검색어로 남긴다(타이핑 중간 글자가 쌓이지 않게).
+      window.clearTimeout(recentTimer);
+      recentTimer = window.setTimeout(function () {
+        rememberRecent(normalize(input.value));
+      }, 900);
     }
+
+    var recentTimer = null;
 
     input.addEventListener('input', onChange);
     input.addEventListener('search', onChange);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       apply(normalize(input.value), 'push');
+      rememberRecent(normalize(input.value));
     });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
@@ -1464,6 +1612,7 @@
       btn.addEventListener('click', function () {
         input.value = btn.getAttribute('data-search-page-suggest');
         apply(normalize(input.value), 'push');
+        rememberRecent(normalize(input.value));
         input.focus();
       });
     });
