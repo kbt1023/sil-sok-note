@@ -2077,13 +2077,19 @@
       if (label === ' ') return '<div class="is-blank" aria-hidden="true"><dt></dt><dd></dd></div>';
       return '<div><dt>' + label + '</dt><dd>' + (strong ? '<strong>' + value + '</strong>' : value) + '</dd></div>';
     };
+    var growLabel = (o.grow < 0 ? '−' : '') + Math.abs(o.grow * 100).toFixed(1) + '%';
+    var apprText = b.appreciation === 0
+      ? '0원'
+      : b.appreciation > 0
+      ? '−' + wonBig(b.appreciation)
+      : '+' + wonBig(-b.appreciation);
     var colBuy =
       row('취득세·지방교육세' + (b.acq.cut ? ' (생애최초 −' + wonBig(b.acq.cut) + ')' : ''), wonBig(b.acq.total)) +
       row('주담대 이자(' + (o.payoff === 'amort' ? '원리금균등 30년' : '이자만') + ')', wonBig(b.interest)) +
       row('보유세(재산세·도시지역분·교육세)', wonBig(b.propYears)) +
       row('자기자본 ' + wonBig(b.equity) + ' 기회비용(세후)', wonBig(b.opp)) +
       row('주담대 이자 소득공제 절세', b.credit ? '−' + wonBig(b.credit) : b.loan ? '0원(요건 미충족)' : '0원(대출 없음)') +
-      row('집값 변동(' + (o.grow * 100).toFixed(1) + '%씩)', b.appreciation ? '−' + wonBig(b.appreciation) : '0원') +
+      row('집값 변동(' + growLabel + '씩)', apprText) +
       row(years + '년 합계', wonBig(b.total), true);
     var colJeonse =
       row('전세대출 이자', wonBig(j.interest)) +
@@ -2152,8 +2158,8 @@
       ' 올라야 하고, 월세보다 유리해지려면 ' +
       beText(beR) +
       ' 올라야 합니다. 지금 넣은 가정은 연 ' +
-      (o.grow * 100).toFixed(1) +
-      '%입니다.</p>';
+      growLabel +
+      '입니다.</p>';
 
     // 집값 변동 시나리오
     var scen = [0, 0.02, 0.04, -0.02];
