@@ -2322,7 +2322,7 @@
         var bw = Math.max(6, Math.round((w * it[1]) / max));
         var y = 12 + idx * 56;
         return (
-          '<text class="cc-label" x="0" y="' +
+          '<text class="cc-label" x="6" y="' +
           (y + 19) +
           '">' +
           it[0] +
@@ -2392,12 +2392,12 @@
       '<figure class="calc-chart">' +
       '<figcaption>36개월 누적 보험료 — 점선은 고른 비교 기간(' + months + '개월)</figcaption>' +
       '<svg viewBox="0 0 420 182" role="img" aria-label="지역가입자와 임의계속가입 36개월 누적 보험료 선 그래프">' +
-      '<text class="cc-axis" x="0" y="' +
+      '<text class="cc-axis" x="2" y="' +
       (y1 + 4) +
       '">' +
       esc(comma(maxV / 10000)) +
       '만</text>' +
-      '<text class="cc-axis" x="0" y="' +
+      '<text class="cc-axis" x="2" y="' +
       (y0 + 4) +
       '">0</text>' +
       '<line class="cc-grid" x1="' +
