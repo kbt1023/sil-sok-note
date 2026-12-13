@@ -1354,6 +1354,7 @@
   }
 
   // 월 급여가 실수령·4대보험·세금으로 나뉘는 비중
+  // 월 급여가 실수령·4대보험·세금으로 나뉘는 비중 — 라벨과 값을 바 위에 두어 겹치지 않게 한다.
   function takeHomeSplit(a, label) {
     var gross = a.total / 12;
     var items = [
@@ -1362,45 +1363,34 @@
       ['소득세', a.decided / 12, false],
       ['지방소득세', a.local / 12, false]
     ];
-    var barMax = 300;
+    var barMax = 404;
     var parts = items
       .map(function (it, i) {
-        var y = 14 + i * 34;
+        var y = 8 + i * 36;
         var w = Math.max(3, Math.round((barMax * it[1]) / gross));
-        var val = won(it[1]);
-        var tw = Math.min(barMax - w - 8, 140);
-        var textX = 56 + w + 8;
-        // 값이 길어 오른쪽 밖으로 나가면 막대 안쪽에 흰 글씨로 적는다.
-        var inner = 56 + w + 6 + val.length * 11 > 412;
         return (
-          '<text class="cc-label" x="0" y="' +
-          (y + 15) +
+          '<text class="cc-label" x="6" y="' +
+          (y + 11) +
           '">' +
           it[0] +
           '</text>' +
-          '<rect class="cc-track" x="56" y="' +
-          y +
+          '<text class="cc-value" x="414" y="' +
+          (y + 11) +
+          '" text-anchor="end" style="font-size:12px">' +
+          esc(won(it[1])) +
+          '</text>' +
+          '<rect class="cc-track" x="6" y="' +
+          (y + 17) +
           '" width="' +
           barMax +
-          '" height="20" rx="5"/>' +
+          '" height="9" rx="4"/>' +
           '<rect class="cc-bar' +
           (it[2] ? ' is-hi' : '') +
-          '" x="56" y="' +
-          y +
+          '" x="6" y="' +
+          (y + 17) +
           '" width="' +
           w +
-          '" height="20" rx="5"/>' +
-          '<text class="cc-value" x="' +
-          (inner ? 56 + w - 6 : textX) +
-          '" y="' +
-          (y + 15) +
-          '" text-anchor="' +
-          (inner ? 'end' : 'start') +
-          '" style="' +
-          (inner ? 'fill:#fff;' : '') +
-          'font-size:11px">' +
-          esc(inner ? manShort(it[1]) : val) +
-          '</text>'
+          '" height="9" rx="4"/>'
         );
       })
       .join('');
@@ -1410,9 +1400,9 @@
       ' — 월 급여 ' +
       esc(won(gross)) +
       '의 구성</figcaption>' +
-      '<svg viewBox="0 0 420 158" role="img" aria-label="월 급여에서 실수령·4대보험·소득세·지방소득세가 차지하는 비중">' +
+      '<svg viewBox="0 0 420 168" role="img" aria-label="월 급여에서 실수령·4대보험·소득세·지방소득세가 차지하는 비중">' +
       parts +
-      '<text class="cc-axis" x="0" y="152">공제 합계 ' +
+      '<text class="cc-axis" x="6" y="162">공제 합계 ' +
       esc(won((a.ins + a.taxTotal) / 12)) +
       ' · 실수령률 ' +
       esc(pct(a.monthly / gross, 1)) +
@@ -1430,7 +1420,7 @@
 
   function marginalChart(o, labels) {
     var brackets = [30000000, 40000000, 50000000, 60000000, 70000000, 80000000, 100000000];
-    var barMax = 240;
+    var barMax = 230;
     var active = -1;
     brackets.forEach(function (s, i) {
       if (o.total >= s && o.total < s + 1000000) active = i;
@@ -1441,7 +1431,7 @@
         var y = 10 + i * 30;
         var w = Math.max(3, Math.round(barMax * keep));
         return (
-          '<text class="cc-label" x="0" y="' +
+          '<text class="cc-label" x="6" y="' +
           (y + 13) +
           '">' +
           esc(labels(s)) +
@@ -1472,7 +1462,7 @@
       '<figure class="calc-chart"><figcaption>연봉 100만원이 오를 때 손에 남는 비율(한계 실수령률)</figcaption>' +
       '<svg viewBox="0 0 420 226" role="img" aria-label="연봉 구간별 한계 실수령률 막대 그래프, 7,000만원 구간이 가장 낮음">' +
       parts +
-      '<text class="cc-axis" x="0" y="222">7,000만원 구간이 낮은 것은 근로소득세액공제 한도가 66만→50만원으로 줄기 때문입니다.</text>' +
+      '<text class="cc-axis" x="6" y="222">7,000만원 구간이 낮은 것은 근로소득세액공제 한도가 66만→50만원으로 줄기 때문입니다.</text>' +
       '</svg></figure>'
     );
   }
