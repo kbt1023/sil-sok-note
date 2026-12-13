@@ -4306,6 +4306,42 @@ html.js .calc-nojs {
   stroke-width: 2;
 }
 
+.cc-dot.is-region {
+  fill: var(--ink);
+}
+
+.cc-dot.is-vol {
+  fill: var(--accent);
+}
+
+/* 피부양자 탈락 사유 목록 */
+.calc-reasons {
+  display: grid;
+  gap: 5px;
+  margin: 6px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.calc-reasons li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.calc-reasons li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--warm);
+}
+
 /* ---------- /faq/ 질문 허브 즉시 검색·주제 필터 ---------- */
 
 .faq-filter {

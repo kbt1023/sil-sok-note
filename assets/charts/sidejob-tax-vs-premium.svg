@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 422" width="900" height="422" role="img" aria-label="부업 2,400만원, 1년에 오가는 돈">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="422" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">부업 2,400만원, 1년에 오가는 돈</text>
+<text class="s" x="52" y="96" font-size="20">총급여 5,000만원 · 부업 수입 4,000만원·경비 1,600만원</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">5월에 더 내는 소득세</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="348" height="30" rx="6"/>
+<text class="v" x="682" y="156" font-size="21" font-weight="700">264만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">3.3%로 미리 낸 세금</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="174" height="30" rx="6"/>
+<text class="v" x="508" y="220" font-size="21" font-weight="700">132만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">1년 추가 건강보험료</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="43" height="30" rx="6"/>
+<text class="v" x="377" y="284" font-size="21" font-weight="700">32.5만원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">3.3%로 미리 낸 132만원에 5월 추가 납부 264만원과 1년 건보료 32만 5,200원이 더해집니다.</text>
+</svg>

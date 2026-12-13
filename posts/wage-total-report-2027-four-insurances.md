@@ -158,6 +158,7 @@ faq:
 ## 함께 보면 좋은 글
 
 - [건강보험료 연말정산, 3월 통보와 4월 정산](/health-insurance-premium-cut-2026/)
+- [퇴직 후 건강보험, 피부양자 탈락과 임의계속가입 비교](/health-insurance-dependent-voluntary-2026/)
 - [2026년 귀속 연말정산 일괄제공·간소화 일정](/year-end-tax-2026-bulk-service-guide/)
 - [2027년 1월 달력 — 원천세부터 부가세까지](/january-2027-calendar-benefit-tax/)
 - [2027년 달라지는 연말정산, 늘어나는 공제와 끝나는 공제](/tax-changes-2027-household/)

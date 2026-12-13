@@ -475,19 +475,19 @@ def main():
                 if not (b.get("offers") or {}).get("price") == "0":
                     warnings.append("/tools/: WebApplication offers.price가 0이 아님")
                 feats = b.get("featureList") or []
-                for term in ("IRP", "실업급여", "전세", "실수령", "매매"):
+                for term in ("IRP", "실업급여", "전세", "실수령", "매매", "건강보험"):
                     if not any(term in str(x) for x in feats):
                         errors.append(f"/tools/: WebApplication featureList에 '{term}' 없음")
-        for key in ("card", "pension", "hometown", "cartax", "irp", "unemployment", "jeonse_vs_rent", "refinance", "take_home", "buy_vs_rent"):
+        for key in ("card", "pension", "hometown", "cartax", "irp", "unemployment", "jeonse_vs_rent", "refinance", "take_home", "buy_vs_rent", "health_insurance"):
             if f'data-calc="{key}"' not in html or f'data-result="{key}"' not in html:
                 errors.append(f"/tools/: '{key}' 계산기 입력/결과 영역 없음")
             if f'data-calc-share="{key}"' not in html:
                 errors.append(f"/tools/: '{key}' 계산 결과 공유 버튼 없음")
-        for label in ("IRP 연금수령", "실업급여", "전세 vs 월세", "주담대 갈아타기", "연봉 실수령액", "매매 vs 전세 vs 월세"):
+        for label in ("IRP 연금수령", "실업급여", "전세 vs 월세", "주담대 갈아타기", "연봉 실수령액", "매매 vs 전세 vs 월세", "건강보험 피부양자"):
             if label not in html:
                 errors.append(f"/tools/: 새 계산기 '{label}' 안내 없음")
-        if "계산기 10종" not in html:
-            errors.append("/tools/: 계산기 10종 표기 없음")
+        if "계산기 11종" not in html:
+            errors.append("/tools/: 계산기 11종 표기 없음")
         # 슬라이더·비교 차트가 새 시뮬레이터에 붙었는지
         if html.count('class="calc-range"') < 13:
             errors.append("/tools/: 시뮬레이터 슬라이더(calc-range) 13개 미만")
@@ -499,8 +499,8 @@ def main():
             errors.append("/tools/: 연봉 시뮬레이터 슬라이더(data-sync) 없음")
         if "월 실수령액" not in html or "한계 실수령률" not in html:
             errors.append("/tools/: 연봉 시뮬레이터 결과 항목(실수령·한계 실수령률) 없음")
-        if html.count('class="calc-related"') < 10:
-            errors.append(f"/tools/: 계산기별 관련 글 상자 {html.count('class=\"calc-related\"')}개 (10개 필요)")
+        if html.count('class="calc-related"') < 11:
+            errors.append(f"/tools/: 계산기별 관련 글 상자 {html.count('class=\"calc-related\"')}개 (11개 필요)")
         for pid in ("jeonse-loan-vs-rent-credit-2026", "mortgage-refinance-prepayment-fee-2027"):
             if f'href="/{pid}/"' not in html:
                 errors.append(f"/tools/: '{pid}' 근거 글 링크 없음")
@@ -606,8 +606,8 @@ def main():
         calc_hits = len(re.findall(r'data-search-item data-kind="calc"', s_html))
         post_hits = len(re.findall(r'data-search-item data-kind="post"', s_html))
         faq_hits = len(re.findall(r'data-search-item data-kind="faq"', s_html))
-        if calc_hits != 10:
-            errors.append(f"/search/: 계산기 항목 {calc_hits}개 (10개 필요)")
+        if calc_hits != 11:
+            errors.append(f"/search/: 계산기 항목 {calc_hits}개 (11개 필요)")
         if post_hits != stats["posts"]:
             errors.append(f"/search/: 글 항목 {post_hits}개 != 글 {stats['posts']}편")
         if faq_hits < 126:
@@ -685,7 +685,7 @@ def main():
         tools_item = next((item for item in idx if isinstance(item, dict) and item.get("s") == "tools"), None)
         if tools_item:
             heads = [h[0] for h in tools_item.get("h", [])]
-            for cid in ("calc-irp", "calc-unemployment", "calc-jeonse_vs_rent", "calc-refinance", "calc-take_home", "calc-buy_vs_rent"):
+            for cid in ("calc-irp", "calc-unemployment", "calc-jeonse_vs_rent", "calc-refinance", "calc-take_home", "calc-buy_vs_rent", "calc-health_insurance"):
                 if cid not in heads:
                     errors.append(f"search-index: 계산기 항목에 '{cid}' 없음")
         else:
@@ -770,6 +770,71 @@ def main():
         errors.append(f"계산기 추천 바가 붙은 글이 {bar_posts}편 (20편 미만)")
     if "calcBuyVsRent" not in tools_js or "acquisitionTax" not in tools_js or "propertyTax" not in tools_js:
         errors.append("assets/tools.js: 3-way 계산 함수(calcBuyVsRent·acquisitionTax·propertyTax) 없음")
+
+    # --- 8차 풀가동: 건강보험 피부양자 시뮬레이터·중개보수 토글·신규 글 2편
+    if tools_html:
+        for marker in ('data-sync="retire_pay"', 'data-sync="income"', 'data-sync="property"', 'href="#calc-health_insurance"'):
+            if marker not in tools_html:
+                errors.append(f"/tools/: 건강보험 시뮬레이터 '{marker}' 없음")
+        for marker in ('name="business"', 'name="rent"', 'name="family"', 'name="months"', 'name="year"'):
+            if marker not in tools_html:
+                errors.append(f"/tools/: 건강보험 시뮬레이터 입력 '{marker}' 없음")
+        for marker in ("피부양자 판정", "임의계속가입", "지역가입자", "36개월 누적"):
+            if marker not in tools_html:
+                errors.append(f"/tools/: 건강보험 결과 항목 '{marker}' 없음")
+        if 'name="broker"' not in tools_html or "중개보수 포함" not in tools_html:
+            errors.append("/tools/: 3-way 중개보수 포함 토글 없음")
+        if "0원(미포함)" not in tools_js and "미포함" not in tools_js:
+            errors.append("assets/tools.js: 중개보수 제외 표기 없음")
+    for marker in ("calcHealthInsurance", "REALTY_GRADES", "hiBar", "hiLine", "brokerFee", "rentDealAmount", "보수 외 소득분"):
+        if marker not in tools_js:
+            errors.append(f"assets/tools.js: '{marker}' 없음")
+
+    for slug in ("health-insurance-dependent-voluntary-2026", "side-job-freelancer-tax-health-2026"):
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        if "FAQPage" not in html:
+            errors.append(f"/{slug}/: FAQPage 스키마 없음")
+        if html.count("<table") < 2:
+            errors.append(f"/{slug}/: 비교표 2개 미만")
+        if html.count("/assets/charts/") < 2:
+            errors.append(f"/{slug}/: 본문 차트 2개 미만")
+        if f"/assets/og/{slug}.png" not in html:
+            errors.append(f"/{slug}/: OG 카드 없음")
+        if "/tools/#calc-health_insurance" not in html:
+            errors.append(f"/{slug}/: 건강보험 계산기 링크 없음")
+        if html.count("<h2") < 6:
+            errors.append(f"/{slug}/: 소제목이 6개 미만")
+    dep = DIST / "health-insurance-dependent-voluntary-2026" / "index.html"
+    if dep.exists():
+        dh = dep.read_text(encoding="utf-8")
+        for other in ("health-insurance-premium-cut-2026", "side-job-freelancer-tax-health-2026",
+                      "severance-vs-retirement-pension-irp-2026"):
+            if f'href="/{other}/"' not in dh:
+                errors.append(f"피부양자 글: '{other}' 링크 없음")
+    side = DIST / "side-job-freelancer-tax-health-2026" / "index.html"
+    if side.exists():
+        sh = side.read_text(encoding="utf-8")
+        for other in ("freelancer-income-tax-2027-refund-expense-rate", "health-insurance-dependent-voluntary-2026",
+                      "health-insurance-premium-cut-2026"):
+            if f'href="/{other}/"' not in sh:
+                errors.append(f"투잡 글: '{other}' 링크 없음")
+    # 기존 글이 신규 글로 이어지는지
+    for slug, expect in (("health-insurance-premium-cut-2026", "health-insurance-dependent-voluntary-2026"),
+                         ("freelancer-income-tax-2027-refund-expense-rate", "side-job-freelancer-tax-health-2026"),
+                         ("wage-total-report-2027-four-insurances", "health-insurance-dependent-voluntary-2026")):
+        page = DIST / slug / "index.html"
+        if page.exists() and f'href="/{expect}/"' not in page.read_text(encoding="utf-8"):
+            errors.append(f"{slug}: '{expect}' 링크 없음")
+    # 7차 글의 중개보수 반영
+    if buy.exists():
+        bh = buy.read_text(encoding="utf-8")
+        for marker in ("중개보수를 넣으면", "공인중개사법 시행규칙 별표 1", "5,080만원", "2,039만원"):
+            if marker not in bh:
+                errors.append(f"buy-vs 글: '{marker}' 없음")
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 검사")
     shown = 0

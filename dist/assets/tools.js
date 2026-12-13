@@ -1665,6 +1665,45 @@
     return isFinite(v) ? v : 0;
   }
 
+  // 주택 중개보수 법정 상한요율(공인중개사법 시행규칙 별표 1, 2021.10.19. 시행본).
+  // [거래금액 상한(원), 상한요율, 한도액] — 한도액이 0이면 한도 없음. 부가가치는 별도다.
+  var BROKER_SALE = [
+    [50000000, 0.006, 250000],
+    [200000000, 0.005, 800000],
+    [900000000, 0.004, 0],
+    [1200000000, 0.005, 0],
+    [1500000000, 0.006, 0],
+    [Infinity, 0.007, 0]
+  ];
+  var BROKER_RENT = [
+    [50000000, 0.005, 200000],
+    [100000000, 0.004, 300000],
+    [600000000, 0.003, 0],
+    [1200000000, 0.004, 0],
+    [1500000000, 0.005, 0],
+    [Infinity, 0.006, 0]
+  ];
+
+  // 한쪽(매수인·임차인)이 내는 중개보수 상한. 전세·월세는 임대차 요율을 쓴다.
+  function brokerFee(amount, isRent) {
+    var table = isRent ? BROKER_RENT : BROKER_SALE;
+    for (var i = 0; i < table.length; i++) {
+      if (amount < table[i][0] || i === table.length - 1) {
+        var fee = Math.round(amount * table[i][1]);
+        if (table[i][2] && fee > table[i][2]) fee = table[i][2];
+        return fee;
+      }
+    }
+    return 0;
+  }
+
+  // 월세의 거래금액 = 보증금 + 월세×100. 이 금액이 5,000만원 미만이면 월세×70으로 다시 계산한다.
+  function rentDealAmount(deposit, rent) {
+    var amt = deposit + rent * 100;
+    if (amt < 50000000) amt = deposit + rent * 70;
+    return amt;
+  }
+
   // 취득세: 6억 이하 1%, 6억 초과~9억 (가액÷3억×2−3)%, 9억 초과 3%(지방세법 제11조 제1항 제8호).
   // 지방교육세는 취득세의 10%다(같은 법 제151조).
   function acquisitionTax(price, firstHome) {
@@ -1760,8 +1799,13 @@
     }
     var credit = dedTotal * marginalRate(o.salary);
     var appreciation = o.price * (Math.pow(1 + o.grow, o.years) - 1);
-    var total = acq.total + interest + propYears + opp - credit - appreciation;
+    // 중개보수는 살 때(매매가)와 팔 때(보유 기간 말 평가액) 각각 한 번씩, 법정 상한으로 잡는다.
+    var salePrice = Math.round(o.price * Math.pow(1 + o.grow, o.years));
+    var broker = o.broker ? brokerFee(o.price, false) + brokerFee(salePrice, false) : 0;
+    var total = acq.total + interest + propYears + opp - credit - appreciation + broker;
     return {
+      broker: broker,
+      salePrice: salePrice,
       equity: equity,
       loan: loan,
       acq: acq,
@@ -1789,7 +1833,9 @@
     // 전세자금대출 원리금 상환액의 40%, 연 400만원 한도(무주택 세대주). 만기일시상환이면 이자가 원리금이 된다.
     var dedY = Math.min((interest / o.years) * 0.4, 4000000);
     var credit = dedY * marginalRate(o.salary) * o.years;
+    var broker = o.broker ? brokerFee(o.deposit, true) : 0;
     return {
+      broker: broker,
       loan: loan,
       equity: equity,
       interest: interest,
@@ -1797,7 +1843,7 @@
       opp: opp,
       dedY: dedY,
       credit: credit,
-      total: interest + fee + opp - credit
+      total: interest + fee + opp - credit + broker
     };
   }
 
@@ -1807,13 +1853,16 @@
     var opp = dep * o.saveRate * (1 - DEPOSIT_TAX_RATE) * o.years;
     var rate = rentCreditRate(o.salary);
     var credit = Math.min(rentY, RENT_CAP_YEAR) * rate * o.years;
+    var broker = o.broker ? brokerFee(rentDealAmount(o.rentDeposit, o.rent), true) : 0;
     return {
+      broker: broker,
+      rentDeal: rentDealAmount(o.rentDeposit, o.rent),
       rentYears: rentY * o.years,
       deposit: dep,
       opp: opp,
       rate: rate,
       credit: credit,
-      total: rentY * o.years + opp - credit
+      total: rentY * o.years + opp - credit + broker
     };
   }
 
@@ -1826,13 +1875,15 @@
     var buyMonthFixed = (b.interest + b.propYears + b.opp) / months;
     var jeonMonth = (j.interest + j.fee + j.opp) / months;
     var rentMonth = r.rentYears / months + r.opp / months;
-    var cumB = b.acq.total;
-    var cumJ = 0;
-    var cumR = 0;
+    var cumB = b.acq.total + b.broker;
+    var cumJ = j.broker;
+    var cumR = r.broker;
+    // 매매는 팔 때 내는 중개보수를 기간 말에 한 번 더한다(팔 때 가격 기준).
+    var buySaleFee = b.broker ? brokerFee(b.salePrice, false) : 0;
     for (var m = 1; m <= months; m++) {
       cumB += buyMonthFixed - b.appreciation / months;
       if (m % 12 === 0) cumB -= b.credit / o.years;
-      buy.push(cumB);
+      buy.push(m === months ? cumB + buySaleFee : cumB);
       cumJ += jeonMonth;
       if (m % 12 === 0) cumJ -= j.credit / o.years;
       jeon.push(cumJ);
@@ -2034,7 +2085,8 @@
       firstHome: pick(form, 'first', 'no') === 'yes',
       payoff: pick(form, 'payoff', 'amort'),
       dedLimit: man(form, 'ded'),
-      salary: man(form, 'salary')
+      salary: man(form, 'salary'),
+      broker: pick(form, 'broker', 'yes') === 'yes'
     };
 
     var b = bvBuy(o);
@@ -2090,12 +2142,14 @@
       row('자기자본 ' + wonBig(b.equity) + ' 기회비용(세후)', wonBig(b.opp)) +
       row('주담대 이자 소득공제 절세', b.credit ? '−' + wonBig(b.credit) : b.loan ? '0원(요건 미충족)' : '0원(대출 없음)') +
       row('집값 변동(' + growLabel + '씩)', apprText) +
+      row('중개보수(매수+매도, 상한)', o.broker ? wonBig(b.broker) : '0원(미포함)') +
       row(years + '년 합계', wonBig(b.total), true);
     var colJeonse =
       row('전세대출 이자', wonBig(j.interest)) +
       row('보증료(연 ' + (o.feeRate * 100).toFixed(2) + '%)', wonBig(j.fee)) +
       row('자기자본 ' + wonBig(j.equity) + ' 기회비용(세후)', wonBig(j.opp)) +
       row('전세대출 40% 소득공제 절세', j.credit ? '−' + wonBig(j.credit) : '0원(대출 없음)') +
+      row('중개보수(전세, 상한)', o.broker ? wonBig(j.broker) : '0원(미포함)') +
       row(' ', '') +
       row(' ', '') +
       row(years + '년 합계', wonBig(j.total), true);
@@ -2103,6 +2157,7 @@
       row('월세 ' + years * 12 + '개월', wonBig(r.rentYears)) +
       row('보증금 ' + wonBig(r.deposit) + ' 기회비용(세후)', wonBig(r.opp)) +
       row('월세 세액공제(' + pct(r.rate, 0) + ')', r.credit ? '−' + wonBig(r.credit) : '0원(요건 미충족)') +
+      row('중개보수(월세, 환산 ' + wonBig(r.rentDeal) + ' 기준)', o.broker ? wonBig(r.broker) : '0원(미포함)') +
       row(' ', '') +
       row(' ', '') +
       row(' ', '') +
@@ -2139,8 +2194,8 @@
       bvBar(a, years) +
       bvLine(o, s);
 
-    // 손익분기 상승률: 매매가 전세·월세와 같아지는 연 집값 상승률.
-    var fixedBuy = b.acq.total + b.interest + b.propYears + b.opp - b.credit;
+    // 손익분기 상승률: 매매가 전세·월세와 같아지는 연 집값 상승률(중개보수는 현재 가정값으로 고정).
+    var fixedBuy = b.acq.total + b.broker + b.interest + b.propYears + b.opp - b.credit;
     var breakEven = function (other) {
       var x = 1 + (fixedBuy - other) / price;
       if (x <= 0) return null;
@@ -2218,8 +2273,317 @@
         '이 되는 조건입니다. 갚은 원금은 자산으로 남지만, 이 계산은 순수하게 나간 돈과 집값 변동만 비교합니다.</p>';
     }
     html +=
-      '<p class="calc-note-inline">매매의 보유세는 공시가격을 매매가의 70%로 가정해 1세대 1주택 공정시장가액비율(43~45%)과 특례세율(0.05~0.35%), 도시지역분 0.14%, 지방교육세 20%로 계산했습니다. 취득세는 지방세법 제11조 세율에 지방교육세 10%를 더했고, 생애최초 감면은 12억원 이하 주택에 200만원을 뺍니다. 기회비용은 예금 이자소득세 15.4%를 뺀 세후 값입니다.</p>' +
+      '<p class="calc-note-inline">매매의 보유세는 공시가격을 매매가의 70%로 가정해 1세대 1주택 공정시장가액비율(43~45%)과 특례세율(0.05~0.35%), 도시지역분 0.14%, 지방교육세 20%로 계산했습니다. 취득세는 지방세법 제11조 세율에 지방교육세 10%를 더했고, 생애최초 감면은 12억원 이하 주택에 200만원을 뺀다. 기회비용은 예금 이자소득세 15.4%를 뺀 세후 값입니다. 중개보수는 공인중개사법 시행규칙 별표 1의 법정 상한요율(매매 0.4~0.7%, 임대차 0.3~0.6%, 월세는 보증금+월세×100 환산)로 매수·매도 각각, 전세·월세는 계약할 때 한 번 반영했고 부가세는 별도입니다.</p>' +
       '<p class="calc-src">근거: <a href="/buy-vs-jeonse-vs-rent-2026/">매매 vs 전세·월세 총비용 손익분기</a> · <a href="/housing-deduction-2026-comparison/">주택 공제 3종 비교</a> · 지방세법 제11조·제111조·제151조, 소득세법 제52조, 조세특례제한법 제87조·제95조의2</p>';
+    return html;
+  }
+
+  /* ---------- ⑪ 건강보험 피부양자·지역가입자 vs 임의계속가입 ---------- */
+
+  // 2026년 건강보험료율 7.19%, 2027년 같은 값으로 동결(2026.9.8. 건정심).
+  // 장기요양보험료율은 소득 대비 0.9448%(2026) → 0.9994%(2027).
+  var HI_RATE = 0.0719;
+  var HI_POINT = 211.5; // 지역가입자 재산보험료 부과점수당 금액(2026·2027 동결)
+  var HI_FLOOR = 20160; // 지역가입자 월 보험료 하한(보건복지부고시 제2025-222호)
+  var HI_CAP = 4591740; // 지역가입자 월 보험료 상한
+
+  // 국민건강보험법 시행령 별표 4 재산등급별 점수 60등급. [구간 상한(만원), 점수]
+  // 재산세 과세표준 합계에서 기본공제 1억원을 뺀 금액을 넣는다.
+  var REALTY_GRADES = [
+    [450, 22], [900, 44], [1350, 66], [1800, 97], [2250, 122], [2700, 146], [3150, 171], [3600, 195],
+    [4050, 219], [4500, 244], [5020, 268], [5590, 294], [6220, 320], [6930, 344], [7710, 365], [8590, 386],
+    [9570, 412], [10700, 439], [11900, 465], [13300, 490], [14800, 516], [16400, 535], [18300, 559],
+    [20400, 586], [22700, 611], [25300, 637], [28100, 659], [31300, 681], [34900, 706], [38800, 731],
+    [43200, 757], [48100, 785], [53600, 812], [59700, 841], [66500, 881], [74000, 921], [82400, 961],
+    [91800, 1001], [103000, 1041], [114000, 1091], [127000, 1141], [142000, 1191], [158000, 1241],
+    [176000, 1291], [196000, 1341], [218000, 1391], [242000, 1451], [270000, 1511], [300000, 1571],
+    [330000, 1641], [363000, 1711], [399300, 1781], [439230, 1851], [483153, 1921], [531468, 1991],
+    [584615, 2061], [643077, 2131], [707385, 2201], [778124, 2271], [Infinity, 2341]
+  ];
+
+  function hiPoint(netMan) {
+    if (!(netMan > 0)) return 0;
+    for (var i = 0; i < REALTY_GRADES.length; i++) {
+      if (netMan <= REALTY_GRADES[i][0]) return REALTY_GRADES[i][1];
+    }
+    return REALTY_GRADES[REALTY_GRADES.length - 1][1];
+  }
+
+  // 월 보험료 막대: 지역가입자와 임의계속가입을 나란히
+  function hiBar(regionTotal, volTotal) {
+    var items = [
+      ['지역가입자', regionTotal, regionTotal <= volTotal],
+      ['임의계속가입', volTotal, volTotal < regionTotal]
+    ];
+    var max = Math.max(regionTotal, volTotal, 1);
+    var w = 200;
+    var bars = items
+      .map(function (it, idx) {
+        var bw = Math.max(6, Math.round((w * it[1]) / max));
+        var y = 12 + idx * 56;
+        return (
+          '<text class="cc-label" x="0" y="' +
+          (y + 19) +
+          '">' +
+          it[0] +
+          '</text>' +
+          '<rect class="cc-track" x="86" y="' +
+          y +
+          '" width="' +
+          w +
+          '" height="28" rx="6"/>' +
+          '<rect class="cc-bar' +
+          (it[2] ? ' is-hi' : '') +
+          '" x="86" y="' +
+          y +
+          '" width="' +
+          bw +
+          '" height="28" rx="6"/>' +
+          '<text class="cc-value" x="' +
+          Math.min(86 + bw + 8, 330) +
+          '" y="' +
+          (y + 19) +
+          '">' +
+          esc(won(it[1])) +
+          '</text>'
+        );
+      })
+      .join('');
+    return (
+      '<figure class="calc-chart">' +
+      '<figcaption>월 보험료(건강보험+장기요양) 비교 — 피부양자로 남으면 0원</figcaption>' +
+      '<svg viewBox="0 0 420 132" role="img" aria-label="지역가입자와 임의계속가입 월 보험료 막대 비교">' +
+      bars +
+      '</svg></figure>'
+    );
+  }
+
+  // 36개월 누적선: 고른 기간에서 두 선이 얼마나 벌어지는지 한눈에
+  function hiLine(regionTotal, volTotal, months) {
+    var maxM = 36;
+    var maxV = Math.max(regionTotal, volTotal) * maxM;
+    var x0 = 52;
+    var x1 = 398;
+    var y0 = 148;
+    var y1 = 26;
+    var X = function (m) {
+      return x0 + ((x1 - x0) * m) / maxM;
+    };
+    var Y = function (v) {
+      return y0 - ((y0 - y1) * v) / (maxV || 1);
+    };
+    var path = function (total) {
+      var out = [];
+      for (var m = 0; m <= maxM; m++) out.push(X(m).toFixed(1) + ',' + Y(total * m).toFixed(1));
+      return out.join(' ');
+    };
+    var labels = [0, 12, 24, 36]
+      .map(function (m) {
+        return (
+          '<text class="cc-axis" x="' +
+          X(m).toFixed(1) +
+          '" y="166" text-anchor="middle">' +
+          (m === 0 ? '퇴직' : m + '개월') +
+          '</text>'
+        );
+      })
+      .join('');
+    return (
+      '<figure class="calc-chart">' +
+      '<figcaption>36개월 누적 보험료 — 점선은 고른 비교 기간(' + months + '개월)</figcaption>' +
+      '<svg viewBox="0 0 420 182" role="img" aria-label="지역가입자와 임의계속가입 36개월 누적 보험료 선 그래프">' +
+      '<text class="cc-axis" x="0" y="' +
+      (y1 + 4) +
+      '">' +
+      esc(comma(maxV / 10000)) +
+      '만</text>' +
+      '<text class="cc-axis" x="0" y="' +
+      (y0 + 4) +
+      '">0</text>' +
+      '<line class="cc-grid" x1="' +
+      x0 +
+      '" y1="' +
+      y1 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y1 +
+      '"/>' +
+      '<line class="cc-grid" x1="' +
+      x0 +
+      '" y1="' +
+      y0 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y0 +
+      '"/>' +
+      '<line class="cc-grid" x1="' +
+      X(months).toFixed(1) +
+      '" y1="' +
+      y1 +
+      '" x2="' +
+      X(months).toFixed(1) +
+      '" y2="' +
+      y0 +
+      '" stroke-dasharray="4 4"/>' +
+      '<polyline class="cc-line is-buy" points="' +
+      path(regionTotal) +
+      '"/>' +
+      '<polyline class="cc-line is-jeonse" points="' +
+      path(volTotal) +
+      '"/>' +
+      '<circle class="cc-dot is-region" cx="' +
+      X(months).toFixed(1) +
+      '" cy="' +
+      Y(regionTotal * months).toFixed(1) +
+      '" r="4"/>' +
+      '<circle class="cc-dot is-vol" cx="' +
+      X(months).toFixed(1) +
+      '" cy="' +
+      Y(volTotal * months).toFixed(1) +
+      '" r="4"/>' +
+      labels +
+      '<text class="cc-legend is-buy" x="52" y="18">지역가입자</text>' +
+      '<text class="cc-legend is-jeonse" x="132" y="18">임의계속가입</text>' +
+      '</svg></figure>'
+    );
+  }
+
+  function calcHealthInsurance(form) {
+    var retirePay = man(form, 'retire_pay');
+    var income = man(form, 'income');
+    var pension = Math.min(income, man(form, 'pension'));
+    var bizIncome = man(form, 'biz_income');
+    var bizReg = pick(form, 'business', 'no') === 'yes';
+    var rentIncome = pick(form, 'rent', 'no') === 'yes';
+    var property = man(form, 'property');
+    var months = parseInt(pick(form, 'months', '36'), 10);
+    if (months !== 12 && months !== 24 && months !== 36) months = 36;
+    var family = pick(form, 'family', 'yes') === 'yes';
+    var year = pick(form, 'year', '2026') === '2027' ? '2027' : '2026';
+    var careRate = (year === '2027' ? 0.9994 : 0.9448) / 7.19;
+
+    if (!retirePay) {
+      return '<p class="calc-placeholder">퇴직 전 보수월액과 퇴직 후 소득·재산을 넣으면 피부양자 유지 여부와 지역가입자·임의계속가입 보험료를 함께 계산합니다.</p>';
+    }
+
+    // --- 피부양자 판정 (국민건강보험법 시행규칙 별표 1의2)
+    var reasons = [];
+    if (!family) reasons.push('가족 중 직장가입자가 없으면 피부양자로 등재할 수 없습니다');
+    if (income > 20000000) reasons.push('연간 합산소득 ' + won(income) + ' — 기준 2,000만원 초과');
+    if (rentIncome) reasons.push('주택임대소득이 있으면 사업자등록 여부와 관계없이 피부양자에서 빠집니다');
+    if (bizReg && bizIncome > 0) reasons.push('사업자등록이 있는데 사업소득 ' + won(bizIncome) + ' — 사업소득은 0원이어야 합니다');
+    if (!bizReg && bizIncome > 5000000) reasons.push('사업자등록 없이 사업소득 ' + won(bizIncome) + ' — 기준 500만원 초과');
+    if (property > 900000000) reasons.push('재산세 과세표준 ' + wonBig(property) + ' — 기준 9억원 초과');
+    else if (property > 540000000 && income > 10000000)
+      reasons.push('재산 과표 ' + wonBig(property) + '은 소득 1,000만원 이하일 때만 인정 — 소득 ' + won(income));
+    var dependentOk = reasons.length === 0;
+
+    // --- 지역가입자: 소득월액×7.19% + 재산점수×211.5원, 장기요양은 건보료의 13.14%
+    var other = Math.max(0, income - pension);
+    var evalYear = other + pension * 0.5;
+    var monthlyEval = evalYear / 12;
+    var incomePremium = monthlyEval <= 280000 ? HI_FLOOR : monthlyEval * HI_RATE;
+    var netProperty = Math.max(0, property - 100000000);
+    var point = hiPoint(netProperty / 10000);
+    var propertyPremium = point * HI_POINT;
+    var regionHealth = Math.max(HI_FLOOR, Math.min(HI_CAP, incomePremium + propertyPremium));
+    regionHealth = Math.floor(regionHealth / 10) * 10;
+    var regionCare = Math.floor((regionHealth * careRate) / 10) * 10;
+    var regionTotal = regionHealth + regionCare;
+
+    // --- 임의계속가입: 보수월액 평균×7.19%의 50%(경감고시 제9조) + 보수 외 소득월액보험료
+    var volBase = retirePay * HI_RATE * 0.5;
+    var excess = Math.max(0, income - 20000000);
+    var excessMonth = income > 0 ? (excess / 12) * ((other + pension * 0.5) / income) : 0;
+    var volExtra = excessMonth * HI_RATE;
+    var volHealth = Math.floor((volBase + volExtra) / 10) * 10;
+    var volCare = Math.floor((volHealth * careRate) / 10) * 10;
+    var volTotal = volHealth + volCare;
+
+    var volCheaper = volTotal < regionTotal;
+    var diff = Math.abs(regionTotal - volTotal);
+    var cumDiff = diff * months;
+
+    var html = '';
+    if (dependentOk) {
+      html +=
+        '<p class="calc-big"><span>피부양자 판정</span><strong>유지 가능 — 보험료 0원</strong></p>' +
+        '<p class="calc-sub">가족 직장가입자의 피부양자로 등재되면 건강보험료를 내지 않습니다. 탈락하면 지역가입자 ' +
+        won(regionTotal) +
+        '/월, 임의계속가입 ' +
+        won(volTotal) +
+        '/월입니다.</p>';
+    } else {
+      html +=
+        '<p class="calc-big"><span>피부양자 판정</span><strong>탈락 — 지역가입자로 전환</strong></p>' +
+        '<ul class="calc-reasons">' +
+        reasons
+          .map(function (r) {
+            return '<li>' + esc(r) + '</li>';
+          })
+          .join('') +
+        '</ul>';
+    }
+
+    html +=
+      '<p class="calc-big"><span>' +
+      (dependentOk ? '탈락했을 때 ' : '') +
+      months +
+      '개월 누적 보험료가 더 적은 쪽</span><strong>' +
+      (volCheaper ? '임의계속가입' : '지역가입자') +
+      ' — 월 ' +
+      won(diff) +
+      ', ' +
+      months +
+      '개월 ' +
+      won(cumDiff) +
+      ' 적음</strong></p>' +
+      '<p class="calc-sub">월 합계 지역 ' +
+      won(regionTotal) +
+      ' · 임의계속 ' +
+      won(volTotal) +
+      ' · 36개월 누적 지역 ' +
+      won(regionTotal * 36) +
+      ' / 임의계속 ' +
+      won(volTotal * 36) +
+      '</p>';
+
+    var row = function (label, a, b) {
+      return '<tr><td>' + label + '</td><td>' + a + '</td><td>' + b + '</td></tr>';
+    };
+    html +=
+      '<table class="calc-table"><caption>' +
+      year +
+      '년 요율로 계산한 월 보험료 — 지역가입자 vs 임의계속가입</caption>' +
+      '<thead><tr><th scope="col">항목</th><th scope="col">지역가입자</th><th scope="col">임의계속가입</th></tr></thead><tbody>' +
+      row('기준', '소득 ' + won(income) + ' + 재산 과표 ' + wonBig(property), '퇴직 전 보수월액 ' + won(retirePay)) +
+      row(
+        '소득분',
+        won(incomePremium) + (monthlyEval <= 280000 ? ' (최저보험료)' : ''),
+        won(volBase) + ' (보수월액의 3.595%)'
+      ) +
+      row(
+        '재산분',
+        point ? point + '점 × 211.5원 = ' + won(propertyPremium) : '0원 (과표 1억원 이하)',
+        '— (재산은 부과하지 않음)'
+      ) +
+      row('보수 외 소득분', '— (소득분에 포함)', volExtra ? won(volExtra) : '0원 (2,000만원 이하)') +
+      row('건강보험료', won(regionHealth), won(volHealth)) +
+      row('장기요양보험료', won(regionCare), won(volCare)) +
+      row('월 합계', '<strong>' + won(regionTotal) + '</strong>', '<strong>' + won(volTotal) + '</strong>') +
+      row(months + '개월 누적', won(regionTotal * months), won(volTotal * months)) +
+      (months === 36 ? '' : row('36개월 누적', won(regionTotal * 36), won(volTotal * 36))) +
+      '</tbody></table>' +
+      hiBar(regionTotal, volTotal) +
+      hiLine(regionTotal, volTotal, months);
+
+    html +=
+      '<p class="calc-note-inline">지역가입자 보험료는 소득월액(사업·이자·배당·기타 100%, 근로·연금 50%)×7.19%에 재산등급 점수×211.5원을 더하고, 월 20,160원에서 4,591,740원 사이로 맞춘 뒤 장기요양보험료(건보료의 ' +
+      (careRate * 100).toFixed(2) +
+      '%)를 붙입니다. 재산은 과세표준에서 1억원을 뺀 금액으로 점수를 정합니다. 임의계속가입은 퇴직 전 12개월 보수월액 평균의 7.19%에서 경감 50%를 적용해 3.595%만 내고, 연 2,000만원을 넘는 소득에는 보수 외 소득월액보험료가 따로 붙습니다.</p>' +
+      '<p class="calc-src">근거: <a href="/health-insurance-dependent-voluntary-2026/">건강보험 피부양자 탈락 · 지역 vs 임의계속가입</a> · <a href="/health-insurance-premium-cut-2026/">건강보험료 연말정산·지역가입자 조정 신청</a> · 국민건강보험법 제69조·제71조·제110조, 시행령 제41조·제42조·별표 4, 시행규칙 별표 1의2, 보험료 경감고시 제9조</p>';
     return html;
   }
 
@@ -2235,7 +2599,8 @@
     jeonse_vs_rent: calcJeonse,
     refinance: calcRefinance,
     take_home: calcTakeHome,
-    buy_vs_rent: calcBuyVsRent
+    buy_vs_rent: calcBuyVsRent,
+    health_insurance: calcHealthInsurance
   };
 
   function update(form) {
@@ -2437,6 +2802,7 @@
       calcRefinance: calcRefinance,
       calcTakeHome: calcTakeHome,
       calcBuyVsRent: calcBuyVsRent,
+      calcHealthInsurance: calcHealthInsurance,
       acquisitionTax: acquisitionTax,
       propertyTax: propertyTax,
       salaryScenario: salaryScenario,
