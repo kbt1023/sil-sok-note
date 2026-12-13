@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 290" width="380" height="290" role="img" aria-label="2027년 구직급여 하루 금액, 상한이 하한보다 낮다">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="290" rx="12"/>
-<text class="t" x="18" y="36" font-size="20" font-weight="700">2027년 구직급여 하루 금액,</text>
-<text class="t" x="18" y="61" font-size="20" font-weight="700">상한이하한보다 낮다</text>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">2027년 구직급여 하루 금액, 상한이</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">하한보다 낮다</text>
 <text class="s" x="18" y="87" font-size="13">이직일 2027년 1월 1일 이후 · 1일 8시간 기준</text>
 <text class="t" x="18" y="111" font-size="15">현행 상한</text>
 <text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">68,100원</text>

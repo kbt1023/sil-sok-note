@@ -28,6 +28,6 @@
 <rect class="track" x="18" y="324" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="324" width="4" height="8" rx="4"/>
 <line class="rule" x1="18" y1="349" x2="362" y2="349"/>
-<text class="s" x="18" y="366" font-size="13">직전 2개년 같은 달 평균 300kWh 대비 절감률.</text>
-<text class="s" x="18" y="383" font-size="13">절감률30%까지만 인정되고 다음 달 전기요금에서 차감</text>
+<text class="s" x="18" y="366" font-size="13">직전 2개년 같은 달 평균 300kWh 대비 절감률. 절감률</text>
+<text class="s" x="18" y="383" font-size="13">30%까지만 인정되고 다음 달 전기요금에서 차감</text>
 </svg>

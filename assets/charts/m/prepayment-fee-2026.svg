@@ -30,6 +30,6 @@
 <rect class="track" x="18" y="367" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="367" width="4" height="8" rx="4"/>
 <line class="rule" x1="18" y1="392" x2="362" y2="392"/>
-<text class="s" x="18" y="409" font-size="13">고정금리는 KB 0.75%, 신한 0.59%, 우리 0.71%,</text>
-<text class="s" x="18" y="426" font-size="13">하나0.65%, NH 0.63%입니다.</text>
+<text class="s" x="18" y="409" font-size="13">고정금리는 KB 0.75%, 신한 0.59%, 우리 0.71%, 하나</text>
+<text class="s" x="18" y="426" font-size="13">0.65%, NH 0.63%입니다.</text>
 </svg>

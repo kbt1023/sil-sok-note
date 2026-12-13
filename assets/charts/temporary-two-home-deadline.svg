@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 402" width="900" height="402" role="img" aria-label="종전주택 처분기한, 3년인가 2년인가">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="종전주택 처분기한, 3년인가 2년인가">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
-<rect class="bg" x="0" y="0" width="900" height="402" rx="14"/>
+<rect class="bg" x="0" y="0" width="900" height="380" rx="14"/>
 <text class="t" x="52" y="62" font-size="34" font-weight="700">종전주택 처분기한, 3년인가 2년인가</text>
 <text class="s" x="52" y="96" font-size="20">신규주택 취득일부터 세는 기한 · 2026년 10월 1일 개정</text>
 <text class="t" x="300" y="156" font-size="18" text-anchor="end">한쪽이라도 조정대상지역 밖</text>
@@ -12,7 +12,6 @@
 <rect class="hi" x="320" y="196" width="237" height="30" rx="6"/>
 <text class="v" x="571" y="220" font-size="21" font-weight="700">24개월</text>
 <line class="rule" x1="52" y1="312" x2="848" y2="312"/>
-<text class="s" x="52" y="342" font-size="16">양도세(소득세법 시행령 제155조)와 취득세(지방세법 시행령 제28조의5) 모두 두 집이</text>
-<text class="s" x="52" y="364" font-size="16">조정대상지역이면2년입니다. 2026년 8월 3일(취득세는 8월 26일) 이전 계약·계약금 지급분은</text>
-<text class="s" x="52" y="386" font-size="16">3년입니다.</text>
+<text class="s" x="52" y="342" font-size="16">양도세(소득세법 시행령 제155조)와 취득세(지방세법 시행령 제28조의5) 모두 두 집이 조정대상지역이면</text>
+<text class="s" x="52" y="364" font-size="16">2년입니다. 2026년 8월 3일(취득세는 8월 26일) 이전 계약·계약금 지급분은 3년입니다.</text>
 </svg>

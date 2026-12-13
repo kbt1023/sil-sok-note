@@ -3,8 +3,8 @@
 <rect class="bg" x="0" y="0" width="380" height="308" rx="12"/>
 <text class="t" x="18" y="36" font-size="20" font-weight="700">연소득 5,000만원의 주담대</text>
 <text class="t" x="18" y="61" font-size="20" font-weight="700">한도(DSR 40%)</text>
-<text class="s" x="18" y="87" font-size="13">30년 원리금군등 · 금리 4.3% · 스트레스 금리를</text>
-<text class="s" x="18" y="105" font-size="13">더해심사</text>
+<text class="s" x="18" y="87" font-size="13">30년 원리금군등 · 금리 4.3% · 스트레스 금리를 더해</text>
+<text class="s" x="18" y="105" font-size="13">심사</text>
 <text class="t" x="18" y="129" font-size="15">스트레스 미적용</text>
 <text class="v" x="362" y="129" font-size="15" font-weight="700" text-anchor="end">3.37억원</text>
 <rect class="track" x="18" y="137" width="344" height="8" rx="4"/>

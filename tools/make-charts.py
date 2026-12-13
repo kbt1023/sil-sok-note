@@ -1464,19 +1464,16 @@ def text_w(text, size):
 
 
 def wrap_lines(text, size, max_width):
-    """폭을 넘으면 줄을 바꾸되, 띄어쓰기가 가까우면 그 자리에서 끊어 단어가 잘리지 않게 한다."""
+    """폭을 넘으면 줄을 바꾸되, 낱말 단위로 끊어 띄어쓰기가 사라지지 않게 한다."""
+    words = text.split(" ")
     lines, cur = [], ""
-    for ch in text:
-        if text_w(cur + ch, size) > max_width and cur:
-            cut = cur.rfind(" ")
-            if cut > 0 and cut > len(cur) * 0.6:
-                lines.append(cur[:cut])
-                cur = (cur[cut + 1:] + ch).strip()
-            else:
-                lines.append(cur)
-                cur = ch
+    for word in words:
+        cand = (cur + " " + word).strip()
+        if not cur or text_w(cand, size) <= max_width:
+            cur = cand
         else:
-            cur += ch
+            lines.append(cur)
+            cur = word
     if cur:
         lines.append(cur)
     return lines

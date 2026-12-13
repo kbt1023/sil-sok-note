@@ -2,8 +2,8 @@
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="237" rx="12"/>
 <text class="t" x="18" y="36" font-size="20" font-weight="700">36개월 누적 보험료 — 285만원 차이</text>
-<text class="s" x="18" y="62" font-size="13">같은 조건(보수월액 400만원·소득 2,400만원·재산</text>
-<text class="s" x="18" y="80" font-size="13">과표3억원)</text>
+<text class="s" x="18" y="62" font-size="13">같은 조건(보수월액 400만원·소득 2,400만원·재산 과표</text>
+<text class="s" x="18" y="80" font-size="13">3억원)</text>
 <text class="t" x="18" y="104" font-size="15">지역가입자 36개월</text>
 <text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">944만원</text>
 <rect class="track" x="18" y="112" width="344" height="8" rx="4"/>

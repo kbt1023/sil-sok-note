@@ -17,7 +17,7 @@
 <rect class="track" x="18" y="204" width="344" height="8" rx="4"/>
 <rect class="hi" x="18" y="204" width="341" height="8" rx="4"/>
 <line class="rule" x1="18" y1="229" x2="362" y2="229"/>
-<text class="s" x="18" y="246" font-size="13">노란우산은 소득공제, 연금계좌는 세액공제라 함께</text>
-<text class="s" x="18" y="263" font-size="13">받을수 있습니다. 실제 절세액은 과세표준 구간에</text>
-<text class="s" x="18" y="280" font-size="13">따라달라집니다.</text>
+<text class="s" x="18" y="246" font-size="13">노란우산은 소득공제, 연금계좌는 세액공제라 함께 받을</text>
+<text class="s" x="18" y="263" font-size="13">수 있습니다. 실제 절세액은 과세표준 구간에 따라</text>
+<text class="s" x="18" y="280" font-size="13">달라집니다.</text>
 </svg>

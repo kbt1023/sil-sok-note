@@ -20,6 +20,6 @@
 <rect class="bar" x="320" y="324" width="36" height="30" rx="6"/>
 <text class="v" x="370" y="348" font-size="21" font-weight="700">108만원</text>
 <line class="rule" x1="52" y1="440" x2="848" y2="440"/>
-<text class="s" x="52" y="470" font-size="16">내일저축계좌는 3년 정부 지원 1,080만원, 미래적금은 3년 기여금, 청년월세는 24개월 합계.</text>
-<text class="s" x="52" y="492" font-size="16">소득·재산요건 충족 시</text>
+<text class="s" x="52" y="470" font-size="16">내일저축계좌는 3년 정부 지원 1,080만원, 미래적금은 3년 기여금, 청년월세는 24개월 합계. 소득·재산</text>
+<text class="s" x="52" y="492" font-size="16">요건 충족 시</text>
 </svg>

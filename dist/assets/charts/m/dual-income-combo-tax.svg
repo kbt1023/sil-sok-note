@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 354" width="380" height="354" role="img" aria-label="자녀를 누구에게 올리느냐로 갈리는 세금">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="354" rx="12"/>
-<text class="t" x="18" y="36" font-size="20" font-weight="700">자녀를 누구에게 올리느냐로</text>
-<text class="t" x="18" y="61" font-size="20" font-weight="700">갈리는세금</text>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">자녀를 누구에게 올리느냐로 갈리는</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">세금</text>
 <text class="s" x="18" y="87" font-size="13">남편 8,000만·아내 3,000만, 자녀 둘·의료비</text>
 <text class="s" x="18" y="105" font-size="13">400만·카드 2,500만</text>
 <text class="t" x="18" y="129" font-size="15">자녀 남편·카드 아내</text>

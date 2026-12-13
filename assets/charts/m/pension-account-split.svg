@@ -17,6 +17,6 @@
 <rect class="track" x="18" y="211" width="344" height="8" rx="4"/>
 <rect class="hi" x="18" y="211" width="300" height="8" rx="4"/>
 <line class="rule" x1="18" y1="236" x2="362" y2="236"/>
-<text class="s" x="18" y="253" font-size="13">연금저축 단독 한도는 600만원. IRP는 900만원</text>
-<text class="s" x="18" y="270" font-size="13">전액이공제 대상</text>
+<text class="s" x="18" y="253" font-size="13">연금저축 단독 한도는 600만원. IRP는 900만원 전액이</text>
+<text class="s" x="18" y="270" font-size="13">공제 대상</text>
 </svg>

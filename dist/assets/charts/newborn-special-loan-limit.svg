@@ -20,6 +20,6 @@
 <rect class="bar" x="320" y="324" width="316" height="30" rx="6"/>
 <text class="v" x="650" y="348" font-size="21" font-weight="700">24,000만원</text>
 <line class="rule" x1="52" y1="440" x2="848" y2="440"/>
-<text class="s" x="52" y="470" font-size="16">보증금 3억원이면 80%가 2.4억원이라 호당 한도를 꽉 채웁니다. 4억·5억원은 80%가</text>
-<text class="s" x="52" y="492" font-size="16">3.2억·4억원이지만한도 2.4억원까지만 나옵니다.</text>
+<text class="s" x="52" y="470" font-size="16">보증금 3억원이면 80%가 2.4억원이라 호당 한도를 꽉 채웁니다. 4억·5억원은 80%가 3.2억·4억원이지만</text>
+<text class="s" x="52" y="492" font-size="16">한도 2.4억원까지만 나옵니다.</text>
 </svg>

@@ -13,6 +13,6 @@
 <rect class="track" x="18" y="165" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="165" width="299" height="8" rx="4"/>
 <line class="rule" x1="18" y1="190" x2="362" y2="190"/>
-<text class="s" x="18" y="207" font-size="13">월 보수 300만원 기준. 국민연금 15만원, 장기요양</text>
-<text class="s" x="18" y="224" font-size="13">1만4,991원. 건강보험료율은 동결</text>
+<text class="s" x="18" y="207" font-size="13">월 보수 300만원 기준. 국민연금 15만원, 장기요양 1만</text>
+<text class="s" x="18" y="224" font-size="13">4,991원. 건강보험료율은 동결</text>
 </svg>

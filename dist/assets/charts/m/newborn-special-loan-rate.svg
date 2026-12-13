@@ -24,7 +24,7 @@
 <rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="278" width="296" height="8" rx="4"/>
 <line class="rule" x1="18" y1="303" x2="362" y2="303"/>
-<text class="s" x="18" y="320" font-size="13">2026년 11월 26일 국토교통부 고시. 보증금이</text>
-<text class="s" x="18" y="337" font-size="13">작을수록0.1%p씩 낮고, 지방 주택은 0.2%p 인하되며</text>
+<text class="s" x="18" y="320" font-size="13">2026년 11월 26일 국토교통부 고시. 보증금이 작을수록</text>
+<text class="s" x="18" y="337" font-size="13">0.1%p씩 낮고, 지방 주택은 0.2%p 인하되며</text>
 <text class="s" x="18" y="354" font-size="13">우대금리는 최대 0.5%p입니다.</text>
 </svg>
