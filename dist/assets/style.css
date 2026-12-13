@@ -3108,13 +3108,13 @@ html.js .calc-actions {
 
 /* 모바일: 첫 열(항목 이름)을 붙여 두고 숫자 열을 좌우로 넘겨 본다 */
 @media (max-width: 760px) {
+  /* 4열 이하 표는 화면 폭에 맞춰 줄바꿈하고, 5열 이상만 좌우로 넘긴다(미세 넘침 제거). */
   .prose table {
-    min-width: 420px;
+    min-width: 0;
   }
 
-  /* 열이 둘뿐인 표는 넘길 것이 없으므로 화면 폭에 그대로 맞춘다(불필요한 스크롤 제거). */
-  .prose table:not(:has(thead th:nth-child(3))) {
-    min-width: 0;
+  .prose table:has(thead th:nth-child(5)) {
+    min-width: 540px;
   }
 
   /* 한국어가 단어 중간에서 끊기지 않도록 띄어쓰기 단위로 줄을 바꾼다. */
