@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 345" width="380" height="345" role="img" aria-label="첫째를 키우는 첫 2년, 받는 돈">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="345" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">첫째를 키우는 첫 2년, 받는 돈</text>
+<text class="s" x="18" y="62" font-size="13">2026년 출생 · 수도권 · 가정양육 · 세전</text>
+<text class="t" x="18" y="86" font-size="15">부모급여 0세</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">1,200만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="318" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">부모급여 1세</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">600만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="159" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">아동수당 24개월</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">240만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="64" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">첫만남이용권</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">200만원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="53" height="8" rx="4"/>
+<line class="rule" x1="18" y1="257" x2="362" y2="257"/>
+<text class="s" x="18" y="274" font-size="13">아동수당은 수도권 월 10만원 기준입니다. 합계</text>
+<text class="s" x="18" y="291" font-size="13">2,240만원이고, 어린이집을 이용하면 부모급여가</text>
+<text class="s" x="18" y="308" font-size="13">보육료로 먼저 쓰여 0세는 차액 41만 6,000원만</text>
+<text class="s" x="18" y="325" font-size="13">현금으로 남습니다.</text>
+</svg>

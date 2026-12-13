@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 444" width="900" height="444" role="img" aria-label="2027년 개편, 0~12세 총 지원">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="444" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">2027년 개편, 0~12세 총 지원</text>
+<text class="s" x="52" y="96" font-size="20">아이맞이지원금+아동기본수당 · 첫째 · 세전</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">기본지역·어린이집</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="217" height="30" rx="6"/>
+<text class="v" x="551" y="156" font-size="21" font-weight="700">3,840만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">기본지역·가정양육</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="273" height="30" rx="6"/>
+<text class="v" x="607" y="220" font-size="21" font-weight="700">4,840만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">우대지역·가정양육</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="389" height="30" rx="6"/>
+<text class="v" x="723" y="284" font-size="21" font-weight="700">6,900만원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">2027년 1월 1일 이후 출생아부터 소급 적용됩니다. 2세부터 12세까지 월 20만원(우대 30만원), 0~1세</text>
+<text class="s" x="52" y="428" font-size="16">가정양육은 월 30만원을 더합니다.</text>
+</svg>

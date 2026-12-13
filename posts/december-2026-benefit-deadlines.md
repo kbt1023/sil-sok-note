@@ -140,6 +140,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [가족 간 계좌이체·차용증 — 적정이자율 4.6%와 증여재산공제 한도](/gift-tax-family-loan-2026-2027/)
 - [2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세, 2월 1일 연납](/january-2027-calendar-benefit-tax/)
 - [자동차세 1월 연납, 5%가 아니라 4.58%인 이유](/car-tax-prepayment-january-2027/)
 - [주택청약저축·전세대출·주담대 이자, 공제 3종 비교 2026](/housing-deduction-2026-comparison/)

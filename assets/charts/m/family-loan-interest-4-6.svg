@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 363" width="380" height="363" role="img" aria-label="무이자로 빌리면 증여로 보는 이자">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="363" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">무이자로 빌리면 증여로 보는 이자</text>
+<text class="s" x="18" y="62" font-size="13">적정이자율 연 4.6% · 연간 1,000만원 미만은 과세</text>
+<text class="s" x="18" y="80" font-size="13">제외</text>
+<text class="t" x="18" y="104" font-size="15">2억 무이자</text>
+<text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">920만원</text>
+<rect class="track" x="18" y="112" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="112" width="127" height="8" rx="4"/>
+<text class="t" x="18" y="150" font-size="15">3억 무이자</text>
+<text class="v" x="362" y="150" font-size="15" font-weight="700" text-anchor="end">1,380만원</text>
+<rect class="track" x="18" y="158" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="158" width="190" height="8" rx="4"/>
+<text class="t" x="18" y="196" font-size="15">5억 무이자</text>
+<text class="v" x="362" y="196" font-size="15" font-weight="700" text-anchor="end">2,300만원</text>
+<rect class="track" x="18" y="204" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="204" width="316" height="8" rx="4"/>
+<text class="t" x="18" y="242" font-size="15">3억·연 2% 차액</text>
+<text class="v" x="362" y="242" font-size="15" font-weight="700" text-anchor="end">780만원</text>
+<rect class="track" x="18" y="250" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="250" width="107" height="8" rx="4"/>
+<line class="rule" x1="18" y1="275" x2="362" y2="275"/>
+<text class="s" x="18" y="292" font-size="13">3억원을 연 2%(600만원)로 빌리면 차액 780만원이라</text>
+<text class="s" x="18" y="309" font-size="13">1,000만원 미만으로 과세 제외됩니다. 2억</text>
+<text class="s" x="18" y="326" font-size="13">1,739만원까지는 무이자도 이자 차액이 1,000만원을</text>
+<text class="s" x="18" y="343" font-size="13">넘지 않습니다.</text>
+</svg>

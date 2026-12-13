@@ -3277,20 +3277,31 @@
   }
 
   // 매년 같은 금액을 받아 잔액이 0이 되는 연금(연말 인출), 잔액은 연 rate로 운용.
+  // 연금수령한도(평가액÷(11−연차)×120%)를 넘긴 금액은 감면 없이 퇴직소득세 100%가 붙는다.
   function sevPension(pay, taxTotal, period, rate) {
     var n = period;
     var annual = rate > 0 ? (pay * rate) / (1 - Math.pow(1 + rate, -n)) : pay / n;
     var tax = 0;
     var saved = 0;
+    var extraTax = 0;
     var cum = [];
+    var over = [];
     var running = 0;
+    var balance = pay;
     for (var y = 1; y <= n; y++) {
-      var baseAmt = (annual / pay) * taxTotal;
+      var limit = y <= 10 ? (balance / (11 - y)) * 1.2 : Infinity;
+      var withdraw = Math.min(annual, balance * (1 + rate));
+      var excess = Math.max(0, withdraw - limit);
+      var baseTotal = pay > 0 ? (withdraw / pay) * taxTotal : 0;
+      var baseExcess = pay > 0 ? (excess / pay) * taxTotal : 0;
       var cut = sevCut(y);
-      tax += baseAmt * (1 - cut);
-      saved += baseAmt * cut;
-      running += baseAmt * cut;
+      tax += baseTotal - (baseTotal - baseExcess) * cut;
+      saved += (baseTotal - baseExcess) * cut;
+      extraTax += baseExcess * cut;
+      running += (baseTotal - baseExcess) * cut;
       cum.push(running);
+      if (excess > 0.5) over.push({ year: y, limit: limit, withdraw: withdraw, excess: excess });
+      balance = balance * (1 + rate) - withdraw;
     }
     var total = annual * n;
     return {
@@ -3298,9 +3309,13 @@
       total: total,
       tax: tax,
       saved: saved,
+      extraTax: extraTax,
+      netSaved: saved,
+      firstLimit: (pay / 10) * 1.2,
       afterTax: total - tax,
       cutRate: tax + saved > 0 ? saved / (tax + saved) : 0,
-      cum: cum
+      cum: cum,
+      over: over
     };
   }
 
@@ -3428,7 +3443,7 @@
     var pay = man(form, 'pay');
     var years = Math.min(40, Math.max(1, Math.round(num(form, 'years'))));
     var period = parseInt(pick(form, 'period', '10'), 10);
-    if ([10, 15, 21].indexOf(period) < 0) period = 10;
+    if ([5, 10, 15, 21].indexOf(period) < 0) period = 10;
     var rate = num(form, 'rate') / 100; // 0이면 세금만 비교
     if (!isFinite(rate) || rate < 0) rate = 0;
 
@@ -3437,7 +3452,7 @@
     }
 
     var lum = sevTax(pay, years);
-    var plans = [10, 15, 21].map(function (n) {
+    var plans = [5, 10, 15, 21].map(function (n) {
       return { period: n, p: sevPension(pay, lum.total, n, rate) };
     });
     var chosen = plans.filter(function (x) {
@@ -3448,8 +3463,8 @@
     html +=
       '<p class="calc-big"><span>IRP 연금 ' +
       period +
-      '년 수령 시 퇴직소득세 감면액</span><strong>' +
-      wonBig(chosen.p.saved) +
+      '년 수령 시 실제 절세액</span><strong>' +
+      wonBig(chosen.p.netSaved) +
       '</strong></p>' +
       '<p class="calc-sub">일시금이면 ' +
       wonBig(lum.total) +
@@ -3460,12 +3475,38 @@
       '년에 나눠 받으면 세금이 ' +
       wonBig(chosen.p.tax) +
       '으로 줄어 ' +
-      wonBig(chosen.p.saved) +
+      wonBig(chosen.p.netSaved) +
       '이 남고, 세후 ' +
       wonBig(chosen.p.afterTax) +
       '을 받습니다(평균 감면 ' +
       pct(chosen.p.cutRate, 1) +
-      ').</p>';
+      ').' +
+      (chosen.p.extraTax > 0.5
+        ? ' 연금수령한도를 넘긴 몫에는 감면이 적용되지 않아, 한도 안에서만 받았다면 돌려받을 ' + wonBig(chosen.p.extraTax) + '은 받지 못합니다.'
+        : '') +
+      '</p>';
+
+    if (chosen.p.over.length) {
+      html +=
+        '<p class="calc-warn">연금수령한도 초과 — ' +
+        chosen.p.over.length +
+        '개 연도에서 한도를 넘깁니다. 1년차 한도 ' +
+        wonBig(chosen.p.over[0].limit) +
+        '보다 ' +
+        wonBig(chosen.p.over[0].excess) +
+        '을 더 꺼내는 식입니다. 초과분에는 30·40·50% 감면이 적용되지 않고 퇴직소득세 100%가 원천징수되어, 한도 안에서만 받았다면 돌려받을 감면 ' +
+        wonBig(chosen.p.extraTax) +
+        '을 받지 못합니다. 한도를 지키려면 1년차에는 ' +
+        wonBig(chosen.p.over[0].limit) +
+        ' 이하로 받아야 합니다.</p>';
+    } else {
+      html +=
+        '<p class="calc-note-inline">연금수령한도 점검 — 1년차 한도는 ' +
+        wonBig(chosen.p.firstLimit) +
+        '(평가액의 12%)이고, 이 계획의 1년차 인출액 ' +
+        wonBig(chosen.p.annual) +
+        '은 한도 안입니다. 연차가 쌓이면 한도가 커져 11년차부터는 계산식 자체를 적용하지 않습니다.</p>';
+    }
 
     if (rate > 0) {
       html +=
@@ -3550,7 +3591,7 @@
             wonBig(x.p.afterTax) +
             (x.period === period ? '</strong>' : '') +
             '</td><td>' +
-            wonBig(x.p.saved) +
+            wonBig(x.p.netSaved) +
             '</td></tr>'
           );
         })
@@ -3575,6 +3616,190 @@
     return html;
   }
 
+  /* ---------- ⑮ 육아직 급여·6+6 부모육아휴직제 ---------- */
+
+  var PL_FLOOR = 700000;
+  var PL_SIX = [2500000, 2500000, 3000000, 3500000, 4000000, 4500000];
+
+  // 구간별 월 상한 — 일반 250·200·160만원, 한부모 300·200·160만원, 6+6 250~450만원.
+  function plCap(type, month, common) {
+    if (type === 'single') {
+      if (month <= 3) return 3000000;
+      if (month <= 6) return 2000000;
+      return 1600000;
+    }
+    if (type === 'six' && month <= 6) {
+      if (month <= common) return PL_SIX[month - 1];
+      return month <= 3 ? 2500000 : 2000000;
+    }
+    if (month <= 3) return 2500000;
+    if (month <= 6) return 2000000;
+    return 1600000;
+  }
+
+  // 휴직 개월 수만큼 월별 지급액을 만든다. 7개월째부터 통상임금의 80%, 하한 70만원.
+  function plPay(type, wage, months, common) {
+    var rows = [];
+    var total = 0;
+    for (var m = 1; m <= months; m++) {
+      var rate = m <= 6 ? 1 : 0.8;
+      var cap = plCap(type, m, common);
+      var pay = 0;
+      if (wage > 0) {
+        pay = Math.min(wage * rate, cap);
+        if (pay < PL_FLOOR) pay = PL_FLOOR;
+        pay = Math.round(pay);
+      }
+      rows.push({ month: m, cap: cap, pay: pay, rate: rate });
+      total += pay;
+    }
+    return { rows: rows, total: total, avg: months ? total / months : 0 };
+  }
+
+  // 월별 막대 — 본인(진한 초록)과 배우자(주황)를 나란히 그린다.
+  function plBar(mine, spouse, n) {
+    var max = 1;
+    mine.forEach(function (r) {
+      if (r.pay > max) max = r.pay;
+    });
+    (spouse || []).forEach(function (r) {
+      if (r.pay > max) max = r.pay;
+    });
+    var x0 = 40;
+    var x1 = 406;
+    var y0 = 26;
+    var y1 = 142;
+    var slot = (x1 - x0) / n;
+    var bw = Math.max(4, Math.min(9, Math.round(slot * 0.3)));
+    var out = '';
+    out += '<line class="cc-axis" x1="' + x0 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + y1 + '"/>';
+    out += '<text class="cc-axis" x="0" y="' + (y0 + 4) + '">' + shortWon(max) + '</text>';
+    out += '<text class="cc-axis" x="0" y="' + (y1 + 4) + '">0원</text>';
+    for (var i = 1; i <= n; i++) {
+      var cx = x0 + slot * (i - 0.5);
+      var a = mine[i - 1];
+      var b = spouse ? spouse[i - 1] : null;
+      if (a) {
+        var ha = Math.max(2, Math.round(((y1 - y0) * a.pay) / max));
+        out += '<rect class="cc-bar is-mine" x="' + Math.round(cx - bw - 1) + '" y="' + (y1 - ha) + '" width="' + bw + '" height="' + ha + '" rx="2"><title>' + i + '개월차 본인 ' + won(a.pay) + '</title></rect>';
+      }
+      if (b) {
+        var hb = Math.max(2, Math.round(((y1 - y0) * b.pay) / max));
+        out += '<rect class="cc-bar is-spouse" x="' + Math.round(cx + 1) + '" y="' + (y1 - hb) + '" width="' + bw + '" height="' + hb + '" rx="2"><title>' + i + '개월차 배우자 ' + won(b.pay) + '</title></rect>';
+      }
+      if (n <= 12 || i % 2 === 1 || i === n) {
+        out += '<text class="cc-axis" x="' + Math.round(cx) + '" y="' + (y1 + 16) + '" text-anchor="middle">' + i + '</text>';
+      }
+    }
+    out += '<text class="cc-legend is-jeonse" x="' + x0 + '" y="14">■ 본인</text>';
+    if (spouse) out += '<text class="cc-legend is-rent" x="' + (x0 + 58) + '" y="14">■ 배우자</text>';
+    return (
+      '<figure class="calc-chart"><figcaption>월별 육아휴직 급여 — 세전, 하한 70만원 반영</figcaption>' +
+      '<svg viewBox="0 0 420 178" role="img" aria-label="월별 육아휴직 급여 막대 그래프">' +
+      out +
+      '</svg></figure>'
+    );
+  }
+
+  function calcParentalLeave(form) {
+    var wage = man(form, 'wage');
+    var spouseWage = man(form, 'spouse_wage');
+    var months = Math.min(18, Math.max(1, Math.round(num(form, 'months'))));
+    var spouseMonths = Math.min(18, Math.max(0, Math.round(num(form, 'spouse_months'))));
+    var type = pick(form, 'type', 'general');
+    if (['general', 'six', 'single'].indexOf(type) < 0) type = 'general';
+    var note = '';
+
+    if (type === 'single') {
+      spouseMonths = 0;
+      spouseWage = 0;
+    }
+    if (type === 'six' && (spouseMonths < 1 || !spouseWage)) {
+      type = 'general';
+      note = '배우자 휴직 개월이 0이라 6+6 부모육아휴직제 대상이 아닙니다. 일반 기준으로 계산했습니다.';
+    }
+    if (!wage) {
+      return '<p class="calc-placeholder">본인 월 통상임금을 넣으면 구간별 상한과 부부 합산 수령액을 계산합니다.</p>';
+    }
+
+    var common = type === 'six' ? Math.min(months, spouseMonths, 6) : 0;
+    var mine = plPay(type, wage, months, common);
+    var spouse = spouseMonths > 0 ? plPay(type === 'six' ? 'six' : 'general', spouseWage, spouseMonths, common) : null;
+    var total = mine.total + (spouse ? spouse.total : 0);
+
+    var html = '';
+    html +=
+      '<p class="calc-big"><span>부부 합산 육아휴직 급여</span><strong>' +
+      wonBig(total) +
+      '</strong></p>' +
+      '<p class="calc-sub">본인 ' +
+      months +
+      '개월 ' +
+      wonBig(mine.total) +
+      '(월평균 ' +
+      won(mine.avg) +
+      ')' +
+      (spouse
+        ? ', 배우자 ' + spouseMonths + '개월 ' + wonBig(spouse.total) + '(월평균 ' + won(spouse.avg) + ')'
+        : ', 배우자 휴직 없음') +
+      '. 세금이 붙지 않는 비과세 급여입니다.</p>';
+
+    if (note) html += '<p class="calc-warn">' + note + '</p>';
+
+    if (type === 'six') {
+      html +=
+        '<p class="calc-note-inline">6+6 부모육아휴직제 — 두 사람이 공통으로 쓴 ' +
+        common +
+        '개월에 상한 250만~' +
+        wonBig(PL_SIX[common - 1]) +
+        '이 적용됩니다. 공통 기간을 넘긴 7개월째부터는 일반과 같이 통상임금의 80%, 상한 160만원입니다.</p>';
+    }
+    if (months > 12 && spouseMonths < 3) {
+      html +=
+        '<p class="calc-warn">1년 6개월 육아휴직은 같은 자녀에 대해 부모가 모두 3개월 이상 써야 합니다. 배우자 휴직이 3개월 미만이면 실제 휴직은 1년까지만 인정될 수 있습니다.</p>';
+    }
+
+    var rows = function (label, a, b) {
+      return '<tr><td>' + label + '</td><td>' + a + '</td><td>' + b + '</td></tr>';
+    };
+    html +=
+      '<table class="calc-table"><caption>본인·배우자 요약 — 휴직 시작일의 월 통상임금 기준</caption><thead><tr><th scope="col">구분</th><th scope="col">본인</th><th scope="col">배우자</th></tr></thead><tbody>' +
+      rows('휴직 개월', months + '개월', spouse ? spouseMonths + '개월' : '—') +
+      rows('총 수령액', '<strong>' + wonBig(mine.total) + '</strong>', spouse ? '<strong>' + wonBig(spouse.total) + '</strong>' : '—') +
+      rows('월평균', won(mine.avg), spouse ? won(spouse.avg) : '—') +
+      rows('적용 상한', type === 'single' ? '한부모 300·200·160만원' : type === 'six' ? '6+6 250~450만원' : '일반 250·200·160만원', spouse ? (type === 'six' ? '6+6 250~450만원' : '일반 250·200·160만원') : '—') +
+      '</tbody></table>';
+
+    var n = Math.max(months, spouse ? spouseMonths : 0);
+    var monthRows = '';
+    for (var m = 1; m <= n; m++) {
+      var a = mine.rows[m - 1];
+      var b = spouse ? spouse.rows[m - 1] : null;
+      monthRows +=
+        '<tr><td>' +
+        m +
+        '개월차</td><td>' +
+        (a ? won(a.pay) : '—') +
+        '</td><td>' +
+        (b ? won(b.pay) : '—') +
+        '</td><td>' +
+        won((a ? a.pay : 0) + (b ? b.pay : 0)) +
+        '</td></tr>';
+    }
+    html +=
+      '<table class="calc-table"><caption>월별 수령액 — 1~6개월 통상임금 100%, 7개월부터 80%</caption><thead><tr><th scope="col">개월차</th><th scope="col">본인</th><th scope="col">배우자</th><th scope="col">합계</th></tr></thead><tbody>' +
+      monthRows +
+      '</tbody></table>';
+
+    html += plBar(mine.rows, spouse ? spouse.rows : null, n);
+
+    html +=
+      '<p class="calc-note-inline">육아휴직 급여는 소득세법 제12조 제3호 마목의 비과세 소득이라 원천징수와 연말정산 총급여 합산이 없습니다. 다만 국민연금 납부예외, 건강보험 육아휴직자 경감·고지 유예, 고용·산재보험의 ‘근로자 휴직 등 신고’(사유 발생일부터 14일 이내)는 회사와 따로 챙겨야 합니다. 2025년 1월 1일 이후 육아휴직분부터 사후지급금(급여의 25%를 복직 후 지급)은 폐지되어 매달 전액이 나옵니다.</p>' +
+      '<p class="calc-src">근거: <a href="/parental-leave-benefit-2026-2027/">2026~2027 육아휴직 급여 — 250만원·사후지급금 폐지·6+6</a> · <a href="/childbirth-parental-allowance-2026-2027/">부모급여·아동수당·첫만남이용권 총정리</a> · 고용보험법 시행령 제95조·제95조의3(2026.9.18 시행), 소득세법 제12조 제3호 마목</p>';
+
+    return html;
+  }
+
   /* ---------- 연결 ---------- */
 
   var CALCS = {
@@ -3591,8 +3816,29 @@
     health_insurance: calcHealthInsurance,
     jeonse_loan: calcJeonseLoan,
     dsr_limit: calcDsrLimit,
-    severance_tax: calcSeveranceTax
+    severance_tax: calcSeveranceTax,
+    parental_leave: calcParentalLeave
   };
+
+  // 계산기 결과의 표가 모바일에서 눌려 읽기 어렵지 않게, 5열 이상은 가로 스크롤 상자에 담는다.
+  function wrapCalcTables(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('table.calc-table'), function (table) {
+      if (table.parentNode && table.parentNode.classList.contains('calc-table-scroll')) return;
+      var head = table.querySelector('thead tr');
+      var cols = head ? head.children.length : table.rows[0] ? table.rows[0].children.length : 0;
+      table.setAttribute('data-cols', cols);
+      var box = document.createElement('div');
+      box.className = 'calc-table-scroll';
+      box.setAttribute('data-cols', cols);
+      if (cols >= 5) {
+        box.setAttribute('tabindex', '0');
+        box.setAttribute('role', 'region');
+        box.setAttribute('aria-label', '계산 결과 표 — 좌우로 넘겨 보세요');
+      }
+      table.parentNode.insertBefore(box, table);
+      box.appendChild(table);
+    });
+  }
 
   function update(form) {
     var key = form.getAttribute('data-calc');
@@ -3606,6 +3852,7 @@
       html = '<p class="calc-placeholder">값을 확인해 주세요.</p>';
     }
     out.innerHTML = html;
+    wrapCalcTables(out);
     // 화면을 읽어 주는 프로그램에는 결과의 큰 숫자만 알린다(표 전체를 읽지 않게).
     var live = document.querySelector('[data-live="' + key + '"]');
     if (live) {
@@ -3860,6 +4107,9 @@
       calcJeonseLoan: calcJeonseLoan,
       calcDsrLimit: calcDsrLimit,
       calcSeveranceTax: calcSeveranceTax,
+      calcParentalLeave: calcParentalLeave,
+      plCap: plCap,
+      plPay: plPay,
       sevTax: sevTax,
       sevPension: sevPension,
       dsrAddon: dsrAddon,

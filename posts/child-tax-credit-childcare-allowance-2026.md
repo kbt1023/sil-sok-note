@@ -156,6 +156,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [2026~2027 부모급여·아동수당·첫만남이용권 — 출산·육아 지원금 총정리](/childbirth-parental-allowance-2026-2027/)
 - [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지](/year-end-tax-2026-bulk-service-guide/)
 - [부양가족 인적공제 실수 TOP 4, 100만원·500만원에서 갈립니다](/dependent-deduction-card-mistakes-2026/)
 - [육아휴직 급여 2026~2027 — 첫 3개월 250만원과 6+6 부모육아휴직제](/parental-leave-benefit-2026-2027/)

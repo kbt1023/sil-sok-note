@@ -4265,6 +4265,49 @@ html.js .calc-nojs {
   opacity: 1;
 }
 
+.cc-bar.is-mine {
+  fill: var(--accent);
+  opacity: 0.9;
+}
+
+.cc-bar.is-spouse {
+  fill: var(--warm);
+  opacity: 0.75;
+}
+
+/* 계산기 결과 표 — 5열 이상은 모바일에서 가로로 넘겨 본다 */
+.calc-table-scroll {
+  margin-top: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.calc-table-scroll .calc-table {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .calc-table-scroll[data-cols="5"] table.calc-table {
+    min-width: 540px;
+  }
+
+  .calc-table-scroll[data-cols="6"] table.calc-table {
+    min-width: 640px;
+  }
+
+  .calc-table-scroll[data-cols="5"] table.calc-table th,
+  .calc-table-scroll[data-cols="5"] table.calc-table td,
+  .calc-table-scroll[data-cols="6"] table.calc-table th,
+  .calc-table-scroll[data-cols="6"] table.calc-table td {
+    white-space: nowrap;
+  }
+
+  .calc-table-scroll[data-cols="5"] table.calc-table caption,
+  .calc-table-scroll[data-cols="6"] table.calc-table caption {
+    white-space: normal;
+  }
+}
+
 .cc-label,
 .cc-value,
 .cc-axis,
