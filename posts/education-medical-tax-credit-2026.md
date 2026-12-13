@@ -150,6 +150,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [맞벌이 공제 몰아주기 — 의료비 3% 문턱은 누가 넘나](/dual-income-couple-deduction-allocation-2026/)
 - [연말정산 간소화에 안 뜨는 서류 6가지](/missing-receipts-year-end-tax-2026/)
 - [부양가족 인적공제 실수 TOP 4](/dependent-deduction-card-mistakes-2026/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 336" width="380" height="336" role="img" aria-label="배당소득 1,000만원, 계좌별로 내는 세금">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="336" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">배당소득 1,000만원, 계좌별로 내는</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700"> 세금</text>
+<text class="s" x="18" y="87" font-size="13">2026년 12월 기준 · 지방소득세 포함</text>
+<text class="t" x="18" y="111" font-size="15">일반 계좌 15.4%</text>
+<text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">154만원</text>
+<rect class="track" x="18" y="119" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="119" width="312" height="8" rx="4"/>
+<text class="t" x="18" y="157" font-size="15">일반형 ISA</text>
+<text class="v" x="362" y="157" font-size="15" font-weight="700" text-anchor="end">79.2만원</text>
+<rect class="track" x="18" y="165" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="165" width="160" height="8" rx="4"/>
+<text class="t" x="18" y="203" font-size="15">서민형 ISA</text>
+<text class="v" x="362" y="203" font-size="15" font-weight="700" text-anchor="end">59.4만원</text>
+<rect class="track" x="18" y="211" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="211" width="120" height="8" rx="4"/>
+<text class="t" x="18" y="249" font-size="15">생산적금융 ISA</text>
+<text class="v" x="362" y="249" font-size="15" font-weight="700" text-anchor="end">0만원</text>
+<rect class="track" x="18" y="257" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="257" width="4" height="8" rx="4"/>
+<line class="rule" x1="18" y1="282" x2="362" y2="282"/>
+<text class="s" x="18" y="299" font-size="13">생산적금융 ISA는 2027년 1월 1일 이후 가입분. 국내 </text>
+<text class="s" x="18" y="316" font-size="13">상장주식·국내 주식형 펀드에서 나온 이자·배당에 적용</text>
+</svg>

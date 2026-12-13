@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 353" width="380" height="353" role="img" aria-label="전월실적 30만원을 채우는 실제 결제액">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="353" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">전월실적 30만원을 채우는 실제 결</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">제액</text>
+<text class="s" x="18" y="87" font-size="13">제외 항목이 섞였을 때 · 계산 예시</text>
+<text class="t" x="18" y="111" font-size="15">무이자할부 30만 포함</text>
+<text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">60만원</text>
+<rect class="track" x="18" y="119" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="119" width="295" height="8" rx="4"/>
+<text class="t" x="18" y="157" font-size="15">세금·공과금 20만 포함</text>
+<text class="v" x="362" y="157" font-size="15" font-weight="700" text-anchor="end">50만원</text>
+<rect class="track" x="18" y="165" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="165" width="246" height="8" rx="4"/>
+<text class="t" x="18" y="203" font-size="15">상품권 10만 포함</text>
+<text class="v" x="362" y="203" font-size="15" font-weight="700" text-anchor="end">40만원</text>
+<rect class="track" x="18" y="211" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="211" width="197" height="8" rx="4"/>
+<text class="t" x="18" y="249" font-size="15">전부 실적 인정</text>
+<text class="v" x="362" y="249" font-size="15" font-weight="700" text-anchor="end">30만원</text>
+<rect class="track" x="18" y="257" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="257" width="147" height="8" rx="4"/>
+<line class="rule" x1="18" y1="282" x2="362" y2="282"/>
+<text class="s" x="18" y="299" font-size="13">세금·상품권·무이자할부의 실적 인정 여부는 카드사·상</text>
+<text class="s" x="18" y="316" font-size="13">품별로 다릅니다. 전부 인정되는 카드라면 30만원으로 </text>
+<text class="s" x="18" y="333" font-size="13">충분</text>
+</svg>

@@ -96,9 +96,22 @@ function figureHtml(alt, src, caption, priority = false) {
   const load = priority
     ? 'loading="eager" fetchpriority="high" decoding="async"'
     : 'loading="lazy" decoding="async"';
-  return `<figure class="chart${official ? ' official' : ''}">
+  // 본문 차트는 900px 가로 그림이라 390px 화면에서는 글자가 작아진다.
+  // 같은 차트를 모바일용(380px, 큰 글자)으로 한 벌 더 그려 두고, 좁은 화면에서만 그쪽을 쓴다.
+  let source = '';
+  let mobileClass = '';
+  if (src.indexOf('/assets/charts/') === 0) {
+    const mSrc = src.replace('/assets/charts/', '/assets/charts/m/');
+    if (fs.existsSync(path.join(ROOT, mSrc.slice(1)))) {
+      const mDims = imageDims(mSrc);
+      const mSize = mDims ? ` width="${mDims.w}" height="${mDims.h}"` : '';
+      source = `<source media="(max-width: 640px)" srcset="${mSrc}?v=${assetVersion(mSrc.slice(1))}"${mSize}>`;
+      mobileClass = ' has-mobile';
+    }
+  }
+  return `<figure class="chart${official ? ' official' : ''}${mobileClass}">
   <div class="chart-outer">
-    <div class="chart-scroll"><img src="${src}${ver}" alt="${esc(alt)}"${size} ${load}></div>
+    <div class="chart-scroll"><picture>${source}<img src="${src}${ver}" alt="${esc(alt)}"${size} ${load}></picture></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   ${caption ? `<figcaption>${official ? '<span class="fig-tag">공식 자료</span>' : ''}${inline(caption)}</figcaption>` : ''}
@@ -782,7 +795,8 @@ const CALC_LABELS = {
   'calc-cartax': '자동차세 연납 할인',
   'calc-irp': 'IRP 연금수령 감면·한도',
   'calc-unemployment': '실업급여 예상 수급액',
-  'calc-jeonse_vs_rent': '전세 vs 월세 2년 총비용'
+  'calc-jeonse_vs_rent': '전세 vs 월세 2년 총비용',
+  'calc-refinance': '주담대 갈아타기 손익분기'
 };
 const CALC_PROMOS = {
   'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension'],
@@ -802,7 +816,7 @@ const CALC_PROMOS = {
   'december-2026-benefit-deadlines': ['calc-hometown'],
   'february-march-2027-calendar-tax-benefit': ['calc-unemployment'],
   'jeonse-loan-vs-rent-credit-2026': ['calc-jeonse_vs_rent'],
-  'mortgage-refinance-prepayment-fee-2027': ['calc-jeonse_vs_rent'],
+  'mortgage-refinance-prepayment-fee-2027': ['calc-refinance', 'calc-jeonse_vs_rent'],
   'housing-deduction-2026-comparison': ['calc-jeonse_vs_rent'],
   'monthly-rent-tax-credit-vs-cash-receipt': ['calc-jeonse_vs_rent'],
   'jeonse-guarantee-hug-hf-sgi-2026': ['calc-jeonse_vs_rent']
@@ -1064,7 +1078,7 @@ function build() {
 <section class="wrap section tools-teaser">
   <div class="section-head">
     <h2>숫자만 넣으면 바로 — 계산기</h2>
-    <a class="more" href="/tools/">계산기 7종</a>
+    <a class="more" href="/tools/">계산기 8종</a>
   </div>
   <div class="cat-grid">
     <a class="cat-card" href="/tools/#calc-card">
@@ -1101,6 +1115,11 @@ function build() {
       <strong>전세 vs 월세</strong>
       <span>전세 이자·보증료·기회비용 vs 월세·세액공제 2년 비교</span>
       <em>주거비</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-refinance">
+      <strong>주담대 갈아타기</strong>
+      <span>중도상환수수료·부대비용을 회수하는 손익분기 개월</span>
+      <em>대출</em>
     </a>
   </div>
 </section>
@@ -1965,12 +1984,12 @@ ${posts
   // 계산기 허브도 검색에서 바로 나오게 한 항목 더 넣는다(글 수와 별도로 센다).
   searchIndex.push({
     s: 'tools',
-    t: '생활경제 계산기 7종 — 카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·IRP 연금수령·실업급여·전세 vs 월세',
-    d: '총급여와 사용액, 계좌 잔액, 월 임금, 전세보증금과 월세만 넣으면 바로 계산하는 계산기 모음입니다. 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도와 퇴직소득세 감면, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용을 브라우저 안에서 계산합니다.',
+    t: '생활경제 계산기 8종 — 카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·IRP 연금수령·실업급여·전세 vs 월세·주담대 갈아타기',
+    d: '총급여와 사용액, 계좌 잔액, 월 임금, 전세보증금과 월세, 대출 잔액과 금리만 넣으면 바로 계산하는 계산기 모음입니다. 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도와 퇴직소득세 감면, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용, 주담대 갈아타기 vs 중도상환수수료 손익분기를 브라우저 안에서 계산합니다.',
     c: '계산기',
     cs: 'tools',
-    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '실업급여', '전세', '월세'],
-    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직연금 퇴직소득세 연금수령한도 감면 실업급여 구직급여 소정급여일수 전세 월세 전세대출 보증료 기회비용 손익분기 절세 환급',
+    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '실업급여', '전세', '월세', '주담대', '중도상환수수료'],
+    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직연금 퇴직소득세 연금수령한도 감면 실업급여 구직급여 소정급여일수 전세 월세 전세대출 보증료 기회비용 손익분기 절세 환급 주담대 대환대출 갈아타기 중도상환수수료 금리인하 부대비용 인지세 근저당',
     dt: TODAY,
     u: TODAY,
     r: 3,
@@ -1981,7 +2000,8 @@ ${posts
       ['calc-cartax', '자동차세 연납 할인'],
       ['calc-irp', 'IRP 연금수령 감면·연금수령한도'],
       ['calc-unemployment', '실업급여(구직급여) 예상 수급액'],
-      ['calc-jeonse_vs_rent', '전세 vs 월세 2년 총비용·절세 시뮬레이터']
+      ['calc-jeonse_vs_rent', '전세 vs 월세 2년 총비용·절세 시뮬레이터'],
+      ['calc-refinance', '주담대 갈아타기 vs 중도상환수수료 손익분기 시뮬레이터']
     ]
   });
   writeFile('search-index.json', JSON.stringify(searchIndex));

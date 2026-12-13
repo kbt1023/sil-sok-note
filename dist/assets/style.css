@@ -2009,6 +2009,12 @@ a.fchip {
     min-width: 600px;
   }
 
+  /* 모바일용 차트(큰 글자)가 있는 그림은 가로 스크롤 없이 화면 폭에 맞춰 보여 준다. */
+  .prose figure.has-mobile .chart-scroll img {
+    min-width: 0;
+    width: 100%;
+  }
+
   .prose figure.official .chart-scroll img {
     min-width: 0;
     max-width: 100%;
@@ -3173,6 +3179,29 @@ html.js .calc-actions {
   margin: 18px 0 8px;
 }
 
+/* 모바일에서는 계산기 바로가기 칩을 한 줄 가로 스크롤로 두어 첫 계산기가 화면 아래로 밀리지 않게 한다. */
+@media (max-width: 640px) {
+  .calc-jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 2px 6px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+  }
+
+  .calc-jump::-webkit-scrollbar {
+    display: none;
+  }
+
+  .calc-jump .fchip {
+    flex: 0 0 auto;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+}
+
 .calc {
   margin-top: 26px;
   padding: 22px;
@@ -3917,6 +3946,84 @@ html.js .calc-nojs {
 .calc-chart svg {
   width: 100%;
   height: auto;
+}
+
+/* 은행 수수료율 프리셋 — 손으로 요율을 찾지 않아도 되게 */
+.calc-presets {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.calc-presets-title {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.calc-presets-title em {
+  margin-left: 6px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.preset-kind {
+  width: 74px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.preset-btn {
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.preset-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.preset-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.calc-table tr.is-now td {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .preset-btn {
+    min-height: 44px;
+  }
+
+  .preset-kind {
+    width: 100%;
+  }
 }
 
 .cc-track {

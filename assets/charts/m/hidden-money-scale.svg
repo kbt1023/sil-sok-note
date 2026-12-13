@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 219" width="380" height="219" role="img" aria-label="잊고 있는 돈의 규모">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="219" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">잊고 있는 돈의 규모</text>
+<text class="s" x="18" y="62" font-size="13">금융위원회·정부 발표 기준</text>
+<text class="t" x="18" y="86" font-size="15">숨은 보험금</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">10.3조원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="322" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">미사용 카드포인트</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">2.1조원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="66" height="8" rx="4"/>
+<line class="rule" x1="18" y1="165" x2="362" y2="165"/>
+<text class="s" x="18" y="182" font-size="13">숨은 보험금은 2026년 7월, 카드포인트는 2026년 11월</text>
+<text class="s" x="18" y="199" font-size="13"> 발표치</text>
+</svg>

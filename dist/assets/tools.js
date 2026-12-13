@@ -30,6 +30,17 @@
     return comma(Math.round(n)) + '원';
   }
 
+  // 3억원·3억 5,000만원처럼 큰 금액을 읽기 쉽게 적는다.
+  function wonBig(n) {
+    n = Math.round(n);
+    if (!isFinite(n)) return '—';
+    if (n < 0) return '-' + wonBig(-n);
+    if (n < 100000000) return won(n);
+    var eok = Math.floor(n / 100000000);
+    var rest = n % 100000000;
+    return comma(eok) + '억' + (rest ? ' ' + won(rest) : '원');
+  }
+
   function esc(s) {
     return String(s)
       .replace(/&/g, '&amp;')
@@ -912,6 +923,309 @@
     return html;
   }
 
+  /* ---------- ⑧ 주담대 갈아타기 vs 중도상환수수료 손익분기 ---------- */
+
+  // 금융소비자보호법 제20조·감독규정: 대출기간이 3년을 넘어도 수수료 계산의 기준 기간은
+  // 대출일부터 3년(36개월)이다. 그 뒤에 갚으면 수수료가 없다.
+  var FEE_RULE_MONTHS = 36;
+
+  // 한 조건에서 손익분기를 계산한다. 잔여 기간 동안 원금은 갚지 않고(이자만 낸다) 가정한다.
+  function refinanceScenario(opt) {
+    var feeMonths = Math.max(0, Math.min(FEE_RULE_MONTHS - opt.elapsed, opt.remain));
+    var fee = Math.round((opt.balance * (opt.feeRate / 100) * (feeMonths / FEE_RULE_MONTHS)) / 1000) * 1000;
+    var oneTime = fee + opt.extraCost;
+    var gap = opt.rateOld - opt.rateNew; // %포인트
+    var monthSave = gap > 0 ? (opt.balance * (gap / 100)) / 12 : 0;
+    var be = monthSave > 0 ? oneTime / monthSave : Infinity;
+    var saveTotal = monthSave * opt.remain;
+    var profit = saveTotal - oneTime;
+    return {
+      feeMonths: feeMonths,
+      fee: fee,
+      oneTime: oneTime,
+      gap: gap,
+      monthSave: monthSave,
+      saveTotal: saveTotal,
+      be: be,
+      profit: profit,
+      feeZero: opt.elapsed >= FEE_RULE_MONTHS
+    };
+  }
+
+  // 비용선(한 번에 내는 돈)과 누적 이자 절감선이 만나는 개월을 보여 주는 선 그래프.
+  function refinanceLine(a, remain) {
+    var x0 = 44;
+    var x1 = 396;
+    var y0 = 150;
+    var y1 = 20;
+    var maxY = Math.max(a.oneTime, a.monthSave * remain, 1);
+    var X = function (m) {
+      return x0 + ((x1 - x0) * m) / remain;
+    };
+    var Y = function (v) {
+      return y0 - ((y0 - y1) * v) / maxY;
+    };
+    var man = function (n) {
+      return n >= 10000 ? comma(Math.round(n / 10000)) + '만' : comma(Math.round(n));
+    };
+    var cross = a.be <= remain ? a.be : null;
+    var ticks = [0, remain / 2, remain]
+      .map(function (m) {
+        return (
+          '<text class="cc-axis" x="' +
+          X(m).toFixed(1) +
+          '" y="166" text-anchor="middle">' +
+          (m === 0 ? '지금' : comma(Math.round(m)) + '개월') +
+          '</text>'
+        );
+      })
+      .join('');
+    var mark = '';
+    if (cross !== null) {
+      mark =
+        '<line class="cc-grid" x1="' +
+        X(cross).toFixed(1) +
+        '" y1="' +
+        y1 +
+        '" x2="' +
+        X(cross).toFixed(1) +
+        '" y2="' +
+        y0 +
+        '" stroke-dasharray="3 3"/>' +
+        '<circle class="cc-dot" cx="' +
+        X(cross).toFixed(1) +
+        '" cy="' +
+        Y(a.oneTime).toFixed(1) +
+        '" r="4.5"/>' +
+        '<text class="cc-value" x="' +
+        Math.min(X(cross) + 8, x1 - 70).toFixed(1) +
+        '" y="' +
+        (Y(a.oneTime) - 9).toFixed(1) +
+        '">' +
+        (cross < 100 ? cross.toFixed(1) : comma(Math.round(cross))) +
+        '개월</text>';
+    }
+    return (
+      '<figure class="calc-chart">' +
+      '<figcaption>누적 이자 절감과 한 번에 내는 돈 — 선이 만나는 곳이 손익분기</figcaption>' +
+      '<svg viewBox="0 0 420 180" role="img" aria-label="누적 이자 절감선과 비용선의 손익분기 그래프">' +
+      '<text class="cc-axis" x="0" y="' +
+      (y1 + 4) +
+      '">' +
+      esc(man(maxY)) +
+      '원</text>' +
+      '<text class="cc-axis" x="0" y="' +
+      (y0 + 4) +
+      '">0</text>' +
+      '<line class="cc-grid" x1="' +
+      x0 +
+      '" y1="' +
+      y1 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y1 +
+      '"/>' +
+      '<line class="cc-grid" x1="' +
+      x0 +
+      '" y1="' +
+      y0 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y0 +
+      '"/>' +
+      '<polyline class="cc-line is-jeonse" points="' +
+      X(0).toFixed(1) +
+      ',' +
+      Y(0).toFixed(1) +
+      ' ' +
+      X(remain).toFixed(1) +
+      ',' +
+      Y(a.monthSave * remain).toFixed(1) +
+      '"/>' +
+      '<line class="cc-line is-rent" x1="' +
+      x0 +
+      '" y1="' +
+      Y(a.oneTime).toFixed(1) +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      Y(a.oneTime).toFixed(1) +
+      '"/>' +
+      mark +
+      ticks +
+      '<text class="cc-legend is-jeonse" x="' +
+      x0 +
+      '" y="14">누적 절감</text>' +
+      '<text class="cc-legend is-rent" x="' +
+      (x0 + 74) +
+      '" y="14">한 번에 내는 돈</text>' +
+      '</svg></figure>'
+    );
+  }
+
+  function calcRefinance(form) {
+    var balance = man(form, 'balance');
+    var rateOld = num(form, 'rate_old');
+    var rateNew = num(form, 'rate_new');
+    var feeRate = Math.max(0, num(form, 'fee_rate'));
+    var remain = Math.round(num(form, 'remain')) || 0;
+    var elapsed = Math.max(0, Math.round(num(form, 'elapsed')) || 0);
+    var extraCost = man(form, 'extra');
+
+    if (!balance || !remain) {
+      return '<p class="calc-placeholder">대출 잔액과 남은 기간을 넣으면 중도상환수수료를 회수하는 데 걸리는 개월과 총 순이익을 계산합니다.</p>';
+    }
+    if (!rateOld || !rateNew) {
+      return '<p class="calc-placeholder">기존 금리와 갈아탈 금리를 넣으면 손익분기를 계산합니다.</p>';
+    }
+
+    var opt = {
+      balance: balance,
+      rateOld: rateOld,
+      rateNew: rateNew,
+      feeRate: feeRate,
+      remain: remain,
+      elapsed: elapsed,
+      extraCost: extraCost
+    };
+    var a = refinanceScenario(opt);
+    var beText =
+      a.monthSave === 0
+        ? '이자 절감 없음'
+        : a.oneTime <= 0
+        ? '비용 없음 — 바로 이득'
+        : a.be > remain
+        ? '회수 못함(' + (a.be < 1000 ? a.be.toFixed(1) : comma(Math.round(a.be))) + '개월)'
+        : a.be.toFixed(1) + '개월';
+
+    var head =
+      '<p class="calc-big"><span>손익분기</span><strong>' +
+      beText +
+      '</strong></p>' +
+      '<p class="calc-sub">남은 ' +
+      remain +
+      '개월 기준 순' +
+      (a.profit >= 0 ? '이익 ' : '손실 ') +
+      wonBig(Math.abs(a.profit)) +
+      (a.monthSave > 0 ? ' · 월 ' + won(a.monthSave) + ' 절감' : '') +
+      '</p>';
+
+    var rows =
+      '<div><dt>대출 잔액</dt><dd>' +
+      wonBig(balance) +
+      '</dd></div>' +
+      '<div><dt>금리차(' +
+      rateOld +
+      '% → ' +
+      rateNew +
+      '%)</dt><dd>' +
+      (a.gap > 0 ? String(Number(a.gap.toFixed(2))) + '%p 낮아짐' : '0 이하 — 이자 절감 없음') +
+      '</dd></div>' +
+      '<div><dt>월 이자 절감액</dt><dd>' +
+      won(a.monthSave) +
+      '</dd></div>' +
+      '<div><dt>중도상환수수료(' +
+      feeRate +
+      '% × 잔존 ' +
+      a.feeMonths +
+      '/36개월)</dt><dd>' +
+      (a.fee > 0 ? wonBig(a.fee) : '0원(3년 경과)') +
+      '</dd></div>' +
+      '<div><dt>부대비용(인지세·근저당 등)</dt><dd>' +
+      wonBig(extraCost) +
+      '</dd></div>' +
+      '<div><dt><strong>한 번에 내는 돈</strong></dt><dd><strong>' +
+      wonBig(a.oneTime) +
+      '</strong></dd></div>' +
+      '<div><dt>남은 기간 이자 절감 합계</dt><dd>' +
+      wonBig(a.saveTotal) +
+      '</dd></div>';
+
+    var html = head + '<dl class="calc-rows">' + rows + '</dl>' + refinanceLine(a, remain);
+
+    // 금리차 시나리오: 새 금리만 움직였을 때 손익분기가 어떻게 바뀌는지.
+    var gaps = [0.1, 0.2, 0.3, 0.5, 0.7];
+    var sRows = gaps
+      .map(function (g) {
+        var o = {};
+        for (var k in opt) o[k] = opt[k];
+        o.rateNew = opt.rateOld - g;
+        if (o.rateNew < 0) return '';
+        var s = refinanceScenario(o);
+        var be = s.be > remain ? '회수 못함' : (s.be < 100 ? s.be.toFixed(1) : comma(Math.round(s.be))) + '개월';
+        return (
+          '<tr' +
+          (Math.abs(g - Math.max(0, opt.rateOld - opt.rateNew)) < 0.001 ? ' class="is-now"' : '') +
+          '><td>' +
+          g.toFixed(1) +
+          '%p</td><td>' +
+          o.rateNew.toFixed(2) +
+          '%</td><td>' +
+          be +
+          '</td><td>' +
+          (s.profit >= 0 ? '+' : '−') +
+          comma(Math.abs(s.profit) / 10000) +
+          '만원</td></tr>'
+        );
+      })
+      .join('');
+    html +=
+      '<table class="calc-table"><caption>금리차별 손익분기와 남은 기간 순이익(수수료·부대비용은 그대로)</caption><thead><tr><th scope="col">금리차</th><th scope="col">새 금리</th><th scope="col">손익분기</th><th scope="col">순이익</th></tr></thead><tbody>' +
+      sRows +
+      '</tbody></table>';
+
+    if (a.monthSave === 0) {
+      html +=
+        '<p class="calc-warn">갈아탈 금리가 기존 금리보다 낮지 않아 이자 절감이 0원입니다. 이 상태로는 수수료와 부대비용만 내고 끝나므로, 갈아타기를 다시 검토하세요.</p>';
+    } else if (a.profit < 0) {
+      html +=
+        '<p class="calc-warn">한 번에 내는 돈(' +
+        wonBig(a.oneTime) +
+        ')을 남은 기간 이자 절감(' +
+        wonBig(a.saveTotal) +
+        ')으로 회수하지 못합니다. 손익분기 ' +
+        (a.be > 999 ? comma(Math.round(a.be)) : a.be.toFixed(1)) +
+        '개월보다 남은 기간이 ' +
+        wonBig((a.be - remain) * a.monthSave) +
+        '만큼 짧습니다. 남은 기간이 ' +
+        (a.be < 999 ? comma(Math.round(a.be)) : '—') +
+        '개월보다 길 때만 이득입니다.</p>';
+    } else {
+      html +=
+        '<p class="calc-tip">남은 ' +
+        remain +
+        '개월 동안 ' +
+        wonBig(a.saveTotal) +
+        '을 아끼고 ' +
+        wonBig(a.oneTime) +
+        '을 먼저 내므로, 최종적으로 ' +
+        wonBig(a.profit) +
+        '이 남습니다. 손익분기 ' +
+        a.be.toFixed(1) +
+        '개월을 넘기면 그 뒤로는 아끼는 금액이 그대로 이익입니다.</p>';
+    }
+    if (a.feeZero) {
+      html +=
+        '<p class="calc-tip">대출을 받은 지 ' +
+        elapsed +
+        '개월이 지나 3년이 넘었습니다. 중도상환수수료는 0원이고, 남은 부대비용만 회수하면 됩니다.</p>';
+    } else if (a.feeMonths < remain) {
+      html +=
+        '<p class="calc-tip">지금 갚으면 잔존 ' +
+        a.feeMonths +
+        '개월분 수수료가 붙습니다. 3년째 되는 달까지 ' +
+        (FEE_RULE_MONTHS - elapsed - a.feeMonths) +
+        '개월을 더 기다리면 수수료가 0원이 되지만, 그동안 이자를 더 냅니다.</p>';
+    }
+
+    html +=
+      '<p class="calc-note-inline">금리차는 만기까지 같다고 보고, 잔여 기간 동안 원금은 갚지 않는(이자만 내는) 조건으로 계산했습니다. 원리금균등 분할상환이면 갚은 만큼 이자 절감액도 줄어 손익분기가 조금 길어집니다. DSR·LTV 규제로 대환 한도가 줄거나, 새 대출에 인지세·근저당 설정·말소 비용이 더 붙을 수 있으니 상품별로 확인하세요. 수수료율은 2026년 계약분 공시 기준입니다.</p>' +
+      '<p class="calc-src">근거: <a href="/mortgage-refinance-prepayment-fee-2027/">주담대 갈아타기 vs 중도상환수수료 손익분기</a> · <a href="/jeonse-loan-vs-rent-credit-2026/">전세대출 이자 vs 월세 세액공제</a> · 금융소비자보호법 제20조, 감독규정 제14조 제6항</p>';
+    return html;
+  }
+
   /* ---------- 연결 ---------- */
 
   var CALCS = {
@@ -921,7 +1235,8 @@
     cartax: calcCartax,
     irp: calcIrp,
     unemployment: calcUnemployment,
-    jeonse_vs_rent: calcJeonse
+    jeonse_vs_rent: calcJeonse,
+    refinance: calcRefinance
   };
 
   function update(form) {
@@ -986,9 +1301,37 @@
     range.value = target.value;
   });
 
+  /* ---------- 은행 수수료율 프리셋 버튼 ---------- */
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fee]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var form = btn.form || document.querySelector('form[data-calc]');
+      if (!form || !form.elements.fee_rate) return;
+      form.elements.fee_rate.value = btn.getAttribute('data-fee');
+      var range = form.querySelector('input[data-sync="fee_rate"]');
+      if (range) range.value = form.elements.fee_rate.value;
+      var group = btn.parentNode;
+      Array.prototype.forEach.call(group.querySelectorAll('[data-fee]'), function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      update(form);
+      var note = form.querySelector('.calc-preset-note');
+      if (note) {
+        note.textContent =
+          btn.getAttribute('data-bank') +
+          ' ' +
+          btn.getAttribute('data-kind') +
+          ' ' +
+          btn.getAttribute('data-fee') +
+          '%를 수수료율 칸에 넣었습니다.';
+      }
+    });
+  });
+
   /* ---------- 계산 결과 공유 링크 (?calc=키&입력값) ---------- */
 
   function calcParams(form, key) {
+    // 프리셋 버튼은 입력 칸이 아니라 주소에 담지 않는다.
     var params = new URLSearchParams();
     params.set('calc', key);
     Array.prototype.forEach.call(form.elements, function (el) {
@@ -1092,6 +1435,7 @@
       calcIrp: calcIrp,
       calcUnemployment: calcUnemployment,
       calcJeonse: calcJeonse,
+      calcRefinance: calcRefinance,
       won: won
     };
   }

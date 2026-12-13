@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 244" width="380" height="244" role="img" aria-label="월세 연 960만원, 어느 쪽이 유리한가">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="244" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">월세 연 960만원, 어느 쪽이 유리한</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">가</text>
+<text class="s" x="18" y="87" font-size="13">총급여 5,000만원 · 지방소득세 포함 기준</text>
+<text class="t" x="18" y="111" font-size="15">월세 세액공제</text>
+<text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">163.2만원</text>
+<rect class="track" x="18" y="119" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="119" width="312" height="8" rx="4"/>
+<text class="t" x="18" y="157" font-size="15">현금영수증 소득공제</text>
+<text class="v" x="362" y="157" font-size="15" font-weight="700" text-anchor="end">47.5만원</text>
+<rect class="track" x="18" y="165" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="165" width="91" height="8" rx="4"/>
+<line class="rule" x1="18" y1="190" x2="362" y2="190"/>
+<text class="s" x="18" y="207" font-size="13">세액공제는 960만원의 17%, 소득공제는 960만원의 30%</text>
+<text class="s" x="18" y="224" font-size="13">를 과세표준에서 뺀 뒤 16.5% 적용</text>
+</svg>

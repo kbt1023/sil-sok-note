@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 467" width="380" height="467" role="img" aria-label="총급여별 월 실수령액 (2026년)">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="467" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">총급여별 월 실수령액 (2026년)</text>
+<text class="s" x="18" y="62" font-size="13">본인 기본공제·표준세액공제만 반영 · 비과세 식대 없</text>
+<text class="s" x="18" y="80" font-size="13">음</text>
+<text class="t" x="18" y="104" font-size="15">1억원</text>
+<text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">643.2만원</text>
+<rect class="track" x="18" y="112" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="112" width="277" height="8" rx="4"/>
+<text class="t" x="18" y="150" font-size="15">8,000만원</text>
+<text class="v" x="362" y="150" font-size="15" font-weight="700" text-anchor="end">526.6만원</text>
+<rect class="track" x="18" y="158" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="158" width="226" height="8" rx="4"/>
+<text class="t" x="18" y="196" font-size="15">7,000만원</text>
+<text class="v" x="362" y="196" font-size="15" font-weight="700" text-anchor="end">472.5만원</text>
+<rect class="track" x="18" y="204" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="204" width="203" height="8" rx="4"/>
+<text class="t" x="18" y="242" font-size="15">6,000만원</text>
+<text class="v" x="362" y="242" font-size="15" font-weight="700" text-anchor="end">411.2만원</text>
+<rect class="track" x="18" y="250" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="250" width="177" height="8" rx="4"/>
+<text class="t" x="18" y="288" font-size="15">5,000만원</text>
+<text class="v" x="362" y="288" font-size="15" font-weight="700" text-anchor="end">348.4만원</text>
+<rect class="track" x="18" y="296" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="296" width="150" height="8" rx="4"/>
+<text class="t" x="18" y="334" font-size="15">4,000만원</text>
+<text class="v" x="362" y="334" font-size="15" font-weight="700" text-anchor="end">284.9만원</text>
+<rect class="track" x="18" y="342" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="342" width="123" height="8" rx="4"/>
+<text class="t" x="18" y="380" font-size="15">3,000만원</text>
+<text class="v" x="362" y="380" font-size="15" font-weight="700" text-anchor="end">219.6만원</text>
+<rect class="track" x="18" y="388" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="388" width="94" height="8" rx="4"/>
+<line class="rule" x1="18" y1="413" x2="362" y2="413"/>
+<text class="s" x="18" y="430" font-size="13">총급여 3,000만원 219만 6,000원, 5,000만원 348만 4</text>
+<text class="s" x="18" y="447" font-size="13">,000원, 1억원 643만 2,000원입니다.</text>
+</svg>

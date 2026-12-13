@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="자녀를 누구에게 올리느냐로 갈리는 세금">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">자녀를 누구에게 올리느냐로 갈리는 세금</text>
+<text class="s" x="52" y="96" font-size="20">남편 8,000만·아내 3,000만, 자녀 둘·의료비 400만·카드 2,500만</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">자녀 남편·카드 아내</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="310" height="30" rx="6"/>
+<text class="v" x="644" y="156" font-size="21" font-weight="700">784.6만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">자녀 남편·카드 남편</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="314" height="30" rx="6"/>
+<text class="v" x="648" y="220" font-size="21" font-weight="700">795.1만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">자녀 아내·카드 남편</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="351" height="30" rx="6"/>
+<text class="v" x="685" y="284" font-size="21" font-weight="700">887.5만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">자녀 아내·카드 아내</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="324" width="358" height="30" rx="6"/>
+<text class="v" x="692" y="348" font-size="21" font-weight="700">907.3만원</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">부부 결정세액+지방소득세 합계. 가장 유리한 조합과 불리한 조합의 차이는 122만 7,600원입니다.</text>
+</svg>

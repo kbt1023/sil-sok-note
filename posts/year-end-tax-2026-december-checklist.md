@@ -164,6 +164,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [맞벌이 부부 공제 몰아주기, 자녀·카드·의료비를 누구에게 올릴까](/dual-income-couple-deduction-allocation-2026/)
 - [연금저축·IRP 900만원, 12월 31일까지 넣으면 얼마 돌려받나](/pension-savings-irp-tax-credit-2026/)
 - [부양가족 인적공제 실수 TOP 4, 100만원·500만원에서 갈립니다](/dependent-deduction-card-mistakes-2026/)
 - [지방세·국세 카드 납부 수수료, 0%와 0.7%](/tax-payment-card-fee-2026/)

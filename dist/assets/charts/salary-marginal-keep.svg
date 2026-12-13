@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="연봉 100만원 오르면 월 실수령은 얼마 오르나">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">연봉 100만원 오르면 월 실수령은 얼마 오르나</text>
+<text class="s" x="52" y="96" font-size="20">4대보험·소득세를 뺀 뒤 손에 남는 비율</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">3,000→3,100만</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="356" height="30" rx="6"/>
+<text class="v" x="690" y="156" font-size="21" font-weight="700">81%</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">5,000→5,100만</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="331" height="30" rx="6"/>
+<text class="v" x="665" y="220" font-size="21" font-weight="700">75.4%</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">7,500→7,600만</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="292" height="30" rx="6"/>
+<text class="v" x="626" y="284" font-size="21" font-weight="700">66.5%</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">7,000→7,100만</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="324" width="215" height="30" rx="6"/>
+<text class="v" x="549" y="348" font-size="21" font-weight="700">48.9%</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">10,000→10,100만</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="304" height="30" rx="6"/>
+<text class="v" x="638" y="412" font-size="21" font-weight="700">69.2%</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">총급여 7,000만원을 1원이라도 넘기면 근로소득세액공제 한도가 66만→50만원으로 줄어 실수령이 17만 6,000원 줄어듭니다.</text>
+</svg>

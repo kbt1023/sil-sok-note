@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 403" width="380" height="403" role="img" aria-label="전기 300kWh 가구의 캐시백">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="403" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">전기 300kWh 가구의 캐시백</text>
+<text class="s" x="18" y="62" font-size="13">2026년 7~12월 검침분 확대 단가 기준</text>
+<text class="t" x="18" y="86" font-size="15">30% 절감</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">10,800원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="310" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">20% 절감</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">7,200원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="140" width="206" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">10% 절감</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">3,000원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="86" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">5% 절감</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">1,200원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="34" height="8" rx="4"/>
+<text class="t" x="18" y="270" font-size="15">3% 절감</text>
+<text class="v" x="362" y="270" font-size="15" font-weight="700" text-anchor="end">540원</text>
+<rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="278" width="15" height="8" rx="4"/>
+<text class="t" x="18" y="316" font-size="15">1% 절감</text>
+<text class="v" x="362" y="316" font-size="15" font-weight="700" text-anchor="end">90원</text>
+<rect class="track" x="18" y="324" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="324" width="4" height="8" rx="4"/>
+<line class="rule" x1="18" y1="349" x2="362" y2="349"/>
+<text class="s" x="18" y="366" font-size="13">직전 2개년 같은 달 평균 300kWh 대비 절감률. 절감률</text>
+<text class="s" x="18" y="383" font-size="13"> 30%까지만 인정되고 다음 달 전기요금에서 차감</text>
+</svg>

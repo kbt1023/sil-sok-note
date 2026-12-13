@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 357" width="380" height="357" role="img" aria-label="고향사랑기부 기부액별 세액공제">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="357" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">고향사랑기부 기부액별 세액공제</text>
+<text class="s" x="18" y="62" font-size="13">2026년 기부분 · 지방소득세 포함</text>
+<text class="t" x="18" y="86" font-size="15">200만원 기부</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">44.1만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="303" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">100만원 기부</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">27.6만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="190" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">50만원 기부</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">19.35만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="133" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">20만원 기부</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">14.4만원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="232" width="99" height="8" rx="4"/>
+<text class="t" x="18" y="270" font-size="15">10만원 기부</text>
+<text class="v" x="362" y="270" font-size="15" font-weight="700" text-anchor="end">10만원</text>
+<rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="278" width="69" height="8" rx="4"/>
+<line class="rule" x1="18" y1="303" x2="362" y2="303"/>
+<text class="s" x="18" y="320" font-size="13">10만원까지 전액, 20만원까지 44%, 초과분 16.5%. 공</text>
+<text class="s" x="18" y="337" font-size="13">제는 결정세액 한도 안에서만</text>
+</svg>

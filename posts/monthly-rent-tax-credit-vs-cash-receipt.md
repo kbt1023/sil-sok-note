@@ -120,6 +120,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [맞벌이 부부 공제 몰아주기 — 월세는 세대주가 받습니다](/dual-income-couple-deduction-allocation-2026/)
 - [부양가족 인적공제 실수 TOP 4, 100만원·500만원에서 갈립니다](/dependent-deduction-card-mistakes-2026/)
 - [연금저축·IRP 세액공제 900만원 계산](/pension-savings-irp-tax-credit-2026/)
 - [연말정산 간소화에 안 뜨는 서류 6가지, 일반 임대인 월세 서류](/missing-receipts-year-end-tax-2026/)

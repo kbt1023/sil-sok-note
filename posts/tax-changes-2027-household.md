@@ -111,6 +111,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [연봉별 실수령액 — 2027년 국민연금 10%가 되면 얼마 줄어드나](/salary-take-home-2026-2027/)
 - [2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세, 2월 1일 연납](/january-2027-calendar-benefit-tax/)
 - [자동차세 1월 연납, 5%가 아니라 4.58%인 이유](/car-tax-prepayment-january-2027/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)

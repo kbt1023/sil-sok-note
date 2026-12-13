@@ -136,6 +136,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [맞벌이 부부 연말정산 공제 몰아주기 2026~2027](/dual-income-couple-deduction-allocation-2026/)
 - [연금저축 IRP 세액공제 900만원, 12월 31일까지 넣으면 얼마 돌려받나](/pension-savings-irp-tax-credit-2026/)
 - [월세 세액공제와 현금영수증 소득공제, 둘 다 받으면 추징됩니다](/monthly-rent-tax-credit-vs-cash-receipt/)
 - [2026년 연말정산, 12월 31일 전에 결정되는 5가지](/year-end-tax-2026-december-checklist/)

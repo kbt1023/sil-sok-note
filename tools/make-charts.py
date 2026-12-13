@@ -874,6 +874,67 @@ CHARTS = [
             ("카카오뱅크", 0, False),
         ],
     },
+
+    {
+        "file": "dual-income-deduction-value",
+        "title": "공제 150만원은 누구에게 올릴까",
+        "sub": "과세표준 세율별로 줄어드는 세금 · 지방소득세 포함",
+        "unit": "만원",
+        "max": 60,
+        "note": "150만원 × 세율 × 1.1. 같은 공제라도 세율이 높은 쪽에 올릴수록 절세가 큽니다.",
+        "rows": [
+            ("35% 구간", 57.75, True),
+            ("24% 구간", 39.6, True),
+            ("15% 구간", 24.75, False),
+            ("6% 구간", 9.9, False),
+        ],
+    },
+    {
+        "file": "dual-income-combo-tax",
+        "title": "자녀를 누구에게 올리느냐로 갈리는 세금",
+        "sub": "남편 8,000만·아내 3,000만, 자녀 둘·의료비 400만·카드 2,500만",
+        "unit": "만원",
+        "max": 1000,
+        "note": "부부 결정세액+지방소득세 합계. 가장 유리한 조합과 불리한 조합의 차이는 122만 7,600원입니다.",
+        "rows": [
+            ("자녀 남편·카드 아내", 784.6, True),
+            ("자녀 남편·카드 남편", 795.1, False),
+            ("자녀 아내·카드 남편", 887.5, False),
+            ("자녀 아내·카드 아내", 907.3, True),
+        ],
+    },
+    {
+        "file": "takehome-by-salary-2026",
+        "title": "총급여별 월 실수령액 (2026년)",
+        "sub": "본인 기본공제·표준세액공제만 반영 · 비과세 식대 없음",
+        "unit": "만원",
+        "max": 800,
+        "note": "총급여 3,000만원 219만 6,000원, 5,000만원 348만 4,000원, 1억원 643만 2,000원입니다.",
+        "rows": [
+            ("1억원", 643.2, True),
+            ("8,000만원", 526.6, False),
+            ("7,000만원", 472.5, False),
+            ("6,000만원", 411.2, False),
+            ("5,000만원", 348.4, False),
+            ("4,000만원", 284.9, False),
+            ("3,000만원", 219.6, False),
+        ],
+    },
+    {
+        "file": "salary-marginal-keep",
+        "title": "연봉 100만원 오르면 월 실수령은 얼마 오르나",
+        "sub": "4대보험·소득세를 뺀 뒤 손에 남는 비율",
+        "unit": "%",
+        "max": 90,
+        "note": "총급여 7,000만원을 1원이라도 넘기면 근로소득세액공제 한도가 66만→50만원으로 줄어 실수령이 17만 6,000원 줄어듭니다.",
+        "rows": [
+            ("3,000→3,100만", 81.0, True),
+            ("5,000→5,100만", 75.4, False),
+            ("7,500→7,600만", 66.5, False),
+            ("7,000→7,100만", 48.9, True),
+            ("10,000→10,100만", 69.2, False),
+        ],
+    },
 ]
 
 
@@ -943,9 +1004,105 @@ def render(chart):
     return "\n".join(parts)
 
 
+# ---------- 모바일(390px)용 차트: 글자를 크게 두고 막대를 짧게 나눠 다시 그린다 ----------
+W_M = 380
+
+
+def text_w(text, size):
+    return sum(size * (1.0 if ord(ch) > 0x2E80 else 0.56) for ch in text)
+
+
+def wrap_lines(text, size, max_width):
+    lines, cur = [], ""
+    for ch in text:
+        if text_w(cur + ch, size) > max_width and cur:
+            lines.append(cur)
+            cur = ch
+        else:
+            cur += ch
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def render_mobile(chart):
+    pad = 18
+    maxw = W_M - pad * 2
+    title_lines = wrap_lines(chart["title"], 20, maxw)
+    sub_lines = wrap_lines(chart["sub"], 13, maxw)
+    note_lines = wrap_lines(chart["note"], 13, maxw)
+    row_h = 46
+    bar_h = 8
+    top = pad + len(title_lines) * 25 + len(sub_lines) * 18 + 12
+    bottom = top + row_h * len(chart["rows"])
+    h = bottom + 6 + len(note_lines) * 17 + pad - 4
+
+    parts = []
+    parts.append(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W_M} {h}" width="{W_M}" height="{h}" '
+        f'role="img" aria-label="{escape(chart["title"])}">'
+    )
+    parts.append(
+        "<style>"
+        "text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}"
+        ".bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}"
+        ".bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}"
+        "@media (prefers-color-scheme: dark){"
+        ".bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}"
+        ".bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}"
+        "</style>"
+    )
+    parts.append(f'<rect class="bg" x="0" y="0" width="{W_M}" height="{h}" rx="12"/>')
+    y = pad + 18
+    for line in title_lines:
+        parts.append(f'<text class="t" x="{pad}" y="{y}" font-size="20" font-weight="700">{escape(line)}</text>')
+        y += 25
+    y += 1
+    for line in sub_lines:
+        parts.append(f'<text class="s" x="{pad}" y="{y}" font-size="13">{escape(line)}</text>')
+        y += 18
+
+    maxv = chart["max"]
+    for i, (label, value, hi) in enumerate(chart["rows"]):
+        ry = top + i * row_h
+        shown = (
+            f'{value:,.0f}'
+            if isinstance(value, (int, float)) and value >= 1000
+            else (f'{value:g}' if isinstance(value, float) else str(value))
+        )
+        value_text = f'{shown}{chart["unit"]}'
+        vw = text_w(value_text, 15)
+        fs = 15
+        while fs > 11 and text_w(label, fs) > maxw - vw - 12:
+            fs -= 1
+        parts.append(
+            f'<text class="t" x="{pad}" y="{ry + 13}" font-size="{fs}">{escape(label)}</text>'
+        )
+        parts.append(
+            f'<text class="v" x="{W_M - pad}" y="{ry + 13}" font-size="15" font-weight="700" text-anchor="end">{escape(value_text)}</text>'
+        )
+        parts.append(
+            f'<rect class="track" x="{pad}" y="{ry + 21}" width="{maxw}" height="{bar_h}" rx="4"/>'
+        )
+        w = max(4, round(maxw * value / maxv))
+        cls = "hi" if hi else "bar"
+        parts.append(f'<rect class="{cls}" x="{pad}" y="{ry + 21}" width="{w}" height="{bar_h}" rx="4"/>')
+
+    parts.append(f'<line class="rule" x1="{pad}" y1="{bottom}" x2="{W_M - pad}" y2="{bottom}"/>')
+    ny = bottom + 17
+    for line in note_lines:
+        parts.append(f'<text class="s" x="{pad}" y="{ny}" font-size="13">{escape(line)}</text>')
+        ny += 17
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
 if __name__ == "__main__":
+    (OUT / "m").mkdir(exist_ok=True)
     for c in CHARTS:
         svg = render(c)
         (OUT / f'{c["file"]}.svg').write_text(svg, encoding="utf-8")
-        print(f'  assets/charts/{c["file"]}.svg')
+        mobile = render_mobile(c)
+        (OUT / "m" / f'{c["file"]}.svg').write_text(mobile, encoding="utf-8")
+        print(f'  assets/charts/{c["file"]}.svg (+m)')
     print("완료")

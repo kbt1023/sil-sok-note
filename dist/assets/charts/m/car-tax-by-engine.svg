@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 311" width="380" height="311" role="img" aria-label="차량별 연세액(지방교육세 포함)">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="311" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">차량별 연세액(지방교육세 포함)</text>
+<text class="s" x="18" y="62" font-size="13">2027년 · 비영업용 승용차 · 감면 제외</text>
+<text class="t" x="18" y="86" font-size="15">2,000cc 1년차</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">52만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="298" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">2,000cc 5년차</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">44.2만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="253" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">1,600cc 1년차</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">29.1만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="167" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">전기차</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">13만원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="75" height="8" rx="4"/>
+<line class="rule" x1="18" y1="257" x2="362" y2="257"/>
+<text class="s" x="18" y="274" font-size="13">비영업용 승용차, 감면 제외. 차령 3년째부터 기분세액</text>
+<text class="s" x="18" y="291" font-size="13">의 5%씩 경감</text>
+</svg>
