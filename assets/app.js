@@ -123,6 +123,7 @@
     var status = form.querySelector('.filter-status');
     var empty = form.querySelector('.filter-empty');
     var chips = Array.prototype.slice.call(form.querySelectorAll('.fchip'));
+    var themeChips = Array.prototype.slice.call(form.querySelectorAll('[data-theme]'));
     var sortSel = form.querySelector('.filter-sort select');
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-filter-item]'));
     var wrap = items.length ? items[0].parentElement : null;
@@ -137,6 +138,7 @@
     });
     var activeCat = 'all';
     var activeTag = 'all';
+    var activeTheme = 'all';
     var activeSort = 'new';
     var normSort = function (value) {
       return value === 'deadline' || value === 'short' ? value : 'new';
@@ -160,11 +162,23 @@
       });
     };
 
+    var knowsTheme = function (value) {
+      return items.some(function (li) {
+        return (li.getAttribute('data-themes') || '').split(' ').indexOf(value) > -1;
+      });
+    };
+
     var paintChips = function () {
       chips.forEach(function (c) {
         var cat = c.getAttribute('data-cat');
         var tag = c.getAttribute('data-tag');
         var on = cat !== null ? cat === activeCat : tag !== null && tag.toLowerCase() === activeTag.toLowerCase();
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      themeChips.forEach(function (c) {
+        var theme = c.getAttribute('data-theme');
+        var on = theme === activeTheme;
         c.classList.toggle('is-on', on);
         c.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
@@ -258,10 +272,12 @@
         var tags = (li.getAttribute('data-tags') || '').split('|');
         var wantTag = activeTag.toLowerCase();
         var tagOk = wantTag === 'all' || tags.indexOf(wantTag) > -1;
+        var themeOk =
+          activeTheme === 'all' || (li.getAttribute('data-themes') || '').split(' ').indexOf(activeTheme) > -1;
         var termOk = terms.every(function (t) {
           return hay.indexOf(t) > -1;
         });
-        var match = catOk && tagOk && termOk;
+        var match = catOk && tagOk && themeOk && termOk;
         li.hidden = !match;
         if (match) shown++;
       });
@@ -271,6 +287,12 @@
       paintMarks(terms);
       if (status) {
         var note = activeTag !== 'all' ? ' · 태그 "' + activeTag + '"' : '';
+        if (activeTheme !== 'all') {
+          var th = themeChips.filter(function (c) {
+            return c.getAttribute('data-theme') === activeTheme;
+          })[0];
+          note = ' · ' + (th ? th.textContent.replace(/\s*\d+$/, '').trim() : activeTheme) + note;
+        }
         status.textContent =
           (shown === total
             ? total + '편 모두 보는 중'
@@ -286,6 +308,7 @@
       if (q) params.set('q', q);
       if (activeCat !== 'all') params.set('cat', activeCat);
       if (activeTag !== 'all') params.set('tag', activeTag);
+      if (activeTheme !== 'all') params.set('theme', activeTheme);
       if (activeSort !== 'new') params.set('sort', activeSort);
       var qs = params.toString();
       var url = location.pathname + (qs ? '?' + qs : '') + location.hash;
@@ -305,6 +328,8 @@
       activeCat = cat !== 'all' && hasChip('data-cat', cat) ? cat : 'all';
       var tag = params.get('tag') || 'all';
       activeTag = tag !== 'all' && knowsTag(tag) ? tag : 'all';
+      var theme = params.get('theme') || 'all';
+      activeTheme = theme !== 'all' && knowsTheme(theme) ? theme : 'all';
     };
 
     var timer = null;
@@ -356,6 +381,16 @@
         var tag = chip.getAttribute('data-tag');
         if (cat !== null) activeCat = cat;
         if (tag !== null) activeTag = tag;
+        if (timer) window.clearTimeout(timer);
+        apply();
+        writeUrl('push');
+      });
+    });
+
+    themeChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var theme = chip.getAttribute('data-theme');
+        activeTheme = theme === 'all' || activeTheme === theme ? 'all' : theme;
         if (timer) window.clearTimeout(timer);
         apply();
         writeUrl('push');

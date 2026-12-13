@@ -169,6 +169,7 @@ IRP를 해지하거나 한도를 넘겨 인출하면 이연퇴직소득에는 �
 - [2027년 1월 달력 — 19일 연말정산 동의, 25일 부가세](/january-2027-calendar-benefit-tax/)
 - [2027년 8~12월 달력 — 12월 15일 종부세와 연말정산 준비](/august-december-2027-calendar-tax-benefit/)
 - [실업급여 2027년 상한·하한과 수급기간](/unemployment-benefit-2027-limits-guide/)
+- [노란우산공제 vs 연금저축·IRP — 받을 때 세금과 조합 한도](/yellow-umbrella-vs-irp-tax-2026/)
 
 ## 확인한 자료
 

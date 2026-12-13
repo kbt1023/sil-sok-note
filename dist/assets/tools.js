@@ -2669,8 +2669,14 @@
       p.ratio = kids2 ? 0.8 : 0.7;
     }
     if (!o.deposit) p.reasons.push('임차보증금을 넣어야 한도를 계산할 수 있습니다');
-    if (o.income > p.incomeCap)
-      p.reasons.push('부부합산 연소득 ' + won(o.income) + ' — 기준 ' + won(p.incomeCap) + ' 초과');
+    if (o.income > p.incomeCap) {
+      // 신혼부부전용은 2026년 10월부터 합산 7,500만원을 넘어도 신청인 1인 소득이 5,000만원 이하면 신청할 수 있다(가산 0.3%p).
+      if (o.type === 'newlywed' && o.ownIncome > 0 && o.ownIncome <= 50000000) {
+        p.incomeRelief = true;
+      } else {
+        p.reasons.push('부부합산 연소득 ' + won(o.income) + ' — 기준 ' + won(p.incomeCap) + ' 초과');
+      }
+    }
     if (o.asset > JL_ASSET_CAP)
       p.reasons.push('합산 순자산 ' + wonBig(o.asset) + ' — 기준 3억 4,500만원 초과');
     if (o.deposit > p.depositCap)
@@ -2683,7 +2689,9 @@
     // 자녀 우대 0.3·0.5·0.7%p(우대 상한 0.5%p, 다자녀 0.7%p), 지방 주택 0.2%p 인하.
     p.kidsCut = o.kids >= 3 ? 0.007 : o.kids === 2 ? 0.005 : o.kids === 1 ? 0.003 : 0;
     p.regionCut = o.region === 'local' ? 0.002 : 0;
-    var rate = p.baseRate - p.kidsCut - p.regionCut;
+    // 신혼 소득 완화를 받으면 0.3%p를 더한다.
+    p.reliefAdd = p.incomeRelief ? 0.003 : 0;
+    var rate = p.baseRate - p.kidsCut - p.regionCut + p.reliefAdd;
     p.rate = Math.max(JL_MIN_RATE, Math.round(rate * 10000) / 10000);
 
     p.limitByRatio = Math.floor((o.deposit * p.ratio) / 10000) * 10000;
@@ -2839,6 +2847,7 @@
       region: pick(form, 'region', 'cap') === 'local' ? 'local' : 'cap',
       deposit: man(form, 'deposit'),
       income: man(form, 'income'),
+      ownIncome: man(form, 'own_income'),
       asset: Math.round(num(form, 'asset') * 100000000),
       kids: parseInt(pick(form, 'kids', '0'), 10) || 0,
       bankRate: num(form, 'bank_rate') / 100,
@@ -2906,6 +2915,11 @@
     var row = function (label, a, b, cls) {
       return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td>' + a + '</td><td>' + b + '</td></tr>';
     };
+    // 보증기관별 연 보증료율 범위 — HF 0.12%(1억 이하)·0.15~0.22%(1억 초과~4억), HUG 0.05%+0.128%(아파트)·0.154%(그 외)
+    var feeLow = p.amount <= 100000000 ? 0.0012 : 0.0015;
+    var feeHigh = p.amount <= 100000000 ? 0.00204 : 0.0022;
+    var feeText =
+      won(p.amount * feeLow) + '~' + won(p.amount * feeHigh) + ' (연 ' + (feeLow * 100).toFixed(3).replace(/0+$/, '') + '~' + (feeHigh * 100).toFixed(3).replace(/0+$/, '') + '%)';
     html +=
       '<table class="calc-table"><caption>버팀목 vs 시중은행 — 대출 ' +
       wonBig(p.amount) +
@@ -2916,12 +2930,14 @@
       p.label +
       '</th><th scope="col">시중은행 전세대출</th></tr></thead><tbody>' +
       row('적용 금리(연)', '<strong>' + pct(p.rate, 2) + '</strong>', pct(p.bankRate, 2)) +
-      (p.kidsCut || p.regionCut
+      (p.kidsCut || p.regionCut || p.reliefAdd
         ? row(
             '금리 조정',
             (p.kidsCut ? '자녀 우대 −' + (p.kidsCut * 100).toFixed(1) + '%p' : '') +
-              (p.kidsCut && p.regionCut ? ' · ' : '') +
-              (p.regionCut ? '지방 −0.2%p' : ''),
+              (p.kidsCut && (p.regionCut || p.reliefAdd) ? ' · ' : '') +
+              (p.regionCut ? '지방 −0.2%p' : '') +
+              (p.regionCut && p.reliefAdd ? ' · ' : '') +
+              (p.reliefAdd ? '신혼 소득 완화 +0.3%p' : ''),
             '—'
           )
         : '') +
@@ -2929,7 +2945,7 @@
       row('월 이자', won(p.month), won(p.bMonth)) +
       row('연 이자', won(p.month * 12), won(p.bMonth * 12)) +
       row(o.term + '년 총이자', '<strong>' + won(p.interest) + '</strong>', '<strong>' + won(p.bInterest) + '</strong>', 'is-now') +
-      row('보증료(연, 참고)', 'HF·HUG 별도 — 금리에 포함되지 않음', '같음') +
+      row('보증료(연, 참고)', feeText, '같은 구조 — 보증기관별 차이') +
       row(o.term + '년 절감액', '<strong>' + won(p.save) + '</strong>', '—') +
       '</tbody></table>' +
       jlBar(p) +
@@ -2937,7 +2953,276 @@
 
     html +=
       '<p class="calc-note-inline">버팀목 기본금리는 국토교통부 고시 변동금리(2026년 10월 19일 기준)로, 부부합산 소득과 임차보증금 구간에 따라 정해집니다. 여기서 자녀 우대(1자녀 0.3%p·2자녀 0.5%p·3자녀 0.7%p)와 지방 주택 인하(0.2%p)를 반영했고, 우대 적용 후 금리가 연 1.0%보다 낮아지면 1.0%로 맞췄습니다. 시중은행 금리는 2026년 10월 신규 취급 평균 4.63%를 기본값으로 넣었습니다(5대 은행 12월 4일 창구 금리 3.85~6.55%).</p>' +
+      (p.incomeRelief
+        ? '<p class="calc-warn">신혼 소득 완화를 적용했습니다. 부부합산 소득이 7,500만원을 넘지만 신청인 본인 소득이 5,000만원 이하(입력값 ' + won(o.ownIncome) + ')라 2026년 10월 19일부터 신청할 수 있고, 대신 금리에 0.3%p가 붙습니다. 이때는 신청인이 매매·임대차계약서상 계약자여야 하고, DTI는 신청인 한 사람의 소득·부채로만 심사합니다.</p>'
+        : '') +
+      '<p class="calc-note-inline"><strong>보증료는 이자와 별도</strong>로 냅니다. HF 주택금융신용보증서는 0.12%(보증금 1억원 이하)·0.15~0.22%(1억원 초과~4억원), HUG 전세금안심대출보증은 대출금의 0.05%에 전세금반환보증금액의 0.128%(아파트)·0.154%(그 외)를 더합니다. 위 표는 보증금액과 대출금액이 같다고 보고 계산한 연 보증료의 대략 범위입니다. 실제 보증료는 보증기관 심사·보증금·주택 유형에 따라 달라 별도로 확인해야 합니다.</p>' +
       '<p class="calc-src">근거: <a href="/jeonse-loan-bultimmok-vs-bank-2026/">버팀목·청년·신혼 전세대출 자격·금리·한도와 시중은행 비교</a> · <a href="/jeonse-loan-vs-rent-credit-2026/">전세대출 이자 vs 월세 세액공제</a> · 주택도시기금 버팀목전세자금대출 상품안내(2026.10.19 고시), 국민건강보험공단·한국은행 ECOS·금융감독원 금융상품통합비교공시</p>';
+    return html;
+  }
+
+  /* ---------- ⑬ 스트레스 DSR 3단계 · 연봉별 주담대 최대 한도 ---------- */
+
+  // 2026년 하반기(2026.7.1~12.31) 은행연합회 스트레스금리 공시 기준.
+  // 수도권·규제지역 주담대는 하한 3.0%, 그 밖(지방 비규제)은 1.5%에 기본 적용비율 50%(2단계, 2027.6.30까지).
+  var DSR_STRESS = { cap: 0.03, local: 0.015 };
+  var DSR_BASE_RATIO = { cap: 1, local: 0.5 };
+
+  // 고정금리 기간(또는 금리변동주기) 5년이 만기에서 차지하는 비중으로 구간을 고른다.
+  function dsrBand(term, ratios) {
+    var share = 5 / term;
+    if (share < 0.3) return ratios[0];
+    if (share < 0.5) return ratios[1];
+    if (share < 0.7) return ratios[2];
+    return 0; // 만기의 70% 이상이면 스트레스 금리 미적용(순수 고정)
+  }
+
+  // 실제로 한도 계산에 더하는 스트레스 가산(%p).
+  function dsrAddon(region, kind, term) {
+    if (kind === 'fixed') return 0;
+    var ratio =
+      kind === 'mixed'
+        ? dsrBand(term, region === 'cap' ? [0.8, 0.6, 0.4] : [0.6, 0.4, 0.2])
+        : kind === 'cycle'
+        ? dsrBand(term, region === 'cap' ? [0.4, 0.3, 0.2] : [0.3, 0.2, 0.1])
+        : 1;
+    return DSR_STRESS[region] * DSR_BASE_RATIO[region] * ratio;
+  }
+
+  // 월 상환 여력으로 빌릴 수 있는 원금(역산). 원금균등은 1년차 원리금을 기준으로 한다.
+  function dsrLimit(annual, rate, months, method) {
+    if (!(annual > 0) || !(months > 0)) return 0;
+    var rm = rate / 12;
+    if (method === 'principal') {
+      var denom = 12 / months + rm * (12 - 66 / months);
+      return denom > 0 ? annual / denom : 0;
+    }
+    if (!rm) return (annual * months) / 12;
+    return ((annual / 12) * (1 - Math.pow(1 + rm, -months))) / rm;
+  }
+
+  // 한도를 꽉 채웠을 때 실제 기본금리로 내는 월 상환액.
+  function dsrMonthly(principal, rate, months, method) {
+    if (!(principal > 0)) return 0;
+    var rm = rate / 12;
+    if (method === 'principal') return principal / months + principal * rm;
+    if (!rm) return principal / months;
+    return (principal * rm) / (1 - Math.pow(1 + rm, -months));
+  }
+
+  function dsrBar(rows) {
+    var max = 1;
+    rows.forEach(function (r) {
+      if (r.limit > max) max = r.limit;
+    });
+    var w = 250;
+    var out = '';
+    rows.forEach(function (r, i) {
+      var y = 12 + i * 52;
+      var bw = Math.max(4, Math.round((w * r.limit) / max));
+      out +=
+        '<text class="cc-label" x="0" y="' +
+        (y + 19) +
+        '">' +
+        esc(r.label) +
+        '</text>' +
+        '<rect class="cc-track" x="78" y="' +
+        y +
+        '" width="' +
+        w +
+        '" height="26" rx="6"/>' +
+        '<rect class="cc-bar' +
+        (r.hi ? ' is-hi' : '') +
+        '" x="78" y="' +
+        y +
+        '" width="' +
+        bw +
+        '" height="26" rx="6"/>' +
+        '<text class="cc-value" x="' +
+        Math.min(78 + bw + 10, 330) +
+        '" y="' +
+        (y + 18) +
+        '">' +
+        esc(wonBig(r.limit)) +
+        '</text>';
+    });
+    var h = 12 + rows.length * 52 + 14;
+    return (
+      '<figure class="calc-chart">' +
+      '<figcaption>금리 유형별 최대 한도 — DSR 40%·' +
+      rows[0].term +
+      '년 기준</figcaption>' +
+      '<svg viewBox="0 0 420 ' +
+      h +
+      '" role="img" aria-label="금리 유형별 주담대 최대 한도 막대 그래프">' +
+      out +
+      '</svg></figure>'
+    );
+  }
+
+  function calcDsrLimit(form) {
+    var income = man(form, 'income');
+    var existing = man(form, 'existing');
+    var rate = num(form, 'rate') / 100;
+    var term = pick(form, 'term', '30') === '40' ? 40 : 30;
+    var kind = pick(form, 'kind', 'variable');
+    var region = pick(form, 'region', 'cap') === 'local' ? 'local' : 'cap';
+    var method = pick(form, 'method', 'equal') === 'principal' ? 'principal' : 'equal';
+    if (['variable', 'mixed', 'cycle', 'fixed'].indexOf(kind) < 0) kind = 'variable';
+
+    if (!income) {
+      return '<p class="calc-placeholder">세전 연소득과 신규 주담대 금리를 넣으면 스트레스 가산금리와 DSR 40%·50% 최대 한도를 계산합니다.</p>';
+    }
+
+    var months = term * 12;
+    var addon = dsrAddon(region, kind, term);
+    var review = rate + addon;
+    var kindLabel = { variable: '변동형', mixed: '5년 혼합형', cycle: '5년 주기형', fixed: '순수 고정형' }[kind];
+    var regionLabel = region === 'cap' ? '수도권·규제지역' : '지방(비규제)';
+    var methodLabel = method === 'principal' ? '원금균등' : '원리금균등';
+
+    var out = {};
+    [0.4, 0.5].forEach(function (d) {
+      var annualCap = income * d - existing;
+      if (annualCap < 0) annualCap = 0;
+      var limit = dsrLimit(annualCap, review, months, method);
+      var rm = rate / 12;
+      var interest =
+        method === 'principal'
+          ? (limit * rm * (months + 1)) / 2
+          : dsrMonthly(limit, rate, months, method) * months - limit;
+      out[d] = {
+        annualCap: annualCap,
+        limit: limit,
+        month: dsrMonthly(limit, rate, months, method),
+        interest: interest
+      };
+    });
+
+    var noExisting = dsrLimit(income * 0.4, review, months, method);
+    var cut = Math.max(0, noExisting - out[0.4].limit);
+    var html = '';
+
+    html +=
+      '<p class="calc-big"><span>1금융권(DSR 40%) 최대 한도</span><strong>' +
+      wonBig(out[0.4].limit) +
+      '</strong></p>' +
+      '<p class="calc-sub">심사에 쓰는 금리 연 ' +
+      pct(review, 2) +
+      '(기본 ' +
+      pct(rate, 2) +
+      ' + 스트레스 ' +
+      (addon * 100).toFixed(2) +
+      '%p) · ' +
+      regionLabel +
+      ' · ' +
+      kindLabel +
+      ' · ' +
+      methodLabel +
+      ' ' +
+      term +
+      '년 · 월 상환 여력 ' +
+      won(out[0.4].annualCap / 12) +
+      '</p>';
+
+    if (out[0.4].annualCap <= 0) {
+      html +=
+        '<p class="calc-warn">기존 대출의 연 원리금 상환액이 연소득의 40%를 넘어 신규 주담대 여력이 없습니다. 기존 대출을 먼저 줄여야 합니다.</p>';
+    }
+
+    html +=
+      '<p class="calc-big"><span>기존 대출 없을 때보다</span><strong>' +
+      (existing > 0 ? won(cut) + ' 적음' : '한도 감소 없음') +
+      '</strong></p>' +
+      '<p class="calc-sub">' +
+      (existing > 0
+        ? '기존 대출 연 원리금 ' + won(existing) + '을 빼지 않았다면 한도는 ' + wonBig(noExisting) + '까지 나옵니다.'
+        : '기존 대출을 0원으로 두었습니다. 다른 대출이 있으면 그 연 원리금을 넣어 다시 계산하세요.') +
+      '</p>';
+
+    var row = function (label, a, b, cls) {
+      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td>' + a + '</td><td>' + b + '</td></tr>';
+    };
+
+    html +=
+      '<table class="calc-table"><caption>DSR 40%(1금융권) vs 50%(2금융권) — ' +
+      regionLabel +
+      ' ' +
+      kindLabel +
+      ', ' +
+      term +
+      '년 ' +
+      methodLabel +
+      '</caption><thead><tr><th scope="col">항목</th><th scope="col">1금융권 40%</th><th scope="col">2금융권 50%</th></tr></thead><tbody>' +
+      row('연소득', won(income), won(income)) +
+      row('연간 원리금 상환 한도', won(income * 0.4), won(income * 0.5)) +
+      row('기존 대출 차감', existing ? '−' + won(existing) : '0원', existing ? '−' + won(existing) : '0원') +
+      row('신규 주담대 연 상환 여력', won(out[0.4].annualCap), won(out[0.5].annualCap)) +
+      row('심사 적용 금리(연)', pct(review, 2), pct(review, 2)) +
+      row('최대 한도', '<strong>' + wonBig(out[0.4].limit) + '</strong>', '<strong>' + wonBig(out[0.5].limit) + '</strong>', 'is-now') +
+      row('한도만큼 빌렸을 때 월 상환액(기본금리)', won(out[0.4].month), won(out[0.5].month)) +
+      row(term + '년 총 이자(참고)', won(out[0.4].interest), won(out[0.5].interest)) +
+      '</tbody></table>';
+
+    // 금리 유형별 비교 — 같은 소득·금리·기간에서 가산만 바꾼다.
+    var kinds = [
+      ['variable', '변동형'],
+      ['mixed', '5년 혼합형'],
+      ['cycle', '5년 주기형'],
+      ['fixed', '순수 고정형']
+    ];
+    var rows = kinds.map(function (k) {
+      var add = dsrAddon(region, k[0], term);
+      var rv = rate + add;
+      var l40 = dsrLimit(out[0.4].annualCap, rv, months, method);
+      var l50 = dsrLimit(out[0.5].annualCap, rv, months, method);
+      return { key: k[0], label: k[1], add: add, review: rv, limit: l40, limit50: l50, hi: k[0] === kind };
+    });
+
+    html +=
+      '<table class="calc-table"><caption>금리 유형별 한도 비교 — ' +
+      regionLabel +
+      ' · ' +
+      term +
+      '년 · 기본금리 ' +
+      pct(rate, 2) +
+      '</caption><thead><tr><th scope="col">금리 유형</th><th scope="col">스트레스 가산</th><th scope="col">심사금리</th><th scope="col">DSR 40% 한도</th><th scope="col">DSR 50% 한도</th></tr></thead><tbody>' +
+      rows
+        .map(function (r) {
+          return (
+            '<tr' +
+            (r.hi ? ' class="is-now"' : '') +
+            '><td>' +
+            r.label +
+            '</td><td>' +
+            (r.add ? '+' + (r.add * 100).toFixed(2) + '%p' : '미적용') +
+            '</td><td>' +
+            pct(r.review, 2) +
+            '</td><td>' +
+            (r.hi ? '<strong>' + wonBig(r.limit) + '</strong>' : wonBig(r.limit)) +
+            '</td><td>' +
+            wonBig(r.limit50) +
+            '</td></tr>'
+          );
+        })
+        .join('') +
+      '</tbody></table>';
+
+    html += dsrBar(
+      rows
+        .filter(function (r) {
+          return r.key !== 'fixed';
+        })
+        .map(function (r) {
+          return { label: r.label, limit: r.limit, hi: r.hi, term: term };
+        })
+        .concat([{ label: '스트레스 미적용', limit: dsrLimit(out[0.4].annualCap, rate, months, method), hi: false, term: term }])
+    );
+
+    html +=
+      '<p class="calc-note-inline">스트레스 금리는 2026년 하반기 은행연합회 공시(2026.6.30, 적용 2026.7.1~12.31) 기준입니다. 수도권·규제지역 주담대는 하한 3.0%를 그대로, 지방 비규제 주담대는 1.5%에 기본 적용비율 50%를 곱한 0.75%를 씁니다. 여기에 금리 유형별 적용비율(변동 100%, 5년 혼합 30년 만기 80%, 5년 주기 40%)을 곱한 값이 위 가산입니다. 스트레스 금리는 한도 계산에만 쓰고 실제로 내는 이자는 기본금리 그대로입니다.</p>' +
+      '<p class="calc-src">근거: <a href="/credit-score-dsr-loan-rate-2026/">신용점수·스트레스 DSR과 대출 금리</a> · <a href="/didimdol-vs-newborn-special-loan-2026/">디딤돌 vs 신생아 특례대출</a> · 금융위원회 「3단계 스트레스 DSR」 행정지도(2026.6.30 공고), 가계부채 점검회의(2026.12.10), 은행연합회 스트레스금리 공시</p>';
+
     return html;
   }
 
@@ -2955,7 +3240,8 @@
     take_home: calcTakeHome,
     buy_vs_rent: calcBuyVsRent,
     health_insurance: calcHealthInsurance,
-    jeonse_loan: calcJeonseLoan
+    jeonse_loan: calcJeonseLoan,
+    dsr_limit: calcDsrLimit
   };
 
   function update(form) {
@@ -3222,6 +3508,9 @@
       calcBuyVsRent: calcBuyVsRent,
       calcHealthInsurance: calcHealthInsurance,
       calcJeonseLoan: calcJeonseLoan,
+      calcDsrLimit: calcDsrLimit,
+      dsrAddon: dsrAddon,
+      dsrLimit: dsrLimit,
       acquisitionTax: acquisitionTax,
       propertyTax: propertyTax,
       salaryScenario: salaryScenario,

@@ -4699,3 +4699,82 @@ html:not(.js) .faq-filter {
   padding: 7px 0;
   min-height: 30px;
 }
+
+/* ------------------------------------------------- 상황별 빠른 찾기(테마) */
+
+.theme-teaser .section-note {
+  margin: -2px 0 14px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  text-decoration: none;
+  color: var(--ink);
+  position: relative;
+}
+
+.theme-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.theme-card strong {
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  padding-right: 44px;
+}
+
+.theme-card span {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.theme-card em {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.theme-chips {
+  margin-top: 2px;
+}
+
+@media (max-width: 560px) {
+  .theme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-card {
+    padding: 15px 16px 14px;
+  }
+
+  .theme-card strong {
+    font-size: 16px;
+  }
+
+  .theme-chips .fchip {
+    font-size: 12.5px;
+    padding: 6px 10px;
+  }
+}

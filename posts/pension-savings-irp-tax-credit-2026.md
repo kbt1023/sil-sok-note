@@ -125,6 +125,7 @@ faq:
 - [청년 IRP 15%, 2027년부터 달라지는 연금 공제](/tax-changes-2027-household/)
 - [청약·전세대출·주담대 공제 3종 비교](/housing-deduction-2026-comparison/)
 - [ISA 2026, 일반형 200만원·서민형 400만원 비과세와 2027년 생산적금융 ISA](/isa-tax-free-2026-2027/)
+- [노란우산공제 vs 연금저축·IRP — 소득공제·세액공제 조합 절세 한도](/yellow-umbrella-vs-irp-tax-2026/)
 - [퇴직연금 수령 — 일시금보다 연금이 유리한 이유와 연금수령한도](/retirement-pension-withdrawal-tax-2027/)
 - [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지](/year-end-tax-2026-bulk-service-guide/)
 
