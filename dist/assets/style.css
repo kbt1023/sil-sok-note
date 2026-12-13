@@ -4604,6 +4604,13 @@ html:not(.js) .faq-filter {
   }
 }
 
+/* 좁은 화면에서는 계산기 이름을 접어 '계산기로 확인'만 남긴다(링크·닫기 버튼과 겹치지 않게). */
+@media (max-width: 560px) {
+  .calc-bar-name {
+    display: none;
+  }
+}
+
 @media (max-width: 400px) {
   .calc-bar-text {
     font-size: 12px;

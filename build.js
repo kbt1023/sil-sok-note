@@ -854,7 +854,7 @@ function calcBarHtml(post) {
   if (!ids || !ids.length) return '';
   const id = ids[0];
   return `<aside class="calc-bar" data-calc-bar data-slug="${esc(post.slug)}" hidden aria-label="관련 계산기 추천">
-    <p class="calc-bar-text"><strong>이 글의 숫자</strong>, ${esc(CALC_LABELS[id] || '계산기')}로 바로 확인</p>
+    <p class="calc-bar-text"><strong>이 글의 숫자</strong><span class="calc-bar-name">, ${esc(CALC_LABELS[id] || '계산기')}</span> 계산기로 확인</p>
     <a class="calc-bar-link" href="/tools/#${id}">계산기 열기 <span aria-hidden="true">→</span></a>
     <button type="button" class="calc-bar-close" data-calc-bar-close aria-label="계산기 추천 닫기">×</button>
   </aside>`;
