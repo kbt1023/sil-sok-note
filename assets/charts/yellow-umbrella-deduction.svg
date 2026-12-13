@@ -20,5 +20,5 @@
 <rect class="bar" x="320" y="324" width="132" height="30" rx="6"/>
 <text class="v" x="466" y="348" font-size="21" font-weight="700">200만원</text>
 <line class="rule" x1="52" y1="440" x2="848" y2="440"/>
-<text class="s" x="52" y="470" font-size="16">매출이 아니라 필요경비를 뺀 사업소득금액 기준입니다. 납입한도 연 1,800만원과 소득공제 한도는 별개입니다.</text>
+<text class="s" x="52" y="470" font-size="16">기준은 매출이 아니라 필요경비를 뺀 사업소득금액입니다. 납입한도(연 1,800만원)와 별개입니다.</text>
 </svg>

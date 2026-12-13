@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="배당소득 1,000만원, 계좌별로 내는 세금">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 508" width="900" height="508" role="img" aria-label="배당소득 1,000만원, 계좌별로 내는 세금">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
-<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<rect class="bg" x="0" y="0" width="900" height="508" rx="14"/>
 <text class="t" x="52" y="62" font-size="34" font-weight="700">배당소득 1,000만원, 계좌별로 내는 세금</text>
 <text class="s" x="52" y="96" font-size="20">2026년 12월 기준 · 지방소득세 포함</text>
 <text class="t" x="300" y="156" font-size="21" text-anchor="end">일반 계좌 15.4%</text>
@@ -20,5 +20,6 @@
 <rect class="hi" x="320" y="324" width="6" height="30" rx="6"/>
 <text class="v" x="340" y="348" font-size="21" font-weight="700">0만원</text>
 <line class="rule" x1="52" y1="440" x2="848" y2="440"/>
-<text class="s" x="52" y="470" font-size="16">생산적금융 ISA는 2027년 1월 1일 이후 가입분. 국내 상장주식·국내 주식형 펀드에서 나온 이자·배당에 적용</text>
+<text class="s" x="52" y="470" font-size="16">생산적금융 ISA는 2027년 1월 1일 이후 가입분. 국내 상장주식·국내 주식형 펀드에서 나온</text>
+<text class="s" x="52" y="492" font-size="16">이자·배당에적용</text>
 </svg>

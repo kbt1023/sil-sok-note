@@ -20,7 +20,7 @@
 <rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="232" width="106" height="8" rx="4"/>
 <line class="rule" x1="18" y1="257" x2="362" y2="257"/>
-<text class="s" x="18" y="274" font-size="13">근속연수공제와 환산급여공제 구간이 달라 금액에 비례</text>
-<text class="s" x="18" y="291" font-size="13">하지 않습니다. 5,000만원·근속 10년이 1.50%로 가장 </text>
-<text class="s" x="18" y="308" font-size="13">낮습니다.</text>
+<text class="s" x="18" y="274" font-size="13">근속연수공제와 환산급여공제 구간이 달라 금액에</text>
+<text class="s" x="18" y="291" font-size="13">비례하지 않습니다. 5,000만원·근속 10년이 1.50%로</text>
+<text class="s" x="18" y="308" font-size="13">가장 낮습니다.</text>
 </svg>

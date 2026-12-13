@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="청년 제도별 정부 지원 최대액">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 508" width="900" height="508" role="img" aria-label="청년 제도별 정부 지원 최대액">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
-<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<rect class="bg" x="0" y="0" width="900" height="508" rx="14"/>
 <text class="t" x="52" y="62" font-size="34" font-weight="700">청년 제도별 정부 지원 최대액</text>
 <text class="s" x="52" y="96" font-size="20">2026년 제도 기준 · 이자·금리 우대 제외</text>
 <text class="t" x="300" y="156" font-size="21" text-anchor="end">청년내일저축계좌(3년)</text>
@@ -20,5 +20,6 @@
 <rect class="bar" x="320" y="324" width="36" height="30" rx="6"/>
 <text class="v" x="370" y="348" font-size="21" font-weight="700">108만원</text>
 <line class="rule" x1="52" y1="440" x2="848" y2="440"/>
-<text class="s" x="52" y="470" font-size="16">내일저축계좌는 3년 정부 지원 1,080만원, 미래적금은 3년 기여금, 청년월세는 24개월 합계. 소득·재산 요건 충족 시</text>
+<text class="s" x="52" y="470" font-size="16">내일저축계좌는 3년 정부 지원 1,080만원, 미래적금은 3년 기여금, 청년월세는 24개월 합계.</text>
+<text class="s" x="52" y="492" font-size="16">소득·재산요건 충족 시</text>
 </svg>

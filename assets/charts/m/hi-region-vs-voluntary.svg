@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 262" width="380" height="262" role="img" aria-label="퇴직 후 월 보험료, 지역가입자 vs 임의계속가입">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="262" rx="12"/>
-<text class="t" x="18" y="36" font-size="20" font-weight="700">퇴직 후 월 보험료, 지역가입자 vs </text>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">퇴직 후 월 보험료, 지역가입자 vs</text>
 <text class="t" x="18" y="61" font-size="20" font-weight="700">임의계속가입</text>
-<text class="s" x="18" y="87" font-size="13">보수월액 400만원 · 소득 2,400만원 · 재산 과표 3억</text>
-<text class="s" x="18" y="105" font-size="13">원 · 2026년</text>
+<text class="s" x="18" y="87" font-size="13">보수월액 400만원 · 소득 2,400만원 · 재산 과표</text>
+<text class="s" x="18" y="105" font-size="13">3억원 · 2026년</text>
 <text class="t" x="18" y="129" font-size="15">지역가입자</text>
 <text class="v" x="362" y="129" font-size="15" font-weight="700" text-anchor="end">26.2만원</text>
 <rect class="track" x="18" y="137" width="344" height="8" rx="4"/>
@@ -14,6 +14,6 @@
 <rect class="track" x="18" y="183" width="344" height="8" rx="4"/>
 <rect class="hi" x="18" y="183" width="210" height="8" rx="4"/>
 <line class="rule" x1="18" y1="208" x2="362" y2="208"/>
-<text class="s" x="18" y="225" font-size="13">피부양자로 남을 수 있으면 0원입니다. 임의계속가입은</text>
-<text class="s" x="18" y="242" font-size="13"> 최대 36개월까지만 유지됩니다.</text>
+<text class="s" x="18" y="225" font-size="13">피부양자로 남을 수 있으면 0원입니다.</text>
+<text class="s" x="18" y="242" font-size="13">임의계속가입은최대 36개월까지만 유지됩니다.</text>
 </svg>

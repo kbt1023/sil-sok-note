@@ -16,6 +16,6 @@
 <rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="186" width="103" height="8" rx="4"/>
 <line class="rule" x1="18" y1="211" x2="362" y2="211"/>
-<text class="s" x="18" y="228" font-size="13">과세기간 개시일 기준 6세 이하 자녀. 회사가 주는 금</text>
-<text class="s" x="18" y="245" font-size="13">액이 한도보다 적으면 받은 금액까지만 비과세</text>
+<text class="s" x="18" y="228" font-size="13">과세기간 개시일 기준 6세 이하 자녀. 회사가 주는</text>
+<text class="s" x="18" y="245" font-size="13">금액이 한도보다 적으면 받은 금액까지만 비과세</text>
 </svg>

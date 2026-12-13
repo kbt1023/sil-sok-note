@@ -24,6 +24,6 @@
 <rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="278" width="69" height="8" rx="4"/>
 <line class="rule" x1="18" y1="303" x2="362" y2="303"/>
-<text class="s" x="18" y="320" font-size="13">장애인·경로우대는 기본공제 대상자에게만 추가, 부녀자</text>
-<text class="s" x="18" y="337" font-size="13">·한부모는 세대 기준 1회</text>
+<text class="s" x="18" y="320" font-size="13">장애인·경로우대는 기본공제 대상자에게만 추가,</text>
+<text class="s" x="18" y="337" font-size="13">부녀자·한부모는 세대 기준 1회</text>
 </svg>

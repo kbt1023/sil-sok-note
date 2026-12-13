@@ -12,6 +12,6 @@
 <rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="140" width="84" height="8" rx="4"/>
 <line class="rule" x1="18" y1="165" x2="362" y2="165"/>
-<text class="s" x="18" y="182" font-size="13">2026년 1기 신고 대상은 692만 명이었습니다. 2027년</text>
-<text class="s" x="18" y="199" font-size="13">도 구조는 같습니다.</text>
+<text class="s" x="18" y="182" font-size="13">2026년 1기 신고 대상은 692만 명이었습니다.</text>
+<text class="s" x="18" y="199" font-size="13">2027년도 구조는 같습니다.</text>
 </svg>

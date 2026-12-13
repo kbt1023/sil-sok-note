@@ -24,6 +24,6 @@
 <rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="278" width="117" height="8" rx="4"/>
 <line class="rule" x1="18" y1="303" x2="362" y2="303"/>
-<text class="s" x="18" y="320" font-size="13">회사가 같은 금액을 부담합니다. 보수 외 소득이 연 2,</text>
-<text class="s" x="18" y="337" font-size="13">000만원을 넘으면 별도 보험료가 붙습니다</text>
+<text class="s" x="18" y="320" font-size="13">회사가 같은 금액을 부담합니다. 보수 외 소득이 연</text>
+<text class="s" x="18" y="337" font-size="13">2,000만원을 넘으면 별도 보험료가 붙습니다</text>
 </svg>

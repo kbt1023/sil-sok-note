@@ -20,7 +20,7 @@
 <rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="232" width="115" height="8" rx="4"/>
 <line class="rule" x1="18" y1="257" x2="362" y2="257"/>
-<text class="s" x="18" y="274" font-size="13">매출이 아니라 필요경비를 뺀 사업소득금액 기준입니다.</text>
-<text class="s" x="18" y="291" font-size="13"> 납입한도 연 1,800만원과 소득공제 한도는 별개입니다</text>
-<text class="s" x="18" y="308" font-size="13">.</text>
+<text class="s" x="18" y="274" font-size="13">기준은 매출이 아니라 필요경비를 뺀</text>
+<text class="s" x="18" y="291" font-size="13">사업소득금액입니다. 납입한도(연 1,800만원)와</text>
+<text class="s" x="18" y="308" font-size="13">별개입니다.</text>
 </svg>

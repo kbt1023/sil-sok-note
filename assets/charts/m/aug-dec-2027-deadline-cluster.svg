@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 474" width="380" height="474" role="img" aria-label="2027년 8~12월, 한 날에 겹치는 마감">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="474" rx="12"/>
-<text class="t" x="18" y="36" font-size="20" font-weight="700">2027년 8~12월, 한 날에 겹치는 마</text>
-<text class="t" x="18" y="61" font-size="20" font-weight="700">감</text>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">2027년 8~12월, 한 날에 겹치는</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">마감</text>
 <text class="s" x="18" y="87" font-size="13">법정 기한과 2027년 공휴일·주말 이월을 반영</text>
 <text class="t" x="18" y="111" font-size="15">8월 31일(화)</text>
 <text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">3건</text>
@@ -33,6 +33,6 @@
 <rect class="track" x="18" y="395" width="344" height="8" rx="4"/>
 <rect class="hi" x="18" y="395" width="344" height="8" rx="4"/>
 <line class="rule" x1="18" y1="420" x2="362" y2="420"/>
-<text class="s" x="18" y="437" font-size="13">12월 31일(금)에 네 건, 8월 31일(화)에 세 건이 겹칩</text>
-<text class="s" x="18" y="454" font-size="13">니다.</text>
+<text class="s" x="18" y="437" font-size="13">12월 31일(금)에 네 건, 8월 31일(화)에 세 건이</text>
+<text class="s" x="18" y="454" font-size="13">겹칩니다.</text>
 </svg>

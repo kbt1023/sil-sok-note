@@ -2,7 +2,7 @@
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="312" rx="12"/>
 <text class="t" x="18" y="36" font-size="20" font-weight="700">퇴직금 1억·근속 20년, 세금은 얼마</text>
-<text class="s" x="18" y="62" font-size="13">국세와 지방소득세를 합한 금액 · 일시금과 연금수령 </text>
+<text class="s" x="18" y="62" font-size="13">국세와 지방소득세를 합한 금액 · 일시금과 연금수령</text>
 <text class="s" x="18" y="80" font-size="13">비교</text>
 <text class="t" x="18" y="104" font-size="15">일시금</text>
 <text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">123.2만원</text>

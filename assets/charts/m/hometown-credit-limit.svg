@@ -12,6 +12,6 @@
 <rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="140" width="196" height="8" rx="4"/>
 <line class="rule" x1="18" y1="165" x2="362" y2="165"/>
-<text class="s" x="18" y="182" font-size="13">2027년은 4권역 기부 시 국회 통과안. 권역 명단과 최</text>
-<text class="s" x="18" y="199" font-size="13">종 공제율은 시행령으로 정해집니다</text>
+<text class="s" x="18" y="182" font-size="13">2027년은 4권역 기부 시 국회 통과안. 권역 명단과</text>
+<text class="s" x="18" y="199" font-size="13">최종 공제율은 시행령으로 정해집니다</text>
 </svg>

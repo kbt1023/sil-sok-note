@@ -20,6 +20,6 @@
 <rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
 <rect class="hi" x="18" y="232" width="295" height="8" rx="4"/>
 <line class="rule" x1="18" y1="257" x2="362" y2="257"/>
-<text class="s" x="18" y="274" font-size="13">아시아나는 등급에 따라 10년 또는 12년, 통신사 포인</text>
-<text class="s" x="18" y="291" font-size="13">트는 적립일부터 5년</text>
+<text class="s" x="18" y="274" font-size="13">아시아나는 등급에 따라 10년 또는 12년, 통신사</text>
+<text class="s" x="18" y="291" font-size="13">포인트는 적립일부터 5년</text>
 </svg>

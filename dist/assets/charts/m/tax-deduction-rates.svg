@@ -24,6 +24,6 @@
 <rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="278" width="129" height="8" rx="4"/>
 <line class="rule" x1="18" y1="303" x2="362" y2="303"/>
-<text class="s" x="18" y="320" font-size="13">문화체육(도서·공연·영화·수영장 등) 30%는 총급여 7,0</text>
-<text class="s" x="18" y="337" font-size="13">00만원 이하만 적용</text>
+<text class="s" x="18" y="320" font-size="13">문화체육(도서·공연·영화·수영장 등) 30%는 총급여</text>
+<text class="s" x="18" y="337" font-size="13">7,000만원 이하만 적용</text>
 </svg>

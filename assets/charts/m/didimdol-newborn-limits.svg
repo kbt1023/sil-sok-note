@@ -2,8 +2,8 @@
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="346" rx="12"/>
 <text class="t" x="18" y="36" font-size="20" font-weight="700">디딤돌·신생아 특례 최대 한도</text>
-<text class="s" x="18" y="62" font-size="13">2026년 12월 기준 · 무주택 세대주 · 2025.6.27 이후</text>
-<text class="s" x="18" y="80" font-size="13"> 매매계약</text>
+<text class="s" x="18" y="62" font-size="13">2026년 12월 기준 · 무주택 세대주 · 2025.6.27</text>
+<text class="s" x="18" y="80" font-size="13">이후매매계약</text>
 <text class="t" x="18" y="104" font-size="15">일반 디딤돌</text>
 <text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">2억원</text>
 <rect class="track" x="18" y="112" width="344" height="8" rx="4"/>
@@ -21,7 +21,7 @@
 <rect class="track" x="18" y="250" width="344" height="8" rx="4"/>
 <rect class="hi" x="18" y="250" width="344" height="8" rx="4"/>
 <line class="rule" x1="18" y1="275" x2="362" y2="275"/>
-<text class="s" x="18" y="292" font-size="13">이전 계약은 일반 2.5억·생애최초 3억·신혼 4억. 실제 </text>
-<text class="s" x="18" y="309" font-size="13">승인액은 LTV·DTI·방공제를 적용한 값 중 가장 작은 금</text>
-<text class="s" x="18" y="326" font-size="13">액입니다.</text>
+<text class="s" x="18" y="292" font-size="13">2025.6.27 이전 계약은 일반 2.5억·생애최초</text>
+<text class="s" x="18" y="309" font-size="13">3억·신혼4억원. 실제 승인액은 LTV·DTI·방공제 중</text>
+<text class="s" x="18" y="326" font-size="13">가장 작은 값.</text>
 </svg>

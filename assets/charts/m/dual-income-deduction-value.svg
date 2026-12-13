@@ -20,6 +20,6 @@
 <rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="232" width="57" height="8" rx="4"/>
 <line class="rule" x1="18" y1="257" x2="362" y2="257"/>
-<text class="s" x="18" y="274" font-size="13">150만원 × 세율 × 1.1. 같은 공제라도 세율이 높은 쪽</text>
-<text class="s" x="18" y="291" font-size="13">에 올릴수록 절세가 큽니다.</text>
+<text class="s" x="18" y="274" font-size="13">150만원 × 세율 × 1.1. 같은 공제라도 세율이 높은</text>
+<text class="s" x="18" y="291" font-size="13">쪽에 올릴수록 절세가 큽니다.</text>
 </svg>

@@ -2,8 +2,8 @@
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="375" rx="12"/>
 <text class="t" x="18" y="36" font-size="20" font-weight="700">보수 외 소득별 월 추가 건강보험료</text>
-<text class="s" x="18" y="62" font-size="13">2026년 요율 · 사업소득 100% 평가 · 연 2,000만원 초</text>
-<text class="s" x="18" y="80" font-size="13">과분에만 부과</text>
+<text class="s" x="18" y="62" font-size="13">2026년 요율 · 사업소득 100% 평가 · 연 2,000만원</text>
+<text class="s" x="18" y="80" font-size="13">초과분에만 부과</text>
 <text class="t" x="18" y="104" font-size="15">1억원</text>
 <text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">54.2만원</text>
 <rect class="track" x="18" y="112" width="344" height="8" rx="4"/>
@@ -25,6 +25,6 @@
 <rect class="track" x="18" y="296" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="296" width="19" height="8" rx="4"/>
 <line class="rule" x1="18" y1="321" x2="362" y2="321"/>
-<text class="s" x="18" y="338" font-size="13">장기요양보험료를 포함한 금액입니다. 2,000만원 이하</text>
-<text class="s" x="18" y="355" font-size="13">는 0원입니다.</text>
+<text class="s" x="18" y="338" font-size="13">장기요양보험료를 포함한 금액입니다. 2,000만원</text>
+<text class="s" x="18" y="355" font-size="13">이하는 0원입니다.</text>
 </svg>

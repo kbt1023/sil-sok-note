@@ -12,6 +12,6 @@
 <rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="140" width="66" height="8" rx="4"/>
 <line class="rule" x1="18" y1="165" x2="362" y2="165"/>
-<text class="s" x="18" y="182" font-size="13">숨은 보험금은 2026년 7월, 카드포인트는 2026년 11월</text>
-<text class="s" x="18" y="199" font-size="13"> 발표치</text>
+<text class="s" x="18" y="182" font-size="13">숨은 보험금은 2026년 7월, 카드포인트는 2026년</text>
+<text class="s" x="18" y="199" font-size="13">11월발표치</text>
 </svg>

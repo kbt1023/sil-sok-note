@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 262" width="380" height="262" role="img" aria-label="전세 2억 vs 월세 70만, 2년 실질비용">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="262" rx="12"/>
-<text class="t" x="18" y="36" font-size="20" font-weight="700">전세 2억 vs 월세 70만, 2년 실질</text>
-<text class="t" x="18" y="61" font-size="20" font-weight="700">비용</text>
-<text class="s" x="18" y="87" font-size="13">전세대출 40%·금리 4.6%·보증료 0.13%, 예금 3.6% · </text>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">전세 2억 vs 월세 70만, 2년</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">실질비용</text>
+<text class="s" x="18" y="87" font-size="13">전세대출 40%·금리 4.6%·보증료 0.13%, 예금 3.6% ·</text>
 <text class="s" x="18" y="105" font-size="13">세제혜택 차감 후</text>
 <text class="t" x="18" y="129" font-size="15">월세(보증금 2,000만)</text>
 <text class="v" x="362" y="129" font-size="15" font-weight="700" text-anchor="end">1,516만원</text>
@@ -14,6 +14,6 @@
 <rect class="track" x="18" y="183" width="344" height="8" rx="4"/>
 <rect class="hi" x="18" y="183" width="275" height="8" rx="4"/>
 <line class="rule" x1="18" y1="208" x2="362" y2="208"/>
-<text class="s" x="18" y="225" font-size="13">전세 1,439만원, 월세 1,516만원. 차이는 2년 77만원(</text>
-<text class="s" x="18" y="242" font-size="13">월 3만 2,000원)입니다.</text>
+<text class="s" x="18" y="225" font-size="13">전세 1,439만원, 월세 1,516만원. 차이는 2년</text>
+<text class="s" x="18" y="242" font-size="13">77만원(월 3만 2,000원)입니다.</text>
 </svg>

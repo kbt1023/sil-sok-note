@@ -28,6 +28,6 @@
 <rect class="track" x="18" y="324" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="324" width="142" height="8" rx="4"/>
 <line class="rule" x1="18" y1="349" x2="362" y2="349"/>
-<text class="s" x="18" y="366" font-size="13">2026년 소득분은 2027년 5월 정기신청에서 165·285·33</text>
-<text class="s" x="18" y="383" font-size="13">0만원 그대로입니다</text>
+<text class="s" x="18" y="366" font-size="13">2026년 소득분은 2027년 5월 정기신청에서</text>
+<text class="s" x="18" y="383" font-size="13">165·285·330만원 그대로입니다</text>
 </svg>

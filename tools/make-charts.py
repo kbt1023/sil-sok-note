@@ -1168,7 +1168,7 @@ CHARTS = [
         "sub": "2026년 12월 기준 · 무주택 세대주 · 2025.6.27 이후 매매계약",
         "unit": "억원",
         "max": 4,
-        "note": "이전 계약은 일반 2.5억·생애최초 3억·신혼 4억. 실제 승인액은 LTV·DTI·방공제를 적용한 값 중 가장 작은 금액입니다.",
+        "note": "2025.6.27 이전 계약은 일반 2.5억·생애최초 3억·신혼 4억원. 실제 승인액은 LTV·DTI·방공제 중 가장 작은 값.",
         "rows": [
             ("일반 디딤돌", 2, False),
             ("생애최초", 2.4, False),
@@ -1182,7 +1182,7 @@ CHARTS = [
         "sub": "2026년 12월 고시 · 수도권 주택 · 우대금리 적용 전",
         "unit": "%",
         "max": 4,
-        "note": "지방 주택은 0.2%p 낮습니다. 신생아 특례는 5년만 특례금리이고, 이후에는 소득에 따라 특례금리+0.75%p 또는 시중 최저금리가 적용됩니다.",
+        "note": "지방 주택은 0.2%p 낮습니다. 신생아 특례는 5년 뒤 소득에 따라 금리가 바뀝니다(특례+0.75%p 또는 시중 최저).",
         "rows": [
             ("일반 디딤돌", 3.8, False),
             ("신혼부부전용", 3.5, False),
@@ -1195,7 +1195,7 @@ CHARTS = [
         "sub": "2026년 귀속 · 사업소득금액 구간별",
         "unit": "만원",
         "max": 600,
-        "note": "매출이 아니라 필요경비를 뺀 사업소득금액 기준입니다. 납입한도 연 1,800만원과 소득공제 한도는 별개입니다.",
+        "note": "기준은 매출이 아니라 필요경비를 뺀 사업소득금액입니다. 납입한도(연 1,800만원)와 별개입니다.",
         "rows": [
             ("4천만원 이하", 600, True),
             ("4천만~6천만원", 500, False),
@@ -1209,7 +1209,7 @@ CHARTS = [
         "sub": "사업소득 3,500만원 · 한계세율 16.5%(지방세 포함) 가정",
         "unit": "만원",
         "max": 250,
-        "note": "노란우산은 소득공제, 연금계좌는 세액공제라 함께 받을 수 있습니다. 실제 절세액은 과세표준 구간과 다른 공제에 따라 달라집니다.",
+        "note": "노란우산은 소득공제, 연금계좌는 세액공제라 함께 받을 수 있습니다. 실제 절세액은 과세표준 구간에 따라 달라집니다.",
         "rows": [
             ("노란우산 600만원", 99, False),
             ("연금저축·IRP 900만원", 148.5, False),
@@ -1237,7 +1237,9 @@ def render(chart):
     row_h = 64
     top = 132
     bottom = top + row_h * len(rows) + 52
-    h = bottom + 46
+    # 각주가 길면 잘리지 않게 900px 폭에 맞춰 줄을 나눈다(모바일 판은 따로 나눈다).
+    note_lines = wrap_lines(chart["note"], 16, W - 104)
+    h = bottom + 46 + (len(note_lines) - 1) * 22
     bar_x = 320
     bar_max = 395
 
@@ -1280,7 +1282,8 @@ def render(chart):
         )
 
     parts.append(f'<line class="rule" x1="52" y1="{bottom}" x2="{W - 52}" y2="{bottom}"/>')
-    parts.append(f'<text class="s" x="52" y="{bottom + 30}" font-size="16">{escape(chart["note"])}</text>')
+    for i, line in enumerate(note_lines):
+        parts.append(f'<text class="s" x="52" y="{bottom + 30 + i * 22}" font-size="16">{escape(line)}</text>')
     parts.append("</svg>")
     return "\n".join(parts)
 
@@ -1294,11 +1297,17 @@ def text_w(text, size):
 
 
 def wrap_lines(text, size, max_width):
+    """폭을 넘으면 줄을 바꾸되, 띄어쓰기가 가까우면 그 자리에서 끊어 단어가 잘리지 않게 한다."""
     lines, cur = [], ""
     for ch in text:
         if text_w(cur + ch, size) > max_width and cur:
-            lines.append(cur)
-            cur = ch
+            cut = cur.rfind(" ")
+            if cut > 0 and cut > len(cur) * 0.6:
+                lines.append(cur[:cut])
+                cur = (cur[cut + 1:] + ch).strip()
+            else:
+                lines.append(cur)
+                cur = ch
         else:
             cur += ch
     if cur:

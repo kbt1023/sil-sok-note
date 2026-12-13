@@ -28,6 +28,6 @@
 <rect class="track" x="18" y="324" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="324" width="21" height="8" rx="4"/>
 <line class="rule" x1="18" y1="349" x2="362" y2="349"/>
-<text class="s" x="18" y="366" font-size="13">청약과 전세대출은 합쳐 400만원, 주담대까지 더한 전</text>
-<text class="s" x="18" y="383" font-size="13">체 금액도 주담대 조건별 한도를 넘을 수 없습니다</text>
+<text class="s" x="18" y="366" font-size="13">청약과 전세대출은 합쳐 400만원, 주담대까지 더한</text>
+<text class="s" x="18" y="383" font-size="13">전체 금액도 주담대 조건별 한도를 넘을 수 없습니다</text>
 </svg>

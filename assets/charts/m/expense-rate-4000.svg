@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 262" width="380" height="262" role="img" aria-label="수입 4,000만원, 경비로 인정되는 금액">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="262" rx="12"/>
-<text class="t" x="18" y="36" font-size="20" font-weight="700">수입 4,000만원, 경비로 인정되는 </text>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">수입 4,000만원, 경비로 인정되는</text>
 <text class="t" x="18" y="61" font-size="20" font-weight="700">금액</text>
-<text class="s" x="18" y="87" font-size="13">단순경비율 60%와 기준경비율(주요경비 800만원+10%) </text>
+<text class="s" x="18" y="87" font-size="13">단순경비율 60%와 기준경비율(주요경비 800만원+10%)</text>
 <text class="s" x="18" y="105" font-size="13">비교</text>
 <text class="t" x="18" y="129" font-size="15">단순경비율 60%</text>
 <text class="v" x="362" y="129" font-size="15" font-weight="700" text-anchor="end">2,400만원</text>
@@ -14,6 +14,6 @@
 <rect class="track" x="18" y="183" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="183" width="172" height="8" rx="4"/>
 <line class="rule" x1="18" y1="208" x2="362" y2="208"/>
-<text class="s" x="18" y="225" font-size="13">경비가 1,200만원 줄면 소득금액은 1,600만원에서 2,8</text>
-<text class="s" x="18" y="242" font-size="13">00만원이 됩니다.</text>
+<text class="s" x="18" y="225" font-size="13">경비가 1,200만원 줄면 소득금액은 1,600만원에서</text>
+<text class="s" x="18" y="242" font-size="13">2,800만원이 됩니다.</text>
 </svg>

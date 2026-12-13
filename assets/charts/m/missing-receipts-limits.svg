@@ -24,7 +24,7 @@
 <rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="278" width="10" height="8" rx="4"/>
 <line class="rule" x1="18" y1="303" x2="362" y2="303"/>
-<text class="s" x="18" y="320" font-size="13">월세는 세액공제 대상 월세 한도, 학원비·교복은 교육</text>
-<text class="s" x="18" y="337" font-size="13">비 공제 한도, 안경은 의료비에 넣을 수 있는 1인당 한</text>
-<text class="s" x="18" y="354" font-size="13">도</text>
+<text class="s" x="18" y="320" font-size="13">월세는 세액공제 대상 월세 한도, 학원비·교복은</text>
+<text class="s" x="18" y="337" font-size="13">교육비 공제 한도, 안경은 의료비에 넣을 수 있는</text>
+<text class="s" x="18" y="354" font-size="13">1인당 한도</text>
 </svg>

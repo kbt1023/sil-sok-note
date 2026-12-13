@@ -20,6 +20,6 @@
 <rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="232" width="98" height="8" rx="4"/>
 <line class="rule" x1="18" y1="257" x2="362" y2="257"/>
-<text class="s" x="18" y="274" font-size="13">300만원을 넘겨 넣어도 공제는 120만원에서 멈춥니다. </text>
+<text class="s" x="18" y="274" font-size="13">300만원을 넘겨 넣어도 공제는 120만원에서 멈춥니다.</text>
 <text class="s" x="18" y="291" font-size="13">월 25만원씩 12개월이면 한도를 채웁니다.</text>
 </svg>

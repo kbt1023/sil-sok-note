@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 336" width="380" height="336" role="img" aria-label="종합소득세 중간예납, 11월과 1월로 나누기">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="336" rx="12"/>
-<text class="t" x="18" y="36" font-size="20" font-weight="700">종합소득세 중간예납, 11월과 1월로</text>
-<text class="t" x="18" y="61" font-size="20" font-weight="700"> 나누기</text>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">종합소득세 중간예납, 11월과</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">1월로나누기</text>
 <text class="s" x="18" y="87" font-size="13">중간예납세액 1,000만원 초과분을 분납할 때</text>
 <text class="t" x="18" y="111" font-size="15">1,800만원 · 11월 30일</text>
 <text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">1,000만원</text>
@@ -21,6 +21,6 @@
 <rect class="track" x="18" y="257" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="257" width="322" height="8" rx="4"/>
 <line class="rule" x1="18" y1="282" x2="362" y2="282"/>
-<text class="s" x="18" y="299" font-size="13">1,800만원이면 11월 1,000만원, 나머지 800만원은 분</text>
-<text class="s" x="18" y="316" font-size="13">납합니다.</text>
+<text class="s" x="18" y="299" font-size="13">1,800만원이면 11월 1,000만원, 나머지 800만원은</text>
+<text class="s" x="18" y="316" font-size="13">분납합니다.</text>
 </svg>

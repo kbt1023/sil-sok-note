@@ -32,7 +32,7 @@
 <rect class="track" x="18" y="370" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="370" width="28" height="8" rx="4"/>
 <line class="rule" x1="18" y1="395" x2="362" y2="395"/>
-<text class="s" x="18" y="412" font-size="13">6억원을 1원이라도 넘기면 1%가 아니라 비례세율이 집</text>
-<text class="s" x="18" y="429" font-size="13">값 전체에 붙어, 6억원과 7억원의 세금 차이가 623만원</text>
-<text class="s" x="18" y="446" font-size="13">까지 벌어집니다.</text>
+<text class="s" x="18" y="412" font-size="13">6억원을 1원이라도 넘기면 1%가 아니라 비례세율이</text>
+<text class="s" x="18" y="429" font-size="13">집값 전체에 붙어, 6억원과 7억원의 세금 차이가</text>
+<text class="s" x="18" y="446" font-size="13">623만원까지 벌어집니다.</text>
 </svg>

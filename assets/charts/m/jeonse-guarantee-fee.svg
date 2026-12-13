@@ -2,8 +2,8 @@
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
 <rect class="bg" x="0" y="0" width="380" height="283" rx="12"/>
 <text class="t" x="18" y="36" font-size="20" font-weight="700">같은 집 2년 보증료, 기관별로 얼마</text>
-<text class="s" x="18" y="62" font-size="13">서울 아파트 시세 4억 · 보증금 3억 · 선순위채권 0 ·</text>
-<text class="s" x="18" y="80" font-size="13"> 2년 계약</text>
+<text class="s" x="18" y="62" font-size="13">서울 아파트 시세 4억 · 보증금 3억 · 선순위채권 0</text>
+<text class="s" x="18" y="80" font-size="13">·2년 계약</text>
 <text class="t" x="18" y="104" font-size="15">SGI서울보증</text>
 <text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">137.4만원</text>
 <rect class="track" x="18" y="112" width="344" height="8" rx="4"/>
@@ -17,6 +17,6 @@
 <rect class="track" x="18" y="204" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="204" width="146" height="8" rx="4"/>
 <line class="rule" x1="18" y1="229" x2="362" y2="229"/>
-<text class="s" x="18" y="246" font-size="13">HUG 0.154% · HF 0.11% · SGI 0.229% 적용. 요율은 </text>
+<text class="s" x="18" y="246" font-size="13">HUG 0.154% · HF 0.11% · SGI 0.229% 적용. 요율은</text>
 <text class="s" x="18" y="263" font-size="13">집값 산정과 부채비율에 따라 달라집니다</text>
 </svg>

@@ -24,6 +24,6 @@
 <rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="278" width="69" height="8" rx="4"/>
 <line class="rule" x1="18" y1="303" x2="362" y2="303"/>
-<text class="s" x="18" y="320" font-size="13">10만원까지 전액, 20만원까지 44%, 초과분 16.5%. 공</text>
-<text class="s" x="18" y="337" font-size="13">제는 결정세액 한도 안에서만</text>
+<text class="s" x="18" y="320" font-size="13">10만원까지 전액, 20만원까지 44%, 초과분 16.5%.</text>
+<text class="s" x="18" y="337" font-size="13">공제는 결정세액 한도 안에서만</text>
 </svg>

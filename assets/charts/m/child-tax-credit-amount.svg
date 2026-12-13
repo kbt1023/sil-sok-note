@@ -20,7 +20,7 @@
 <rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="232" width="54" height="8" rx="4"/>
 <line class="rule" x1="18" y1="257" x2="362" y2="257"/>
-<text class="s" x="18" y="274" font-size="13">3명 이상은 55만원에 2명을 넘는 1명당 40만원을 더합</text>
-<text class="s" x="18" y="291" font-size="13">니다(4명 135만원). 2026년 대상은 9세 이상, 2017년</text>
-<text class="s" x="18" y="308" font-size="13">생은 제외</text>
+<text class="s" x="18" y="274" font-size="13">3명 이상은 55만원에 2명을 넘는 1명당 40만원을</text>
+<text class="s" x="18" y="291" font-size="13">더합니다(4명 135만원). 2026년 대상은 9세 이상,</text>
+<text class="s" x="18" y="308" font-size="13">2017년생은 제외</text>
 </svg>

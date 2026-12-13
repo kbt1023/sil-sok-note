@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 614" width="900" height="614" role="img" aria-label="같은 6억원 아파트, 2년·5년 순비용">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 636" width="900" height="636" role="img" aria-label="같은 6억원 아파트, 2년·5년 순비용">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
-<rect class="bg" x="0" y="0" width="900" height="614" rx="14"/>
+<rect class="bg" x="0" y="0" width="900" height="636" rx="14"/>
 <text class="t" x="52" y="62" font-size="34" font-weight="700">같은 6억원 아파트, 2년·5년 순비용</text>
 <text class="s" x="52" y="96" font-size="20">전세 3.6억 · 월세 90만원 · 현금 2억 · 집값 연 2% · 중개보수 포함</text>
 <text class="t" x="300" y="156" font-size="21" text-anchor="end">5년 전세</text>
@@ -28,5 +28,6 @@
 <rect class="hi" x="320" y="452" width="115" height="30" rx="6"/>
 <text class="v" x="449" y="476" font-size="21" font-weight="700">2,039만원</text>
 <line class="rule" x1="52" y1="568" x2="848" y2="568"/>
-<text class="s" x="52" y="598" font-size="16">2년은 월세가, 5년은 월세와 매매가 37만원 차이입니다. 취득세·보유세·기회비용·세제혜택·집값 변동·중개보수를 모두 넣은 값입니다.</text>
+<text class="s" x="52" y="598" font-size="16">2년은 월세가, 5년은 월세와 매매가 37만원 차이입니다. 취득세·보유세·기회비용·세제혜택·집값</text>
+<text class="s" x="52" y="620" font-size="16">변동·중개보수를 모두 넣은 값입니다.</text>
 </svg>

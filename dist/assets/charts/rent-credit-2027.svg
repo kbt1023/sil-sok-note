@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="월세 연 1,440만원, 세액공제는 얼마">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 508" width="900" height="508" role="img" aria-label="월세 연 1,440만원, 세액공제는 얼마">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
-<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<rect class="bg" x="0" y="0" width="900" height="508" rx="14"/>
 <text class="t" x="52" y="62" font-size="34" font-weight="700">월세 연 1,440만원, 세액공제는 얼마</text>
 <text class="s" x="52" y="96" font-size="20">2026년과 2027년 지급분 비교 · 지방소득세 제외</text>
 <text class="t" x="300" y="156" font-size="21" text-anchor="end">2027년 청년 17%</text>
@@ -20,5 +20,6 @@
 <rect class="bar" x="320" y="324" width="228" height="30" rx="6"/>
 <text class="v" x="562" y="348" font-size="21" font-weight="700">150만원</text>
 <line class="rule" x1="52" y1="440" x2="848" y2="440"/>
-<text class="s" x="52" y="470" font-size="16">2026년은 연 1,000만원 한도, 2027년 지급분부터 1,400만원. 청년 17%는 2027~2029년 지급분에만 적용됩니다</text>
+<text class="s" x="52" y="470" font-size="16">2026년은 연 1,000만원 한도, 2027년 지급분부터 1,400만원. 청년 17%는 2027~2029년 지급분에만</text>
+<text class="s" x="52" y="492" font-size="16">적용됩니다</text>
 </svg>

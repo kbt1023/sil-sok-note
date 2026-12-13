@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="2027년 4~5월, 마감이 몰리는 날">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 572" width="900" height="572" role="img" aria-label="2027년 4~5월, 마감이 몰리는 날">
 <style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
-<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<rect class="bg" x="0" y="0" width="900" height="572" rx="14"/>
 <text class="t" x="52" y="62" font-size="34" font-weight="700">2027년 4~5월, 마감이 몰리는 날</text>
 <text class="s" x="52" y="96" font-size="20">날짜별 마감 건수 · 2026년 12월 13일 법령 기준</text>
 <text class="t" x="300" y="156" font-size="21" text-anchor="end">4월 12일(월)</text>
@@ -24,5 +24,6 @@
 <rect class="hi" x="320" y="388" width="329" height="30" rx="6"/>
 <text class="v" x="663" y="412" font-size="21" font-weight="700">5건</text>
 <line class="rule" x1="52" y1="504" x2="848" y2="504"/>
-<text class="s" x="52" y="534" font-size="16">5월 31일에는 종합소득세·개인지방소득세, 장려금 정기신청, 국민연금 소득총액신고, 4월분 간이지급명세서가 겹칩니다.</text>
+<text class="s" x="52" y="534" font-size="16">5월 31일에는 종합소득세·개인지방소득세, 장려금 정기신청, 국민연금 소득총액신고, 4월분</text>
+<text class="s" x="52" y="556" font-size="16">간이지급명세서가 겹칩니다.</text>
 </svg>
