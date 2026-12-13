@@ -5,9 +5,9 @@
 <text class="t" x="18" y="61" font-size="20" font-weight="700">얼마 오르나</text>
 <text class="s" x="18" y="87" font-size="13">4대보험·소득세를 뺀 뒤 손에 남는 비율</text>
 <text class="t" x="18" y="111" font-size="15">3,000→3,100만</text>
-<text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">81%</text>
+<text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">78.5%</text>
 <rect class="track" x="18" y="119" width="344" height="8" rx="4"/>
-<rect class="hi" x="18" y="119" width="310" height="8" rx="4"/>
+<rect class="hi" x="18" y="119" width="300" height="8" rx="4"/>
 <text class="t" x="18" y="157" font-size="15">5,000→5,100만</text>
 <text class="v" x="362" y="157" font-size="15" font-weight="700" text-anchor="end">75.4%</text>
 <rect class="track" x="18" y="165" width="344" height="8" rx="4"/>

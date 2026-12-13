@@ -162,6 +162,7 @@ IRP를 해지하거나 한도를 넘겨 인출하면 이연퇴직소득에는 �
 
 ## 함께 보면 좋은 글
 
+- [퇴직금 vs 퇴직연금(IRP) — 일시금·연금 실수령과 건보료 피부양자](/severance-vs-retirement-pension-irp-2026/)
 - [연금저축·IRP 900만원 — 12월 31일까지 넣으면 148만 5,000원](/pension-savings-irp-tax-credit-2026/)
 - [2027년 달라지는 연말정산 — 청년 IRP 15%, 부양가족 300만원](/tax-changes-2027-household/)
 - [2026년 귀속 연말정산 일괄제공·간소화 가이드](/year-end-tax-2026-bulk-service-guide/)

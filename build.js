@@ -225,7 +225,9 @@ const SYNONYM_GROUPS = [
   ['구직급여', '실업급여'],
   ['고향사랑', '고향사랑기부', '고향사랑기부금'],
   ['월세', '월세 세액공제'],
-  ['보수총액', '4대보험']
+  ['보수총액', '4대보험'],
+  ['양도세', '양도소득세'],
+  ['실수령', '실수령액']
 ];
 
 // 글 본문에 한 낱말이라도 있으면 같은 묶음의 다른 낱말을 검색어로 더해 둔다.
@@ -490,12 +492,12 @@ function searchModalHtml() {
   <div class="search-backdrop" data-search-close></div>
   <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="site-search-title">
     <p class="sr-only" id="site-search-title">글 검색</p>
-    <form class="search-form" role="search" action="/posts/" method="get" data-search-form>
+    <form class="search-form" role="search" action="/search/" method="get" data-search-form>
       <svg class="search-form-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
       <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
     </form>
-    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그와 질문에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
     <div class="search-suggest" data-search-suggest>
       <p class="search-suggest-label">많이 찾는 낱말</p>
       <div class="search-suggest-chips">
@@ -511,7 +513,7 @@ function searchModalHtml() {
       </div>
     </div>
     <div class="search-foot">
-      <a href="/posts/" data-search-all>전체 글에서 직접 찾기</a>
+      <a href="/search/" data-search-all>통합 검색에서 직접 찾기</a>
       <span class="search-count" data-search-count aria-live="polite"></span>
     </div>
   </div>
@@ -796,7 +798,8 @@ const CALC_LABELS = {
   'calc-irp': 'IRP 연금수령 감면·한도',
   'calc-unemployment': '실업급여 예상 수급액',
   'calc-jeonse_vs_rent': '전세 vs 월세 2년 총비용',
-  'calc-refinance': '주담대 갈아타기 손익분기'
+  'calc-refinance': '주담대 갈아타기 손익분기',
+  'calc-take_home': '2026~2027 연봉 실수령액'
 };
 const CALC_PROMOS = {
   'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension'],
@@ -819,7 +822,10 @@ const CALC_PROMOS = {
   'mortgage-refinance-prepayment-fee-2027': ['calc-refinance', 'calc-jeonse_vs_rent'],
   'housing-deduction-2026-comparison': ['calc-jeonse_vs_rent'],
   'monthly-rent-tax-credit-vs-cash-receipt': ['calc-jeonse_vs_rent'],
-  'jeonse-guarantee-hug-hf-sgi-2026': ['calc-jeonse_vs_rent']
+  'jeonse-guarantee-hug-hf-sgi-2026': ['calc-jeonse_vs_rent'],
+  'salary-take-home-2026-2027': ['calc-take_home', 'calc-pension'],
+  'severance-vs-retirement-pension-irp-2026': ['calc-irp', 'calc-pension'],
+  'dual-income-couple-deduction-allocation-2026': ['calc-take_home', 'calc-card']
 };
 
 function calcPromo(post) {
@@ -941,6 +947,110 @@ const itemListLd = (list, name) => ({
     url: `${SITE_URL}/${p.slug}/`
   }))
 });
+
+/* ------------------------------------------------------- 통합 검색 페이지 */
+
+// 계산기 9종을 검색 결과에 바로 노출하기 위한 목록(제목·설명·찾을 낱말).
+const CALC_SEARCH = [
+  ['calc-take_home', '2026~2027 연봉 실수령액 시뮬레이터', '4대보험·소득세·지방소득세, 2026 vs 2027 비교, 한계 실수령률', '연봉 월급 실수령 실수령액 4대보험 국민연금 건강보험 장기요양 고용보험 소득세 지방소득세 비과세 식대 부양가족 자녀 연금저축 IRP'],
+  ['calc-card', '신용·체크카드 소득공제', '25% 문턱, 기본한도, 전통시장·대중교통 추가한도', '카드 소득공제 체크카드 현금영수증 전통시장 대중교통 연말정산'],
+  ['calc-pension', '연금저축·IRP 세액공제', '16.5%·13.2%, 600만·900만원 한도', '연금저축 IRP 세액공제 900만 600만 환급'],
+  ['calc-hometown', '고향사랑기부 세액공제·답례품', '10만원 전액, 20만원 44%, 답례품 30%', '고향사랑 기부 답례품 세액공제 10만원 20만원'],
+  ['calc-cartax', '자동차세 연납 할인', '1·3·6·9월 시기별 공제액과 납부액', '자동차세 연납 1월 3월 6월 9월 지방세'],
+  ['calc-irp', 'IRP 연금수령 감면·연금수령한도', '연차별 한도와 퇴직소득세 30·40·50% 감면', 'IRP 연금수령한도 퇴직소득세 감면 퇴직연금'],
+  ['calc-unemployment', '실업급여(구직급여) 예상 수급액', '2027년 하한·상한과 소정급여일수 120~270일', '실업급여 구직급여 소정급여일수 고용보험 2027'],
+  ['calc-jeonse_vs_rent', '전세 vs 월세 2년 총비용 시뮬레이터', '전세대출 이자·보증료·기회비용 vs 월세 세액공제', '전세 월세 전세대출 보증료 기회비용 세액공제'],
+  ['calc-refinance', '주담대 갈아타기 손익분기 시뮬레이터', '중도상환수수료·부대비용 회수 개월, 은행 프리셋', '주담대 대환 갈아타기 중도상환수수료 금리 부대비용']
+];
+
+const SEARCH_SUGGEST = ['연말정산', '실수령', '양도세', '퇴직연금', '건보료', '전세보증금'];
+
+function searchPageBody(posts, faqGroups, faqTotal) {
+  const q = (s) => esc(String(s).toLowerCase());
+  const calcItems = CALC_SEARCH.map(
+    ([id, title, desc, kw]) => `<li class="search-hit" data-search-item data-kind="calc" data-q="${q(
+      [title, desc, kw, '계산기'].join(' ')
+    )}">
+      <a href="/tools/#${id}"><span class="search-kind">계산기</span><strong data-mark>${esc(title)}</strong><span class="search-hit-desc">${esc(desc)}</span></a>
+    </li>`
+  ).join('\n');
+
+  const postItems = posts
+    .map((p) => {
+      const hay = [
+        p.title,
+        p.description,
+        p.categoryName,
+        (p.tags || []).join(' '),
+        p.syn || '',
+        p.headings.map((h) => h.text).join(' ')
+      ].join(' ');
+      return `<li class="search-hit" data-search-item data-kind="post" data-q="${q(hay)}">
+      <a href="/${p.slug}/"><span class="search-kind">글</span><strong data-mark>${esc(p.title)}</strong><span class="search-hit-desc">${esc(p.description)}</span><span class="search-hit-meta">${esc(p.categoryName)} · ${formatKoDate(p.date)}</span></a>
+    </li>`;
+    })
+    .join('\n');
+
+  const faqItems = faqGroups
+    .flatMap((g) => g.items)
+    .map((item) => {
+      const hay = [item.q, item.a, item.post.title, item.post.categoryName, synonymExtras(item.q + ' ' + item.a)].join(' ');
+      return `<li class="search-hit is-faq" data-search-item data-kind="faq" data-q="${q(hay)}">
+      <details><summary><span class="search-kind">질문</span><span data-mark>${esc(item.q)}</span></summary>
+        <p>${inline(item.a)}</p>
+        <p class="search-hit-meta"><a href="/${item.post.slug}/">${esc(item.post.title)}</a>에서 확인</p>
+      </details>
+    </li>`;
+    })
+    .join('\n');
+
+  return `<div class="wrap page search-page" data-search-page>
+  ${breadcrumbHtml([
+    { name: '홈', url: '/' },
+    { name: '통합 검색', url: '/search/' }
+  ])}
+  <header class="page-head">
+    <p class="kicker">통합 검색</p>
+    <h1>글 ${posts.length}편, 계산기 9종, 질문 ${faqTotal}개를 한 번에</h1>
+    <p class="lead">제목·소제목·태그·본문 질문까지 한 화면에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글과 계산기를 함께 보여 주고, 질문은 답을 펼쳐 그 자리에서 읽을 수 있습니다. 검색어는 주소(?q=)에 남아 새로고침·공유·뒤로가기에도 유지됩니다.</p>
+  </header>
+  <form class="search-page-form" role="search" action="/search/" method="get" aria-label="통합 검색">
+    <div class="filter-row">
+      <label class="filter-label" for="search-page-q">찾는 내용</label>
+      <input id="search-page-q" name="q" type="search" placeholder="예: 실수령, 양도세, 퇴직연금, 건보료" autocomplete="off" aria-describedby="search-page-status">
+      <button type="button" class="filter-clear" data-search-page-clear hidden>지우기</button>
+    </div>
+    <div class="filter-suggest">
+      <span class="filter-suggest-label">많이 찾는 낱말</span>
+      ${SEARCH_SUGGEST.map(
+        (t) => `<button type="button" class="suggest-chip" data-search-page-suggest="${esc(t)}">${esc(t)}</button>`
+      ).join('\n      ')}
+    </div>
+    <p class="filter-status" id="search-page-status" role="status" aria-live="polite">글 ${posts.length}편 · 계산기 9종 · 질문 ${faqTotal}개</p>
+  </form>
+  <div class="search-empty" data-search-page-empty hidden>
+    <p>맞는 결과가 없습니다. 낱말을 짧게 바꾸거나 아래 낱말로 찾아보세요.</p>
+    <div class="filter-suggest-chips">
+      ${SEARCH_SUGGEST.map(
+        (t) => `<button type="button" class="suggest-chip" data-search-page-suggest="${esc(t)}">${esc(t)}</button>`
+      ).join('\n      ')}
+    </div>
+  </div>
+  <section class="search-group" data-search-group="calc" aria-labelledby="search-calc-title">
+    <h2 id="search-calc-title">계산기 <span class="search-group-count" data-search-group-count>9</span></h2>
+    <ul class="search-hits">${calcItems}</ul>
+  </section>
+  <section class="search-group" data-search-group="post" aria-labelledby="search-post-title">
+    <h2 id="search-post-title">글 <span class="search-group-count" data-search-group-count>${posts.length}</span></h2>
+    <ul class="search-hits">${postItems}</ul>
+  </section>
+  <section class="search-group" data-search-group="faq" aria-labelledby="search-faq-title">
+    <h2 id="search-faq-title">자주 묻는 질문 <span class="search-group-count" data-search-group-count>${faqTotal}</span></h2>
+    <ul class="search-hits">${faqItems}</ul>
+  </section>
+  <p class="note">찾는 내용이 없으면 <a href="/contact/">문의</a>로 알려 주세요. 글 전체 목록은 <a href="/posts/">전체 글</a>, 계산기는 <a href="/tools/">계산기 허브</a>에서도 볼 수 있습니다.</p>
+</div>`;
+}
 
 /* ------------------------------------------------------------------- build */
 
@@ -1078,7 +1188,7 @@ function build() {
 <section class="wrap section tools-teaser">
   <div class="section-head">
     <h2>숫자만 넣으면 바로 — 계산기</h2>
-    <a class="more" href="/tools/">계산기 8종</a>
+    <a class="more" href="/tools/">계산기 9종</a>
   </div>
   <div class="cat-grid">
     <a class="cat-card" href="/tools/#calc-card">
@@ -1120,6 +1230,11 @@ function build() {
       <strong>주담대 갈아타기</strong>
       <span>중도상환수수료·부대비용을 회수하는 손익분기 개월</span>
       <em>대출</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-take_home">
+      <strong>연봉 실수령액</strong>
+      <span>4대보험·소득세를 뺸 월 실수령, 2026 vs 2027 비교</span>
+      <em>급여·세금</em>
     </a>
   </div>
 </section>
@@ -1194,12 +1309,12 @@ function build() {
           description: config.description,
           inLanguage: 'ko-KR',
           publisher: publisherLd,
-          // 사이트 내 검색 창이 /posts/?q=로 결과를 보여 준다.
+          // 사이트 내 검색은 통합 검색 페이지가 결과를 보여 준다.
           potentialAction: {
             '@type': 'SearchAction',
             target: {
               '@type': 'EntryPoint',
-              urlTemplate: `${SITE_URL}/posts/?q={search_term_string}`
+              urlTemplate: `${SITE_URL}/search/?q={search_term_string}`
             },
             'query-input': 'required name=search_term_string'
           }
@@ -1483,6 +1598,34 @@ function build() {
     })
   );
   hrefs.push('/faq/');
+
+  // --- 통합 검색: 글·계산기·질문을 한 화면에서. 검색어는 ?q=로 남는다.
+  writeFile(
+    'search/index.html',
+    layout({
+      title: `통합 검색 — 글 ${posts.length}편·계산기 9종·질문 ${faqTotal}개 | ${config.name}`,
+      description: `실속노트의 글 ${posts.length}편, 계산기 9종, 자주 묻는 질문 ${faqTotal}개를 한 화면에서 찾습니다. 제목·소제목·태그·질문을 함께 뒤지고 동의어도 인식하며, 질문은 답을 펼쳐 바로 읽을 수 있습니다. 검색어는 주소에 남아 새로고침·공유에도 유지됩니다.`,
+      canonical: `${SITE_URL}/search/`,
+      body: searchPageBody(posts, faqGroups, faqTotal),
+      active: 'search',
+      jsonLd: [
+        breadcrumbLd([
+          { name: '홈', url: '/' },
+          { name: '통합 검색', url: '/search/' }
+        ]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: '통합 검색',
+          url: `${SITE_URL}/search/`,
+          inLanguage: 'ko-KR',
+          description: `글 ${posts.length}편, 계산기 9종, 질문 ${faqTotal}개를 한 화면에서 찾습니다.`,
+          isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
+        }
+      ]
+    })
+  );
+  hrefs.push('/search/');
 
   // --- 계산기 허브: 글에서 확인한 공식 산식을 그대로 옮긴 4종 계산기.
   // 계산은 assets/tools.js가 브라우저 안에서만 하고, 입력값을 서버로 보내지 않는다.
@@ -1897,6 +2040,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
     pushUrl(`/category/${cat.slug}/`, list[0] ? list[0].date : posts[0].date, '0.7');
   }
   pushUrl('/faq/', posts[0].updated || posts[0].date, '0.6');
+  pushUrl('/search/', posts[0].updated || posts[0].date, '0.6');
   pushUrl('/tools/', posts[0].updated || posts[0].date, '0.8');
   for (const post of posts) {
     const img = post.image || (fs.existsSync(path.join(ROOT, 'assets', 'og', `${post.slug}.png`)) ? `/assets/og/${post.slug}.png` : null);
@@ -1984,12 +2128,12 @@ ${posts
   // 계산기 허브도 검색에서 바로 나오게 한 항목 더 넣는다(글 수와 별도로 센다).
   searchIndex.push({
     s: 'tools',
-    t: '생활경제 계산기 8종 — 카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·IRP 연금수령·실업급여·전세 vs 월세·주담대 갈아타기',
-    d: '총급여와 사용액, 계좌 잔액, 월 임금, 전세보증금과 월세, 대출 잔액과 금리만 넣으면 바로 계산하는 계산기 모음입니다. 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도와 퇴직소득세 감면, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용, 주담대 갈아타기 vs 중도상환수수료 손익분기를 브라우저 안에서 계산합니다.',
+    t: '생활경제 계산기 9종 — 연봉 실수령액·카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·실업급여·전세 vs 월세·주담대 갈아타기',
+    d: '세전 연봉, 총급여와 사용액, 계좌 잔액, 월 임금, 전세보증금과 월세, 대출 잔액과 금리만 넣으면 바로 계산하는 계산기 모음입니다. 2026·2027년 연봉 실수령액, 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도와 퇴직소득세 감면, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용, 주담대 갈아타기 vs 중도상환수수료 손익분기를 브라우저 안에서 계산합니다.',
     c: '계산기',
     cs: 'tools',
-    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '실업급여', '전세', '월세', '주담대', '중도상환수수료'],
-    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직연금 퇴직소득세 연금수령한도 감면 실업급여 구직급여 소정급여일수 전세 월세 전세대출 보증료 기회비용 손익분기 절세 환급 주담대 대환대출 갈아타기 중도상환수수료 금리인하 부대비용 인지세 근저당',
+    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '실업급여', '전세', '월세', '주담대', '중도상환수수료', '실수령액', '연봉'],
+    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직연금 퇴직소득세 연금수령한도 감면 실업급여 구직급여 소정급여일수 전세 월세 전세대출 보증료 기회비용 손익분기 절세 환급 주담대 대환대출 갈아타기 중도상환수수료 금리인하 부대비용 인지세 근저당 연봉 실수령 실수령액 월급 4대보험 국민연금 건강보험 장기요양 고용보험 소득세 지방소득세 비과세 식대 부양가족 자녀세액공제 근로소득세액공제 표준세액공제',
     dt: TODAY,
     u: TODAY,
     r: 3,
@@ -2001,7 +2145,8 @@ ${posts
       ['calc-irp', 'IRP 연금수령 감면·연금수령한도'],
       ['calc-unemployment', '실업급여(구직급여) 예상 수급액'],
       ['calc-jeonse_vs_rent', '전세 vs 월세 2년 총비용·절세 시뮬레이터'],
-      ['calc-refinance', '주담대 갈아타기 vs 중도상환수수료 손익분기 시뮬레이터']
+      ['calc-refinance', '주담대 갈아타기 vs 중도상환수수료 손익분기 시뮬레이터'],
+      ['calc-take_home', '2026~2027 연봉 실수령액·비과세·절세 시뮬레이터']
     ]
   });
   writeFile('search-index.json', JSON.stringify(searchIndex));

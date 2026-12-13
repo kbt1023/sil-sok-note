@@ -1226,6 +1226,443 @@
     return html;
   }
 
+  /* ---------- ⑨ 2026~2027 연봉 실수령액·비과세·절세 시뮬레이터 ---------- */
+
+  // 4대보험 근로자 부담 요율. 2026년과 2027년은 국민연금·장기요양만 다르다.
+  var INS_RATES = {
+    2026: { np: 0.0475, hi: 0.03595, ltc: 0.1314, ei: 0.009 },
+    2027: { np: 0.05, hi: 0.03595, ltc: 0.139, ei: 0.009 }
+  };
+  var NP_CAP = 6590000; // 기준소득월액 상한(2026.7.1~2027.6.30), 하한 41만원
+  var NP_FLOOR = 410000;
+  var PENSION_CAP = 9000000; // 연금저축·IRP 합산 세액공제 한도
+
+  function workDeduction(total) {
+    var d;
+    if (total <= 5000000) d = total * 0.7;
+    else if (total <= 15000000) d = 3500000 + (total - 5000000) * 0.4;
+    else if (total <= 45000000) d = 7500000 + (total - 15000000) * 0.15;
+    else if (total <= 100000000) d = 12000000 + (total - 45000000) * 0.05;
+    else d = 14750000 + (total - 100000000) * 0.02;
+    return Math.min(d, 20000000);
+  }
+
+  // 2026년 기본세율 8구간(소득세법 제55조)
+  var TAX_BRACKETS = [
+    [14000000, 0.06, 0],
+    [50000000, 0.15, 1260000],
+    [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000],
+    [300000000, 0.38, 19940000],
+    [500000000, 0.4, 25940000],
+    [1000000000, 0.42, 45940000],
+    [Infinity, 0.45, 95940000]
+  ];
+
+  function baseTax(base) {
+    if (base <= 0) return 0;
+    for (var i = 0; i < TAX_BRACKETS.length; i++) {
+      if (base <= TAX_BRACKETS[i][0]) return base * TAX_BRACKETS[i][1] - TAX_BRACKETS[i][2];
+    }
+    return 0;
+  }
+
+  function childCredit(kids) {
+    if (kids <= 0) return 0;
+    if (kids === 1) return 250000;
+    if (kids === 2) return 550000;
+    return 550000 + (kids - 2) * 400000;
+  }
+
+  function marginalRateBySalary(salary) {
+    return salary <= 55000000 ? 0.165 : 0.132;
+  }
+
+  // 한 해의 급여를 4대보험·소득세·지방소득세로 나눠 계산한다.
+  // 비과세 식대는 4대보험료와 과세소득 양쪽에서 빠진다.
+  function salaryScenario(o) {
+    var r = INS_RATES[o.year];
+    var taxable = o.total - o.meal * 12;
+    var month = taxable / 12;
+    var npBase = Math.min(Math.max(month, NP_FLOOR), NP_CAP);
+    var np = npBase * r.np * 12;
+    var hi = month * r.hi * 12;
+    var ltc = hi * r.ltc;
+    var ei = month * r.ei * 12;
+    var ins = np + hi + ltc + ei;
+
+    var workDed = workDeduction(taxable);
+    var workIncome = taxable - workDed;
+    var basic = 1500000 * o.deps;
+    var pensionDed = np; // 국민연금 보험료는 전액 소득공제
+    var taxBase = Math.max(0, workIncome - basic - pensionDed);
+    var calcTax = baseTax(taxBase);
+
+    // 근로소득세액공제: 130만원 이하는 55%, 초과분은 30%, 총급여별 한도
+    var wcRaw = calcTax <= 1300000 ? calcTax * 0.55 : 1300000 * 0.55 + (calcTax - 1300000) * 0.3;
+    var wcCap =
+      o.total <= 33000000 ? 740000 : o.total <= 70000000 ? 660000 : o.total <= 120000000 ? 500000 : 200000;
+    var wc = Math.min(wcRaw, wcCap);
+    var child = childCredit(o.kids);
+    var std = 130000;
+    var penBase = Math.min(o.pension, PENSION_CAP);
+    var penCredit = penBase * marginalRateBySalary(o.total);
+
+    var decided = Math.max(0, calcTax - wc - child - std - penCredit);
+    var local = decided * 0.1;
+    var taxTotal = decided + local;
+    var cash = o.total - ins - taxTotal; // 비과세 식대는 총급여에 이미 들어 있다
+    return {
+      total: o.total,
+      taxable: taxable,
+      mealYear: o.meal * 12,
+      month: month,
+      np: np,
+      hi: hi,
+      ltc: ltc,
+      ei: ei,
+      ins: ins,
+      workDed: workDed,
+      workIncome: workIncome,
+      basic: basic,
+      taxBase: taxBase,
+      calcTax: calcTax,
+      wcRaw: wcRaw,
+      wcCap: wcCap,
+      wc: wc,
+      child: child,
+      std: std,
+      penBase: penBase,
+      penCredit: penCredit,
+      decided: decided,
+      local: local,
+      taxTotal: taxTotal,
+      cash: cash,
+      monthly: cash / 12
+    };
+  }
+
+  function merge(a, b) {
+    var o = {};
+    for (var k in a) o[k] = a[k];
+    for (var j in b) o[j] = b[j];
+    return o;
+  }
+
+  function manShort(n) {
+    return (Math.round(n / 1000) / 10).toFixed(1).replace(/\.0$/, '') + '만';
+  }
+
+  // 월 급여가 실수령·4대보험·세금으로 나뉘는 비중
+  function takeHomeSplit(a, label) {
+    var gross = a.total / 12;
+    var items = [
+      ['실수령', a.monthly, true],
+      ['4대보험', a.ins / 12, false],
+      ['소득세', a.decided / 12, false],
+      ['지방소득세', a.local / 12, false]
+    ];
+    var barMax = 300;
+    var parts = items
+      .map(function (it, i) {
+        var y = 14 + i * 34;
+        var w = Math.max(3, Math.round((barMax * it[1]) / gross));
+        var val = won(it[1]);
+        var tw = Math.min(barMax - w - 8, 140);
+        var textX = 56 + w + 8;
+        // 값이 길어 오른쪽 밖으로 나가면 막대 안쪽에 흰 글씨로 적는다.
+        var inner = 56 + w + 6 + val.length * 11 > 412;
+        return (
+          '<text class="cc-label" x="0" y="' +
+          (y + 15) +
+          '">' +
+          it[0] +
+          '</text>' +
+          '<rect class="cc-track" x="56" y="' +
+          y +
+          '" width="' +
+          barMax +
+          '" height="20" rx="5"/>' +
+          '<rect class="cc-bar' +
+          (it[2] ? ' is-hi' : '') +
+          '" x="56" y="' +
+          y +
+          '" width="' +
+          w +
+          '" height="20" rx="5"/>' +
+          '<text class="cc-value" x="' +
+          (inner ? 56 + w - 6 : textX) +
+          '" y="' +
+          (y + 15) +
+          '" text-anchor="' +
+          (inner ? 'end' : 'start') +
+          '" style="' +
+          (inner ? 'fill:#fff;' : '') +
+          'font-size:11px">' +
+          esc(inner ? manShort(it[1]) : val) +
+          '</text>'
+        );
+      })
+      .join('');
+    return (
+      '<figure class="calc-chart"><figcaption>' +
+      esc(label) +
+      ' — 월 급여 ' +
+      esc(won(gross)) +
+      '의 구성</figcaption>' +
+      '<svg viewBox="0 0 420 158" role="img" aria-label="월 급여에서 실수령·4대보험·소득세·지방소득세가 차지하는 비중">' +
+      parts +
+      '<text class="cc-axis" x="0" y="152">공제 합계 ' +
+      esc(won((a.ins + a.taxTotal) / 12)) +
+      ' · 실수령률 ' +
+      esc(pct(a.monthly / gross, 1)) +
+      '</text>' +
+      '</svg></figure>'
+    );
+  }
+
+  // 연봉 100만원 인상분 가운데 손에 남는 비율(한계 실수령률)
+  function marginalKeep(base, o) {
+    var a = salaryScenario(merge(o, { total: base }));
+    var b = salaryScenario(merge(o, { total: base + 1000000 }));
+    return (b.cash - a.cash) / 1000000;
+  }
+
+  function marginalChart(o, labels) {
+    var brackets = [30000000, 40000000, 50000000, 60000000, 70000000, 80000000, 100000000];
+    var barMax = 240;
+    var active = -1;
+    brackets.forEach(function (s, i) {
+      if (o.total >= s && o.total < s + 1000000) active = i;
+    });
+    var parts = brackets
+      .map(function (s, i) {
+        var keep = marginalKeep(s, o);
+        var y = 10 + i * 30;
+        var w = Math.max(3, Math.round(barMax * keep));
+        return (
+          '<text class="cc-label" x="0" y="' +
+          (y + 13) +
+          '">' +
+          esc(labels(s)) +
+          '</text>' +
+          '<rect class="cc-track" x="124" y="' +
+          y +
+          '" width="' +
+          barMax +
+          '" height="18" rx="4"/>' +
+          '<rect class="cc-bar' +
+          (i === active ? ' is-hi' : '') +
+          '" x="124" y="' +
+          y +
+          '" width="' +
+          w +
+          '" height="18" rx="4"/>' +
+          '<text class="cc-value" x="' +
+          (124 + w + 8) +
+          '" y="' +
+          (y + 13) +
+          '" font-size:11px">' +
+          pct(keep, 1) +
+          '</text>'
+        );
+      })
+      .join('');
+    return (
+      '<figure class="calc-chart"><figcaption>연봉 100만원이 오를 때 손에 남는 비율(한계 실수령률)</figcaption>' +
+      '<svg viewBox="0 0 420 226" role="img" aria-label="연봉 구간별 한계 실수령률 막대 그래프, 7,000만원 구간이 가장 낮음">' +
+      parts +
+      '<text class="cc-axis" x="0" y="222">7,000만원 구간이 낮은 것은 근로소득세액공제 한도가 66만→50만원으로 줄기 때문입니다.</text>' +
+      '</svg></figure>'
+    );
+  }
+
+  function calcTakeHome(form) {
+    var total = man(form, 'salary');
+    var meal = man(form, 'meal');
+    var deps = Math.min(5, Math.max(1, Math.round(num(form, 'deps') || 1)));
+    var kids = Math.min(3, Math.max(0, Math.round(num(form, 'kids') || 0)));
+    var pension = man(form, 'pension');
+    var year = pick(form, 'year', '2026') === '2027' ? 2027 : 2026;
+
+    if (!total) {
+      return '<p class="calc-placeholder">세전 연봉을 넣으면 4대보험·소득세를 뺀 월 실수령액과 2026·2027년 차이를 계산합니다.</p>';
+    }
+    if (meal > 200000) meal = 200000;
+
+    var opt = { total: total, meal: Math.min(meal, 200000), deps: deps, kids: kids, pension: pension, year: year };
+    var a = salaryScenario(opt);
+    var b = salaryScenario(merge(opt, { year: year === 2026 ? 2027 : 2026 }));
+    var otherYear = year === 2026 ? 2027 : 2026;
+    var diff = a.monthly - b.monthly;
+
+    var head =
+      '<p class="calc-big"><span>월 실수령액 · ' +
+      year +
+      '년</span><strong>' +
+      won(a.monthly) +
+      '</strong></p>' +
+      '<p class="calc-sub">' +
+      otherYear +
+      '년 같은 조건 ' +
+      won(b.monthly) +
+      ' · ' +
+      (Math.abs(diff) < 1
+        ? '차이 없음'
+        : (diff > 0 ? '월 ' + won(diff) + ' 더 받음' : '월 ' + won(-diff) + ' 적음')) +
+      '</p>';
+
+    var insRows =
+      '<div class="is-head"><dt>4대보험(근로자 부담)</dt><dd>' +
+      year +
+      '년</dd></div>' +
+      '<div><dt>국민연금(' +
+      pct(INS_RATES[year].np) +
+      ')</dt><dd>' +
+      won(a.np) +
+      '</dd></div>' +
+      '<div><dt>건강보험(3.595%)</dt><dd>' +
+      won(a.hi) +
+      '</dd></div>' +
+      '<div><dt>장기요양(건보의 ' +
+      pct(INS_RATES[year].ltc) +
+      ')</dt><dd>' +
+      won(a.ltc) +
+      '</dd></div>' +
+      '<div><dt>고용보험(0.9%)</dt><dd>' +
+      won(a.ei) +
+      '</dd></div>' +
+      '<div><dt><strong>합계</strong></dt><dd><strong>' +
+      won(a.ins) +
+      '</strong> (' +
+      won(a.ins / 12) +
+      '/월)</dd></div>';
+
+    var taxRows =
+      '<div class="is-head"><dt>과세소득과 세금</dt><dd>연간</dd></div>' +
+      '<div><dt>총급여</dt><dd>' +
+      won(total) +
+      '</dd></div>' +
+      '<div><dt>비과세 식대</dt><dd>−' +
+      won(a.mealYear) +
+      '</dd></div>' +
+      '<div><dt>근로소득공제</dt><dd>−' +
+      won(a.workDed) +
+      '</dd></div>' +
+      '<div><dt>기본공제(' +
+      deps +
+      '명)</dt><dd>−' +
+      won(a.basic) +
+      '</dd></div>' +
+      '<div><dt>국민연금 소득공제</dt><dd>−' +
+      won(a.np) +
+      '</dd></div>' +
+      '<div><dt>과세표준</dt><dd>' +
+      won(a.taxBase) +
+      '</dd></div>' +
+      '<div><dt>산출세액(기본세율)</dt><dd>' +
+      won(a.calcTax) +
+      '</dd></div>' +
+      '<div><dt>근로소득세액공제(한도 ' +
+      won(a.wcCap) +
+      ')</dt><dd>−' +
+      won(a.wc) +
+      '</dd></div>' +
+      (kids ? '<div><dt>자녀세액공제(' + kids + '명)</dt><dd>−' + won(a.child) + '</dd></div>' : '') +
+      '<div><dt>표준세액공제</dt><dd>−' +
+      won(a.std) +
+      '</dd></div>' +
+      (a.penBase ? '<div><dt>연금계좌 세액공제</dt><dd>−' + won(a.penCredit) + '</dd></div>' : '') +
+      '<div><dt><strong>결정세액</strong></dt><dd><strong>' +
+      won(a.decided) +
+      '</strong></dd></div>' +
+      '<div><dt>지방소득세(10%)</dt><dd>' +
+      won(a.local) +
+      '</dd></div>' +
+      '<div><dt>소득세 합계</dt><dd>' +
+      won(a.taxTotal) +
+      '</dd></div>';
+
+    var html =
+      head +
+      '<div class="calc-grid2"><dl class="calc-rows">' +
+      insRows +
+      '</dl><dl class="calc-rows">' +
+      taxRows +
+      '</dl></div>' +
+      takeHomeSplit(a, year + '년') +
+      marginalChart(opt, function (s) {
+        return comma(s / 10000) + '→' + comma((s + 1000000) / 10000) + '만';
+      });
+
+    // 공제 항목과 월 단위 안내
+    html +=
+      '<p class="calc-sub">세전 연봉 ' +
+      won(total) +
+      ' − 4대보험 ' +
+      won(a.ins) +
+      ' − 소득세·지방세 ' +
+      won(a.taxTotal) +
+      ' = 연 ' +
+      won(a.cash) +
+      ' (월 ' +
+      won(a.monthly) +
+      ')</p>';
+
+    if (pension) {
+      var real = a.cash - pension + a.penCredit;
+      html +=
+        '<dl class="calc-rows"><div><dt>연금계좌 납입</dt><dd>−' +
+        won(pension) +
+        '</dd></div><div><dt>세액공제 환급(공제율 ' +
+        pct(a.total <= 55000000 ? 0.165 : 0.132) +
+        ')</dt><dd>+' +
+        won(a.penCredit) +
+        '</dd></div><div><dt><strong>연간 실질 가처분소득</strong></dt><dd><strong>' +
+        won(real) +
+        '</strong> (' +
+        won(real / 12) +
+        '/월)</dd></div></dl>' +
+        '<p class="calc-tip">연금계좌 납입액은 쓴 돈이 아니라 55세 이후를 위한 저축입니다. 900만원을 넣으면 당장 현금은 ' +
+        won(pension) +
+        ' 줄지만 세액공제로 ' +
+        won(a.penCredit) +
+        '을 돌려받아, 실제로 줄어드는 몫은 ' +
+        won(pension - a.penCredit) +
+        '입니다.</p>';
+    } else {
+      html +=
+        '<dl class="calc-rows"><div><dt>연간 실질 가처분소득</dt><dd><strong>' +
+        won(a.cash) +
+        '</strong> (' +
+        won(a.monthly) +
+        '/월)</dd></div></dl>' +
+        '<p class="calc-tip">연금저축·IRP에 ' +
+        won(Math.min(9000000, total * 0.18)) +
+        ' 안팎을 넣으면 세액공제로 ' +
+        won(Math.min(9000000, total * 0.18) * (total <= 55000000 ? 0.165 : 0.132)) +
+        '을 더 돌려받습니다. 납입액을 넣으면 실질 가처분소득까지 계산합니다.</p>';
+    }
+
+    // 총급여 기준으로 딱 끊기는 지점 안내
+    if (total > 69000000 && total <= 70100000) {
+      html +=
+        '<p class="calc-warn">총급여 7,000만원 경계입니다. 1원이라도 넘기면 근로소득세액공제 한도가 66만원에서 50만원으로 줄어, 연봉이 1원 늘어도 연 실수령이 약 17만 6,000원 줄어듭니다. 상여·성과급으로 이 선을 넘길지 미리 확인하세요.</p>';
+    } else if (total > 119000000 && total <= 121000000) {
+      html +=
+        '<p class="calc-warn">총급여 1억 2,000만원 경계입니다. 1원이라도 넘기면 근로소득세액공제 한도가 50만원에서 20만원으로 줄어 연 실수령이 약 33만원 줄어듭니다.</p>';
+    }
+    if (total > 55000000 && total <= 56000000) {
+      html +=
+        '<p class="calc-warn">총급여 5,500만원 경계입니다. 넘기면 연금계좌 세액공제율이 16.5%에서 13.2%로 내려가, 900만원을 넣을 때 환급액이 29만 7,000원 줄어듭니다.</p>';
+    }
+
+    html +=
+      '<p class="calc-note-inline">본인 기본공제와 표준세액공제, 국민연금 소득공제만 반영한 추정치입니다. 카드·의료비·월세·보장성 보험료 공제, 회사의 원천징수 방식, 부양가족의 소득·나이 요건에 따라 실제 금액은 달라집니다. 국민연금은 기준소득월액 상한(월 659만원)·하한(월 41만원)을 적용했고, 건강보험료는 보수월액 기준으로 계산했습니다. 2027년 요율은 2026년 12월 13일 기준 확정치(건보 7.19% 동결, 장기요양 0.9994%)입니다.</p>' +
+      '<p class="calc-src">근거: <a href="/salary-take-home-2026-2027/">2026~2027 연봉별 실수령액</a> · <a href="/retirement-pension-withdrawal-tax-2027/">퇴직연금 수령과 퇴직소득세</a> · 소득세법 제47조·제55조·제59조·제59조의3, 소득세법 시행령 제17조의2, 국민건강보험법 시행령 제41조</p>';
+    return html;
+  }
+
   /* ---------- 연결 ---------- */
 
   var CALCS = {
@@ -1236,7 +1673,8 @@
     irp: calcIrp,
     unemployment: calcUnemployment,
     jeonse_vs_rent: calcJeonse,
-    refinance: calcRefinance
+    refinance: calcRefinance,
+    take_home: calcTakeHome
   };
 
   function update(form) {
@@ -1436,6 +1874,8 @@
       calcUnemployment: calcUnemployment,
       calcJeonse: calcJeonse,
       calcRefinance: calcRefinance,
+      calcTakeHome: calcTakeHome,
+      salaryScenario: salaryScenario,
       won: won
     };
   }

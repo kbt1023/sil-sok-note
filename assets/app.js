@@ -925,7 +925,7 @@
       var raw = input.value || '';
       var q = raw.toLowerCase().replace(/\s+/g, ' ').trim();
       var terms = q ? q.split(' ') : [];
-      if (allLink) allLink.href = q ? '/posts/?q=' + encodeURIComponent(q) : '/posts/';
+      if (allLink) allLink.href = q ? '/search/?q=' + encodeURIComponent(q) : '/search/';
       active = -1;
       list.innerHTML = '';
       results = [];
@@ -1309,5 +1309,165 @@
         }
       }
     });
+  })();
+
+  /* ------------------------------------------------- 통합 검색 페이지 (/search/) */
+
+  // 글·계산기·질문을 한 화면에서 거른다. 모든 항목이 HTML에 들어 있어 JS가 없어도 읽힌다.
+  (function initSearchPage() {
+    var root = document.querySelector('[data-search-page]');
+    if (!root) return;
+    var form = root.querySelector('.search-page-form');
+    var input = root.querySelector('#search-page-q');
+    var clearBtn = root.querySelector('[data-search-page-clear]');
+    var status = root.querySelector('#search-page-status');
+    var empty = root.querySelector('[data-search-page-empty]');
+    var groups = Array.prototype.slice.call(root.querySelectorAll('[data-search-group]'));
+    var total = { calc: 0, post: 0, faq: 0 };
+    groups.forEach(function (g) {
+      total[g.getAttribute('data-search-group')] = g.querySelectorAll('[data-search-item]').length;
+    });
+    var timer = null;
+
+    function normalize(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function paintMarks(el, terms) {
+      if (!el.hasAttribute('data-orig')) el.setAttribute('data-orig', el.textContent);
+      var text = el.getAttribute('data-orig');
+      var lower = text.toLowerCase();
+      var ranges = [];
+      terms.forEach(function (t) {
+        var from = 0;
+        var at = lower.indexOf(t, from);
+        while (at > -1) {
+          ranges.push([at, at + t.length]);
+          from = at + t.length;
+          at = lower.indexOf(t, from);
+        }
+      });
+      if (!ranges.length) {
+        if (el.textContent !== text) el.textContent = text;
+        return;
+      }
+      ranges.sort(function (a, b) {
+        return a[0] - b[0];
+      });
+      var merged = [];
+      ranges.forEach(function (r) {
+        var last = merged[merged.length - 1];
+        if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+        else merged.push([r[0], r[1]]);
+      });
+      var frag = document.createDocumentFragment();
+      var pos = 0;
+      merged.forEach(function (r) {
+        if (r[0] > pos) frag.appendChild(document.createTextNode(text.slice(pos, r[0])));
+        var mark = document.createElement('mark');
+        mark.className = 'q-hit';
+        mark.textContent = text.slice(r[0], r[1]);
+        frag.appendChild(mark);
+        pos = r[1];
+      });
+      if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+      el.textContent = '';
+      el.appendChild(frag);
+    }
+
+    function apply(q, mode) {
+      var terms = q ? q.split(' ') : [];
+      var hit = { calc: 0, post: 0, faq: 0 };
+      var matchedTotal = 0;
+      groups.forEach(function (g) {
+        var kind = g.getAttribute('data-search-group');
+        var items = Array.prototype.slice.call(g.querySelectorAll('[data-search-item]'));
+        items.forEach(function (li) {
+          var hay = li.getAttribute('data-q') || '';
+          var ok = terms.every(function (t) {
+            return hay.indexOf(t) > -1;
+          });
+          li.hidden = !ok;
+          if (ok) {
+            hit[kind]++;
+            matchedTotal++;
+            if (kind === 'faq' && terms.length && matchedTotal <= 3) {
+              var open = li.querySelector('details');
+              if (open) open.open = true;
+            }
+          }
+          Array.prototype.forEach.call(li.querySelectorAll('[data-mark]'), function (el) {
+            paintMarks(el, terms);
+          });
+        });
+        g.hidden = q ? hit[kind] === 0 : false;
+        var count = g.querySelector('[data-search-group-count]');
+        if (count) count.textContent = (q ? hit[kind] : total[kind]).toLocaleString('ko-KR');
+      });
+      if (!q) {
+        if (empty) empty.hidden = true;
+        if (status)
+          status.textContent =
+            '글 ' + total.post + '편 · 계산기 ' + total.calc + '종 · 질문 ' + total.faq + '개';
+        if (clearBtn) clearBtn.hidden = true;
+      } else {
+        if (empty) empty.hidden = matchedTotal > 0;
+        if (status)
+          status.textContent =
+            matchedTotal > 0
+              ? '검색 결과 ' + matchedTotal + '개 — 글 ' + hit.post + ' · 계산기 ' + hit.calc + ' · 질문 ' + hit.faq
+              : '검색 결과 0개';
+        if (clearBtn) clearBtn.hidden = false;
+      }
+      var url = q ? location.pathname + '?q=' + encodeURIComponent(q) : location.pathname;
+      try {
+        if (mode === 'push') history.pushState({ q: q }, '', url);
+        else if (mode !== 'none') history.replaceState({ q: q }, '', url);
+      } catch (e) {}
+    }
+
+    function read() {
+      var params = new URLSearchParams(location.search);
+      input.value = params.get('q') || '';
+      apply(normalize(input.value), 'none');
+    }
+
+    function onChange() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        apply(normalize(input.value), 'replace');
+      }, 120);
+    }
+
+    input.addEventListener('input', onChange);
+    input.addEventListener('search', onChange);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      apply(normalize(input.value), 'push');
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        input.value = '';
+        apply('', 'replace');
+      }
+    });
+    if (clearBtn)
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        apply('', 'replace');
+        input.focus();
+      });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-search-page-suggest]'), function (btn) {
+      btn.addEventListener('click', function () {
+        input.value = btn.getAttribute('data-search-page-suggest');
+        apply(normalize(input.value), 'push');
+        input.focus();
+      });
+    });
+    window.addEventListener('popstate', read);
+    read();
   })();
 })();

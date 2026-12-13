@@ -29,8 +29,8 @@
 <text class="v" x="475" y="476" font-size="21" font-weight="700">284.9만원</text>
 <text class="t" x="300" y="540" font-size="21" text-anchor="end">3,000만원</text>
 <rect class="bar" x="320" y="516" width="395" height="30" rx="6" opacity="0.35"/>
-<rect class="bar" x="320" y="516" width="108" height="30" rx="6"/>
-<text class="v" x="442" y="540" font-size="21" font-weight="700">219.6만원</text>
+<rect class="bar" x="320" y="516" width="109" height="30" rx="6"/>
+<text class="v" x="443" y="540" font-size="21" font-weight="700">221.3만원</text>
 <line class="rule" x1="52" y1="632" x2="848" y2="632"/>
-<text class="s" x="52" y="662" font-size="16">총급여 3,000만원 219만 6,000원, 5,000만원 348만 4,000원, 1억원 643만 2,000원입니다.</text>
+<text class="s" x="52" y="662" font-size="16">총급여 3,000만원 221만 3,000원, 5,000만원 348만 4,000원, 1억원 643만 2,000원입니다.</text>
 </svg>

@@ -475,19 +475,19 @@ def main():
                 if not (b.get("offers") or {}).get("price") == "0":
                     warnings.append("/tools/: WebApplication offers.price가 0이 아님")
                 feats = b.get("featureList") or []
-                for term in ("IRP", "실업급여", "전세"):
+                for term in ("IRP", "실업급여", "전세", "실수령"):
                     if not any(term in str(x) for x in feats):
                         errors.append(f"/tools/: WebApplication featureList에 '{term}' 없음")
-        for key in ("card", "pension", "hometown", "cartax", "irp", "unemployment", "jeonse_vs_rent", "refinance"):
+        for key in ("card", "pension", "hometown", "cartax", "irp", "unemployment", "jeonse_vs_rent", "refinance", "take_home"):
             if f'data-calc="{key}"' not in html or f'data-result="{key}"' not in html:
                 errors.append(f"/tools/: '{key}' 계산기 입력/결과 영역 없음")
             if f'data-calc-share="{key}"' not in html:
                 errors.append(f"/tools/: '{key}' 계산 결과 공유 버튼 없음")
-        for label in ("IRP 연금수령", "실업급여", "전세 vs 월세", "주담대 갈아타기"):
+        for label in ("IRP 연금수령", "실업급여", "전세 vs 월세", "주담대 갈아타기", "연봉 실수령액"):
             if label not in html:
                 errors.append(f"/tools/: 새 계산기 '{label}' 안내 없음")
-        if "계산기 8종" not in html:
-            errors.append("/tools/: 계산기 8종 표기 없음")
+        if "계산기 9종" not in html:
+            errors.append("/tools/: 계산기 9종 표기 없음")
         # 슬라이더·비교 차트가 새 시뮬레이터에 붙었는지
         if html.count('class="calc-range"') < 13:
             errors.append("/tools/: 시뮬레이터 슬라이더(calc-range) 13개 미만")
@@ -495,6 +495,12 @@ def main():
             errors.append("/tools/: 슬라이더-입력 연결(data-sync) 없음")
         if 'data-sync="fee_rate"' not in html or "data-fee=\"0.75\"" not in html:
             errors.append("/tools/: 주담대 수수료율 프리셋(data-fee) 없음")
+        if 'data-sync="meal"' not in html or 'data-sync="pension"' not in html:
+            errors.append("/tools/: 연봉 시뮬레이터 슬라이더(data-sync) 없음")
+        if "월 실수령액" not in html or "한계 실수령률" not in html:
+            errors.append("/tools/: 연봉 시뮬레이터 결과 항목(실수령·한계 실수령률) 없음")
+        if html.count('class="calc-related"') < 9:
+            errors.append(f"/tools/: 계산기별 관련 글 상자 {html.count('class=\"calc-related\"')}개 (9개 필요)")
         for pid in ("jeonse-loan-vs-rent-credit-2026", "mortgage-refinance-prepayment-fee-2027"):
             if f'href="/{pid}/"' not in html:
                 errors.append(f"/tools/: '{pid}' 근거 글 링크 없음")
@@ -587,17 +593,81 @@ def main():
     if 'href="#calc-refinance"' not in tools_html:
         errors.append("/tools/: 상단 점프 칩에 주담대 갈아타기 없음")
 
+    # --- 6차 풀가동: 통합 검색 페이지 (/search/)
+    search_page = DIST / "search" / "index.html"
+    if not search_page.exists():
+        errors.append("/search/ 통합 검색 페이지 없음")
+    else:
+        s_html = search_page.read_text(encoding="utf-8")
+        for marker in ('data-search-page', 'id="search-page-q"', 'data-search-group="calc"',
+                       'data-search-group="post"', 'data-search-group="faq"', 'data-search-page-empty'):
+            if marker not in s_html:
+                errors.append(f"/search/: '{marker}' 없음")
+        calc_hits = len(re.findall(r'data-search-item data-kind="calc"', s_html))
+        post_hits = len(re.findall(r'data-search-item data-kind="post"', s_html))
+        faq_hits = len(re.findall(r'data-search-item data-kind="faq"', s_html))
+        if calc_hits != 9:
+            errors.append(f"/search/: 계산기 항목 {calc_hits}개 (9개 필요)")
+        if post_hits != stats["posts"]:
+            errors.append(f"/search/: 글 항목 {post_hits}개 != 글 {stats['posts']}편")
+        if faq_hits < 126:
+            errors.append(f"/search/: 질문 항목 {faq_hits}개 (126개 미만)")
+        for term in ("실수령", "양도세", "퇴직연금"):
+            if term not in s_html:
+                errors.append(f"/search/: 추천 낱말 '{term}' 없음")
+        if 'action="/search/"' not in s_html:
+            errors.append("/search/: 검색 폼 action이 /search/가 아님")
+    # 홈의 SearchAction과 검색 모달이 통합 검색으로 연결되는지
+    home_html = (DIST / "index.html").read_text(encoding="utf-8")
+    if "/search/?q={search_term_string}" not in home_html:
+        errors.append("홈: SearchAction target이 /search/가 아님")
+    for pg in pages:
+        h = pg.read_text(encoding="utf-8")
+        if pg.name == "404.html":
+            continue
+        if 'class="search-form" role="search" action="/search/"' not in h:
+            errors.append(f"{pg.relative_to(DIST)}: 검색 모달 action이 /search/가 아님")
+            break
+    for marker in ("data-search-page", "data-search-page-suggest", "search-group-count"):
+        if marker not in (DIST / "assets" / "app.js").read_text(encoding="utf-8"):
+            errors.append(f"assets/app.js: '{marker}' 처리 없음")
+
+    # --- 6차 신규 글 2편
+    for slug in ("one-house-capital-gains-first-home-2026", "severance-vs-retirement-pension-irp-2026"):
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        if "FAQPage" not in html:
+            errors.append(f"/{slug}/: FAQPage 스키마 없음")
+        if html.count("<table") < 2:
+            errors.append(f"/{slug}/: 비교표 2개 미만")
+        if html.count("/assets/charts/") < 2:
+            errors.append(f"/{slug}/: 본문 차트 2개 미만")
+        if f'/assets/og/{slug}.png' not in html:
+            errors.append(f"/{slug}/: OG 카드 없음")
+    one = DIST / "one-house-capital-gains-first-home-2026" / "index.html"
+    sev = DIST / "severance-vs-retirement-pension-irp-2026" / "index.html"
+    if one.exists() and "/housing-deduction-2026-comparison/" not in one.read_text(encoding="utf-8"):
+        errors.append("one-house 글: 주택 공제 글 링크 없음")
+    if sev.exists() and "/tools/#calc-irp" not in sev.read_text(encoding="utf-8"):
+        errors.append("severance 글: IRP 계산기 링크 없음")
+    sal = DIST / "salary-take-home-2026-2027" / "index.html"
+    if sal.exists() and "/severance-vs-retirement-pension-irp-2026/" not in sal.read_text(encoding="utf-8"):
+        errors.append("salary 글: 퇴직금 vs 퇴직연금 글 링크 없음")
+
     # --- 표 정렬·추천 검색어·계산기 공유가 실제로 붙었는지
     app_js = (DIST / "assets" / "app.js").read_text(encoding="utf-8")
     for marker in ("aria-sort", "data-sortable", "data-suggest", "suggestRow", "data-faqcat", "data-faq-item"):
         if marker not in app_js:
             errors.append(f"assets/app.js: '{marker}' 처리 없음")
     css = (DIST / "assets" / "style.css").read_text(encoding="utf-8")
-    for marker in (".th-sort", ".table-reset", ".suggest-chip", ".post-next", ".calc-share", ".calc-range", ".cc-line", ".faq-filter", ".faq-mark", ".preset-btn", ".has-mobile"):
+    for marker in (".th-sort", ".table-reset", ".suggest-chip", ".post-next", ".calc-share", ".calc-range", ".cc-line", ".faq-filter", ".faq-mark", ".preset-btn", ".has-mobile", ".calc-related"):
         if marker not in css:
             errors.append(f"assets/style.css: '{marker}' 스타일 없음")
     tools_js = (DIST / "assets" / "tools.js").read_text(encoding="utf-8")
-    for marker in ("calcIrp", "calcUnemployment", "calcJeonse", "calcRefinance", "data-calc-share", "restoreFromUrl", "calcParams", "syncRanges", "data-fee"):
+    for marker in ("calcIrp", "calcUnemployment", "calcJeonse", "calcRefinance", "calcTakeHome", "data-calc-share", "restoreFromUrl", "calcParams", "syncRanges", "data-fee"):
         if marker not in tools_js:
             errors.append(f"assets/tools.js: '{marker}' 없음")
 
@@ -615,7 +685,7 @@ def main():
         tools_item = next((item for item in idx if isinstance(item, dict) and item.get("s") == "tools"), None)
         if tools_item:
             heads = [h[0] for h in tools_item.get("h", [])]
-            for cid in ("calc-irp", "calc-unemployment", "calc-jeonse_vs_rent", "calc-refinance"):
+            for cid in ("calc-irp", "calc-unemployment", "calc-jeonse_vs_rent", "calc-refinance", "calc-take_home"):
                 if cid not in heads:
                     errors.append(f"search-index: 계산기 항목에 '{cid}' 없음")
         else:

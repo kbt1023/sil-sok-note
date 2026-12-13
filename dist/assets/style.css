@@ -3475,6 +3475,169 @@ html.js .calc-nojs {
   color: var(--muted);
 }
 
+/* 계산 결과 아래의 관련 글 2편 — 방금 계산한 주제로 바로 이어지게 */
+.calc-related {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.calc-related-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.calc-related ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calc-related li {
+  margin: 0;
+}
+
+.calc-related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.calc-related a:hover,
+.calc-related a:focus-visible {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+/* 통합 검색 페이지 (/search/) */
+.search-page-form {
+  margin: 18px 0 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.search-group {
+  margin-top: 26px;
+}
+
+.search-group h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.search-group-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.search-hits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.search-hit > a,
+.search-hit > details {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  text-decoration: none;
+  color: inherit;
+}
+
+.search-hit > a:hover,
+.search-hit > a:focus-visible {
+  border-color: var(--accent);
+}
+
+.search-hit strong {
+  display: inline;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.search-kind {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft, #e6f1eb);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+.search-hit-desc {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.search-hit-meta {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.search-hit summary {
+  cursor: pointer;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.search-hit details p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.search-hit mark.q-hit {
+  padding: 0 1px;
+  background: var(--mark, #f4e2a8);
+  color: inherit;
+}
+
+.search-hit[hidden] {
+  display: none;
+}
+
+.search-group[hidden] {
+  display: none;
+}
+
 .calc-src a {
   color: var(--accent);
 }

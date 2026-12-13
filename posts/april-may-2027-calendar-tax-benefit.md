@@ -146,6 +146,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [1세대 1주택 양도세 비과세 — 5월 31일 양도세 신고 전에 확인할 것](/one-house-capital-gains-first-home-2026/)
 - [2027년 2~3월 달력 — 2월 10일 사업장현황신고부터 3월 31일 네 건까지](/february-march-2027-calendar-tax-benefit/)
 - [4대보험 보수총액 신고, 2027년 3월 15일이 마지막입니다](/wage-total-report-2027-four-insurances/)
 - [건강보험료 연말정산·지역가입자 조정 신청](/health-insurance-premium-cut-2026/)

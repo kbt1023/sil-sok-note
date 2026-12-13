@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 329" width="380" height="329" role="img" aria-label="매도가별로 과세되는 양도차익 비율">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="329" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">매도가별로 과세되는 양도차익 비율</text>
+<text class="s" x="18" y="62" font-size="13">1세대 1주택 비과세 요건을 갖춘 고가주택 · 12억원 초</text>
+<text class="s" x="18" y="80" font-size="13">과분 기준</text>
+<text class="t" x="18" y="104" font-size="15">30억원</text>
+<text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">60%</text>
+<rect class="track" x="18" y="112" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="112" width="295" height="8" rx="4"/>
+<text class="t" x="18" y="150" font-size="15">20억원</text>
+<text class="v" x="362" y="150" font-size="15" font-weight="700" text-anchor="end">40%</text>
+<rect class="track" x="18" y="158" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="158" width="197" height="8" rx="4"/>
+<text class="t" x="18" y="196" font-size="15">15억원</text>
+<text class="v" x="362" y="196" font-size="15" font-weight="700" text-anchor="end">20%</text>
+<rect class="track" x="18" y="204" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="204" width="98" height="8" rx="4"/>
+<text class="t" x="18" y="242" font-size="15">13억원</text>
+<text class="v" x="362" y="242" font-size="15" font-weight="700" text-anchor="end">7.7%</text>
+<rect class="track" x="18" y="250" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="250" width="38" height="8" rx="4"/>
+<line class="rule" x1="18" y1="275" x2="362" y2="275"/>
+<text class="s" x="18" y="292" font-size="13">양도가액에서 12억원을 넘는 비율만큼만 양도차익과 장</text>
+<text class="s" x="18" y="309" font-size="13">기보유특별공제를 계산합니다.</text>
+</svg>

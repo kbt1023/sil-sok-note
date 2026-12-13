@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="퇴직금 대비 퇴직소득세 부담률">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">퇴직금 대비 퇴직소득세 부담률</text>
+<text class="s" x="52" y="96" font-size="20">일시금 기준 · 지방소득세 포함 · 근속연수별</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">3,000만원·5년</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="280" height="30" rx="6"/>
+<text class="v" x="614" y="156" font-size="21" font-weight="700">2.84%</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">1억 5,000만원·25년</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="150" height="30" rx="6"/>
+<text class="v" x="484" y="220" font-size="21" font-weight="700">1.52%</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">5,000만원·10년</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="148" height="30" rx="6"/>
+<text class="v" x="482" y="284" font-size="21" font-weight="700">1.5%</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">1억원·20년</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="121" height="30" rx="6"/>
+<text class="v" x="455" y="348" font-size="21" font-weight="700">1.23%</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">근속연수공제와 환산급여공제 구간이 달라 금액에 비례하지 않습니다. 5,000만원·근속 10년이 1.50%로 가장 낮습니다.</text>
+</svg>

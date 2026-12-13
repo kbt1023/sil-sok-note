@@ -5,8 +5,8 @@
 <text class="s" x="52" y="96" font-size="20">4대보험·소득세를 뺀 뒤 손에 남는 비율</text>
 <text class="t" x="300" y="156" font-size="21" text-anchor="end">3,000→3,100만</text>
 <rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
-<rect class="hi" x="320" y="132" width="356" height="30" rx="6"/>
-<text class="v" x="690" y="156" font-size="21" font-weight="700">81%</text>
+<rect class="hi" x="320" y="132" width="345" height="30" rx="6"/>
+<text class="v" x="679" y="156" font-size="21" font-weight="700">78.5%</text>
 <text class="t" x="300" y="220" font-size="21" text-anchor="end">5,000→5,100만</text>
 <rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="bar" x="320" y="196" width="331" height="30" rx="6"/>

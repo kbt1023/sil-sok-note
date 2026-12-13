@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="생애최초 감면 후 내는 취득세">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">생애최초 감면 후 내는 취득세</text>
+<text class="s" x="52" y="96" font-size="20">전용 84㎡ 아파트 · 수도권 · 단독명의 · 취득세+지방교육세</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">12억원</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="371" height="30" rx="6"/>
+<text class="v" x="705" y="156" font-size="21" font-weight="700">3,760만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">8억원</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="183" height="30" rx="6"/>
+<text class="v" x="517" y="220" font-size="21" font-weight="700">1,850만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">5억원</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="35" height="30" rx="6"/>
+<text class="v" x="369" y="284" font-size="21" font-weight="700">350만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">3억원</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="13" height="30" rx="6"/>
+<text class="v" x="347" y="348" font-size="21" font-weight="700">130만원</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">1억 5,000만원</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="6" height="30" rx="6"/>
+<text class="v" x="340" y="412" font-size="21" font-weight="700">0만원</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">2억원 이하 주택은 산출세액이 200만원 이하라 취득세와 지방교육세가 0원입니다.</text>
+</svg>
