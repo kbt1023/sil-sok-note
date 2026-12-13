@@ -475,19 +475,27 @@ def main():
                 if not (b.get("offers") or {}).get("price") == "0":
                     warnings.append("/tools/: WebApplication offers.price가 0이 아님")
                 feats = b.get("featureList") or []
-                for term in ("IRP", "실업급여"):
+                for term in ("IRP", "실업급여", "전세"):
                     if not any(term in str(x) for x in feats):
                         errors.append(f"/tools/: WebApplication featureList에 '{term}' 없음")
-        for key in ("card", "pension", "hometown", "cartax", "irp", "unemployment"):
+        for key in ("card", "pension", "hometown", "cartax", "irp", "unemployment", "jeonse_vs_rent"):
             if f'data-calc="{key}"' not in html or f'data-result="{key}"' not in html:
                 errors.append(f"/tools/: '{key}' 계산기 입력/결과 영역 없음")
             if f'data-calc-share="{key}"' not in html:
                 errors.append(f"/tools/: '{key}' 계산 결과 공유 버튼 없음")
-        for label in ("IRP 연금수령", "실업급여"):
+        for label in ("IRP 연금수령", "실업급여", "전세 vs 월세"):
             if label not in html:
                 errors.append(f"/tools/: 새 계산기 '{label}' 안내 없음")
-        if "계산기 6종" not in html:
-            errors.append("/tools/: 계산기 6종 표기 없음")
+        if "계산기 7종" not in html:
+            errors.append("/tools/: 계산기 7종 표기 없음")
+        # 슬라이더·비교 차트가 새 시뮬레이터에 붙었는지
+        if html.count('class="calc-range"') < 6:
+            errors.append("/tools/: 시뮬레이터 슬라이더(calc-range) 6개 미만")
+        if 'data-sync="deposit"' not in html or 'data-sync="rent"' not in html:
+            errors.append("/tools/: 슬라이더-입력 연결(data-sync) 없음")
+        for pid in ("jeonse-loan-vs-rent-credit-2026", "mortgage-refinance-prepayment-fee-2027"):
+            if f'href="/{pid}/"' not in html:
+                errors.append(f"/tools/: '{pid}' 근거 글 링크 없음")
         if not re.search(r'<script src="/assets/tools\.js\?v=[0-9a-f]{6,}"', html):
             errors.append("/tools/: tools.js 캐시 버스팅 링크 없음")
         if 'class="calc-nojs"' not in html:
@@ -501,17 +509,62 @@ def main():
             if not target.exists():
                 errors.append(f"/tools/: 없는 페이지로 연결 {href}")
 
+    # --- /faq/ 질문 허브 즉시 검색·주제 필터
+    faq_page = DIST / "faq" / "index.html"
+    if not faq_page.exists():
+        errors.append("/faq/ 질문 허브 없음")
+    else:
+        faq_html = faq_page.read_text(encoding="utf-8")
+        if 'class="faq-filter"' not in faq_html:
+            errors.append("/faq/: 질문 검색 폼(faq-filter) 없음")
+        if 'id="faq-q"' not in faq_html:
+            errors.append("/faq/: 검색 입력(faq-q) 없음")
+        faq_items = re.findall(r'data-faq-item data-faqcat="[a-z]+" data-q="', faq_html)
+        if len(faq_items) < 100:
+            errors.append(f"/faq/: 검색 대상 질문 {len(faq_items)}개 (100개 미만)")
+        for marker in ("data-faq-status", "data-faq-empty", "data-faq-count"):
+            if marker not in faq_html:
+                errors.append(f"/faq/: '{marker}' 없음")
+        for slug in ("tax", "benefit", "card", "spend"):
+            if f'data-faqcat="{slug}"' not in faq_html:
+                errors.append(f"/faq/: 주제 칩 '{slug}' 없음")
+
+    # --- 4차 신규 글: 시뮬레이터·서로·주제 페이지와 연결되는지
+    for slug in ("jeonse-loan-vs-rent-credit-2026", "mortgage-refinance-prepayment-fee-2027"):
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        if "/tools/#calc-jeonse_vs_rent" not in html:
+            errors.append(f"/{slug}/: 전세 vs 월세 시뮬레이터 링크 없음")
+        if "FAQPage" not in html:
+            errors.append(f"/{slug}/: FAQPage 스키마 없음")
+        if html.count("<table") < 2:
+            errors.append(f"/{slug}/: 비교표 2개 미만")
+    both = [
+        DIST / "jeonse-loan-vs-rent-credit-2026" / "index.html",
+        DIST / "mortgage-refinance-prepayment-fee-2027" / "index.html",
+    ]
+    if all(p.exists() for p in both):
+        a = both[0].read_text(encoding="utf-8")
+        b = both[1].read_text(encoding="utf-8")
+        if "/mortgage-refinance-prepayment-fee-2027/" not in a:
+            errors.append("jeonse-loan-vs-rent-credit-2026: 대환대출 글 링크 없음")
+        if "/jeonse-loan-vs-rent-credit-2026/" not in b:
+            errors.append("mortgage-refinance-prepayment-fee-2027: 전세대출 글 링크 없음")
+
     # --- 표 정렬·추천 검색어·계산기 공유가 실제로 붙었는지
     app_js = (DIST / "assets" / "app.js").read_text(encoding="utf-8")
-    for marker in ("aria-sort", "data-sortable", "data-suggest", "suggestRow"):
+    for marker in ("aria-sort", "data-sortable", "data-suggest", "suggestRow", "data-faqcat", "data-faq-item"):
         if marker not in app_js:
             errors.append(f"assets/app.js: '{marker}' 처리 없음")
     css = (DIST / "assets" / "style.css").read_text(encoding="utf-8")
-    for marker in (".th-sort", ".table-reset", ".suggest-chip", ".post-next", ".calc-share"):
+    for marker in (".th-sort", ".table-reset", ".suggest-chip", ".post-next", ".calc-share", ".calc-range", ".cc-line", ".faq-filter", ".faq-mark"):
         if marker not in css:
             errors.append(f"assets/style.css: '{marker}' 스타일 없음")
     tools_js = (DIST / "assets" / "tools.js").read_text(encoding="utf-8")
-    for marker in ("calcIrp", "calcUnemployment", "data-calc-share", "restoreFromUrl", "calcParams"):
+    for marker in ("calcIrp", "calcUnemployment", "calcJeonse", "data-calc-share", "restoreFromUrl", "calcParams", "syncRanges"):
         if marker not in tools_js:
             errors.append(f"assets/tools.js: '{marker}' 없음")
 
@@ -529,7 +582,7 @@ def main():
         tools_item = next((item for item in idx if isinstance(item, dict) and item.get("s") == "tools"), None)
         if tools_item:
             heads = [h[0] for h in tools_item.get("h", [])]
-            for cid in ("calc-irp", "calc-unemployment"):
+            for cid in ("calc-irp", "calc-unemployment", "calc-jeonse_vs_rent"):
                 if cid not in heads:
                     errors.append(f"search-index: 계산기 항목에 '{cid}' 없음")
         else:

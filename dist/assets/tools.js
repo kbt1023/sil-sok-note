@@ -513,6 +513,403 @@
     return html;
   }
 
+  /* ---------- ⑦ 전세 vs 월세 2년 총비용·절세 ---------- */
+
+  // 예금 이자에는 이자소득세 15.4%가 붙으므로 기회비용은 세후로 계산한다.
+  var DEPOSIT_TAX = 0.154;
+  var RENT_CAP_YEAR = 10000000; // 월세 세액공제 대상 월세액 연 1,000만원(2026년 귀속)
+
+  // 전세대출 소득공제는 소득공제라서, 절세액은 한계세율을 곱한 만큼이다.
+  // 총급여로 과세표준 구간을 어림한다(지방소득세 10% 포함).
+  function marginalRate(salary) {
+    if (salary <= 55000000) return 0.165;
+    if (salary <= 80000000) return 0.264;
+    return 0.385;
+  }
+
+  function rentCreditRate(salary) {
+    if (salary <= 55000000) return 0.17; // 총급여 5,500만원 이하(종합소득 4,500만원 이하)
+    if (salary <= 80000000) return 0.15; // 총급여 8,000만원 이하
+    return 0;
+  }
+
+  // 한 조건에서 2년 실질 총비용을 계산한다. 24개월 누적 그래프용으로 월별 값도 돌려준다.
+  function jeonseScenario(opt) {
+    var loan = opt.deposit * opt.share;
+    var equity = opt.deposit - loan;
+    var interestY = loan * opt.loanRate;
+    var feeY = loan * opt.feeRate;
+    var oppJY = equity * opt.saveRate * (1 - DEPOSIT_TAX);
+    // 전세자금대출 원리금 상환액의 40%, 연 400만원 한도(청약 공제와 합산). 무주택 요건을 못 갖추면 0원.
+    var dedJY = opt.nohome ? Math.min(interestY * 0.4, 4000000) : 0;
+    var creditJY = dedJY * marginalRate(opt.salary);
+    var costJY = interestY + feeY + oppJY - creditJY;
+
+    var rentY = opt.rent * 12;
+    var oppRY = opt.rentDeposit * opt.saveRate * (1 - DEPOSIT_TAX);
+    var rRate = opt.nohome ? rentCreditRate(opt.salary) : 0;
+    var creditRY = Math.min(rentY, RENT_CAP_YEAR) * rRate;
+    var costRY = rentY + oppRY - creditRY;
+
+    return {
+      loan: loan,
+      equity: equity,
+      interest2: interestY * 2,
+      fee2: feeY * 2,
+      oppJ2: oppJY * 2,
+      dedJY: dedJY,
+      creditJ2: creditJY * 2,
+      costJ2: costJY * 2,
+      rent2: rentY * 2,
+      oppR2: oppRY * 2,
+      creditR2: creditRY * 2,
+      rentRate: rRate,
+      creditRY: creditRY,
+      rentCapHit: rentY > RENT_CAP_YEAR,
+      costR2: costRY * 2,
+      monthJ: costJY / 12,
+      monthR: costRY / 12
+    };
+  }
+
+  // 24개월 누적 비용. 세액공제·소득공제 절세는 연말정산 뒤(12·24개월)에 한 번에 반영한다.
+  function cumulative(monthCost, creditYear) {
+    var pts = [];
+    for (var m = 0; m <= 24; m++) {
+      var v = monthCost * m;
+      if (m >= 12) v -= creditYear;
+      if (m >= 24) v -= creditYear;
+      pts.push(v < 0 ? 0 : v);
+    }
+    return pts;
+  }
+
+  function jeonseChart(a) {
+    var max = Math.max(a.costJ2, a.costR2, 1);
+    var w = 300;
+    var jw = Math.max(4, Math.round((w * a.costJ2) / max));
+    var rw = Math.max(4, Math.round((w * a.costR2) / max));
+    var jHi = a.costJ2 <= a.costR2 ? ' is-hi' : '';
+    var rHi = a.costR2 < a.costJ2 ? ' is-hi' : '';
+    var man = function (n) {
+      return comma(n / 10000) + '만원';
+    };
+    return (
+      '<figure class="calc-chart">' +
+      '<figcaption>2년 실질 총비용</figcaption>' +
+      '<svg viewBox="0 0 420 132" role="img" aria-label="전세 2년 실질 총비용 ' +
+      esc(man(a.costJ2)) +
+      ', 월세 ' +
+      esc(man(a.costR2)) +
+      '">' +
+      '<text class="cc-label" x="0" y="30">전세</text>' +
+      '<rect class="cc-track" x="52" y="12" width="' +
+      w +
+      '" height="28" rx="6"/>' +
+      '<rect class="cc-bar' +
+      jHi +
+      '" x="52" y="12" width="' +
+      jw +
+      '" height="28" rx="6"/>' +
+      '<text class="cc-value" x="' +
+      (52 + jw + 10) +
+      '" y="31">' +
+      esc(man(a.costJ2)) +
+      '</text>' +
+      '<text class="cc-label" x="0" y="88">월세</text>' +
+      '<rect class="cc-track" x="52" y="70" width="' +
+      w +
+      '" height="28" rx="6"/>' +
+      '<rect class="cc-bar' +
+      rHi +
+      '" x="52" y="70" width="' +
+      rw +
+      '" height="28" rx="6"/>' +
+      '<text class="cc-value" x="' +
+      (52 + rw + 10) +
+      '" y="89">' +
+      esc(man(a.costR2)) +
+      '</text>' +
+      '<text class="cc-axis" x="52" y="124">월 환산 ' +
+      esc(man(a.costJ2 / 24)) +
+      ' / ' +
+      esc(man(a.costR2 / 24)) +
+      '</text>' +
+      '</svg></figure>'
+    );
+  }
+
+  // 24개월 누적 손익 그래프. 두 선이 뒤집히면 그 개월을 짚어 준다.
+  function jeonseLine(a) {
+    var j = cumulative(a.costJ2 / 24, a.creditJ2 / 2);
+    var r = cumulative(a.costR2 / 24, a.creditR2 / 2);
+    var max = Math.max(j[24], r[24], 1);
+    var x0 = 40;
+    var x1 = 400;
+    var y0 = 150;
+    var y1 = 22;
+    var X = function (m) {
+      return x0 + ((x1 - x0) * m) / 24;
+    };
+    var Y = function (v) {
+      return y0 - ((y0 - y1) * v) / max;
+    };
+    var path = function (arr) {
+      return arr
+        .map(function (v, m) {
+          return X(m).toFixed(1) + ',' + Y(v).toFixed(1);
+        })
+        .join(' ');
+    };
+    // 어느 달에 누적 우열이 바뀌는지 찾는다.
+    var cross = null;
+    for (var m = 1; m <= 24; m++) {
+      var d0 = j[m - 1] - r[m - 1];
+      var d1 = j[m] - r[m];
+      if (d0 === 0) continue;
+      if (d0 * d1 < 0) {
+        cross = m - 1 + Math.abs(d0) / (Math.abs(d0) + Math.abs(d1));
+        break;
+      }
+    }
+    var labels = [0, 6, 12, 18, 24]
+      .map(function (m) {
+        return '<text class="cc-axis" x="' + X(m).toFixed(1) + '" y="168" text-anchor="middle">' + (m === 0 ? '계약' : m + '개월') + '</text>';
+      })
+      .join('');
+    var crossMark = '';
+    if (cross !== null) {
+      crossMark =
+        '<circle class="cc-dot" cx="' +
+        X(cross).toFixed(1) +
+        '" cy="' +
+        Y((j[Math.round(cross)] + r[Math.round(cross)]) / 2).toFixed(1) +
+        '" r="4.5"/>';
+    }
+    return (
+      '<figure class="calc-chart">' +
+      '<figcaption>24개월 누적 실질비용 — 연말정산 환급은 12·24개월에 반영</figcaption>' +
+      '<svg viewBox="0 0 420 180" role="img" aria-label="24개월 누적 실질비용 비교 선 그래프">' +
+      '<text class="cc-axis" x="0" y="' +
+      (y1 + 4) +
+      '">' +
+      esc(comma(max / 10000)) +
+      '만</text>' +
+      '<text class="cc-axis" x="0" y="' +
+      (y0 + 4) +
+      '">0</text>' +
+      '<line class="cc-grid" x1="' +
+      x0 +
+      '" y1="' +
+      y1 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y1 +
+      '"/>' +
+      '<line class="cc-grid" x1="' +
+      x0 +
+      '" y1="' +
+      y0 +
+      '" x2="' +
+      x1 +
+      '" y2="' +
+      y0 +
+      '"/>' +
+      '<polyline class="cc-line is-jeonse" points="' +
+      path(j) +
+      '"/>' +
+      '<polyline class="cc-line is-rent" points="' +
+      path(r) +
+      '"/>' +
+      crossMark +
+      labels +
+      '<text class="cc-legend is-jeonse" x="40" y="14">전세</text>' +
+      '<text class="cc-legend is-rent" x="88" y="14">월세</text>' +
+      '</svg></figure>'
+    );
+  }
+
+  function calcJeonse(form) {
+    var dep = man(form, 'deposit');
+    var share = Math.min(1, Math.max(0, num(form, 'loan_share') / 100));
+    var loanRate = Math.min(0.2, Math.max(0, num(form, 'loan_rate') / 100));
+    var feeRate = Math.min(0.01, Math.max(0, num(form, 'guarantee_fee') / 100));
+    var rent = man(form, 'rent');
+    var rentDep = man(form, 'rent_deposit');
+    var saveRate = Math.min(0.15, Math.max(0, num(form, 'save_rate') / 100));
+    var salary = man(form, 'salary');
+    var nohome = pick(form, 'homes', 'none') === 'none';
+
+    if (!dep || !rent) {
+      return '<p class="calc-placeholder">전세보증금과 월세액을 넣으면 세제혜택까지 반영한 2년 실질 총비용을 비교합니다.</p>';
+    }
+
+    var opt = {
+      deposit: dep,
+      share: share,
+      loanRate: loanRate,
+      feeRate: feeRate,
+      rent: rent,
+      rentDeposit: rentDep,
+      saveRate: saveRate,
+      salary: salary,
+      nohome: nohome
+    };
+    var a = jeonseScenario(opt);
+    var diff = a.costR2 - a.costJ2; // +면 전세가 유리
+    var winner = diff > 0 ? '전세' : diff < 0 ? '월세' : '같음';
+    var absDiff = Math.abs(diff);
+    var manWon = function (n) {
+      return won(Math.round(n));
+    };
+
+    var head =
+      '<p class="calc-big"><span>2년 실질 총비용 차이</span><strong>' +
+      (diff === 0 ? '두 조건이 같습니다' : winner + '가 ' + manWon(absDiff) + ' 유리') +
+      '</strong></p>' +
+      '<p class="calc-sub">전세 ' +
+      manWon(a.costJ2) +
+      ' · 월세 ' +
+      manWon(a.costR2) +
+      ' · 월 ' +
+      manWon(absDiff / 24) +
+      ' 차이</p>';
+
+    var rowsJ =
+      '<div><dt>전세대출 이자(2년)</dt><dd>' +
+      manWon(a.interest2) +
+      '</dd></div>' +
+      '<div><dt>보증료(2년)</dt><dd>' +
+      manWon(a.fee2) +
+      '</dd></div>' +
+      '<div><dt>자기자본 ' +
+      manWon(a.equity) +
+      '의 예금 기회비용(세후)</dt><dd>' +
+      manWon(a.oppJ2) +
+      '</dd></div>' +
+      '<div><dt>전세대출 원리금 40% 소득공제 절세</dt><dd>' +
+      (a.creditJ2 ? '−' + manWon(a.creditJ2) : a.loan === 0 ? '0원(대출 없음)' : '0원(무주택 요건 미충족)') +
+      '</dd></div>' +
+      '<div><dt><strong>전세 2년 합계</strong></dt><dd><strong>' +
+      manWon(a.costJ2) +
+      '</strong></dd></div>';
+
+    var rowsR =
+      '<div><dt>월세 24개월</dt><dd>' +
+      manWon(a.rent2) +
+      '</dd></div>' +
+      '<div><dt>월세보증금 ' +
+      manWon(rentDep) +
+      '의 예금 기회비용(세후)</dt><dd>' +
+      manWon(a.oppR2) +
+      '</dd></div>' +
+      '<div><dt>월세 세액공제(' +
+      (a.rentRate ? pct(a.rentRate, 0) : '0%') +
+      ', 2년)</dt><dd>' +
+      (a.creditR2 ? '−' + manWon(a.creditR2) : '0원(요건 미충족)') +
+      '</dd></div>' +
+      '<div><dt><strong>월세 2년 합계</strong></dt><dd><strong>' +
+      manWon(a.costR2) +
+      '</strong></dd></div>';
+
+    var html =
+      head +
+      '<div class="calc-grid2">' +
+      '<dl class="calc-rows"><div class="is-head"><dt>전세</dt><dd>대출 ' +
+      pct(share, 0) +
+      ' · 금리 ' +
+      (loanRate * 100).toFixed(1) +
+      '%</dt></div>' +
+      rowsJ +
+      '</dl>' +
+      '<dl class="calc-rows"><div class="is-head"><dt>월세</dt><dd>월 ' +
+      manWon(rent) +
+      ' · 보증금 ' +
+      manWon(rentDep) +
+      '</dt></div>' +
+      rowsR +
+      '</dl></div>' +
+      jeonseChart(a) +
+      jeonseLine(a);
+
+    // 월세 손익분기: 이 조건과 같아지는 월세액을 구한다.
+    var be = null;
+    if (a.rentRate > 0) {
+      var capMonth = RENT_CAP_YEAR / 12;
+      var m1 = (a.costJ2 - a.oppR2) / (24 * (1 - a.rentRate));
+      if (m1 <= capMonth) be = m1;
+      else be = (a.costJ2 - a.oppR2 + 2 * RENT_CAP_YEAR * a.rentRate) / 24;
+    } else {
+      be = (a.costJ2 - a.oppR2) / 24;
+    }
+    if (be < 0) be = 0;
+    var near = Math.abs(be - rent) < 1000;
+
+    html +=
+      '<p class="calc-tip">같은 전세 조건과 2년 총비용이 같아지는 월세는 <strong>월 ' +
+      manWon(be) +
+      '</strong>입니다. 지금 월세(' +
+      manWon(rent) +
+      ')가 그보다 ' +
+      (near
+        ? '같아 두 조건이 비슷합니다.'
+        : be > rent
+        ? manWon(be - rent) + ' 낮아 월세가 유리합니다.'
+        : manWon(rent - be) + ' 높아 전세가 유리합니다.') +
+      '</p>';
+
+    // 시나리오 비교: 금리·예금금리·월세가 움직이면 우열이 바뀌는지.
+    var scenarios = [
+      ['지금 조건', {}],
+      ['전세대출 금리 +1%p', { loanRate: loanRate + 0.01 }],
+      ['예금금리 +1%p', { saveRate: saveRate + 0.01 }],
+      ['월세 5% 오르면', { rent: rent * 1.05 }]
+    ];
+    var sRows = scenarios
+      .map(function (sc) {
+        var o = {};
+        for (var k in opt) o[k] = opt[k];
+        for (var k2 in sc[1]) o[k2] = sc[1][k2];
+        var s = jeonseScenario(o);
+        var d = s.costR2 - s.costJ2;
+        var w = Math.abs(d) < 10000 ? '비슷함' : (d > 0 ? '전세' : '월세') + ' ' + comma(Math.abs(d) / 10000) + '만원';
+        return (
+          '<tr><td>' +
+          esc(sc[0]) +
+          '</td><td>' +
+          manWon(s.costJ2) +
+          '</td><td>' +
+          manWon(s.costR2) +
+          '</td><td>' +
+          w +
+          '</td></tr>'
+        );
+      })
+      .join('');
+    html +=
+      '<table class="calc-table"><caption>조건이 바뀌면 어느 쪽이 유리한가 (2년 실질 총비용)</caption><thead><tr><th scope="col">시나리오</th><th scope="col">전세</th><th scope="col">월세</th><th scope="col">유리한 쪽</th></tr></thead><tbody>' +
+      sRows +
+      '</tbody></table>';
+
+    if (!nohome) {
+      html +=
+        '<p class="calc-warn">12월 31일 현재 1주택 이상이면 전세대출 소득공제와 월세 세액공제를 모두 받을 수 없습니다(무주택 세대 요건). 이 계산은 두 혜택을 0원으로 두었습니다.</p>';
+    } else if (a.rentCapHit) {
+      html +=
+        '<p class="calc-tip">월세가 연 ' +
+        manWon(RENT_CAP_YEAR) +
+        '을 넘어, 넘는 금액은 세액공제 대상에서 빠졌습니다. 2027년 1월 1일 이후 내는 월세부터는 한도가 1,400만원으로 올라 공제가 더 커집니다.</p>';
+    }
+    html +=
+      '<p class="calc-note-inline">전세대출 소득공제는 원리금 상환액의 40%(연 400만원 한도)를 소득에서 빼 주는 제도라, 절세액은 총급여로 어림한 한계세율(' +
+      pct(marginalRate(salary), 1) +
+      ', 지방소득세 포함)을 곱해 계산했습니다. 이자는 만기일시상환(원금 상환 없음)을 가정했고, 기회비용은 예금 이자소득세 15.4%를 뺀 세후 값입니다. 전세보증금 반환보증 보증료율은 HUG 0.097~0.211% 범위에서 넣으세요.</p>' +
+      '<p class="calc-src">근거: <a href="/jeonse-loan-vs-rent-credit-2026/">전세대출 이자 vs 월세 세액공제 2년 손익 비교</a> · <a href="/housing-deduction-2026-comparison/">주택 공제 3종 비교</a> · 소득세법 제52조, 조세특례제한법 제95조의2</p>';
+
+    return html;
+  }
+
   /* ---------- 연결 ---------- */
 
   var CALCS = {
@@ -521,7 +918,8 @@
     hometown: calcHometown,
     cartax: calcCartax,
     irp: calcIrp,
-    unemployment: calcUnemployment
+    unemployment: calcUnemployment,
+    jeonse_vs_rent: calcJeonse
   };
 
   function update(form) {
@@ -557,6 +955,33 @@
       update(form);
     });
     update(form);
+  });
+
+  /* ---------- 슬라이더와 숫자 칸 연결 ---------- */
+
+  // 슬라이더를 움직이면 숫자 칸이 바뀌고, 숫자를 고치면 슬라이더가 따라온다.
+  function syncRanges(form) {
+    Array.prototype.forEach.call(form.querySelectorAll('input[data-sync]'), function (range) {
+      var target = form.elements[range.getAttribute('data-sync')];
+      if (target) range.value = target.value;
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[data-sync]'), function (range) {
+    var form = range.form;
+    if (!form) return;
+    var target = form.elements[range.getAttribute('data-sync')];
+    if (!target) return;
+    range.addEventListener('input', function () {
+      target.value = range.value;
+    });
+    target.addEventListener('input', function () {
+      range.value = target.value;
+    });
+    target.addEventListener('change', function () {
+      range.value = target.value;
+    });
+    range.value = target.value;
   });
 
   /* ---------- 계산 결과 공유 링크 (?calc=키&입력값) ---------- */
@@ -644,6 +1069,7 @@
       }
     });
     if (!changed) return;
+    syncRanges(form);
     update(form);
     var section = document.getElementById('calc-' + key);
     if (!section) return;
@@ -663,6 +1089,7 @@
       calcCartax: calcCartax,
       calcIrp: calcIrp,
       calcUnemployment: calcUnemployment,
+      calcJeonse: calcJeonse,
       won: won
     };
   }

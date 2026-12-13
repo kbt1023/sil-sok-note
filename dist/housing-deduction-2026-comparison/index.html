@@ -39,7 +39,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=d6fc630ad9">
+<link rel="stylesheet" href="/assets/style.css?v=542b473424">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -114,7 +114,11 @@
       </div>
       <ol><li>청약통장은 납입액 300만원의 40%(최대 120만원), 전세대출은 원리금의 40%(최대 400만원)를 소득공제합니다. 이 둘은 같은 400만원 한도를 나눠 씁니다.</li><li>전세대출 원리금을 연 1,000만원 이상 갚았다면 400만원을 혼자 채워, 같은 해 청약통장에 넣은 300만원은 공제 효과가 0원이 됩니다.</li><li>주담대 이자는 대출 조건에 따라 600만~2,000만원까지 공제되고, 청약·전세와 합친 전체 금액도 이 한도를 넘을 수 없습니다.</li></ol>
     </section>
-  
+  <aside class="calc-promo" aria-label="계산기로 계산해 보기">
+    <p class="calc-promo-title">이 글의 숫자를 직접 넣어 보기</p>
+    <p class="calc-promo-links"><a class="btn ghost" href="/tools/#calc-jeonse_vs_rent">전세 vs 월세 2년 총비용 계산기 <span aria-hidden="true">→</span></a></p>
+    <p class="calc-promo-note">입력값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
+  </aside>
   <nav class="toc" aria-label="글 목차">
       <div class="toc-head">
         <p class="toc-title">목차</p>
@@ -293,21 +297,27 @@
   </section>
   <p class="disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 개인의 소득·가구 상황에 따라 적용 결과가 달라질 수 있으므로, 신청·신고 전에 국세청(126)이나 해당 기관에 한 번 더 확인하시기 바랍니다.</p>
   <aside class="post-next" aria-label="이 글을 읽은 뒤에 할 일">
-    
+    <div class="post-next-col">
+      <p class="post-next-kicker">이 글의 숫자로 계산하기</p>
+      <ul class="post-next-list">
+        <li><a href="/tools/#calc-jeonse_vs_rent">전세 vs 월세 2년 총비용 <span aria-hidden="true">→</span></a></li>
+      </ul>
+      <a class="post-next-more" href="/tools/">계산기 전체 보기</a>
+    </div>
     <div class="post-next-col">
       <p class="post-next-kicker">가장 가까운 마감</p>
       <a class="post-next-deadline" href="/december-2026-benefit-deadlines/">
         <span class="post-next-date">12월 31일 마감 <span class="dday">D-18</span></span>
         <strong>에너지바우처 신청</strong>
-        <span class="post-next-sub">외 7건</span>
+        <span class="post-next-sub">외 8건</span>
       </a>
-      <a class="post-next-more" href="/posts/?sort=deadline">다가오는 마감 18건 마감 임박순으로 보기 →</a>
+      <a class="post-next-more" href="/posts/?sort=deadline">다가오는 마감 19건 마감 임박순으로 보기 →</a>
     </div>
   </aside>
   <nav class="post-neighbors" aria-label="앞뒤 글">
-  <a class="neighbor is-prev" href="/jeonse-guarantee-hug-hf-sgi-2026/" rel="prev">
+  <a class="neighbor is-prev" href="/mortgage-refinance-prepayment-fee-2027/" rel="prev">
     <span class="neighbor-kicker">이전 글</span>
-    <strong>전세보증금 반환보증 2026, HUG·HF·SGI 보증료와 가입 조건 비교</strong>
+    <strong>주택담보대출 갈아타기, 중도상환수수료 손익분기 가이드 2026~2027</strong>
   </a>
   <a class="neighbor is-next" href="/tax-payment-card-fee-2026/" rel="next">
     <span class="neighbor-kicker">다음 글</span>
@@ -318,7 +328,7 @@
 <section class="wrap section related">
   <div class="section-head related-head">
     <h2>이어서 볼 글</h2>
-    <a class="more" href="/posts/">전체 글 36편</a>
+    <a class="more" href="/posts/">전체 글 38편</a>
   </div>
   <div class="cards related-grid"><article class="card">
   <a class="card-link" href="/year-end-tax-2026-bulk-service-guide/">
@@ -422,6 +432,6 @@
   </div>
 </div>
 <div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
-<script src="/assets/app.js?v=6972b4a93a" defer></script>
+<script src="/assets/app.js?v=3e78cd8eb3" defer></script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 358" width="900" height="358" role="img" aria-label="전세 2억 vs 월세 70만, 2년 실질비용">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="358" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">전세 2억 vs 월세 70만, 2년 실질비용</text>
+<text class="s" x="52" y="96" font-size="20">전세대출 40%·금리 4.6%·보증료 0.13%, 예금 3.6% · 세제혜택 차감 후</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">월세(보증금 2,000만)</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="333" height="30" rx="6"/>
+<text class="v" x="667" y="156" font-size="21" font-weight="700">1,516만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">전세(대출 8,000만)</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="196" width="316" height="30" rx="6"/>
+<text class="v" x="650" y="220" font-size="21" font-weight="700">1,439만원</text>
+<line class="rule" x1="52" y1="312" x2="848" y2="312"/>
+<text class="s" x="52" y="342" font-size="16">전세 1,439만원, 월세 1,516만원. 차이는 2년 77만원(월 3만 2,000원)입니다.</text>
+</svg>

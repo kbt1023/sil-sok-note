@@ -781,7 +781,8 @@ const CALC_LABELS = {
   'calc-hometown': '고향사랑기부 공제·답례품',
   'calc-cartax': '자동차세 연납 할인',
   'calc-irp': 'IRP 연금수령 감면·한도',
-  'calc-unemployment': '실업급여 예상 수급액'
+  'calc-unemployment': '실업급여 예상 수급액',
+  'calc-jeonse_vs_rent': '전세 vs 월세 2년 총비용'
 };
 const CALC_PROMOS = {
   'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension'],
@@ -799,7 +800,12 @@ const CALC_PROMOS = {
   'january-2027-calendar-benefit-tax': ['calc-cartax'],
   'august-december-2027-calendar-tax-benefit': ['calc-card', 'calc-pension', 'calc-hometown'],
   'december-2026-benefit-deadlines': ['calc-hometown'],
-  'february-march-2027-calendar-tax-benefit': ['calc-unemployment']
+  'february-march-2027-calendar-tax-benefit': ['calc-unemployment'],
+  'jeonse-loan-vs-rent-credit-2026': ['calc-jeonse_vs_rent'],
+  'mortgage-refinance-prepayment-fee-2027': ['calc-jeonse_vs_rent'],
+  'housing-deduction-2026-comparison': ['calc-jeonse_vs_rent'],
+  'monthly-rent-tax-credit-vs-cash-receipt': ['calc-jeonse_vs_rent'],
+  'jeonse-guarantee-hug-hf-sgi-2026': ['calc-jeonse_vs_rent']
 };
 
 function calcPromo(post) {
@@ -1058,7 +1064,7 @@ function build() {
 <section class="wrap section tools-teaser">
   <div class="section-head">
     <h2>숫자만 넣으면 바로 — 계산기</h2>
-    <a class="more" href="/tools/">계산기 6종</a>
+    <a class="more" href="/tools/">계산기 7종</a>
   </div>
   <div class="cat-grid">
     <a class="cat-card" href="/tools/#calc-card">
@@ -1090,6 +1096,11 @@ function build() {
       <strong>실업급여 예상액</strong>
       <span>2027년 하한·상한과 소정급여일수 120~270일</span>
       <em>고용보험</em>
+    </a>
+    <a class="cat-card" href="/tools/#calc-jeonse_vs_rent">
+      <strong>전세 vs 월세</strong>
+      <span>전세 이자·보증료·기회비용 vs 월세·세액공제 2년 비교</span>
+      <em>주거비</em>
     </a>
   </div>
 </section>
@@ -1365,8 +1376,26 @@ function build() {
   <header class="page-head">
     <p class="kicker">자주 묻는 질문</p>
     <h1>${posts.length}편에서 뽑은 질문 ${faqTotal}개</h1>
-    <p class="lead">글마다 붙은 질문 가운데 많이 찾는 것을 주제별로 모았습니다. 답을 펼쳐 보고, 더 자세한 계산과 표는 각 글에서 확인하세요. 각 글에는 그 글의 질문이 모두 들어 있습니다.</p>
+    <p class="lead">글마다 붙은 질문 가운데 많이 찾는 것을 주제별로 모았습니다. 낱말로 바로 찾고, 주제 칩으로 좁혀 보세요. 답을 펼쳐 보고, 더 자세한 계산과 표는 각 글에서 확인하세요. 각 글에는 그 글의 질문이 모두 들어 있습니다.</p>
   </header>
+  <form class="faq-filter" role="search" aria-label="질문 찾기">
+    <div class="faq-filter-row">
+      <label class="filter-label" for="faq-q">질문 찾기</label>
+      <input id="faq-q" name="q" type="search" placeholder="예: 월세, 중도상환, 전세보증금, 실업급여" autocomplete="off" aria-describedby="faq-status">
+      <button type="button" class="filter-clear" data-clear hidden>지우기</button>
+    </div>
+    <div class="filter-chips" role="group" aria-label="주제로 좁히기">
+      <button type="button" class="fchip is-on" data-faqcat="all" aria-pressed="true">전체 <span>${faqTotal}</span></button>
+      ${faqGroups
+        .map(
+          (g) =>
+            `<button type="button" class="fchip" data-faqcat="${g.cat.slug}" aria-pressed="false">${esc(g.cat.name)} <span>${g.items.length}</span></button>`
+        )
+        .join('\n      ')}
+    </div>
+    <p class="filter-status" id="faq-status" data-faq-status role="status" aria-live="polite">질문 ${faqTotal}개 모두 보는 중</p>
+  </form>
+  <p class="faq-empty" data-faq-empty hidden>조건에 맞는 질문이 없습니다. 낱말을 짧게 바꾸거나 주제를 '전체'로 돌려 보세요. <a href="/posts/">전체 글 ${posts.length}편에서 찾기</a></p>
   <nav class="faq-jump" aria-label="주제별 질문">
     ${faqGroups
       .map(
@@ -1379,13 +1408,15 @@ function build() {
     .map(
       (g) => `<section class="faq-group" id="faq-${g.cat.slug}" aria-labelledby="faq-${g.cat.slug}-title">
     <div class="section-head">
-      <h2 id="faq-${g.cat.slug}-title">${esc(g.cat.name)}</h2>
+      <h2 id="faq-${g.cat.slug}-title">${esc(g.cat.name)} <span class="faq-count" data-faq-count>${g.items.length}개</span></h2>
       <a class="more" href="/category/${g.cat.slug}/">${posts.filter((p) => p.categorySlug === g.cat.slug).length}편 보기</a>
     </div>
     <div class="faq">
       ${g.items
         .map(
-          (item) => `<details class="faq-item">
+          (item) => `<details class="faq-item" data-faq-item data-faqcat="${g.cat.slug}" data-q="${esc(
+            [item.q, item.a, item.post.title, item.post.categoryName].join(' ').toLowerCase()
+          )}">
         <summary><span class="faq-q">Q. ${esc(item.q)}</span></summary>
         <p>${inline(item.a)}</p>
         <p class="faq-src"><a href="/${item.post.slug}/">${esc(item.post.title)}</a>에서 확인</p>
@@ -1934,12 +1965,12 @@ ${posts
   // 계산기 허브도 검색에서 바로 나오게 한 항목 더 넣는다(글 수와 별도로 센다).
   searchIndex.push({
     s: 'tools',
-    t: '생활경제 계산기 6종 — 카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·IRP 연금수령·실업급여',
-    d: '총급여와 사용액, 계좌 잔액과 월 임금만 넣으면 바로 계산하는 계산기 모음입니다. 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도와 퇴직소득세 감면, 2027년 실업급여 하한·상한을 브라우저 안에서 계산합니다.',
+    t: '생활경제 계산기 7종 — 카드 소득공제·연금저축 IRP·고향사랑기부·자동차세 연납·IRP 연금수령·실업급여·전세 vs 월세',
+    d: '총급여와 사용액, 계좌 잔액, 월 임금, 전세보증금과 월세만 넣으면 바로 계산하는 계산기 모음입니다. 카드 소득공제 25% 문턱, 연금저축·IRP 900만원 한도, 고향사랑기부 공제와 답례품, 자동차세 연납, IRP 연금수령한도와 퇴직소득세 감면, 2027년 실업급여 하한·상한, 전세 vs 월세 2년 총비용을 브라우저 안에서 계산합니다.',
     c: '계산기',
     cs: 'tools',
-    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '실업급여'],
-    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직연금 퇴직소득세 연금수령한도 감면 실업급여 구직급여 소정급여일수 절세 환급',
+    g: ['계산기', '소득공제', '세액공제', '연납', '퇴직연금', '실업급여', '전세', '월세'],
+    k: '계산기 계산 카드 소득공제 연금저축 IRP 세액공제 고향사랑기부 답례품 자동차세 연납 퇴직연금 퇴직소득세 연금수령한도 감면 실업급여 구직급여 소정급여일수 전세 월세 전세대출 보증료 기회비용 손익분기 절세 환급',
     dt: TODAY,
     u: TODAY,
     r: 3,
@@ -1949,7 +1980,8 @@ ${posts
       ['calc-hometown', '고향사랑기부 세액공제·답례품'],
       ['calc-cartax', '자동차세 연납 할인'],
       ['calc-irp', 'IRP 연금수령 감면·연금수령한도'],
-      ['calc-unemployment', '실업급여(구직급여) 예상 수급액']
+      ['calc-unemployment', '실업급여(구직급여) 예상 수급액'],
+      ['calc-jeonse_vs_rent', '전세 vs 월세 2년 총비용·절세 시뮬레이터']
     ]
   });
   writeFile('search-index.json', JSON.stringify(searchIndex));

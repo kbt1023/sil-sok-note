@@ -389,6 +389,197 @@
     apply();
   }
 
+  /* ------------------------------------------------ FAQ 허브 검색·주제 필터
+     질문 100여 개를 한 화면에서 찾을 수 있게 낱말과 주제로 바로 거른다.
+     질문·답을 data-q에 넣어 두고, 고른 조건은 주소(?q=·?cat=)에 남긴다. */
+
+  (function initFaqFilter() {
+    var form = document.querySelector('.faq-filter');
+    if (!form) return;
+    var input = form.querySelector('input[type="search"]');
+    var clearBtn = form.querySelector('.filter-clear');
+    var status = form.querySelector('[data-faq-status]');
+    var empty = document.querySelector('[data-faq-empty]');
+    var chips = Array.prototype.slice.call(form.querySelectorAll('[data-faqcat]'));
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-faq-item]'));
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.faq-group'));
+    var total = items.length;
+    var activeCat = 'all';
+    var timer = null;
+
+    var normalize = function (s) {
+      return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    };
+
+    // 질문 글자는 한 번만 저장해 두고, 강조할 때마다 되돌린 뒤 다시 칠한다.
+    var marks = items
+      .map(function (el) {
+        var q = el.querySelector('.faq-q');
+        return q ? { el: q, text: q.textContent } : null;
+      })
+      .filter(Boolean);
+
+    var paintMarks = function (terms) {
+      marks.forEach(function (m) {
+        m.el.textContent = m.text;
+      });
+      var list = terms.filter(function (t) {
+        return t.length >= 2;
+      });
+      if (!list.length) return;
+      marks.forEach(function (m) {
+        var str = m.text;
+        var low = str.toLowerCase();
+        var ranges = [];
+        list.forEach(function (t) {
+          var from = 0;
+          var at;
+          while ((at = low.indexOf(t, from)) > -1) {
+            ranges.push([at, at + t.length]);
+            from = at + t.length;
+          }
+        });
+        if (!ranges.length) return;
+        ranges.sort(function (a, b) {
+          return a[0] - b[0];
+        });
+        var merged = [];
+        ranges.forEach(function (r) {
+          var last = merged[merged.length - 1];
+          if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+          else merged.push([r[0], r[1]]);
+        });
+        var out = '';
+        var cursor = 0;
+        merged.forEach(function (r) {
+          out += str.slice(cursor, r[0]) + '<mark class="faq-mark">' + str.slice(r[0], r[1]) + '</mark>';
+          cursor = r[1];
+        });
+        out += str.slice(cursor);
+        m.el.innerHTML = out;
+      });
+    };
+
+    var paintChips = function () {
+      chips.forEach(function (c) {
+        var on = (c.getAttribute('data-faqcat') || 'all') === activeCat;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+
+    var apply = function () {
+      var terms = normalize(input ? input.value : '').split(' ').filter(Boolean);
+      var shown = 0;
+      items.forEach(function (el) {
+        var hay = el.getAttribute('data-q') || '';
+        var catOk = activeCat === 'all' || el.getAttribute('data-faqcat') === activeCat;
+        var termOk = terms.every(function (t) {
+          return hay.indexOf(t) > -1;
+        });
+        var match = catOk && termOk;
+        el.hidden = !match;
+        if (match) shown++;
+      });
+      groups.forEach(function (g) {
+        var n = g.querySelectorAll('[data-faq-item]:not([hidden])').length;
+        g.hidden = n === 0;
+        var count = g.querySelector('[data-faq-count]');
+        if (count) count.textContent = n + '개';
+      });
+      if (status) {
+        status.textContent =
+          shown === total
+            ? '질문 ' + total + '개 모두 보는 중'
+            : '질문 ' + total + '개 중 ' + shown + '개 표시';
+      }
+      if (clearBtn) clearBtn.hidden = terms.length === 0;
+      if (empty) empty.hidden = shown !== 0;
+      paintMarks(terms);
+      paintChips();
+    };
+
+    var writeUrl = function (mode) {
+      var params = new URLSearchParams();
+      var q = normalize(input ? input.value : '');
+      if (q) params.set('q', q);
+      if (activeCat !== 'all') params.set('cat', activeCat);
+      var qs = params.toString();
+      var url = location.pathname + (qs ? '?' + qs : '') + location.hash;
+      try {
+        if (mode === 'push') history.pushState({ faq: qs }, '', url);
+        else history.replaceState({ faq: qs }, '', url);
+      } catch (e) {}
+    };
+
+    var readUrl = function () {
+      var params = new URLSearchParams(location.search);
+      var q = params.get('q') || '';
+      if (input && input.value !== q) input.value = q;
+      var cat = params.get('cat') || 'all';
+      var ok = chips.some(function (c) {
+        return c.getAttribute('data-faqcat') === cat;
+      });
+      activeCat = ok ? cat : 'all';
+    };
+
+    var onChange = function (mode) {
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        apply();
+        writeUrl(mode);
+      }, 120);
+    };
+
+    if (input) {
+      input.addEventListener('input', function () {
+        onChange('replace');
+      });
+      input.addEventListener('search', function () {
+        apply();
+        writeUrl('replace');
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          input.value = '';
+          apply();
+          writeUrl('replace');
+        }
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (input) input.value = '';
+        apply();
+        writeUrl('replace');
+        if (input) input.focus();
+      });
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        activeCat = chip.getAttribute('data-faqcat') || 'all';
+        apply();
+        writeUrl('push');
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      apply();
+      writeUrl('replace');
+    });
+
+    window.addEventListener('popstate', function () {
+      readUrl();
+      apply();
+    });
+
+    readUrl();
+    apply();
+  })();
+
   /* ---------------------------------------------------------------- 공통 */
 
   var toastEl = document.getElementById('sn-toast');

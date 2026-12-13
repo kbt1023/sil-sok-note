@@ -3845,3 +3845,228 @@ html.js .calc-nojs {
     color: #000;
   }
 }
+
+/* ---------- 전세 vs 월세 시뮬레이터: 슬라이더·비교 차트 ---------- */
+
+.calc-range {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.calc-field.is-slider .calc-input {
+  min-height: 46px;
+}
+
+.calc-sub {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-grid2 {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (min-width: 720px) {
+  .calc-grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.calc-grid2 .calc-rows {
+  margin-top: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.calc-rows > div.is-head {
+  border-top: 0;
+  padding-top: 0;
+  margin-bottom: 2px;
+}
+
+.calc-rows > div.is-head dt {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.calc-rows > div.is-head dd {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.calc-chart {
+  margin: 16px 0 0;
+}
+
+.calc-chart figcaption {
+  margin-bottom: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.calc-chart svg {
+  width: 100%;
+  height: auto;
+}
+
+.cc-track {
+  fill: var(--surface);
+  stroke: var(--line);
+}
+
+.cc-bar {
+  fill: var(--muted);
+  opacity: 0.35;
+}
+
+.cc-bar.is-hi {
+  fill: var(--accent);
+  opacity: 1;
+}
+
+.cc-label,
+.cc-value,
+.cc-axis,
+.cc-legend {
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-label {
+  fill: var(--ink-soft);
+  font-size: 13px;
+}
+
+.cc-value {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cc-axis {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.cc-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.cc-line {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.cc-line.is-jeonse {
+  stroke: var(--accent);
+}
+
+.cc-line.is-rent {
+  stroke: var(--warm);
+}
+
+.cc-legend {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cc-legend.is-jeonse {
+  fill: var(--accent);
+}
+
+.cc-legend.is-rent {
+  fill: var(--warm);
+}
+
+.cc-dot {
+  fill: var(--warm);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+/* ---------- /faq/ 질문 허브 즉시 검색·주제 필터 ---------- */
+
+.faq-filter {
+  margin: 20px 0 6px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.faq-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.faq-filter-row input[type="search"] {
+  flex: 1 1 240px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.faq-filter-row input[type="search"]:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.faq-filter .filter-chips {
+  margin-top: 12px;
+}
+
+.faq-filter .filter-status {
+  margin: 10px 0 0;
+}
+
+.faq-group[hidden] {
+  display: none;
+}
+
+.faq-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.faq-mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: inherit;
+}
+
+.faq-empty {
+  margin: 16px 0 0;
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+html:not(.js) .faq-filter {
+  display: none;
+}
