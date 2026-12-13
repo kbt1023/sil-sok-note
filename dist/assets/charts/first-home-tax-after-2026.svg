@@ -7,10 +7,10 @@
 <rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="hi" x="320" y="132" width="371" height="30" rx="6"/>
 <text class="v" x="705" y="156" font-size="21" font-weight="700">3,760만원</text>
-<text class="t" x="300" y="220" font-size="21" text-anchor="end">8억원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">9억원</text>
 <rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
-<rect class="bar" x="320" y="196" width="183" height="30" rx="6"/>
-<text class="v" x="517" y="220" font-size="21" font-weight="700">1,850만원</text>
+<rect class="bar" x="320" y="196" width="274" height="30" rx="6"/>
+<text class="v" x="608" y="220" font-size="21" font-weight="700">2,770만원</text>
 <text class="t" x="300" y="284" font-size="21" text-anchor="end">5억원</text>
 <rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
 <rect class="hi" x="320" y="260" width="35" height="30" rx="6"/>
