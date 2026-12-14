@@ -5119,3 +5119,72 @@ html:not(.js) .faq-filter {
   margin: 18px 0 0;
   text-align: center;
 }
+
+/* ------------------------------------------------------- 홈 행동별 진입 카드 */
+
+.section-sub {
+  color: var(--muted);
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
+}
+
+.section-note {
+  margin: -6px 0 16px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.action-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 44px;
+}
+
+.action-card:hover,
+.action-card:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.action-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.action-card strong {
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.action-card > span:last-child {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+@media (max-width: 560px) {
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+  .action-card {
+    padding: 16px 16px 14px;
+  }
+}

@@ -16,7 +16,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
 
-DIST = Path(__file__).resolve().parent.parent / "dist"
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
 SITE = "https://silsok-note.com"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 errors = []
@@ -168,6 +169,52 @@ def check_jsonld(rel, blocks):
                 if "required name=search_term_string" not in str(pa.get("query-input", "")):
                     errors.append(f"{rel}: SearchAction query-input 누락")
     return types
+
+
+def check_image_licenses():
+    """공식 자료 이미지 등록부(tools/image-licenses.json)와 실제 사용을 대조한다.
+
+    근거 없는 공식 이미지가 다시 들어오면 배포 전에 막는다.
+    """
+    reg_path = ROOT / "tools" / "image-licenses.json"
+    if not reg_path.exists():
+        errors.append("tools/image-licenses.json 없음(공식 이미지 이용 조건 등록부)")
+        return
+    reg = json.loads(reg_path.read_text(encoding="utf-8"))
+    verified = {img["file"]: img for img in reg.get("images", [])}
+    removed = {img["file"]: img for img in reg.get("removed", [])}
+    official_dir = ROOT / "assets" / "official"
+    on_disk = {p.name for p in official_dir.glob("*") if p.is_file()} if official_dir.exists() else set()
+
+    for name, meta in verified.items():
+        for field in ("agency", "material", "basis", "basisNote", "verified"):
+            if not meta.get(field):
+                errors.append(f"image-licenses: {name} — '{field}' 없음")
+        if meta.get("basis") not in ("kogl1", "data_portal", "statutory"):
+            errors.append(f"image-licenses: {name} — 근거 유형 '{meta.get('basis')}' 확인 필요")
+        if name not in on_disk:
+            errors.append(f"image-licenses: {name} — 등록부에는 있는데 assets/official/에 없음")
+
+    for name in on_disk:
+        if name not in verified and name not in removed:
+            errors.append(f"image-licenses: assets/official/{name} 이용 근거 미등록")
+
+    for name in removed:
+        if name in on_disk:
+            errors.append(f"image-licenses: {name} — 제거 기록이 있는데 파일이 남아 있음")
+
+    used = set()
+    for page in DIST.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        for src in re.findall(r"/assets/official/([^\"?]+)", html):
+            used.add(src)
+    for name in sorted(used):
+        if name not in verified:
+            errors.append(f"공식 이미지 근거 없음: /assets/official/{name}")
+    for name in verified:
+        if name not in used and reg.get("staleWarning", True):
+            warnings.append(f"image-licenses: {name} — 등록부에는 있으나 본문에서 쓰지 않음")
+    stats["official_images"] = len(used)
 
 
 def main():
@@ -1163,8 +1210,9 @@ def main():
         if page.exists() and f'href="/{expect}/"' not in page.read_text(encoding="utf-8"):
             errors.append(f"{slug}: '{expect}' 링크 없음")
 
-    print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 검사")
+    check_image_licenses()
 
+    print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 검사")
     shown = 0
     for w in warnings:
         if shown >= 12:

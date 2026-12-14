@@ -1261,26 +1261,26 @@ function build() {
   const upcomingGroups = Array.from(deadlineMap.entries())
     .sort((a, b) => (a[0] < b[0] ? -1 : 1))
     .map(([date, items]) => ({ date, items }));
-  const groupSummary = (g) => {
-    const labels = g.items.map((p) => esc(p.deadline_label || p.title));
-    return labels[0] + (labels.length > 1 ? ` 외 ${labels.length - 1}건` : '');
-  };
   const firstGroup = upcomingGroups[0];
-  const nextGroup = upcomingGroups[1];
-  const featured = posts.slice(0, 2);
-  // 주제별로 가장 가까운 다가오는 마감 1건. 없으면 빈 상태로 두어 지난 안내가 남지 않게 한다.
-  const categoryNext = config.categories.map((c) => {
-    const upcoming = posts
-      .filter((p) => p.categorySlug === c.slug && p.deadline && p.deadline >= TODAY)
-      .sort((a, b) => (a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : 0));
-    return { category: c, post: upcoming[0] };
-  });
+  const upcomingTotal = upcomingGroups.reduce((n, g) => n + g.items.length, 0);
+  const benefitCount = posts.filter((p) => p.categorySlug === 'benefit').length;
+  // 홈 '선별 글': 마감이 가까운 시즌 글을 먼저, 그다음 최근 확인 글. 중복 없이 8편.
+  const seasonalPicks = upcomingGroups.flatMap((g) => g.items).slice(0, 3);
+  const homePicks = [];
+  for (const p of [...seasonalPicks, ...posts]) {
+    if (homePicks.length >= 8) break;
+    if (!homePicks.some((x) => x.slug === p.slug)) homePicks.push(p);
+  }
+  // 행동별 진입 카드의 부제 — 계산으로 채운다(숫자를 손으로 적지 않는다).
+  const actionDeadline = firstGroup
+    ? monthDay(firstGroup.date) + ' 마감 ' + firstGroup.items.length + '건부터 · D-' + daysUntil(firstGroup.date)
+    : '이번 달에 끝나는 마감이 없습니다';
   const homeBody = `
 <section class="hero">
   <div class="wrap">
     <p class="kicker">${Number(TODAY.slice(0, 4))}년 ${Number(TODAY.slice(5, 7))}월 · 생활경제 점검</p>
     <h1>받을 돈은 빠짐없이,<br><em>낼 돈은 줄여서.</em></h1>
-    <p class="lead">연말정산, 숨은 환급금, 지원금, 통신비까지. 공식 자료에서 직접 확인한 숫자와 마감일만 정리합니다. 확인한 날짜와 출처는 글마다 남깁니다.</p>
+    <p class="lead">실속노트는 연말정산·지원금·환급금·고정지출을 공식 자료로 확인해 정리하는 생활경제 정보 사이트입니다. 법령과 공고에서 확인한 숫자, 마감일, 계산 방법만 적고 확인한 날짜와 출처는 글마다 남깁니다.</p>
     <div class="hero-search">
       <button class="hero-search-btn" type="button" data-search-open>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -1291,14 +1291,40 @@ function build() {
     <div class="hero-cta">
       ${
         firstGroup
-          ? `<a class="btn" href="/posts/?sort=deadline">다가오는 마감 ${upcomingGroups.reduce(
-              (n, g) => n + g.items.length,
-              0
-            )}건 보기</a>`
+          ? `<a class="btn" href="/posts/?sort=deadline">마감 ${upcomingTotal}건 마감 임박순</a>`
           : `<a class="btn" href="/posts/">글 ${posts.length}편 보기</a>`
       }
       <a class="btn ghost" href="/tools/">계산기 17종</a>
     </div>
+  </div>
+</section>
+
+<section class="wrap section home-actions">
+  <div class="section-head">
+    <h2>어디서부터 볼까요</h2>
+    <span class="section-sub">목적을 고르면 바로 그 글로 갑니다</span>
+  </div>
+  <div class="action-grid">
+    <a class="action-card" href="/category/benefit/">
+      <span class="action-kicker">지원금·환급금 ${benefitCount}편</span>
+      <strong>내가 받을 돈 찾기</strong>
+      <span>신청 기간이 정해진 지원금과 환급금. 대상·금액·신청 창구를 표로 정리했습니다.</span>
+    </a>
+    <a class="action-card" href="/tools/">
+      <span class="action-kicker">계산기 17종</span>
+      <strong>내 세금 계산하기</strong>
+      <span>연봉 실수령액부터 카드 소득공제·양도세·퇴직소득세까지 숫자 몇 개로 계산합니다.</span>
+    </a>
+    <a class="action-card" href="/posts/?sort=deadline">
+      <span class="action-kicker">마감 ${upcomingTotal}건</span>
+      <strong>이번 달 마감 확인</strong>
+      <span>${actionDeadline}</span>
+    </a>
+    <a class="action-card" href="/hidden-money-official-channels/">
+      <span class="action-kicker">숨은 돈</span>
+      <strong>잊고 있는 돈 찾기</strong>
+      <span>숨은 보험금·카드포인트·잠자는 계좌를 공식 창구에서 확인하는 순서.</span>
+    </a>
   </div>
 </section>
 
@@ -1307,6 +1333,7 @@ function build() {
     <h2>지금 챙길 마감</h2>
     <a class="more" href="/posts/?sort=deadline">마감 임박순 전체</a>
   </div>
+  <p class="section-note">신청이 끝나는 것과 이미 받은 돈을 써야 하는 것이 섞여 있습니다. 날짜가 지난 마감은 목록에서 자동으로 빠집니다.</p>
   <ul class="deadline-board">
     ${upcomingGroups
       .reduce((acc, g) => acc.concat(g.items.map((post) => ({ post, date: g.date }))), [])
@@ -1326,56 +1353,9 @@ function build() {
 
 <section class="wrap section">
   <div class="section-head">
-    <h2>최근 글</h2>
-    <a class="more" href="/posts/">전체 글 ${posts.length}편 보기</a>
+    <h2>주제별 가이드</h2>
+    <a class="more" href="/posts/">글 ${posts.length}편 전체</a>
   </div>
-  <div class="cards">
-    ${posts.slice(0, 8).map(postCard).join('\n    ')}
-  </div>
-  <p class="section-foot"><a class="btn ghost" href="/posts/">글 ${posts.length}편 모두 보기 <span aria-hidden="true">→</span></a></p>
-</section>
-
-<section class="wrap section tools-teaser">
-  <div class="section-head">
-    <h2>많이 쓰는 계산기</h2>
-    <a class="more" href="/tools/">계산기 17종</a>
-  </div>
-  <div class="cat-grid">
-    <a class="cat-card" href="/tools/take_home/">
-      <strong>연봉 실수령액</strong>
-      <span>4대보험·소득세를 뺀 월 실수령, 2026 vs 2027</span>
-      <em>급여·세금</em>
-    </a>
-    <a class="cat-card" href="/tools/capital_gains/">
-      <strong>양도세·장특공</strong>
-      <span>12억 초과분 과세와 보유·거주 공제 80%, 2028·2029년 비교</span>
-      <em>양도·절세</em>
-    </a>
-    <a class="cat-card" href="/tools/card/">
-      <strong>카드 소득공제</strong>
-      <span>총급여의 25% 문턱과 결제 수단별 공제율</span>
-      <em>연말정산</em>
-    </a>
-    <a class="cat-card" href="/tools/jeonse_vs_rent/">
-      <strong>전세 vs 월세</strong>
-      <span>2년 동안 나가는 돈과 같아지는 월세</span>
-      <em>주거비</em>
-    </a>
-    <a class="cat-card" href="/tools/dsr_limit/">
-      <strong>스트레스 DSR 한도</strong>
-      <span>연봉별 주담대 한도, DSR 40% vs 50%</span>
-      <em>대출·한도</em>
-    </a>
-    <a class="cat-card" href="/tools/parental_leave/">
-      <strong>육아휴직 급여·6+6</strong>
-      <span>부부 합산 수령액과 월별 급여</span>
-      <em>육아·지원금</em>
-    </a>
-  </div>
-</section>
-
-<section class="wrap section">
-  <div class="section-head"><h2>주제별로 찾기</h2></div>
   <div class="cat-grid">
     ${config.categories
       .map(
@@ -1389,6 +1369,57 @@ function build() {
   </div>
 </section>
 
+<section class="wrap section tools-teaser">
+  <div class="section-head">
+    <h2>주요 계산기</h2>
+    <a class="more" href="/tools/">계산기 17종</a>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-card" href="/tools/card/">
+      <strong>카드 소득공제</strong>
+      <span>총급여의 25% 문턱과 결제 수단별 공제율</span>
+      <em>연말정산</em>
+    </a>
+    <a class="cat-card" href="/tools/take_home/">
+      <strong>연봉 실수령액</strong>
+      <span>4대보험·소득세를 뺀 월 실수령, 2026 vs 2027</span>
+      <em>급여·세금</em>
+    </a>
+    <a class="cat-card" href="/tools/pension/">
+      <strong>연금저축·IRP</strong>
+      <span>900만원 한도와 16.5%·13.2% 세액공제</span>
+      <em>연말정산</em>
+    </a>
+    <a class="cat-card" href="/tools/hometown/">
+      <strong>고향사랑기부</strong>
+      <span>10만원 전액 공제와 12월 31일 납부 마감</span>
+      <em>마감</em>
+    </a>
+    <a class="cat-card" href="/tools/capital_gains/">
+      <strong>양도세·장특공</strong>
+      <span>12억 초과분 과세와 보유·거주 공제 80%, 2028·2029년 비교</span>
+      <em>양도·절세</em>
+    </a>
+    <a class="cat-card" href="/tools/jeonse_vs_rent/">
+      <strong>전세 vs 월세</strong>
+      <span>2년 동안 나가는 돈과 같아지는 월세</span>
+      <em>주거비</em>
+    </a>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>선별 글</h2>
+    <a class="more" href="/posts/">전체 글 ${posts.length}편 보기</a>
+  </div>
+  <p class="section-note">마감이 가까운 글부터, 이어서 최근에 확인한 글을 골랐습니다.</p>
+  <div class="cards">
+    ${homePicks.map(postCard).join('\n    ')}
+  </div>
+  <p class="section-foot"><a class="btn ghost" href="/posts/">글 ${posts.length}편 모두 보기 <span aria-hidden="true">→</span></a></p>
+</section>
+
 <section class="wrap section principles">
   <div class="section-head"><h2>이 사이트가 숫자를 다루는 방식</h2></div>
   <ol class="principles-list">
@@ -1396,7 +1427,7 @@ function build() {
     <li><strong>날짜와 계산을 적습니다.</strong> 글마다 확인일을 남기고, "많이 돌려받는다" 대신 어떤 금액에 어떤 비율을 곱해 얼마가 되는지 씁니다.</li>
     <li><strong>대신 신청해 드리지 않습니다.</strong> 신청 창구와 순서만 안내합니다. 수수료를 받고 대행하는 곳은 공식 창구가 아닙니다.</li>
   </ol>
-  <p class="note">글에서 다루지 못한 제도나 지역별로 다른 내용은 <a href="/contact/">문의</a>로 알려 주시면 확인해 반영합니다.</p>
+  <p class="note">글을 만들고 확인하는 방식과 공식 자료 이미지의 이용 조건은 <a href="/about/">소개</a>에 적었습니다. 다루지 못한 제도나 지역별로 다른 내용은 <a href="/contact/">문의</a>로 알려 주시면 확인해 반영합니다.</p>
 </section>
 `;
   hrefs.push('/');
@@ -1427,7 +1458,7 @@ function build() {
             'query-input': 'required name=search_term_string'
           }
         },
-        itemListLd(posts.slice(0, 8), '최근 글')
+        itemListLd(homePicks, '선별 글')
       ]
     })
   );
