@@ -17,6 +17,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
+from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
@@ -287,6 +288,73 @@ def check_updated_dates():
             commit = last_content_commit_date(rel)
             if commit and commit > updated:
                 warnings.append(f"{rel}: updated {updated} < 마지막 본문 수정 {commit} — tools/sync-updated.py 실행")
+
+
+A_HREF = re.compile(r'<a\b[^>]*href="([^"]+)"')
+
+
+def a_href_target(href, pages):
+    """앵커 href를 사이트 안의 페이지 URL로 정규화한다. 바깥 링크·자산·파일은 None."""
+    if href.startswith(("#", "mailto:", "tel:", "javascript:")):
+        return None
+    path = href.split("#")[0].split("?")[0]
+    if not path.startswith("/") or path.startswith("/assets/"):
+        return None
+    if path.endswith((".xml", ".txt", ".json", ".css", ".js", ".png", ".svg", ".jpg")):
+        return None
+    if not path.endswith("/"):
+        path += "/"
+    return path if path in pages else None
+
+
+def check_internal_links():
+    """글 58편·계산기 17종으로 들어오는 내부 링크를 센다(21차).
+
+    사이트 전역 머리글·바닥글 링크는 모든 페이지에 같게 붙어 발견 신호가 약하고,
+    자동 '관련 글'·'이전/다음' 상자는 태그·카테고리가 겹치는 글끼리만 이어진다.
+    그래서 <main> 안의 링크를 세고, 그중 본문(div.prose) 문맥 링크를 따로 센다.
+      - <main> 인바운드 0  → 오류(사실상 고아 페이지)
+      - 본문 인바운드 0 → 경고(문맥 링크 보강 대상)
+    """
+    pages = {}
+    for page in sorted(DIST.rglob("*.html")):
+        parts = page.relative_to(DIST).parts[:-1]
+        pages["/" + "/".join(parts) + "/" if parts else "/"] = page
+
+    main_in = defaultdict(set)
+    prose_in = defaultdict(set)
+    prose_pages = 0
+    for url, page in pages.items():
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r'<main id="main">(.*?)</main>', html, re.S)
+        main = m.group(1) if m else ""
+        pm = re.search(
+            r'<div class="prose">(.*?)(?:<section class="faq"|<section class="sources"|<aside class="ad-slot"|</article>)',
+            html, re.S,
+        )
+        prose = pm.group(1) if pm else ""
+        if pm:
+            prose_pages += 1
+        for chunk, bucket in ((main, main_in), (prose, prose_in)):
+            for href in A_HREF.findall(chunk):
+                target = a_href_target(href, pages)
+                if target and target != url:
+                    bucket[target].add(url)
+
+    posts = ["/" + p.stem + "/" for p in sorted((ROOT / "posts").glob("*.md"))]
+    calcs = sorted(u for u in pages if re.fullmatch(r"/tools/[a-z_]+/", u))
+    targets = [u for u in posts if u in pages] + calcs
+
+    for url in targets:
+        if not main_in[url]:
+            errors.append(f"본문에서 들어오는 링크가 없는 고아 페이지: {url}")
+        elif prose_pages and not prose_in[url]:
+            warnings.append(f"문맥 링크 있는 글이 없음: {url} — 관련 글 본문에 링크 추가")
+    stats["link_targets"] = len(targets)
+    stats["link_min_prose"] = min((len(prose_in[u]) for u in targets), default=0)
+    if targets:
+        weakest = sorted(targets, key=lambda u: (len(prose_in[u]), len(main_in[u])))[:3]
+        stats["link_weakest"] = ", ".join(f"{u}({len(prose_in[u])})" for u in weakest)
 
 
 def main():
@@ -1329,8 +1397,10 @@ def main():
 
     check_image_licenses()
     check_updated_dates()
+    check_internal_links()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 검사")
+    print(f"  내부 링크: 대상 {stats.get('link_targets', 0)}개(글·계산기) · 본문 인바운드 최소 {stats.get('link_min_prose', 0)}건 — {stats.get('link_weakest', '')}")
     shown = 0
     for w in warnings:
         if shown >= 12:
