@@ -4590,7 +4590,7 @@
     var section = document.getElementById('calc-' + key);
     if (!out || !section) return '';
     var title = section.querySelector('h1') || section.querySelector('h2');
-    var name = clipText(textOfNode(title).replace(/\s*(계산기|시뮬레이터)$/, ''), 18);
+    var name = clipText(textOfNode(title).replace(/\s*(계산기|시뮬레이터)$/, ''), 22);
     var bigs = [];
     Array.prototype.forEach.call(out.querySelectorAll('.calc-big'), function (big) {
       var label = big.querySelector('span');
@@ -4606,12 +4606,18 @@
     } else {
       var sub = out.querySelector('.calc-sub');
       var pair = out.querySelector('.calc-rows > div');
-      if (sub) second = textOfNode(sub);
-      else if (pair) second = textOfNode(pair);
+      if (sub) {
+        second = textOfNode(sub);
+      } else if (pair) {
+        // '항목 값' 형태로 붙여 쓴다(라벨과 값이 붙어 보이지 않게).
+        var dt = pair.querySelector('dt');
+        var dd = pair.querySelector('dd');
+        second = dt && dd ? textOfNode(dt) + ': ' + textOfNode(dd) : textOfNode(pair);
+      }
     }
-    var lines = ['[실속노트] ' + name + ' — ' + clipText(bigs[0], 34)];
+    var lines = ['[실속노트] ' + clipText(bigs[0], 46)];
     if (second) lines.push(clipText(second, 56));
-    lines.push('silsok-note.com/tools/' + key.replace(/^calc-/, '') + '/');
+    lines.push(name + ' · silsok-note.com/tools/' + key.replace(/^calc-/, '') + '/');
     return lines.join('\n');
   }
 
