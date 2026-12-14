@@ -290,6 +290,40 @@ def check_updated_dates():
                 warnings.append(f"{rel}: updated {updated} < 마지막 본문 수정 {commit} — tools/sync-updated.py 실행")
 
 
+READABILITY_PARAGRAPH_LIMIT = 260
+REPORT_STYLE = (
+    "산정합니다", "산정된다", "산출합니다", "계상합니다", "해당됩니다", "귀속됩니다",
+)
+
+
+def check_readability():
+    """본문 문단이 모바일 한 화면에 너무 길게 붙지 않는지, 보고서체로 끝나지 않는지 본다.
+
+    21차에서 긴 문단 17곳, 24차에서 23곳을 나눈 것처럼 같은 문제가 되풀이되어
+    검사로 막는다. 표·목록·이미지·인용 줄은 문단이 아니므로 건넌다.
+    """
+    longest = 0
+    long_count = 0
+    for path in sorted((ROOT / "posts").glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        body = text.split("---", 2)[2] if text.startswith("---") else text
+        for line in body.split("\n"):
+            s = line.strip()
+            if not s or s.startswith(("|", "#", "!", "<", ">", "-", "*", "[", "`", "\u2022")):
+                continue
+            longest = max(longest, len(s))
+            if len(s) > READABILITY_PARAGRAPH_LIMIT:
+                long_count += 1
+                warnings.append(
+                    f"{path.name}: 한 문단 {len(s)}자 — {READABILITY_PARAGRAPH_LIMIT}자 이하로 나눈다(모바일 가독성)"
+                )
+        for word in REPORT_STYLE:
+            for m in re.finditer(re.escape(word), body):
+                warnings.append(f"{path.name}: 보고서체 '{word}' — 사람이 주어인 문장으로")
+    stats["readability_longest"] = longest
+    stats["readability_long"] = long_count
+
+
 A_HREF = re.compile(r'<a\b[^>]*href="([^"]+)"')
 
 
@@ -1397,10 +1431,12 @@ def main():
 
     check_image_licenses()
     check_updated_dates()
+    check_readability()
     check_internal_links()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 검사")
     print(f"  내부 링크: 대상 {stats.get('link_targets', 0)}개(글·계산기) · 본문 인바운드 최소 {stats.get('link_min_prose', 0)}건 — {stats.get('link_weakest', '')}")
+    print(f"  본문 문단: 가장 긴 문단 {stats.get('readability_longest', 0)}자(기준 {READABILITY_PARAGRAPH_LIMIT}자) · 넘은 문단 {stats.get('readability_long', 0)}곳")
     shown = 0
     for w in warnings:
         if shown >= 12:
