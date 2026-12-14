@@ -37,9 +37,9 @@
 <link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="실속노트 RSS" href="https://silsok-note.com/rss.xml">
 <script>
-(function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
+(function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=428c3e69db">
+<link rel="stylesheet" href="/assets/style.css?v=22bec6839f">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -92,6 +92,14 @@
       <span>6분 분량</span>
     </div>
   </header>
+  <section class="key-points" aria-label="핵심 요약">
+      <div class="key-points-head">
+        <h2>3줄 요약</h2>
+        <span class="key-points-date">2026년 12월 13일 확인</span>
+      </div>
+      <ol><li>숨은 돈은 종류마다 관리 기관이 달라서 한 사이트에서 다 나오지 않습니다. 보험은 내보험찾아줌, 계좌·카드포인트는 어카운트인포, 휴면예금은 서민금융진흥원, 통신은 스마트초이스, 세금은 홈택스·위택스로 나뉩니다.</li><li>카드포인트는 1포인트를 1원으로 계좌에 받을 수 있지만 신청 후 취소가 되지 않고 하루 한 번만 신청됩니다. 카드사 대표 포인트만 대상이고 항공 마일리지는 빠집니다.</li><li>기관은 문자·이메일로 링크를 보내지 않고 수수료를 요구하지 않습니다. 링크가 온 순간 공식 창구가 아니라고 봐도 됩니다.</li></ol>
+    </section>
+  
   <div class="read-tools" role="group" aria-label="읽기 도구">
     <span class="read-tools-label">읽기 도구</span>
     <button class="tool-btn" type="button" data-font-size aria-pressed="false" title="본문 글자를 크게 봅니다">
@@ -108,14 +116,23 @@
     </button>
   </div>
   
-  <section class="key-points" aria-label="핵심 요약">
-      <div class="key-points-head">
-        <h2>3줄 요약</h2>
-        <span class="key-points-date">2026년 12월 13일 확인</span>
-      </div>
-      <ol><li>숨은 돈은 종류마다 관리 기관이 달라서 한 사이트에서 다 나오지 않습니다. 보험은 내보험찾아줌, 계좌·카드포인트는 어카운트인포, 휴면예금은 서민금융진흥원, 통신은 스마트초이스, 세금은 홈택스·위택스로 나뉩니다.</li><li>카드포인트는 1포인트를 1원으로 계좌에 받을 수 있지만 신청 후 취소가 되지 않고 하루 한 번만 신청됩니다. 카드사 대표 포인트만 대상이고 항공 마일리지는 빠집니다.</li><li>기관은 문자·이메일로 링크를 보내지 않고 수수료를 요구하지 않습니다. 링크가 온 순간 공식 창구가 아니라고 봐도 됩니다.</li></ol>
-    </section>
-  
+  <details class="src-summary">
+      <summary>
+        <span class="src-title">이 글에서 확인한 공식 자료</span>
+        <span class="src-count">6건</span>
+        <span class="src-date">2026년 12월 13일 확인</span>
+        <span class="src-toggle" aria-hidden="true"></span>
+      </summary>
+      <ul>
+        <li>금융위원회·금융감독원, 「숨은 금융자산 찾아주기 캠페인」 보도자료 (2025.9.15)</li>
+        <li>금융감독원 금융소비자 정보포털 파인, 「내보험 찾아줌」 안내 (fss.or.kr)</li>
+        <li>서민금융진흥원, 휴면예금 찾아줌 안내 및 서비스 제한 공지 (kinfa.or.kr, 2026.12.7~12.21)</li>
+        <li>여신금융협회 카드포인트 통합조회 (cardpoint.or.kr)</li>
+        <li>매일일보, 「내 돈인데 몰랐네… 연말 '금융 보물찾기' 지도 펼쳐졌다」 2026.12.8</li>
+        <li>신한은행 SOL 블로그, 「잠자는 내 돈 찾기」 2026.9.17</li>
+      </ul>
+      <p class="src-more"><a href="#sources">글 끝에서 출처별 설명과 확인일 전체 보기</a></p>
+    </details>
   <nav class="toc" aria-label="글 목차">
       <div class="toc-head">
         <p class="toc-title">목차</p>
@@ -157,23 +174,6 @@
       </ol>
     </div>
   </div>
-  <details class="src-summary">
-      <summary>
-        <span class="src-title">이 글에서 확인한 공식 자료</span>
-        <span class="src-count">6건</span>
-        <span class="src-date">2026년 12월 13일 확인</span>
-        <span class="src-toggle" aria-hidden="true"></span>
-      </summary>
-      <ul>
-        <li>금융위원회·금융감독원, 「숨은 금융자산 찾아주기 캠페인」 보도자료 (2025.9.15)</li>
-        <li>금융감독원 금융소비자 정보포털 파인, 「내보험 찾아줌」 안내 (fss.or.kr)</li>
-        <li>서민금융진흥원, 휴면예금 찾아줌 안내 및 서비스 제한 공지 (kinfa.or.kr, 2026.12.7~12.21)</li>
-        <li>여신금융협회 카드포인트 통합조회 (cardpoint.or.kr)</li>
-        <li>매일일보, 「내 돈인데 몰랐네… 연말 '금융 보물찾기' 지도 펼쳐졌다」 2026.12.8</li>
-        <li>신한은행 SOL 블로그, 「잠자는 내 돈 찾기」 2026.9.17</li>
-      </ul>
-      <p class="src-more"><a href="#sources">글 끝에서 출처별 설명과 확인일 전체 보기</a></p>
-    </details>
   <div class="prose">
 <h2 id="h-1">'숨은 돈'은 한 곳에서 다 나오지 않습니다</h2>
 <p>숨은 금융자산을 찾는 사이트를 하나만 알면 될 것 같지만, 실제로는 돈의 종류마다 관리 주체가 다릅니다. 보험금은 보험협회, 계좌와 카드포인트는 금융결제원, 소멸시효가 지난 예금은 서민금융진흥원, 통신 미환급금은 한국통신사업자연합회가 맡습니다. 조회 창구를 하나씩 열어야 하는 이유입니다.</p>
@@ -272,13 +272,13 @@
     </div>
   </aside>
   <nav class="post-neighbors" aria-label="앞뒤 글">
-  <a class="neighbor is-prev" href="/card-discount-vs-spending-requirement-2026/" rel="prev">
+  <a class="neighbor is-prev" href="/dependent-deduction-card-mistakes-2026/" rel="prev">
     <span class="neighbor-kicker">이전 글</span>
-    <strong>생활비 자동이체 카드 할인, 전월실적 제외 항목부터 따지기 — 알뜰교통카드가 사라진 자리</strong>
+    <strong>부양가족 인적공제 실수 TOP 4</strong>
   </a>
   <a class="neighbor is-next" href="/insurance-renewal-checklist-2026/" rel="next">
     <span class="neighbor-kicker">다음 글</span>
-    <strong>실손보험 자동차보험 갱신 전 비교 — 보험다모아로 연 10~20만원 아끼는 체크리스트</strong>
+    <strong>실손·자동차보험 갱신 전 비교 체크리스트</strong>
   </a>
 </nav>
 </article>
@@ -287,42 +287,9 @@
     <h2>이어서 볼 글</h2>
     <a class="more" href="/posts/">전체 글 58편</a>
   </div>
-  <div class="cards related-grid"><article class="card">
-  <a class="card-link" href="/expiring-points-miles-december-2026/">
-    <span class="card-top"><span class="chip">카드·포인트·앱테크</span></span>
-    <h[object Object],[object Object],[object Object]>12월 소멸 카드포인트·마일리지 — 2026년에 진짜 사라지는 것만 골라내기</h[object Object],[object Object],[object Object]>
-    <p>카드포인트는 12월 31일에 일괄 소멸하지 않습니다. 2026년에 실제로 사라지는 항공 마일리지와 통신사 횟수형 혜택을 가려내고, 카드포인트 통합조회(cardpoint.or.kr)로 1포인트부터 본인 계좌에 입금하는 순서와 주의점을 정리했습니다.</p>
-    <span class="card-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 6분</span>
-  </a>
-  <div class="card-tags">
-    <a class="tag-chip" href="/posts/?tag=%EC%B9%B4%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8">카드포인트</a>
-    <a class="tag-chip" href="/posts/?tag=%EC%86%8C%EB%A9%B8">소멸</a>
-  </div>
-</article>
-<article class="card" data-filter-item data-cat="card" data-q="생활비 자동이체 카드 할인, 전월실적 제외 항목부터 따지기 — 알뜰교통카드가 사라진 자리 알뜰교통카드는 2024년 5월 k-패스로 개편되며 사라졌고, 지금은 정부 환급과 카드사 추가 혜택을 나눠 봐야 합니다. 생활비 자동이체 카드는 통신비·관리비·보험료가 전월실적에서 빠지는 경우가 많아 명목 할인율과 실효 할인율이 크게 갈립니다. 카드·포인트·앱테크 알뜰교통카드 k-패스 전월실적 생활비 카드 자동이체 할인 카드 혜택 원천징수 프리랜서 보수총액" data-tags="알뜰교통카드|k-패스|전월실적|생활비 카드|자동이체 할인|카드 혜택" data-date="2026-12-13" data-chars="2881" data-deadline="">
-  <a class="card-link" href="/card-discount-vs-spending-requirement-2026/">
-    <span class="card-top"><span class="chip">카드·포인트·앱테크</span></span>
-    <h[object Object],[object Object],[object Object]>생활비 자동이체 카드 할인, 전월실적 제외 항목부터 따지기 — 알뜰교통카드가 사라진 자리</h[object Object],[object Object],[object Object]>
-    <p>알뜰교통카드는 2024년 5월 K-패스로 개편되며 사라졌고, 지금은 정부 환급과 카드사 추가 혜택을 나눠 봐야 합니다. 생활비 자동이체 카드는 통신비·관리비·보험료가 전월실적에서 빠지는 경우가 많아 명목 할인율과 실효 할인율이 크게 갈립니다.</p>
-    <span class="card-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 5분</span>
-  </a>
-  <div class="card-tags">
-    <a class="tag-chip" href="/posts/?tag=K-%ED%8C%A8%EC%8A%A4">K-패스</a>
-    <a class="tag-chip" href="/posts/?tag=%EC%95%8C%EB%9C%B0%EA%B5%90%ED%86%B5%EC%B9%B4%EB%93%9C">알뜰교통카드</a>
-  </div>
-</article>
-<article class="card" data-filter-item data-cat="card" data-q="지방세 국세 카드 납부 수수료 2026 — 0.8%는 옛말, 지금은 0%와 0.7% 지방세는 카드로 내도 수수료 0원, 국세는 신용 0.7%·체크 0.4%입니다. 2025년 12월 2일 인하된 요율, 300만원 납부 시 손익 계산, 부분 무이자 할부의 실제 이자, 카드로 내면 사라지는 혜택까지 정리했습니다. 카드·포인트·앱테크 지방세 카드납부 지방세 국세 카드납부 납부대행수수료 무이자 할부 재산세 종합소득세 건보 건강보험료 보수총액" data-tags="지방세 카드납부|지방세|국세 카드납부|납부대행수수료|무이자 할부|재산세|종합소득세" data-date="2026-12-13" data-chars="3050" data-deadline="">
-  <a class="card-link" href="/tax-payment-card-fee-2026/">
-    <span class="card-top"><span class="chip">카드·포인트·앱테크</span></span>
-    <h[object Object],[object Object],[object Object]>지방세 국세 카드 납부 수수료 2026 — 0.8%는 옛말, 지금은 0%와 0.7%</h[object Object],[object Object],[object Object]>
-    <p>지방세는 카드로 내도 수수료 0원, 국세는 신용 0.7%·체크 0.4%입니다. 2025년 12월 2일 인하된 요율, 300만원 납부 시 손익 계산, 부분 무이자 할부의 실제 이자, 카드로 내면 사라지는 혜택까지 정리했습니다.</p>
-    <span class="card-meta"><time datetime="2026-12-13">2026년 12월 13일</time> · 6분</span>
-  </a>
-  <div class="card-tags">
-    <a class="tag-chip" href="/posts/?tag=%EC%A2%85%ED%95%A9%EC%86%8C%EB%93%9D%EC%84%B8">종합소득세</a>
-    <a class="tag-chip" href="/posts/?tag=%EC%9E%AC%EC%82%B0%EC%84%B8">재산세</a>
-  </div>
-</article></div>
+  <ul class="related-compact"><li><a href="/expiring-points-miles-december-2026/">12월 소멸 카드포인트·마일리지, 진짜 사라지는 것</a></li>
+<li><a href="/tax-payment-card-fee-2026/">지방세·국세 카드 납부 수수료 2026</a></li>
+<li><a href="/card-discount-vs-spending-requirement-2026/">카드 할인, 전월실적 제외 항목부터 따지기</a></li></ul>
 </section>
 </main>
 <footer class="site-foot">

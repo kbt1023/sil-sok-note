@@ -524,9 +524,11 @@ function renderMarkdown(md, opts = {}) {
       // 비교 행이 4개 이상인 표만 열 제목을 눌러 정렬할 수 있게 표시한다(app.js가 버튼과 aria-sort를 붙인다).
       const sortable = body.length >= 4;
       const cls = (col) => (numericCol[col] ? ' class="num"' : '');
+      // 열이 다섯 개를 넘으면 머리글을 줄바꿈해 화면 폭 안에 들어오게 한다(390px 가로 넘침 방지).
+      const wide = head.length >= 5 ? ' is-wide' : '';
       out.push('<div class="table-outer">');
       out.push(
-        `<div class="table-wrap${stickyFirst ? ' is-sticky-col' : ''}" role="region" aria-label="본문 표" tabindex="0"><table${sortable ? ' data-sortable' : ''}>`
+        `<div class="table-wrap${stickyFirst ? ' is-sticky-col' : ''}" role="region" aria-label="본문 표" tabindex="0"><table${wide}${sortable ? ' data-sortable' : ''}>`
       );
       out.push(
         `<thead><tr>${head.map((c, col) => `<th scope="col"${cls(col)}>${inline(c)}</th>`).join('')}</tr></thead>`
@@ -554,7 +556,7 @@ function renderMarkdown(md, opts = {}) {
 
 function themeScript() {
   return `<script>
-(function(){try{var s=localStorage.getItem('sn-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
+(function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>`;
 }
 
@@ -949,16 +951,9 @@ const CALC_PROMOS = {
 function calcPromo(post) {
   const ids = CALC_PROMOS[post.slug];
   if (!ids || !ids.length) return '';
-  return `<aside class="calc-promo" aria-label="계산기로 계산해 보기">
-    <p class="calc-promo-title">이 글의 숫자를 직접 넣어 보기</p>
-    <p class="calc-promo-links">${ids
-      .map(
-        (id) =>
-          `<a class="btn ghost" href="/tools/#${id}">${esc(CALC_LABELS[id])} 계산기 <span aria-hidden="true">→</span></a>`
-      )
-      .join('\n      ')}</p>
-    <p class="calc-promo-note">입력값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
-  </aside>`;
+  return `<p class="calc-inline"><span>이 글의 숫자 계산기</span>${ids
+    .map((id) => `<a href="/tools/${id.replace(/^calc-/, '')}/">${esc(CALC_LABELS[id] || id)} <span aria-hidden="true">→</span></a>`)
+    .join('')}</p>`;
 }
 
 /* 글을 절반 넘게 읽었을 때 그 글의 계산기로 바로 가는 슬림 바.
@@ -969,7 +964,7 @@ function calcBarHtml(post) {
   const id = ids[0];
   return `<aside class="calc-bar" data-calc-bar data-slug="${esc(post.slug)}" hidden aria-label="관련 계산기 추천">
     <p class="calc-bar-text"><strong>이 글의 숫자</strong><span class="calc-bar-name">, ${esc(CALC_LABELS[id] || '계산기')}</span> 계산기로 확인</p>
-    <a class="calc-bar-link" href="/tools/#${id}">계산기 열기 <span aria-hidden="true">→</span></a>
+    <a class="calc-bar-link" href="/tools/${id.replace(/^calc-/, '')}/">계산기 열기 <span aria-hidden="true">→</span></a>
     <button type="button" class="calc-bar-close" data-calc-bar-close aria-label="계산기 추천 닫기">×</button>
   </aside>`;
 }
@@ -1110,7 +1105,7 @@ function searchPageBody(posts, faqGroups, faqTotal) {
     ([id, title, desc, kw]) => `<li class="search-hit" data-search-item data-kind="calc" data-q="${q(
       [title, desc, kw, '계산기'].join(' ')
     )}">
-      <a href="/tools/#${id}"><span class="search-kind">계산기</span><strong data-mark>${esc(title)}</strong><span class="search-hit-desc">${esc(desc)}</span></a>
+      <a href="/tools/${id.replace(/^calc-/, '')}/"><span class="search-kind">계산기</span><strong data-mark>${esc(title)}</strong><span class="search-hit-desc">${esc(desc)}</span></a>
     </li>`
   ).join('\n');
 
@@ -1285,7 +1280,7 @@ function build() {
   <div class="wrap">
     <p class="kicker">${Number(TODAY.slice(0, 4))}년 ${Number(TODAY.slice(5, 7))}월 · 생활경제 점검</p>
     <h1>받을 돈은 빠짐없이,<br><em>낼 돈은 줄여서.</em></h1>
-    <p class="lead">연말정산, 숨은 환급금, 지원금, 통신비까지. 공식 자료에서 직접 확인한 숫자와 마감일만 표로 정리합니다. 확인한 날짜와 출처는 글마다 남깁니다.</p>
+    <p class="lead">연말정산, 숨은 환급금, 지원금, 통신비까지. 공식 자료에서 직접 확인한 숫자와 마감일만 정리합니다. 확인한 날짜와 출처는 글마다 남깁니다.</p>
     <div class="hero-search">
       <button class="hero-search-btn" type="button" data-search-open>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -1299,145 +1294,83 @@ function build() {
           ? `<a class="btn" href="/posts/?sort=deadline">다가오는 마감 ${upcomingGroups.reduce(
               (n, g) => n + g.items.length,
               0
-            )}건 · ${monthDay(firstGroup.date)} 마감</a>`
-          : `<a class="btn" href="/${featured[0].slug}/">${esc(featured[0].title)}</a>`
+            )}건 보기</a>`
+          : `<a class="btn" href="/posts/">글 ${posts.length}편 보기</a>`
       }
-      <a class="btn ghost" href="/${featured[0].slug}/">${esc(featured[0].title)}</a>
+      <a class="btn ghost" href="/tools/">계산기 17종</a>
     </div>
-    <dl class="hero-facts">
-      ${
-        firstGroup
-          ? `<div><dt>지금 열려 있는 것</dt><dd>${groupSummary(firstGroup)} <span>~${monthDay(firstGroup.date)} · D-${daysUntil(firstGroup.date)}</span></dd></div>`
-          : `<div><dt>지금 열려 있는 것</dt><dd>확인된 마감이 없습니다</dd></div>`
-      }
-      ${
-        nextGroup
-          ? `<div><dt>그다음 마감</dt><dd>${groupSummary(nextGroup)} <span>~${monthDay(nextGroup.date)} · D-${daysUntil(nextGroup.date)}</span></dd></div>`
-          : `<div><dt>다음 확인</dt><dd>새 마감이 확인되면 이 자리에 표시됩니다</dd></div>`
-      }
-      <div><dt>확인일 기준</dt><dd>${formatKoDate(TODAY)} · 글 ${posts.length}편</dd></div>
-    </dl>
   </div>
+</section>
+
+<section class="wrap section home-deadlines">
+  <div class="section-head">
+    <h2>지금 챙길 마감</h2>
+    <a class="more" href="/posts/?sort=deadline">마감 임박순 전체</a>
+  </div>
+  <ul class="deadline-board">
+    ${upcomingGroups
+      .reduce((acc, g) => acc.concat(g.items.map((post) => ({ post, date: g.date }))), [])
+      .slice(0, 4)
+      .map(
+        ({ post, date }) => `<li>
+      <a href="/${post.slug}/">
+        <span class="deadline-cat">${esc(post.categoryName)}</span>
+        <span class="deadline-label">${esc(post.deadline_label || post.title)}</span>
+        <span class="deadline-date">${monthDay(date)} 마감 <span class="dday${daysUntil(date) <= 7 ? ' is-soon' : ''}">D-${daysUntil(date)}</span></span>
+      </a>
+    </li>`
+      )
+      .join('\n    ')}
+  </ul>
 </section>
 
 <section class="wrap section">
   <div class="section-head">
     <h2>최근 글</h2>
-    <a class="more" href="/posts/">전체 글 보기</a>
+    <a class="more" href="/posts/">전체 글 ${posts.length}편 보기</a>
   </div>
   <div class="cards">
-    ${posts.map(postCard).join('\n    ')}
+    ${posts.slice(0, 8).map(postCard).join('\n    ')}
   </div>
+  <p class="section-foot"><a class="btn ghost" href="/posts/">글 ${posts.length}편 모두 보기 <span aria-hidden="true">→</span></a></p>
 </section>
 
 <section class="wrap section tools-teaser">
   <div class="section-head">
-    <h2>숫자만 넣으면 바로 — 계산기</h2>
+    <h2>많이 쓰는 계산기</h2>
     <a class="more" href="/tools/">계산기 17종</a>
   </div>
   <div class="cat-grid">
-    <a class="cat-card" href="/tools/#calc-card">
-      <strong>카드 소득공제</strong>
-      <span>총급여의 25% 문턱, 결제 수단별 공제율, 기본·추가한도까지</span>
-      <em>연말정산</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-pension">
-      <strong>연금저축·IRP 세액공제</strong>
-      <span>16.5%·13.2%, 600만·900만원 한도에 따른 환급액</span>
-      <em>절세</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-hometown">
-      <strong>고향사랑기부</strong>
-      <span>세액공제와 답례품 30%를 합친 실제 부담</span>
-      <em>기부·공제</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-cartax">
-      <strong>자동차세 연납</strong>
-      <span>1·3·6·9월 시기별 공제액과 납부액</span>
-      <em>지방세</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-irp">
-      <strong>IRP 연금수령한도</strong>
-      <span>연차별 한도와 퇴직소득세 30·40·50% 감면</span>
-      <em>퇴직연금</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-unemployment">
-      <strong>실업급여 예상액</strong>
-      <span>2027년 하한·상한과 소정급여일수 120~270일</span>
-      <em>고용보험</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-jeonse_vs_rent">
-      <strong>전세 vs 월세</strong>
-      <span>전세 이자·보증료·기회비용 vs 월세·세액공제 2년 비교</span>
-      <em>주거비</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-refinance">
-      <strong>주담대 갈아타기</strong>
-      <span>중도상환수수료·부대비용을 회수하는 손익분기 개월</span>
-      <em>대출</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-take_home">
+    <a class="cat-card" href="/tools/take_home/">
       <strong>연봉 실수령액</strong>
-      <span>4대보험·소득세를 뺀 월 실수령, 2026 vs 2027 비교</span>
+      <span>4대보험·소득세를 뺀 월 실수령, 2026 vs 2027</span>
       <em>급여·세금</em>
     </a>
-    <a class="cat-card" href="/tools/#calc-buy_vs_rent">
-      <strong>매매 vs 전세 vs 월세</strong>
-      <span>취득세·보유세·중개보수까지 넣은 2년·5년 3-way 비교</span>
-      <em>내 집 마련</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-health_insurance">
-      <strong>건강보험 피부양자</strong>
-      <span>탈락 기준 판정과 지역가입자 vs 임의계속가입 36개월 비교</span>
-      <em>건강보험</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-jeonse_loan">
-      <strong>버팀목 vs 시중은행</strong>
-      <span>소득·순자산·보증금 자격 판정과 정책대출 금리·한도, 이자 차이</span>
-      <em>전세대출</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-dsr_limit">
-      <strong>스트레스 DSR 한도</strong>
-      <span>연봉별 주담대 한도, DSR 40% vs 50%, 금리 유형별 가산금리</span>
-      <em>대출·한도</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-severance_tax">
-      <strong>퇴직소득세·IRP 연금</strong>
-      <span>퇴직금 실수령액과 연금 10·15·21년 수령 시 30·40·50% 감면</span>
-      <em>퇴직·연금</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-parental_leave">
-      <strong>육아휴직 급여·6+6</strong>
-      <span>본인·배우자 통상임금과 휴직 개월 수로 부부 합산 수령액과 월별 급여</span>
-      <em>육아·지원금</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-gift_tax">
-      <strong>증여세 vs 차용증</strong>
-      <span>관계별 증여공제·혼인출산 1억 vs 적정이자 4.6%·1,000만원 기준</span>
-      <em>증여·절세</em>
-    </a>
-    <a class="cat-card" href="/tools/#calc-capital_gains">
+    <a class="cat-card" href="/tools/capital_gains/">
       <strong>양도세·장특공</strong>
-      <span>12억 초과분 과세와 보유·거주 공제 80%, 2028·2029년 개편 비교</span>
+      <span>12억 초과분 과세와 보유·거주 공제 80%, 2028·2029년 비교</span>
       <em>양도·절세</em>
     </a>
-  </div>
-</section>
-
-<section class="wrap section theme-teaser">
-  <div class="section-head">
-    <h2>상황별 빠른 찾기</h2>
-    <a class="more" href="/posts/">전체 글에서 보기</a>
-  </div>
-  <p class="section-note">지금 처한 상황을 고르면 그 상황의 글만 모아 봅니다. 눌러서 들어간 목록에서 검색어·태그와 함께 좁힐 수 있습니다.</p>
-  <div class="theme-grid">
-    ${THEMES.map(
-      (t) => `<a class="theme-card" href="/posts/?theme=${t.key}">
-      <strong>${esc(t.label)}</strong>
-      <span>${esc(t.desc)}</span>
-      <em>${posts.filter((p) => p.themes.indexOf(t.key) > -1).length}편</em>
-    </a>`
-    ).join('\n    ')}
+    <a class="cat-card" href="/tools/card/">
+      <strong>카드 소득공제</strong>
+      <span>총급여의 25% 문턱과 결제 수단별 공제율</span>
+      <em>연말정산</em>
+    </a>
+    <a class="cat-card" href="/tools/jeonse_vs_rent/">
+      <strong>전세 vs 월세</strong>
+      <span>2년 동안 나가는 돈과 같아지는 월세</span>
+      <em>주거비</em>
+    </a>
+    <a class="cat-card" href="/tools/dsr_limit/">
+      <strong>스트레스 DSR 한도</strong>
+      <span>연봉별 주담대 한도, DSR 40% vs 50%</span>
+      <em>대출·한도</em>
+    </a>
+    <a class="cat-card" href="/tools/parental_leave/">
+      <strong>육아휴직 급여·6+6</strong>
+      <span>부부 합산 수령액과 월별 급여</span>
+      <em>육아·지원금</em>
+    </a>
   </div>
 </section>
 
@@ -1456,38 +1389,11 @@ function build() {
   </div>
 </section>
 
-<section class="wrap section next-deadlines">
-  <div class="section-head">
-    <h2>주제별 가장 가까운 마감</h2>
-    <a class="more" href="/posts/?sort=deadline">마감 임박순 전체 보기</a>
-  </div>
-  <ul class="deadline-board">
-    ${categoryNext
-      .map(({ category, post }) =>
-        post
-          ? `<li>
-      <a href="/${post.slug}/">
-        <span class="deadline-cat">${esc(category.name)}</span>
-        <span class="deadline-label">${esc(post.deadline_label || post.title)}</span>
-        <span class="deadline-date">${monthDay(post.deadline)} 마감 <span class="dday${daysUntil(post.deadline) <= 7 ? ' is-soon' : ''}">D-${daysUntil(post.deadline)}</span></span>
-      </a>
-    </li>`
-          : `<li class="is-empty">
-      <span class="deadline-cat">${esc(category.name)}</span>
-      <span class="deadline-label">지금은 확인된 마감이 없습니다</span>
-      <a class="deadline-date" href="/category/${category.slug}/">${posts.filter((p) => p.categorySlug === category.slug).length}편 보기</a>
-    </li>`
-      )
-      .join('\n    ')}
-  </ul>
-</section>
-
 <section class="wrap section principles">
   <div class="section-head"><h2>이 사이트가 숫자를 다루는 방식</h2></div>
   <ol class="principles-list">
-    <li><strong>출처를 먼저 봅니다.</strong> 법 조문, 국세청·금융위원회·지자체 공고, 각 서비스의 공식 요금 안내를 확인하고 글 끝에 남깁니다.</li>
-    <li><strong>날짜를 적습니다.</strong> 요금과 제도는 바뀝니다. 글마다 확인한 날짜를 적고, 바뀐 내용이 확인되면 그 날짜에 맞춰 고칩니다.</li>
-    <li><strong>계산을 보여 줍니다.</strong> "많이 돌려받는다" 대신 어떤 금액에 어떤 비율을 곱해 얼마가 되는지 적습니다.</li>
+    <li><strong>출처를 먼저 봅니다.</strong> 법 조문, 국세청·금융위원회·지자체 공고, 공식 요금 안내를 확인하고 글 끝에 남깁니다.</li>
+    <li><strong>날짜와 계산을 적습니다.</strong> 글마다 확인일을 남기고, "많이 돌려받는다" 대신 어떤 금액에 어떤 비율을 곱해 얼마가 되는지 씁니다.</li>
     <li><strong>대신 신청해 드리지 않습니다.</strong> 신청 창구와 순서만 안내합니다. 수수료를 받고 대행하는 곳은 공식 창구가 아닙니다.</li>
   </ol>
   <p class="note">글에서 다루지 못한 제도나 지역별로 다른 내용은 <a href="/contact/">문의</a>로 알려 주시면 확인해 반영합니다.</p>
@@ -1521,7 +1427,7 @@ function build() {
             'query-input': 'required name=search_term_string'
           }
         },
-        itemListLd(posts.slice(0, 10), '최근 글')
+        itemListLd(posts.slice(0, 8), '최근 글')
       ]
     })
   );
@@ -1882,6 +1788,45 @@ function build() {
   );
   hrefs.push('/tools/');
 
+  // --- 계산기 개별 페이지: 계산기 하나만 담아 가볍게(허브는 17종을 고르는 색인 역할만 한다).
+  for (const calc of toolsPage.CALCS) {
+    writeFile(
+      `tools/${calc.slug}/index.html`,
+      layout({
+        title: `${calc.name} 계산기 | ${config.name}`,
+        description: `${calc.desc} 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.`,
+        canonical: `${SITE_URL}/tools/${calc.slug}/`,
+        body: toolsPage.toolBody(calc.slug),
+        active: 'tools',
+        extraHead: `<script src="/assets/tools.js?v=${TOOLS_V}" defer></script>`,
+        jsonLd: [
+          breadcrumbLd([
+            { name: '홈', url: '/' },
+            { name: '계산기', url: '/tools/' },
+            { name: calc.name, url: `/tools/${calc.slug}/` }
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebApplication',
+            name: `실속노트 ${calc.name} 계산기`,
+            url: `${SITE_URL}/tools/${calc.slug}/`,
+            description: `${calc.desc} 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.`,
+            inLanguage: 'ko-KR',
+            applicationCategory: 'FinanceApplication',
+            applicationSubCategory: '세금·생활경제 계산기',
+            operatingSystem: '웹 브라우저',
+            browserRequirements: 'JavaScript',
+            isAccessibleForFree: true,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
+            featureList: [`${calc.name} — ${calc.line}`],
+            publisher: publisherLd
+          }
+        ]
+      })
+    );
+    hrefs.push(`/tools/${calc.slug}/`);
+  }
+
   // --- post pages
   const postIndex = new Map(posts.map((p, idx) => [p.slug, idx]));
   for (const post of posts) {
@@ -1924,7 +1869,7 @@ function build() {
         ${calcIds
           .map(
             (id) =>
-              `<li><a href="/tools/#${id}">${esc(CALC_LABELS[id] || id)} <span aria-hidden="true">→</span></a></li>`
+              `<li><a href="/tools/${id.replace(/^calc-/, '')}/">${esc(CALC_LABELS[id] || id)} <span aria-hidden="true">→</span></a></li>`
           )
           .join('\n        ')}
       </ul>
@@ -2041,13 +1986,13 @@ function build() {
       <span>${post.reading}분 분량</span>
     </div>
   </header>
-  ${readToolsHtml()}
-  ${calcBarHtml(post)}
   ${keyPoints}
   ${calcPromo(post)}
+  ${readToolsHtml()}
+  ${calcBarHtml(post)}
+  ${sourcesBox(post)}
   ${toc}
   ${h2s.length >= 3 ? tocDrawerHtml(h2s) : ''}
-  ${sourcesBox(post)}
   <div class="prose">
 ${postBodyHtml}
   </div>
@@ -2067,7 +2012,9 @@ ${postBodyHtml}
     <h2>이어서 볼 글</h2>
     <a class="more" href="/posts/">전체 글 ${posts.length}편</a>
   </div>
-  <div class="cards related-grid">${related.map(postCard).join('\n')}</div>
+  <ul class="related-compact">${related
+    .map((p) => `<li><a href="/${p.slug}/">${esc(p.title)}</a></li>`)
+    .join('\n')}</ul>
 </section>`;
 
     writeFile(
@@ -2253,6 +2200,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
   pushUrl('/faq/', posts[0].updated || posts[0].date, '0.6');
   pushUrl('/search/', posts[0].updated || posts[0].date, '0.6');
   pushUrl('/tools/', posts[0].updated || posts[0].date, '0.8');
+  for (const calc of toolsPage.CALCS) pushUrl(`/tools/${calc.slug}/`, posts[0].updated || posts[0].date, '0.7');
   for (const post of posts) {
     const img = post.image || (fs.existsSync(path.join(ROOT, 'assets', 'og', `${post.slug}.png`)) ? `/assets/og/${post.slug}.png` : null);
     pushUrl(`/${post.slug}/`, post.updated || post.date, '0.9', img, `${post.title} — ${config.name}`);

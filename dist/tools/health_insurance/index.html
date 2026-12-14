@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>건강보험 피부양자 계산기 | 실속노트</title>
+<meta name="description" content="건강보험 피부양자 탈락 여부를 소득·재산 기준으로 판정하고, 지역가입자와 임의계속가입의 월 보험료를 36개월까지 비교합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<link rel="canonical" href="https://silsok-note.com/tools/health_insurance/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="실속노트 편집팀">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실속노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="건강보험 피부양자 계산기 | 실속노트">
+<meta property="og:description" content="건강보험 피부양자 탈락 여부를 소득·재산 기준으로 판정하고, 지역가입자와 임의계속가입의 월 보험료를 36개월까지 비교합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<meta property="og:url" content="https://silsok-note.com/tools/health_insurance/">
+<meta property="og:image" content="https://silsok-note.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="건강보험 피부양자 계산기 | 실속노트">
+<meta name="twitter:description" content="건강보험 피부양자 탈락 여부를 소득·재산 기준으로 판정하고, 지역가입자와 임의계속가입의 월 보험료를 36개월까지 비교합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
+<meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
+<script src="/assets/tools.js?v=72be97c485" defer></script>
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="실속노트 RSS" href="https://silsok-note.com/rss.xml">
+<script>
+(function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/style.css?v=22bec6839f">
+<meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
+<meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-7862877645070914">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"건강보험 피부양자","item":"https://silsok-note.com/tools/health_insurance/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 건강보험 피부양자 계산기","url":"https://silsok-note.com/tools/health_insurance/","description":"건강보험 피부양자 탈락 여부를 소득·재산 기준으로 판정하고, 지역가입자와 임의계속가입의 월 보험료를 36개월까지 비교합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["건강보험 피부양자 — 탈락 판정과 지역가입자 vs 임의계속가입"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+</head>
+<body data-section="tools" id="top">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">실</span>
+      <span class="brand-text"><strong>실속노트</strong><span>생활경제를 숫자로 확인하는 곳</span></span>
+    </a>
+    <nav class="nav" aria-label="주제별 글">
+      <a href="/category/tax/">연말정산</a><a href="/category/benefit/">지원금</a><a href="/category/card/">카드·포인트</a><a href="/category/spend/">고정지출</a>
+      <a href="/tools/" aria-current="page">계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+    </nav>
+    <div class="head-tools">
+      <button class="icon-btn search-open" type="button" data-search-open aria-label="글 검색" title="글 검색 (단축키 /)">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="icon-btn-label">검색</span>
+        <kbd class="icon-btn-kbd" aria-hidden="true">/</kbd>
+      </button>
+      <button class="theme-btn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="theme-icon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page tools-page tool-single">
+  <nav class="crumbs" aria-label="위치"><a href="/">홈</a><span class="sep" aria-hidden="true">/</span><a href="/tools/">계산기</a><span class="sep" aria-hidden="true">/</span><span>건강보험 피부양자</span></nav>
+
+  <section class="calc" id="calc-health_insurance" aria-labelledby="calc-health_insurance-title">
+  <header class="tool-single-head">
+    <p class="kicker">일·급여·연금</p>
+    <h1 id="calc-health_insurance-title">건강보험 피부양자 탈락 · 지역가입자 vs 임의계속가입 비교 시뮬레이터</h1>
+    <p>퇴직 전 월급과 퇴직 후 세대 소득·재산을 넣으면 피부양자로 남을 수 있는지 세 가지 기준(소득 2,000만원·사업소득·재산 과표 5.4억원)으로 먼저 판정하고, 탈락했을 때 지역가입자 보험료와 임의계속가입 보험료를 월 합계와 36개월 누적액으로 나란히 계산합니다. 주택금융부채 공제를 신청했다면 재산분에서 그만큼 빼고 계산합니다. 슬라이더를 끌면 막대와 누적 그래프가 바로 바뀝니다.</p>
+  </header>
+  <form class="calc-form" data-calc="health_insurance" novalidate>
+    <div class="calc-fields">
+<div class="calc-field is-slider">
+        <label class="calc-label" for="f-hi-pay">퇴직 전 보수월액</label>
+        <span class="calc-input"><input id="f-hi-pay" type="number" name="retire_pay" inputmode="numeric" min="0" step="10" value="400" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="100" max="1000" step="10" value="400" data-sync="retire_pay" aria-label="퇴직 전 보수월액 슬라이더">
+        <span class="calc-hint">최근 12개월 보수월액 평균 — 임의계속가입 보험료의 기준</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-hi-income">퇴직 후 연간 합산소득(세대)</label>
+        <span class="calc-input"><input id="f-hi-income" type="number" name="income" inputmode="numeric" min="0" step="100" value="2400" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="0" max="6000" step="100" value="2400" data-sync="income" aria-label="퇴직 후 연간 합산소득(세대) 슬라이더">
+        <span class="calc-hint">세대의 이자·배당·사업·연금·근로·기타소득 합계</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-hi-pension">그중 연금·근로소득</label>
+        <span class="calc-input"><input id="f-hi-pension" type="number" name="pension" inputmode="numeric" min="0" step="100" value="1200" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="0" max="6000" step="100" value="1200" data-sync="pension" aria-label="그중 연금·근로소득 슬라이더">
+        <span class="calc-hint">지역보험료는 50%만 반영됩니다(피부양자 판정은 전액)</span>
+      </div>
+      <label class="calc-field">
+        <span class="calc-label">사업자등록</span>
+        <span class="calc-select"><select name="business">
+          <option value="no" selected>없음</option>
+          <option value="yes">있음</option>
+        </select></span>
+        <span class="calc-hint">사업자등록이 있으면 사업소득 0원이어야 피부양자 유지</span>
+      </label>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-hi-biz">사업소득(연)</label>
+        <span class="calc-input"><input id="f-hi-biz" type="number" name="biz_income" inputmode="numeric" min="0" step="100" value="0" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="0" max="5000" step="100" value="0" data-sync="biz_income" aria-label="사업소득(연) 슬라이더">
+        <span class="calc-hint">소득금액(수입−필요경비) 기준</span>
+      </div>
+      <label class="calc-field">
+        <span class="calc-label">주택임대소득</span>
+        <span class="calc-select"><select name="rent">
+          <option value="no" selected>없음</option>
+          <option value="yes">있음</option>
+        </select></span>
+        <span class="calc-hint">있으면 사업자등록과 관계없이 피부양자 제외</span>
+      </label>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-hi-property">재산세 과세표준 합계(세대)</label>
+        <span class="calc-input"><input id="f-hi-property" type="number" name="property" inputmode="numeric" min="0" step="1000" value="30000" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="0" max="200000" step="1000" value="30000" data-sync="property" aria-label="재산세 과세표준 합계(세대) 슬라이더">
+        <span class="calc-hint">세대의 주택·건물·토지 과표 합계(시세 아님). 무주택이면 전월세 평가액도 포함</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-hi-debt">주택금융부채(주담대·전세대출 잔액)</label>
+        <span class="calc-input"><input id="f-hi-debt" type="number" name="housing_debt" inputmode="numeric" min="0" step="1000" value="0" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="0" max="100000" step="1000" value="0" data-sync="housing_debt" aria-label="주택금융부채(주담대·전세대출 잔액) 슬라이더">
+        <span class="calc-hint">공제 신청한 대출 잔액. 없으면 0</span>
+      </div>
+      <label class="calc-field">
+        <span class="calc-label">주택금융부채 공제 대상</span>
+        <span class="calc-select"><select name="housing_kind">
+          <option value="none" selected>해당 없음</option>
+          <option value="own">1세대 1주택(주택 구입 대출)</option>
+          <option value="rent">1세대 무주택(전·월세 대출)</option>
+        </select></span>
+        <span class="calc-hint">1주택은 잔액×공정시장가액비율(최대 5,000만원), 무주택은 잔액×30%</span>
+      </label>
+      <label class="calc-field">
+        <span class="calc-label">가족 중 직장가입자</span>
+        <span class="calc-select"><select name="family">
+          <option value="yes" selected>있음(피부양자 등재 가능)</option>
+          <option value="no">없음(등재 불가)</option>
+        </select></span>
+        <span class="calc-hint">배우자·부모·자녀 중 직장가입자가 있어야 피부양자가 됩니다</span>
+      </label>
+      <label class="calc-field">
+        <span class="calc-label">비교 기간</span>
+        <span class="calc-select"><select name="months">
+          <option value="12">12개월</option>
+          <option value="24">24개월</option>
+          <option value="36" selected>36개월(임의계속가입 최대)</option>
+        </select></span>
+        <span class="calc-hint">임의계속가입은 퇴직 다음 날부터 최대 36개월</span>
+      </label>
+      <label class="calc-field">
+        <span class="calc-label">적용 연도</span>
+        <span class="calc-select"><select name="year">
+          <option value="2026" selected>2026년</option>
+          <option value="2027">2027년</option>
+        </select></span>
+        <span class="calc-hint">건보료율 7.19%는 같고, 장기요양만 13.14% vs 13.90%</span>
+      </label>
+    </div>
+    <p class="calc-nojs">자바스크립트가 꺼져 있어 자동 계산이 되지 않습니다. 아래 <strong>계산 방법과 근거</strong>의 공식으로 직접 계산하시고, 계산 예시가 담긴 근거 글을 함께 보세요.</p>
+    <div class="calc-result" data-result="health_insurance">
+      <p class="calc-placeholder">값을 넣으면 바로 계산됩니다.</p>
+    </div>
+    <p class="sr-only" data-live="health_insurance" role="status" aria-live="polite"></p>
+    <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy" data-calc-copy="health_insurance">결과 요약 복사</button>
+      <button type="button" class="btn ghost calc-share" data-calc-share="health_insurance">계산 결과 링크 복사</button>
+      <span class="calc-share-note">입력한 값이 주소(?calc=health_insurance)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
+    </div>
+  </form>
+  <div class="calc-related">
+    <p class="calc-related-title">이 계산 결과로 볼 글</p>
+    <ul><li><a href="/health-insurance-dependent-voluntary-2026/">건강보험 피부양자 탈락 — 지역 vs 임의계속가입</a></li><li><a href="/side-job-freelancer-tax-health-2026/">투잡·프리랜서 3.3% 환급과 보수외소득 2,000만원</a></li></ul>
+  </div>
+  <details class="calc-how">
+    <summary>계산 방법과 근거</summary>
+    <div class="calc-how-body">
+      <ol><li>피부양자 소득요건은 모든 소득(사업·금융·연금·근로·기타)을 합해 연 2,000만원 이하입니다. 사업소득은 원칙적으로 없어야 하고, 사업자등록이 없거나 장애인·국가유공자라면 연 500만원까지 없는 것으로 봅니다. 주택임대소득은 이 예외에서 빠져 하나라도 있으면 탈락합니다(국민건강보험법 시행규칙 별표 1의2).</li>
+        <li><strong>세대 합산</strong>: 지역가입자 보험료는 세대 단위로 매기고, 재산·소득은 같은 세대의 배우자·세대원 것을 합칩니다. 위 입력은 본인 한 사람 것이 아니라 <strong>세대 합산 금액</strong>을 넣어야 합니다. 기혼자는 부부 모두 소득요건을 따로 채워야 피부양자가 되므로, 배우자 소득이 2,000만원을 넘으면 신청자만 유지되는 경우도 있습니다.</li>
+        <li>재산요건은 재산세 과세표준 합계 5억 4,000만원 이하입니다. 5억 4,000만원을 넘고 9억원 이하라면 소득이 연 1,000만원 이하여야 하고, 9억원을 넘으면 소득과 관계없이 피부양자가 될 수 없습니다. 형제·자매는 1억 8,000만원 이하로 기준이 더 낮습니다.</li>
+        <li><strong>주택금융부채 공제</strong>: 실제 거주 목적으로 산 1세대 1주택(공시가격 6억원 이하)의 주택 구입 대출은 잔액에 공정시장가액비율(2026년 1주택 43~45%)을 곱한 금액을, 1세대 무주택의 전·월세 대출은 잔액의 30%를 재산 과표에서 빼 줍니다(국민건강보험법 시행령 제42조의2). 1주택 공제는 최대 5,000만원이고 그 주택의 재산세 과표를 넘을 수 없으며, 기본공제 1억원과 함께 적용됩니다. 자동 반영되지 않으니 공단에 따로 신청해야 하고, 신청한 다음 달 보험료부터 빠집니다.</li>
+        <li>지역가입자 보험료는 <strong>소득월액 × 7.19%</strong> + <strong>재산 점수 × 211.5원</strong>입니다. 소득월액은 사업·이자·배당·기타소득 100%, 근로·연금소득 50%를 반영하며, 1,000만원 이하 이자·배당은 합산하지 않습니다. 재산은 과세표준에서 1억원을 뺀 금액을 시행령 별표 4의 60등급 표에 넣어 점수를 구하고, 합계는 월 20,160원에서 4,591,740원 사이로 맞춥니다.</li>
+        <li>장기요양보험료는 건강보험료에 장기요양보험료율을 곱합니다. 2026년은 소득 대비 0.9448%(건보료의 13.14%), 2027년은 0.9994%(건보료의 13.90%)입니다.</li>
+        <li>임의계속가입은 퇴직 전 18개월 중 직장가입자였던 기간이 통산 1년 이상인 사람이, 최초 지역보험료를 고지받은 날부터 그 납부기한에서 2개월이 지나기 전에 신청합니다. 최대 36개월 유지되고, 보험료는 최근 12개월 보수월액 평균 × 7.19%에서 경감 50%를 적용해 3.595%만 냅니다(보험료 경감고시 제9조). 연 2,000만원을 넘는 소득에는 보수 외 소득월액보험료가 따로 부과됩니다.</li>
+        <li>2027년 건강보험료율과 재산 부과점수당 금액은 2026년과 같은 7.19%·211.5원으로 동결됐습니다(2026년 9월 8일 건정심). 월 보험료 상한·하한 고시(현행 보건복지부고시 제2025-222호)는 매년 12월 말에 개정되며, 2027년분 새 고시는 2026년 12월 14일 현재 나오지 않아 2026년 값(20,160원~4,591,740원)을 적용했습니다.</li></ol>
+      <p class="calc-src">근거 글: <a href="/health-insurance-dependent-voluntary-2026/">건강보험 피부양자 탈락 — 지역 vs 임의계속가입</a> · <a href="/side-job-freelancer-tax-health-2026/">투잡·프리랜서 3.3% 환급과 건보료 2,000만원</a> · 국민건강보험법 제69조·제71조·제110조, 시행령 제41조·제42조·별표 4, 시행규칙 별표 1의2, 보건복지부고시 제2025-221호(보험료 경감)·제2025-222호(상한·하한), 2026년 제15차 건정심 결과</p>
+    </div>
+  </details>
+</section>
+
+  
+
+  <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
+    <a href="/tools/take_home/">연봉 실수령액</a>
+    <a href="/tools/unemployment/">실업급여 예상액</a>
+    <a href="/tools/severance_tax/">퇴직금·퇴직소득세</a>
+    <a href="/tools/irp/">IRP 연금수령한도</a>
+    <a href="/tools/parental_leave/">육아휴직 급여·6+6</a>
+    <a href="/tools/">계산기 17종 전체</a>
+  </div>
+
+  <p class="disclaimer">이 계산기는 공개된 공식 자료를 정리한 정보이며 개별 상황에 대한 세무·법률 자문이 아닙니다. 신청·신고 전에 국세청(126)이나 해당 기관에서 다시 확인하세요. 확인일: 2026년 12월 14일.</p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-about">
+      <strong>실속노트</strong>
+      <p>공식 자료에서 확인한 숫자와 마감일로 생활경제를 정리합니다. 세무·법률 자문이 아닙니다.</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 안내">
+      <a href="/posts/">전체 글</a>
+      <a href="/tools/">계산기</a>
+      <a href="/faq/">자주 묻는 질문</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="copyright">© 2026–2026 실속노트. 이 사이트의 글은 공개된 공식 자료를 정리한 정보이며, 개별 상황에 대한 세무·법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+<div class="search-modal" id="site-search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="site-search-title">
+    <p class="sr-only" id="site-search-title">글 검색</p>
+    <form class="search-form" role="search" action="/search/" method="get" data-search-form>
+      <svg class="search-form-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
+      <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
+    </form>
+    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그와 질문에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <div class="search-suggest" data-search-suggest>
+      <p class="search-suggest-label">많이 찾는 낱말</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
+    <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
+    <div class="search-empty" hidden>
+      <p>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+      <p class="search-suggest-label">이 낱말로 찾아보기</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <a href="/search/" data-search-all>통합 검색에서 직접 찾기</a>
+      <span class="search-count" data-search-count aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+<div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
+<script src="/assets/app.js?v=afa73646cf" defer></script>
+</body>
+</html>

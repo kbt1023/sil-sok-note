@@ -336,7 +336,7 @@ def main():
                 if "toc-drawer" not in html and "가-1" not in html:
                     warnings.append(f"{rel}: 모바일 목차 서랍 없음")
             elif path not in ("/", None):
-                if not any(str(t).endswith("Page") for t in types):
+                if not any(str(t).endswith("Page") for t in types) and "WebApplication" not in types:
                     warnings.append(f"{rel}: 목록/고정 페이지 스키마 없음")
 
     # --- 중복 title·description
@@ -451,12 +451,17 @@ def main():
             if term not in joined:
                 errors.append(f"search-index: 동의어 '{term}' 없음")
 
-    # --- 계산기 허브 (/tools/)
+    # --- 계산기 허브 (/tools/) + 계산기 17종 개별 페이지
+    CALC_KEYS = ["card", "pension", "hometown", "cartax", "irp", "unemployment", "jeonse_vs_rent",
+                 "refinance", "take_home", "buy_vs_rent", "health_insurance", "jeonse_loan",
+                 "dsr_limit", "severance_tax", "parental_leave", "gift_tax", "capital_gains"]
     tools_page = DIST / "tools" / "index.html"
+    tools_html = ""
     if not tools_page.exists():
         errors.append("/tools/ 계산기 페이지 없음")
     else:
         html = tools_page.read_text(encoding="utf-8")
+        tools_html += html
         tblocks = []
         for buf in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
             try:
@@ -474,43 +479,64 @@ def main():
                         errors.append(f"/tools/: WebApplication {key} 없음")
                 if not (b.get("offers") or {}).get("price") == "0":
                     warnings.append("/tools/: WebApplication offers.price가 0이 아님")
-                feats = b.get("featureList") or []
-                for term in ("IRP", "실업급여", "전세", "실수령", "매매", "건강보험", "DSR", "육아휴직", "증여"):
-                    if not any(term in str(x) for x in feats):
-                        errors.append(f"/tools/: WebApplication featureList에 '{term}' 없음")
-        for key in ("card", "pension", "hometown", "cartax", "irp", "unemployment", "jeonse_vs_rent", "refinance", "take_home", "buy_vs_rent", "health_insurance", "jeonse_loan", "dsr_limit", "severance_tax", "parental_leave", "gift_tax", "capital_gains"):
-            if f'data-calc="{key}"' not in html or f'data-result="{key}"' not in html:
-                errors.append(f"/tools/: '{key}' 계산기 입력/결과 영역 없음")
-            if f'data-calc-share="{key}"' not in html:
-                errors.append(f"/tools/: '{key}' 계산 결과 공유 버튼 없음")
-            if f'data-calc-copy="{key}"' not in html:
-                errors.append(f"/tools/: '{key}' 결과 요약 복사 버튼 없음")
-        for label in ("IRP 연금수령", "실업급여", "전세 vs 월세", "주담대 갈아타기", "연봉 실수령액", "매매 vs 전세 vs 월세", "건강보험 피부양자", "버팀목", "스트레스 DSR", "퇴직소득세", "육아휴직", "증여세", "양도소득세", "장기보유특별공제"):
-            if label not in html:
-                errors.append(f"/tools/: 새 계산기 '{label}' 안내 없음")
+        # 허브는 색인 역할만 한다(계산 폼이 다시 쌓이면 3,000개 넘는 DOM으로 돌아간다).
         if "계산기 17종" not in html:
             errors.append("/tools/: 계산기 17종 표기 없음")
-        # 슬라이더·비교 차트가 새 시뮬레이터에 붙었는지
-        if html.count('class="calc-range"') < 50:
-            errors.append(f"/tools/: 시뮬레이터 슬라이더(calc-range) {html.count('class=\"calc-range\"')}개 (50개 미만)")
-        if 'data-sync="deposit"' not in html or 'data-sync="rent"' not in html:
+        if re.search(r'data-calc="', html):
+            errors.append("/tools/: 인덱스에 계산 폼이 남아 있음(가벼운 색인이어야 함)")
+        if "data-calc-filter=\"all\"" not in html:
+            errors.append("/tools/: 계산기 묶음 탭(전체) 없음")
+        for g in ("tax", "home", "work"):
+            if f'data-calc-filter="{g}"' not in html:
+                errors.append(f"/tools/: 계산기 묶음 탭 '{g}' 없음")
+            if f'class="calc-hub-group" data-group="{g}"' not in html:
+                errors.append(f"/tools/: 계산기 묶음 '{g}' 없음")
+        for key in CALC_KEYS:
+            if f'id="calc-{key}"' not in html:
+                errors.append(f"/tools/: '{key}' 계산기 카드 없음")
+            if f'href="/tools/{key}/"' not in html:
+                errors.append(f"/tools/: '{key}' 개별 페이지로 가는 링크 없음")
+        # 개별 계산기 페이지: 폼·결과·공유·복사·근거가 그 페이지 안에 있어야 한다.
+        for key in CALC_KEYS:
+            page = DIST / "tools" / key / "index.html"
+            if not page.exists():
+                errors.append(f"/tools/{key}/ 계산기 페이지 없음")
+                continue
+            ph = page.read_text(encoding="utf-8")
+            tools_html += ph
+            for marker in (f'data-calc="{key}"', f'data-result="{key}"', f'data-calc-share="{key}"',
+                           f'data-calc-copy="{key}"', 'class="calc-nojs"', 'class="calc-related"',
+                           'href="/tools/"'):
+                if marker not in ph:
+                    errors.append(f"/tools/{key}/: '{marker}' 없음")
+            if not re.search(r'<script src="/assets/tools\.js\?v=[0-9a-f]{6,}"', ph):
+                errors.append(f"/tools/{key}/: tools.js 캐시 버스팅 링크 없음")
+            if ph.count("<h1") != 1:
+                errors.append(f"/tools/{key}/: h1 {ph.count('<h1')}개")
+            if "WebApplication" not in ph:
+                errors.append(f"/tools/{key}/: WebApplication 스키마 없음")
+        for label in ("IRP 연금수령", "실업급여", "전세 vs 월세", "주담대 갈아타기", "연봉 실수령액",
+                      "매매 vs 전세 vs 월세", "건강보험 피부양자", "버팀목", "스트레스 DSR", "퇴직소득세",
+                      "육아휴직", "증여세", "양도소득세", "장기보유특별공제"):
+            if label not in tools_html:
+                errors.append(f"/tools/: 계산기 '{label}' 안내 없음")
+        # 슬라이더·비교 차트가 새 시뮬레이터에 붙었는지 (17개 페이지 합쳐서 센다)
+        if tools_html.count('class="calc-range"') < 50:
+            errors.append(f"/tools/: 시뮬레이터 슬라이더(calc-range) {tools_html.count('class=\"calc-range\"')}개 (50개 미만)")
+        if 'data-sync="deposit"' not in tools_html or 'data-sync="rent"' not in tools_html:
             errors.append("/tools/: 슬라이더-입력 연결(data-sync) 없음")
-        if 'data-sync="fee_rate"' not in html or "data-fee=\"0.75\"" not in html:
+        if 'data-sync="fee_rate"' not in tools_html or "data-fee=\"0.75\"" not in tools_html:
             errors.append("/tools/: 주담대 수수료율 프리셋(data-fee) 없음")
-        if 'data-sync="meal"' not in html or 'data-sync="pension"' not in html:
+        if 'data-sync="meal"' not in tools_html or 'data-sync="pension"' not in tools_html:
             errors.append("/tools/: 연봉 시뮬레이터 슬라이더(data-sync) 없음")
-        if "월 실수령액" not in html or "한계 실수령률" not in html:
+        if "월 실수령액" not in tools_html or "한계 실수령률" not in tools_html:
             errors.append("/tools/: 연봉 시뮬레이터 결과 항목(실수령·한계 실수령률) 없음")
-        if html.count('class="calc-related"') < 17:
-            errors.append(f"/tools/: 계산기별 관련 글 상자 {html.count('class=\"calc-related\"')}개 (17개 필요)")
+        if tools_html.count('class="calc-related"') < 17:
+            errors.append(f"/tools/: 계산기별 관련 글 상자 {tools_html.count('class=\"calc-related\"')}개 (17개 필요)")
         for pid in ("jeonse-loan-vs-rent-credit-2026", "mortgage-refinance-prepayment-fee-2027"):
-            if f'href="/{pid}/"' not in html:
+            if f'href="/{pid}/"' not in tools_html:
                 errors.append(f"/tools/: '{pid}' 근거 글 링크 없음")
-        if not re.search(r'<script src="/assets/tools\.js\?v=[0-9a-f]{6,}"', html):
-            errors.append("/tools/: tools.js 캐시 버스팅 링크 없음")
-        if 'class="calc-nojs"' not in html:
-            errors.append("/tools/: 자바스크립트 꺼짐 안내(calc-nojs) 없음")
-        if "role=\"status\"" not in html:
+        if "role=\"status\"" not in tools_html:
             warnings.append("/tools/: 계산 결과 영역에 role/status 없음")
         for href in sorted(set(re.findall(r'href="(/[^"#?]*)', html))):
             if href.startswith("/assets/") or href == "/":
@@ -546,7 +572,7 @@ def main():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        if "/tools/#calc-jeonse_vs_rent" not in html:
+        if "/tools/jeonse_vs_rent/" not in html:
             errors.append(f"/{slug}/: 전세 vs 월세 시뮬레이터 링크 없음")
         if "FAQPage" not in html:
             errors.append(f"/{slug}/: FAQPage 스키마 없음")
@@ -579,9 +605,9 @@ def main():
             errors.append(f"/{slug}/: 본문 차트 없음")
     dual = DIST / "dual-income-couple-deduction-allocation-2026" / "index.html"
     sal = DIST / "salary-take-home-2026-2027" / "index.html"
-    if dual.exists() and "/tools/#calc-card" not in dual.read_text(encoding="utf-8"):
+    if dual.exists() and "/tools/card/" not in dual.read_text(encoding="utf-8"):
         errors.append("dual-income 글: 카드 계산기 링크 없음")
-    if sal.exists() and "/tools/#calc-pension" not in sal.read_text(encoding="utf-8"):
+    if sal.exists() and "/tools/pension/" not in sal.read_text(encoding="utf-8"):
         errors.append("salary 글: 연금 계산기 링크 없음")
     # 본문 차트마다 모바일(큰 글자) 판이 있어야 한다.
     charts_dir = DIST / "assets" / "charts"
@@ -589,10 +615,9 @@ def main():
         missing_m = [p.name for p in charts_dir.glob("*.svg") if not (charts_dir / "m" / p.name).exists()]
         if missing_m:
             errors.append(f"모바일 차트 없음: {', '.join(missing_m[:4])}")
-    tools_html = (DIST / "tools" / "index.html").read_text(encoding="utf-8") if (DIST / "tools" / "index.html").exists() else ""
     if 'class="preset-btn"' not in tools_html or tools_html.count('class="preset-btn"') < 12:
         errors.append("/tools/: 은행 수수료율 프리셋 버튼 12개 미만")
-    if 'href="#calc-refinance"' not in tools_html:
+    if 'href="/tools/refinance/"' not in tools_html:
         errors.append("/tools/: 상단 점프 칩에 주담대 갈아타기 없음")
 
     # --- 6차 풀가동: 통합 검색 페이지 (/search/)
@@ -653,7 +678,7 @@ def main():
     sev = DIST / "severance-vs-retirement-pension-irp-2026" / "index.html"
     if one.exists() and "/housing-deduction-2026-comparison/" not in one.read_text(encoding="utf-8"):
         errors.append("one-house 글: 주택 공제 글 링크 없음")
-    if sev.exists() and "/tools/#calc-irp" not in sev.read_text(encoding="utf-8"):
+    if sev.exists() and "/tools/irp/" not in sev.read_text(encoding="utf-8"):
         errors.append("severance 글: IRP 계산기 링크 없음")
     sal = DIST / "salary-take-home-2026-2027" / "index.html"
     if sal.exists() and "/severance-vs-retirement-pension-irp-2026/" not in sal.read_text(encoding="utf-8"):
@@ -698,7 +723,7 @@ def main():
         for marker in ('data-sync="price"', 'data-sync="grow"', 'data-sync="cash"', 'data-sync="mortgage"'):
             if marker not in tools_html:
                 errors.append(f"/tools/: 3-way 시뮬레이터 슬라이더 {marker} 없음")
-        if 'href="#calc-buy_vs_rent"' not in tools_html:
+        if 'href="/tools/buy_vs_rent/"' not in tools_html:
             errors.append("/tools/: 상단 점프 칩에 매매 vs 전세 vs 월세 없음")
         for marker in ("집값 연 상승률 가정", "생애최초 취득세 감면", "주담대 상환 방식", "주담대 이자 소득공제 한도", "비교 기간", "손익분기"):
             if marker not in tools_html:
@@ -722,7 +747,7 @@ def main():
             errors.append(f"/{slug}/: 본문 차트 2개 미만")
         if f"/assets/og/{slug}.png" not in html:
             errors.append(f"/{slug}/: OG 카드 없음")
-        if "/tools/#calc-buy_vs_rent" not in html:
+        if "/tools/buy_vs_rent/" not in html:
             errors.append(f"/{slug}/: 3-way 계산기 링크 없음")
         if "data-calc-bar" not in html:
             errors.append(f"/{slug}/: 50% 지점 계산기 추천 바 없음")
@@ -775,7 +800,7 @@ def main():
 
     # --- 8차 풀가동: 건강보험 피부양자 시뮬레이터·중개보수 토글·신규 글 2편
     if tools_html:
-        for marker in ('data-sync="retire_pay"', 'data-sync="income"', 'data-sync="property"', 'href="#calc-health_insurance"'):
+        for marker in ('data-sync="retire_pay"', 'data-sync="income"', 'data-sync="property"', 'href="/tools/health_insurance/"'):
             if marker not in tools_html:
                 errors.append(f"/tools/: 건강보험 시뮬레이터 '{marker}' 없음")
         for marker in ('name="business"', 'name="rent"', 'name="family"', 'name="months"', 'name="year"'):
@@ -806,7 +831,7 @@ def main():
             errors.append(f"/{slug}/: 본문 차트 2개 미만")
         if f"/assets/og/{slug}.png" not in html:
             errors.append(f"/{slug}/: OG 카드 없음")
-        if "/tools/#calc-health_insurance" not in html:
+        if "/tools/health_insurance/" not in html:
             errors.append(f"/{slug}/: 건강보험 계산기 링크 없음")
         if html.count("<h2") < 6:
             errors.append(f"/{slug}/: 소제목이 6개 미만")
@@ -840,7 +865,7 @@ def main():
 
     # --- 9차 풀가동: 버팀목 전세대출 시뮬레이터·건보 주택금융부채 공제·결과 요약 복사·신규 글 2편
     if tools_html:
-        for marker in ('href="#calc-jeonse_loan"', "버팀목", "시중은행", "순자산", "연 1.0%"):
+        for marker in ('href="/tools/jeonse_loan/"', "버팀목", "시중은행", "순자산", "연 1.0%"):
             if marker not in tools_html:
                 errors.append(f"/tools/: 전세대출 시뮬레이터 '{marker}' 없음")
         for marker in ('name="type"', 'name="region"', 'name="deposit"', 'name="income"', 'name="asset"', 'name="kids"', 'name="bank_rate"', 'name="term"'):
@@ -882,7 +907,7 @@ def main():
     bult = DIST / "jeonse-loan-bultimmok-vs-bank-2026" / "index.html"
     if bult.exists():
         bh = bult.read_text(encoding="utf-8")
-        if "/tools/#calc-jeonse_loan" not in bh:
+        if "/tools/jeonse_loan/" not in bh:
             errors.append("jeonse-loan 글: 버팀목 계산기 링크 없음")
         for other in ("jeonse-loan-vs-rent-credit-2026", "jeonse-guarantee-hug-hf-sgi-2026",
                       "credit-score-dsr-loan-rate-2026", "mortgage-refinance-prepayment-fee-2027"):
@@ -894,7 +919,7 @@ def main():
     cred = DIST / "credit-score-dsr-loan-rate-2026" / "index.html"
     if cred.exists():
         ch = cred.read_text(encoding="utf-8")
-        if "/tools/#calc-jeonse_loan" not in ch:
+        if "/tools/jeonse_loan/" not in ch:
             errors.append("credit-score 글: 버팀목 계산기 링크 없음")
         for other in ("jeonse-loan-bultimmok-vs-bank-2026", "mortgage-refinance-prepayment-fee-2027",
                       "jeonse-loan-vs-rent-credit-2026", "health-insurance-dependent-voluntary-2026"):
@@ -912,7 +937,7 @@ def main():
 
     # --- 11차 풀가동: 퇴직금·퇴직소득세 시뮬레이터·신규 글 2편·404 설명
     if tools_html:
-        for marker in ('href="#calc-severance_tax"', 'data-sync="pay"', 'data-sync="years"', 'data-sync="rate"',
+        for marker in ('href="/tools/severance_tax/"', 'data-sync="pay"', 'data-sync="years"', 'data-sync="rate"',
                        'name="pay"', 'name="years"', 'name="period"', 'name="rate"'):
             if marker not in tools_html:
                 errors.append(f"/tools/: 퇴직소득세 시뮬레이터 '{marker}' 없음")
@@ -949,7 +974,7 @@ def main():
         ph = par.read_text(encoding="utf-8")
         if "/mid-year-resignation-tax-refund-2026/" not in ph:
             errors.append("육아휴직 글: 중도퇴사 글 링크 없음")
-        if "/tools/#calc-health_insurance" not in ph or "/tools/#calc-take_home" not in ph:
+        if "/tools/health_insurance/" not in ph or "/tools/take_home/" not in ph:
             errors.append("육아휴직 글: 계산기 링크 없음")
         for marker in ("250만원", "450만원", "2,310만원", "5,920만원", "사후지급금", "1년 6개월"):
             if marker not in ph:
@@ -958,7 +983,7 @@ def main():
         mh = mid.read_text(encoding="utf-8")
         if "/parental-leave-benefit-2026-2027/" not in mh:
             errors.append("중도퇴사 글: 육아휴직 글 링크 없음")
-        if "/tools/#calc-severance_tax" not in mh:
+        if "/tools/severance_tax/" not in mh:
             errors.append("중도퇴사 글: 퇴직소득세 시뮬레이터 링크 없음")
         for marker in ("322만 4,650원", "118만 2,500원", "204만 2,150원", "경정청구", "소득세법 제137조"):
             if marker not in mh:
@@ -978,7 +1003,7 @@ def main():
 
     # --- 12차 풀가동: 육아휴직 시뮬레이터·글 54편·IRP 한도 경고·5열 표
     if tools_html:
-        for marker in ('href="#calc-parental_leave"', 'data-calc="parental_leave"', 'data-result="parental_leave"',
+        for marker in ('href="/tools/parental_leave/"', 'data-calc="parental_leave"', 'data-result="parental_leave"',
                        'data-calc-share="parental_leave"', 'data-calc-copy="parental_leave"',
                        'data-sync="wage"', 'data-sync="spouse_wage"', 'data-sync="months"',
                        'name="spouse_months"', 'name="type"'):
@@ -1018,7 +1043,7 @@ def main():
     gift = DIST / "gift-tax-family-loan-2026-2027" / "index.html"
     if child.exists():
         ch = child.read_text(encoding="utf-8")
-        if "/tools/#calc-parental_leave" not in ch:
+        if "/tools/parental_leave/" not in ch:
             errors.append("출산지원금 글: 육아휴직 계산기 링크 없음")
         if "/gift-tax-family-loan-2026-2027/" not in ch:
             errors.append("출산지원금 글: 증여·차용증 글 링크 없음")
@@ -1027,7 +1052,7 @@ def main():
                 errors.append(f"출산지원금 글: '{marker}' 없음")
     if gift.exists():
         gh = gift.read_text(encoding="utf-8")
-        if "/tools/#calc-gift_tax" not in gh:
+        if "/tools/gift_tax/" not in gh:
             errors.append("증여·차용증 글: 증여세 vs 차용증 계산기 링크 없음")
         if "/childbirth-parental-allowance-2026-2027/" not in gh:
             errors.append("증여·차용증 글: 출산지원금 글 링크 없음")
@@ -1045,7 +1070,7 @@ def main():
 
     # --- 13차 풀가동: 증여세 vs 차용증 시뮬레이터(16번째)·신규 글 2편(56편)
     if tools_html:
-        for marker in ('href="#calc-gift_tax"', 'data-calc="gift_tax"', 'data-result="gift_tax"',
+        for marker in ('href="/tools/gift_tax/"', 'data-calc="gift_tax"', 'data-result="gift_tax"',
                        'data-calc-share="gift_tax"', 'data-calc-copy="gift_tax"',
                        'data-sync="amount"', 'data-sync="prior"', 'data-sync="rate"',
                        'name="relation"', 'name="marriage"'):
@@ -1074,7 +1099,7 @@ def main():
 
     # --- 14차 보완: 양도소득세·장기보유특별공제 시뮬레이터(17번째)·신규 글 2편(58편)
     if tools_html:
-        for marker in ('href="#calc-capital_gains"', 'data-calc="capital_gains"', 'data-result="capital_gains"',
+        for marker in ('href="/tools/capital_gains/"', 'data-calc="capital_gains"', 'data-result="capital_gains"',
                        'data-calc-share="capital_gains"', 'data-calc-copy="capital_gains"',
                        'data-sync="cost"', 'data-sync="amount"', 'data-sync="hold"', 'data-sync="reside"',
                        'name="mode"'):

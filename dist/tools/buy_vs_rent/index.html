@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매매 vs 전세 vs 월세 계산기 | 실속노트</title>
+<meta name="description" content="매매·전세·월세 세 가지를 2년과 5년 총비용으로 비교합니다. 취득세·보유세·주담대 이자·중개보수와 집값 상승률 시나리오를 함께 넣습니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<link rel="canonical" href="https://silsok-note.com/tools/buy_vs_rent/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="실속노트 편집팀">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실속노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="매매 vs 전세 vs 월세 계산기 | 실속노트">
+<meta property="og:description" content="매매·전세·월세 세 가지를 2년과 5년 총비용으로 비교합니다. 취득세·보유세·주담대 이자·중개보수와 집값 상승률 시나리오를 함께 넣습니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<meta property="og:url" content="https://silsok-note.com/tools/buy_vs_rent/">
+<meta property="og:image" content="https://silsok-note.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="매매 vs 전세 vs 월세 계산기 | 실속노트">
+<meta name="twitter:description" content="매매·전세·월세 세 가지를 2년과 5년 총비용으로 비교합니다. 취득세·보유세·주담대 이자·중개보수와 집값 상승률 시나리오를 함께 넣습니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
+<meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
+<script src="/assets/tools.js?v=72be97c485" defer></script>
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="실속노트 RSS" href="https://silsok-note.com/rss.xml">
+<script>
+(function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/style.css?v=22bec6839f">
+<meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
+<meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-7862877645070914">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"매매 vs 전세 vs 월세","item":"https://silsok-note.com/tools/buy_vs_rent/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 매매 vs 전세 vs 월세 계산기","url":"https://silsok-note.com/tools/buy_vs_rent/","description":"매매·전세·월세 세 가지를 2년과 5년 총비용으로 비교합니다. 취득세·보유세·주담대 이자·중개보수와 집값 상승률 시나리오를 함께 넣습니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["매매 vs 전세 vs 월세 — 취득세·보유세·중개보수까지 2년·5년 비교"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+</head>
+<body data-section="tools" id="top">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">실</span>
+      <span class="brand-text"><strong>실속노트</strong><span>생활경제를 숫자로 확인하는 곳</span></span>
+    </a>
+    <nav class="nav" aria-label="주제별 글">
+      <a href="/category/tax/">연말정산</a><a href="/category/benefit/">지원금</a><a href="/category/card/">카드·포인트</a><a href="/category/spend/">고정지출</a>
+      <a href="/tools/" aria-current="page">계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+    </nav>
+    <div class="head-tools">
+      <button class="icon-btn search-open" type="button" data-search-open aria-label="글 검색" title="글 검색 (단축키 /)">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="icon-btn-label">검색</span>
+        <kbd class="icon-btn-kbd" aria-hidden="true">/</kbd>
+      </button>
+      <button class="theme-btn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="theme-icon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page tools-page tool-single">
+  <nav class="crumbs" aria-label="위치"><a href="/">홈</a><span class="sep" aria-hidden="true">/</span><a href="/tools/">계산기</a><span class="sep" aria-hidden="true">/</span><span>매매 vs 전세 vs 월세</span></nav>
+
+  <section class="calc" id="calc-buy_vs_rent" aria-labelledby="calc-buy_vs_rent-title">
+  <header class="tool-single-head">
+    <p class="kicker">집·전세·대출</p>
+    <h1 id="calc-buy_vs_rent-title">내 집 마련(매매) vs 전세 vs 월세 3-way 총비용 시뮬레이터</h1>
+    <p>매매(취득세·주담대 이자·보유세·기회비용−집값 변동), 전세(대출 이자·보증료·기회비용−소득공제), 월세(월세·보증금 기회비용−세액공제)를 같은 조건에서 2년 또는 5년으로 나란히 놓습니다. 슬라이더를 끌면 막대·누적 선 그래프·집값 시나리오 표가 바로 바뀌고, 집값이 연 몇 % 이상 올라야 매매가 유리해지는지도 함께 계산합니다.</p>
+  </header>
+  <form class="calc-form" data-calc="buy_vs_rent" novalidate>
+    <div class="calc-fields">
+<div class="calc-field is-slider">
+        <label class="calc-label" for="f-price">매매가</label>
+        <span class="calc-input"><input id="f-price" type="number" name="price" inputmode="numeric" min="0" step="1000" value="60000" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="10000" max="200000" step="1000" value="60000" data-sync="price" aria-label="매매가 슬라이더">
+        <span class="calc-hint">예: 6억원 → 60000</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-buy-deposit">전세보증금</label>
+        <span class="calc-input"><input id="f-buy-deposit" type="number" name="deposit" inputmode="numeric" min="0" step="1000" value="36000" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="1000" max="150000" step="1000" value="36000" data-sync="deposit" aria-label="전세보증금 슬라이더">
+        <span class="calc-hint">같은 집의 전세 시세</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-buy-rentdep">월세보증금</label>
+        <span class="calc-input"><input id="f-buy-rentdep" type="number" name="rent_deposit" inputmode="numeric" min="0" step="500" value="3000" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="0" max="50000" step="500" value="3000" data-sync="rent_deposit" aria-label="월세보증금 슬라이더">
+        <span class="calc-hint">월세 계약 보증금</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-buy-rent">월세액</label>
+        <span class="calc-input"><input id="f-buy-rent" type="number" name="rent" inputmode="numeric" min="0" step="5" value="90" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="10" max="400" step="5" value="90" data-sync="rent" aria-label="월세액 슬라이더">
+        <span class="calc-hint">매달 내는 월세(관리비 제외)</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-cash">보유 현금(자기자본)</label>
+        <span class="calc-input"><input id="f-cash" type="number" name="cash" inputmode="numeric" min="0" step="1000" value="20000" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="0" max="200000" step="1000" value="20000" data-sync="cash" aria-label="보유 현금(자기자본) 슬라이더">
+        <span class="calc-hint">세 시나리오에 같은 금액을 넣습니다</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-mortgage">주담대 금리(연)</label>
+        <span class="calc-input"><input id="f-mortgage" type="number" name="mortgage" inputmode="numeric" min="0" step="0.1" value="4.3" autocomplete="off"> <em>%</em></span>
+        <input class="calc-range" type="range" min="1" max="10" step="0.1" value="4.3" data-sync="mortgage" aria-label="주담대 금리(연) 슬라이더">
+        <span class="calc-hint">2026년 12월 신규취급 기준 예시</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-jeonse_rate">전세대출 금리(연)</label>
+        <span class="calc-input"><input id="f-jeonse_rate" type="number" name="jeonse_rate" inputmode="numeric" min="0" step="0.1" value="4.6" autocomplete="off"> <em>%</em></span>
+        <input class="calc-range" type="range" min="0" max="10" step="0.1" value="4.6" data-sync="jeonse_rate" aria-label="전세대출 금리(연) 슬라이더">
+        <span class="calc-hint">2026년 10월 신규취급 평균 4.63%</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-save">예금금리(연)</label>
+        <span class="calc-input"><input id="f-save" type="number" name="save" inputmode="numeric" min="0" step="0.1" value="3.6" autocomplete="off"> <em>%</em></span>
+        <input class="calc-range" type="range" min="0" max="8" step="0.1" value="3.6" data-sync="save" aria-label="예금금리(연) 슬라이더">
+        <span class="calc-hint">자기자본 기회비용의 기준</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-grow">집값 연 상승률 가정</label>
+        <span class="calc-input"><input id="f-grow" type="number" name="grow" inputmode="decimal" min="-2" max="5" step="0.5" value="2" autocomplete="off"> <em>%</em></span>
+        <input class="calc-range" type="range" min="-2" max="5" step="0.5" value="2" data-sync="grow" aria-label="집값 연 상승률 슬라이더">
+        <span class="calc-hint">−2%부터 +5%까지. 마이너스면 집값이 내리는 경우입니다</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-fee">전세 보증료율(연)</label>
+        <span class="calc-input"><input id="f-fee" type="number" name="fee" inputmode="numeric" min="0" step="0.01" value="0.13" autocomplete="off"> <em>%</em></span>
+        <input class="calc-range" type="range" min="0" max="0.5" step="0.01" value="0.13" data-sync="fee" aria-label="전세 보증료율(연) 슬라이더">
+        <span class="calc-hint">HUG 0.097~0.211%, HF 0.04~0.18%</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-buy-salary">총급여</label>
+        <span class="calc-input"><input id="f-buy-salary" type="number" name="salary" inputmode="numeric" min="0" step="100" value="5500" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="1000" max="20000" step="100" value="5500" data-sync="salary" aria-label="총급여 슬라이더">
+        <span class="calc-hint">한계세율과 월세 공제율을 가릅니다</span>
+      </div>
+      <label class="calc-field">
+        <span class="calc-label">비교 기간</span>
+        <span class="calc-select"><select name="years">
+          <option value="2" selected>2년</option>
+          <option value="5">5년</option>
+        </select></span>
+        <span class="calc-hint">기간이 길수록 집값 변동과 기회비용이 커집니다</span>
+      </label>
+      <label class="calc-field">
+        <span class="calc-label">생애최초 취득세 감면</span>
+        <span class="calc-select"><select name="first">
+          <option value="no" selected>받지 않음</option>
+          <option value="yes">받음(12억원 이하, 200만원)</option>
+        </select></span>
+        <span class="calc-hint">산출 취득세가 200만원 이하면 취득세·지방교육세 0원</span>
+      </label>
+      <label class="calc-field">
+        <span class="calc-label">주담대 상환 방식</span>
+        <span class="calc-select"><select name="payoff">
+          <option value="amort" selected>원리금균등(30년)</option>
+          <option value="interest">이자만(만기일시)</option>
+        </select></span>
+        <span class="calc-hint">원리금균등이면 갚은 원금만큼 이자가 줄어듭니다</span>
+      </label>
+      <label class="calc-field">
+        <span class="calc-label">주담대 이자 소득공제 한도</span>
+        <span class="calc-select"><select name="ded">
+          <option value="2000" selected>2,000만원(15년 이상·고정+비거치)</option>
+          <option value="1800">1,800만원(15년 이상·고정 또는 비거치)</option>
+          <option value="800">800만원(15년 이상·그 밖)</option>
+          <option value="600">600만원(10년 이상)</option>
+        </select></span>
+        <span class="calc-hint">기준시가 6억원 이하·무주택 또는 1주택 세대주</span>
+      </label>
+      <label class="calc-field">
+        <span class="calc-label">중개보수 포함</span>
+        <span class="calc-select"><select name="broker">
+          <option value="yes" selected>포함(법정 상한요율)</option>
+          <option value="no">포함하지 않음</option>
+        </select></span>
+        <span class="calc-hint">매매는 매수·매도 각각, 전세·월세는 계약 때 한 번. 부가세 별도</span>
+      </label>
+    </div>
+    <p class="calc-nojs">자바스크립트가 꺼져 있어 자동 계산이 되지 않습니다. 아래 <strong>계산 방법과 근거</strong>의 공식으로 직접 계산하시고, 계산 예시가 담긴 근거 글을 함께 보세요.</p>
+    <div class="calc-result" data-result="buy_vs_rent">
+      <p class="calc-placeholder">값을 넣으면 바로 계산됩니다.</p>
+    </div>
+    <p class="sr-only" data-live="buy_vs_rent" role="status" aria-live="polite"></p>
+    <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy" data-calc-copy="buy_vs_rent">결과 요약 복사</button>
+      <button type="button" class="btn ghost calc-share" data-calc-share="buy_vs_rent">계산 결과 링크 복사</button>
+      <span class="calc-share-note">입력한 값이 주소(?calc=buy_vs_rent)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
+    </div>
+  </form>
+  <div class="calc-related">
+    <p class="calc-related-title">이 계산 결과로 볼 글</p>
+    <ul><li><a href="/buy-vs-jeonse-vs-rent-2026/">매매 vs 전세·월세 총비용 손익분기</a></li><li><a href="/one-house-capital-gains-first-home-2026/">1세대 1주택 양도세·생애최초 취득세</a></li></ul>
+  </div>
+  <details class="calc-how">
+    <summary>계산 방법과 근거</summary>
+    <div class="calc-how-body">
+      <ol><li>매매는 취득세(6억원 이하 1%, 6~9억원 1~3% 누진, 9억원 초과 3%)와 지방교육세(취득세의 10%), 주담대 이자, 보유세(재산세 근사), 자기자본의 예금 기회비용을 더하고, 장기주택저당차입금 이자 소득공제 절세와 집값 변동액을 뺍니다.</li>
+        <li>장기주택저당차입금 이자 소득공제는 취득 당시 기준시가 6억원 이하 주택을 담보로 한 10년 이상 대출에만 적용되고, 한도는 상환 방식에 따라 600만·800만·1,800만·2,000만원입니다(소득세법 제52조). 소득공제라서 절세액은 한도에 한계세율을 곱한 만큼입니다.</li>
+        <li>전세는 전세대출 이자와 보증료, 자기자본 기회비용을 더하고 전세대출 원리금 40%(연 400만원 한도) 소득공제 절세를 뺍니다. 월세는 월세×개월 수와 보증금 기회비용을 더하고 월세액의 17%·15%(연 1,000만원 한도) 세액공제를 뺍니다.</li>
+        <li>세 시나리오 모두 같은 보유 현금을 넣습니다. 매매는 그 돈이 집값으로 묶이고, 전세·월세는 보증금으로 묶이므로, 묶인 돈의 예금 이자(이자소득세 15.4% 차감)를 기회비용으로 계산합니다.</li>
+        <li>보유세는 공시가격을 매매가의 70%로 가정하고, 1세대 1주택 공정시장가액비율(공시 3억 이하 43%·6억 이하 44%·초과 45%)과 특례세율(0.05~0.35%), 도시지역분 0.14%, 지방교육세 20%로 계산했습니다. 공시 9억원을 넘으면 표준세율(0.1~0.4%)을 씁니다.</li>
+        <li>원리금균등은 30년 만기로 매달 같은 금액을 내는 조건입니다. 거치기간이 없고 금리가 만기까지 그대로라고 가정했으며, 5년마다 금리가 바뀌는 변동금리는 반영하지 않습니다.</li>
+        <li>손익분기 상승률은 매매의 고정비용(취득세·중개보수·이자·보유세·기회비용−절세)에서 전세·월세 총비용을 뺀 금액을 매매가로 나눠, 보유 기간 동안 그만큼 집값이 올라야 본전이 되는 연 상승률을 구한 값입니다. 팔 때 중개보수는 현재 집값 가정으로 고정해 계산합니다.</li>
+        <li><strong>중개보수</strong>는 공인중개사법 시행규칙 별표 1의 법정 상한요율로 계산합니다. 매매는 2억~9억원 0.4%, 9~12억원 0.5%, 12~15억원 0.6%, 15억원 이상 0.7%이고, 임대차는 1억~6억원 0.3%, 6~12억원 0.4%, 12~15억원 0.5%, 15억원 이상 0.6%입니다. 한쪽(매수인·임차인)이 내는 금액이라 매매는 살 때와 팔 때 각각 한 번씩 두 번 잡았고, 전세·월세는 계약할 때 한 번만 넣었습니다. 월세의 거래금액은 보증금+월세×100(5,000만원 미만이면 월세×70)이고, 부가세는 별도입니다.</li>
+        <li>제외한 것: 이사비, 등기·법무 비용, 관리비·공과금, 대출 중도상환수수료, 종합부동산세(공시가격 12억원 초과 1주택), 다주택 중과 취득세(8%·12%), 전세보증금 반환 지연 위험, 전세·월세 보증금 대출(월세보증금이 보유 현금보다 큰 경우).</li></ol>
+      <p class="calc-src">근거 글: <a href="/buy-vs-jeonse-vs-rent-2026/">내 집 마련 vs 전세·월세 총비용 손익분기</a> · <a href="/housing-deduction-2026-comparison/">주택 공제 3종 비교</a> · <a href="/jeonse-loan-vs-rent-credit-2026/">전세대출 vs 월세 세액공제</a> · 지방세법 제11조·제111조·제111조의2·제151조, 소득세법 제52조, 조세특례제한법 제87조·제95조의2, 공인중개사법 시행규칙 별표 1</p>
+    </div>
+  </details>
+</section>
+
+  
+
+  <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
+    <a href="/tools/jeonse_vs_rent/">전세 vs 월세</a>
+    <a href="/tools/refinance/">주담대 갈아타기</a>
+    <a href="/tools/jeonse_loan/">버팀목 vs 시중은행</a>
+    <a href="/tools/dsr_limit/">스트레스 DSR 한도</a>
+    <a href="/tools/">계산기 17종 전체</a>
+  </div>
+
+  <p class="disclaimer">이 계산기는 공개된 공식 자료를 정리한 정보이며 개별 상황에 대한 세무·법률 자문이 아닙니다. 신청·신고 전에 국세청(126)이나 해당 기관에서 다시 확인하세요. 확인일: 2026년 12월 14일.</p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-about">
+      <strong>실속노트</strong>
+      <p>공식 자료에서 확인한 숫자와 마감일로 생활경제를 정리합니다. 세무·법률 자문이 아닙니다.</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 안내">
+      <a href="/posts/">전체 글</a>
+      <a href="/tools/">계산기</a>
+      <a href="/faq/">자주 묻는 질문</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="copyright">© 2026–2026 실속노트. 이 사이트의 글은 공개된 공식 자료를 정리한 정보이며, 개별 상황에 대한 세무·법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+<div class="search-modal" id="site-search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="site-search-title">
+    <p class="sr-only" id="site-search-title">글 검색</p>
+    <form class="search-form" role="search" action="/search/" method="get" data-search-form>
+      <svg class="search-form-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
+      <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
+    </form>
+    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그와 질문에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <div class="search-suggest" data-search-suggest>
+      <p class="search-suggest-label">많이 찾는 낱말</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
+    <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
+    <div class="search-empty" hidden>
+      <p>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+      <p class="search-suggest-label">이 낱말로 찾아보기</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <a href="/search/" data-search-all>통합 검색에서 직접 찾기</a>
+      <span class="search-count" data-search-count aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+<div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
+<script src="/assets/app.js?v=afa73646cf" defer></script>
+</body>
+</html>

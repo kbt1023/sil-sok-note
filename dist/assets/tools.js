@@ -4565,7 +4565,7 @@
         if (cells.length) parts.push(cells.join(' | '));
       });
     });
-    parts.push('확인일 2026-12-14 · silsok-note.com/tools/#' + key);
+    parts.push('확인일 2026-12-14 · silsok-note.com/tools/' + key.replace(/^calc-/, '') + '/');
     return parts.join('\n');
   }
 
@@ -4670,4 +4670,25 @@
       won: won
     };
   }
+})();
+
+/* ---------- 계산기 허브 인덱스: 묶음 탭으로 17종을 걸러 본다 ---------- */
+/* 자바스크립트가 꺼져 있으면 세 묶음이 모두 보인다(점진적 향상). */
+(function () {
+  var tabs = document.querySelectorAll('[data-calc-filter]');
+  var groups = document.querySelectorAll('.calc-hub-group');
+  if (!tabs.length || !groups.length) return;
+  function apply(key) {
+    Array.prototype.forEach.call(groups, function (group) {
+      group.hidden = key !== 'all' && group.getAttribute('data-group') !== key;
+    });
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.setAttribute('aria-pressed', tab.getAttribute('data-calc-filter') === key ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(tabs, function (tab) {
+    tab.addEventListener('click', function () {
+      apply(tab.getAttribute('data-calc-filter'));
+    });
+  });
 })();

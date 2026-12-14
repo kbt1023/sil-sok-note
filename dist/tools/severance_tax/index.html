@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금·퇴직소득세 계산기 | 실속노트</title>
+<meta name="description" content="퇴직금을 일시금으로 받을 때와 IRP에서 연금으로 받을 때의 세후 실수령액을 비교합니다. 근속연수공제·환산급여공제와 감면율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<link rel="canonical" href="https://silsok-note.com/tools/severance_tax/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="실속노트 편집팀">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실속노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퇴직금·퇴직소득세 계산기 | 실속노트">
+<meta property="og:description" content="퇴직금을 일시금으로 받을 때와 IRP에서 연금으로 받을 때의 세후 실수령액을 비교합니다. 근속연수공제·환산급여공제와 감면율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<meta property="og:url" content="https://silsok-note.com/tools/severance_tax/">
+<meta property="og:image" content="https://silsok-note.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="퇴직금·퇴직소득세 계산기 | 실속노트">
+<meta name="twitter:description" content="퇴직금을 일시금으로 받을 때와 IRP에서 연금으로 받을 때의 세후 실수령액을 비교합니다. 근속연수공제·환산급여공제와 감면율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
+<meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
+<script src="/assets/tools.js?v=72be97c485" defer></script>
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="실속노트 RSS" href="https://silsok-note.com/rss.xml">
+<script>
+(function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/style.css?v=22bec6839f">
+<meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
+<meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-7862877645070914">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"퇴직금·퇴직소득세","item":"https://silsok-note.com/tools/severance_tax/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 퇴직금·퇴직소득세 계산기","url":"https://silsok-note.com/tools/severance_tax/","description":"퇴직금을 일시금으로 받을 때와 IRP에서 연금으로 받을 때의 세후 실수령액을 비교합니다. 근속연수공제·환산급여공제와 감면율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["퇴직금·퇴직소득세 — 일시금과 IRP 연금 30·40·50% 감면"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+</head>
+<body data-section="tools" id="top">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">실</span>
+      <span class="brand-text"><strong>실속노트</strong><span>생활경제를 숫자로 확인하는 곳</span></span>
+    </a>
+    <nav class="nav" aria-label="주제별 글">
+      <a href="/category/tax/">연말정산</a><a href="/category/benefit/">지원금</a><a href="/category/card/">카드·포인트</a><a href="/category/spend/">고정지출</a>
+      <a href="/tools/" aria-current="page">계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+    </nav>
+    <div class="head-tools">
+      <button class="icon-btn search-open" type="button" data-search-open aria-label="글 검색" title="글 검색 (단축키 /)">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="icon-btn-label">검색</span>
+        <kbd class="icon-btn-kbd" aria-hidden="true">/</kbd>
+      </button>
+      <button class="theme-btn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="theme-icon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page tools-page tool-single">
+  <nav class="crumbs" aria-label="위치"><a href="/">홈</a><span class="sep" aria-hidden="true">/</span><a href="/tools/">계산기</a><span class="sep" aria-hidden="true">/</span><span>퇴직금·퇴직소득세</span></nav>
+
+  <section class="calc" id="calc-severance_tax" aria-labelledby="calc-severance_tax-title">
+  <header class="tool-single-head">
+    <p class="kicker">일·급여·연금</p>
+    <h1 id="calc-severance_tax-title">퇴직금 · 퇴직소득세 실수령액 & IRP 연금 수령 절세 시뮬레이터</h1>
+    <p>세전 퇴직금과 근속연수를 넣으면 근속연수공제부터 지방소득세까지 다섯 단계로 퇴직소득세를 계산해 일시금 실수령액을 보여 줍니다. 같은 돈을 IRP에서 5년·10년·15년·21년 연금으로 나눠 받을 때의 30·40·50% 감면액과 세후 총 수령액을 나란히 비교하고, 예상 운용수익률까지 넣어 볼 수 있습니다. 연금수령한도를 넘겨 받으면 초과분의 감면이 회수되는 것도 경고로 알려 줍니다.</p>
+  </header>
+  <form class="calc-form" data-calc="severance_tax" novalidate>
+    <div class="calc-fields">
+<div class="calc-field is-slider">
+        <label class="calc-label" for="f-sev-pay">세전 퇴직금</label>
+        <span class="calc-input"><input id="f-sev-pay" type="number" name="pay" inputmode="numeric" min="0" step="100" value="10000" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="1000" max="100000" step="100" value="10000" data-sync="pay" aria-label="세전 퇴직금 슬라이더">
+        <span class="calc-hint">예: 1억원 → 10000</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-sev-years">근속연수</label>
+        <span class="calc-input"><input id="f-sev-years" type="number" name="years" inputmode="numeric" min="0" step="1" value="20" autocomplete="off"> <em>년</em></span>
+        <input class="calc-range" type="range" min="1" max="40" step="1" value="20" data-sync="years" aria-label="근속연수 슬라이더">
+        <span class="calc-hint">입사일부터 퇴직일까지</span>
+      </div>
+      <label class="calc-field">
+        <span class="calc-label">IRP 연금 수령 기간</span>
+        <span class="calc-select"><select name="period">
+          <option value="5">5년(연금수령한도 초과 예시)</option>
+          <option value="10" selected>10년(1~10년차 30% 감면)</option>
+          <option value="15">15년(11~15년차 40% 구간 포함)</option>
+          <option value="21">21년(21년차 50% 구간 포함)</option>
+        </select></span>
+        <span class="calc-hint">감면은 실제 수령연차 기준입니다</span>
+      </label>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-sev-rate">예상 운용수익률(연)</label>
+        <span class="calc-input"><input id="f-sev-rate" type="number" name="rate" inputmode="numeric" min="0" step="0.1" value="0" autocomplete="off"> <em>%</em></span>
+        <input class="calc-range" type="range" min="0" max="4" step="0.1" value="0" data-sync="rate" aria-label="예상 운용수익률(연) 슬라이더">
+        <span class="calc-hint">세금만 비교하려면 0%</span>
+      </div>
+    </div>
+    <p class="calc-nojs">자바스크립트가 꺼져 있어 자동 계산이 되지 않습니다. 아래 <strong>계산 방법과 근거</strong>의 공식으로 직접 계산하시고, 계산 예시가 담긴 근거 글을 함께 보세요.</p>
+    <div class="calc-result" data-result="severance_tax">
+      <p class="calc-placeholder">값을 넣으면 바로 계산됩니다.</p>
+    </div>
+    <p class="sr-only" data-live="severance_tax" role="status" aria-live="polite"></p>
+    <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy" data-calc-copy="severance_tax">결과 요약 복사</button>
+      <button type="button" class="btn ghost calc-share" data-calc-share="severance_tax">계산 결과 링크 복사</button>
+      <span class="calc-share-note">입력한 값이 주소(?calc=severance_tax)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
+    </div>
+  </form>
+  <div class="calc-related">
+    <p class="calc-related-title">이 계산 결과로 볼 글</p>
+    <ul><li><a href="/severance-vs-retirement-pension-irp-2026/">퇴직금 vs 퇴직연금(IRP) — 일시금·연금 실수령</a></li><li><a href="/retirement-pension-withdrawal-tax-2027/">퇴직연금 수령 — 30·40·50% 감면과 연금수령한도</a></li></ul>
+  </div>
+  <details class="calc-how">
+    <summary>계산 방법과 근거</summary>
+    <div class="calc-how-body">
+      <ol><li>퇴직소득세는 퇴직금 전액에 바로 세율을 매기지 않고, 근속연수만큼 나눠 한 해 소득처럼 계산한 뒤 다시 근속연수를 곱하는 연분연승 방식을 씁니다. ① 퇴직소득금액에서 근속연수공제를 빼고 ② 남은 금액 × 12 ÷ 근속연수로 환산급여를 구하고 ③ 환산급여공제를 빼 ④ 과세표준에 기본세율(6~45%)을 매긴 뒤 ⑤ 그 세액 ÷ 12 × 근속연수에 지방소득세 10%를 더합니다.</li>
+        <li>근속연수공제는 2023년 1월 1일 이후 퇴직분부터 5년 이하 근속연수×100만원, 6~10년 500만원+200만원×(근속−5), 11~20년 1,500만원+250만원×(근속−10), 20년 초과 4,000만원+300만원×(근속−20)입니다. 개정 전(2022년 12월 31일까지)보다 20년 근속 기준 1,200만원에서 4,000만원으로 커졌습니다.</li>
+        <li>환산급여공제는 800만원 이하 전액, 7,000만원 이하 800만원+60%, 1억원 이하 4,520만원+55%, 3억원 이하 6,170만원+45%, 3억원 초과 1억 5,170만원+35%입니다.</li>
+        <li>퇴직급여를 IRP로 옮기면 연금을 받을 때까지 퇴직소득세를 내지 않고, 실제 연금으로 받으면 수령연차에 따라 1~10년차 30%, 11~20년차 40%, 21년차 이후 50%를 덜 냅니다(소득세법 제129조 제1항 제5호의3). 감면은 그해 연금으로 실제 받은 금액 비율만큼만 적용합니다.</li>
+        <li>연금 수령액은 매년 같은 금액을 받아 기간이 끝나면 잔액이 0이 되는 방식(연말 인출)으로 계산했습니다. 운용수익률을 0%로 두면 퇴직금을 기간으로 나눈 금액을 매년 받습니다. 운용수익률을 넣으면 잔액이 그만큼 늘어 연금액과 세후 총액이 함께 커지고, 늘어난 운용수익에도 같은 비율로 퇴직소득세가 붙습니다.</li>
+        <li>연금으로 인정받으려면 55세 이후 개시 신청, 가입 5년 경과(이연퇴직소득은 제외), 연금수령한도(평가액÷(11−연금수령연차)×120%) 이내 인출을 모두 지켜야 합니다. 한도를 넘긴 금액은 감면 없이 퇴직소득세 100%가 붙고, 55세 이전 해지도 연금외수령입니다. 이 계산기는 1년차 인출액이 1년차 한도(평가액의 12%)를 넘으면 초과 연도와 회수되는 감면액을 경고로 보여 줍니다. 5년에 나눠 받는 계획이 대표적으로 한도를 넘습니다.</li>
+        <li>빠진 것: 퇴직금 산정(평균임금·수당 포함 여부), 비과세 소득(장해보상금 등), IRP 개인 납입분의 세액공제와 연금소득세, 사적연금 1,500만원 분리과세 기준, 연금수령한도 초과 여부는 넣지 않았습니다. 퇴직금이 IRP로 이전됐다면 이연퇴직소득은 사적연금 1,500만원 기준에 들어가지 않습니다.</li></ol>
+      <p class="calc-src">근거 글: <a href="/severance-vs-retirement-pension-irp-2026/">퇴직금 vs 퇴직연금(IRP) — 일시금·연금 실수령 비교와 건보료 피부양자</a> · <a href="/retirement-pension-withdrawal-tax-2027/">퇴직연금 수령 — 퇴직소득세 30·40·50% 감면과 연금수령한도</a> · 국세청 「퇴직소득세 계산방법」(근속연수공제·환산급여공제 표, 근속 20년·퇴직급여 1억원 사례), 소득세법 제48조·제55조·제129조, 시행령 제148조·제40조의2</p>
+    </div>
+  </details>
+</section>
+
+  
+
+  <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
+    <a href="/tools/take_home/">연봉 실수령액</a>
+    <a href="/tools/unemployment/">실업급여 예상액</a>
+    <a href="/tools/health_insurance/">건강보험 피부양자</a>
+    <a href="/tools/irp/">IRP 연금수령한도</a>
+    <a href="/tools/parental_leave/">육아휴직 급여·6+6</a>
+    <a href="/tools/">계산기 17종 전체</a>
+  </div>
+
+  <p class="disclaimer">이 계산기는 공개된 공식 자료를 정리한 정보이며 개별 상황에 대한 세무·법률 자문이 아닙니다. 신청·신고 전에 국세청(126)이나 해당 기관에서 다시 확인하세요. 확인일: 2026년 12월 14일.</p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-about">
+      <strong>실속노트</strong>
+      <p>공식 자료에서 확인한 숫자와 마감일로 생활경제를 정리합니다. 세무·법률 자문이 아닙니다.</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 안내">
+      <a href="/posts/">전체 글</a>
+      <a href="/tools/">계산기</a>
+      <a href="/faq/">자주 묻는 질문</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="copyright">© 2026–2026 실속노트. 이 사이트의 글은 공개된 공식 자료를 정리한 정보이며, 개별 상황에 대한 세무·법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+<div class="search-modal" id="site-search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="site-search-title">
+    <p class="sr-only" id="site-search-title">글 검색</p>
+    <form class="search-form" role="search" action="/search/" method="get" data-search-form>
+      <svg class="search-form-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
+      <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
+    </form>
+    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그와 질문에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <div class="search-suggest" data-search-suggest>
+      <p class="search-suggest-label">많이 찾는 낱말</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
+    <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
+    <div class="search-empty" hidden>
+      <p>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+      <p class="search-suggest-label">이 낱말로 찾아보기</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <a href="/search/" data-search-all>통합 검색에서 직접 찾기</a>
+      <span class="search-count" data-search-count aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+<div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
+<script src="/assets/app.js?v=afa73646cf" defer></script>
+</body>
+</html>

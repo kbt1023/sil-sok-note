@@ -37,22 +37,13 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #12130f;
-    --surface: #191b16;
-    --surface-2: #20231c;
-    --ink: #ece9df;
-    --ink-soft: #c9c6b9;
-    --muted: #9d9b8f;
-    --line: #2e3128;
-    --accent: #7ed3ae;
-    --accent-soft: #1d3229;
-    --accent-ink: #9fe3c4;
-    --warm: #e0a469;
-    --zebra: #1e211a;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
-  }
+/* 기본은 항상 밝은 종이 테마. 다크 모드는 머리말 버튼으로 고른 사람에게만 적용한다.
+   (시스템 설정만 보고 어둡게 뒤집으면 금융·세금 글을 처음 보는 사람에게 불친절하다) */
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 *,
@@ -1065,7 +1056,7 @@ mark.q-hit {
 /* --------------------------------------------------------------- article */
 
 .article {
-  max-width: 760px;
+  max-width: 740px;
   padding: 40px 0 24px;
 }
 
@@ -1256,12 +1247,17 @@ mark.q-hit {
 
 .prose {
   font-size: 17px;
-  line-height: 1.9;
+  line-height: 1.86;
   color: var(--ink);
 }
 
 .prose > * + * {
-  margin-top: 1.3em;
+  margin-top: 1.15em;
+}
+
+/* 문단이 길어지면 읽기 어려우니 한 문단은 화면 폭 안에서 40자 안팎으로 머문다 */
+.prose p {
+  max-width: 40em;
 }
 
 .prose h2 {
@@ -1462,7 +1458,7 @@ p.scroll-hint {
   border-collapse: collapse;
   font-size: 14.5px;
   line-height: 1.6;
-  min-width: 480px;
+  min-width: 420px;
 }
 
 .prose thead th {
@@ -1471,8 +1467,20 @@ p.scroll-hint {
   text-align: left;
   padding: 11px 14px;
   border-bottom: 1px solid var(--line);
-  white-space: nowrap;
+  /* 머리글도 줄을 바꿀 수 있게 둔다. nowrap이면 5열 표가 540px까지 벌어진다. */
+  white-space: normal;
+  word-break: keep-all;
   color: var(--ink);
+}
+
+/* 열이 다섯 개를 넘는 표는 화면 폭에 맞춰 글자·여백을 줄인다 */
+.prose table.is-wide {
+  font-size: 13.5px;
+}
+
+.prose table.is-wide thead th,
+.prose table.is-wide tbody td {
+  padding: 9px 10px;
 }
 
 .prose tbody td {
@@ -4859,4 +4867,255 @@ html:not(.js) .faq-filter {
     min-height: 44px;
     white-space: nowrap;
   }
+}
+
+/* ------------------------------------------------------ 15차: 읽기 흐름 정리 */
+
+/* 글 안의 계산기 동선은 상자 대신 한 줄 칩으로 둔다(상자 중첩 줄이기) */
+.calc-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 13.5px;
+}
+
+.calc-inline > span {
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.calc-inline a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.calc-inline a:hover,
+.calc-inline a:focus-visible {
+  border-color: var(--accent);
+  text-decoration: underline;
+}
+
+/* 핵심 요약은 더 짧고 또렷하게 */
+.key-points {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.key-points li {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 글 끝 관련 글은 카드 대신 목록 두 줄로 */
+.related-compact {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.related-compact li {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.related-compact li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.related-compact a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.related-compact a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------ 계산기 허브 인덱스 */
+
+.calc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 6px;
+}
+
+.calc-tab {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calc-tab strong {
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.calc-tab[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.calc-tab[aria-pressed="true"] strong {
+  color: #ffffff;
+}
+
+.calc-hub-lead {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.calc-hub-group {
+  margin: 26px 0 0;
+}
+
+.calc-hub-group[hidden] {
+  display: none;
+}
+
+.calc-hub-group > h2 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.calc-hub-group > p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.calc-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.calc-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-decoration: none;
+  scroll-margin-top: 90px;
+}
+
+.calc-hub-card:hover,
+.calc-hub-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.calc-hub-card strong {
+  font-size: 15.5px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.calc-hub-card span {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.calc-hub-card em {
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+@media (max-width: 560px) {
+  .calc-hub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 계산기 하나만 담은 페이지 */
+.tool-single {
+  max-width: 760px;
+}
+
+.tool-single .calc {
+  margin-top: 12px;
+}
+
+.tool-single-head h1 {
+  margin: 10px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(25px, 3.6vw, 34px);
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+}
+
+.tool-single-head p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.tool-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+}
+
+.tool-jump a {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tool-jump a:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.section-foot {
+  margin: 18px 0 0;
+  text-align: center;
 }

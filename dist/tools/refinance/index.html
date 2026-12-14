@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주담대 갈아타기 계산기 | 실속노트</title>
+<meta name="description" content="주담대를 더 낮은 금리로 갈아탈 때 중도상환수수료와 부대비용을 회수하는 데 걸리는 개월을 계산합니다. 은행별 수수료율 프리셋과 3년 룰을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<link rel="canonical" href="https://silsok-note.com/tools/refinance/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="실속노트 편집팀">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실속노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="주담대 갈아타기 계산기 | 실속노트">
+<meta property="og:description" content="주담대를 더 낮은 금리로 갈아탈 때 중도상환수수료와 부대비용을 회수하는 데 걸리는 개월을 계산합니다. 은행별 수수료율 프리셋과 3년 룰을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<meta property="og:url" content="https://silsok-note.com/tools/refinance/">
+<meta property="og:image" content="https://silsok-note.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="주담대 갈아타기 계산기 | 실속노트">
+<meta name="twitter:description" content="주담대를 더 낮은 금리로 갈아탈 때 중도상환수수료와 부대비용을 회수하는 데 걸리는 개월을 계산합니다. 은행별 수수료율 프리셋과 3년 룰을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
+<meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
+<script src="/assets/tools.js?v=72be97c485" defer></script>
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="실속노트 RSS" href="https://silsok-note.com/rss.xml">
+<script>
+(function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/style.css?v=22bec6839f">
+<meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
+<meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-7862877645070914">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"주담대 갈아타기","item":"https://silsok-note.com/tools/refinance/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 주담대 갈아타기 계산기","url":"https://silsok-note.com/tools/refinance/","description":"주담대를 더 낮은 금리로 갈아탈 때 중도상환수수료와 부대비용을 회수하는 데 걸리는 개월을 계산합니다. 은행별 수수료율 프리셋과 3년 룰을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["주담대 갈아타기 — 중도상환수수료를 회수하는 손익분기 개월"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+</head>
+<body data-section="tools" id="top">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">실</span>
+      <span class="brand-text"><strong>실속노트</strong><span>생활경제를 숫자로 확인하는 곳</span></span>
+    </a>
+    <nav class="nav" aria-label="주제별 글">
+      <a href="/category/tax/">연말정산</a><a href="/category/benefit/">지원금</a><a href="/category/card/">카드·포인트</a><a href="/category/spend/">고정지출</a>
+      <a href="/tools/" aria-current="page">계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+    </nav>
+    <div class="head-tools">
+      <button class="icon-btn search-open" type="button" data-search-open aria-label="글 검색" title="글 검색 (단축키 /)">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="icon-btn-label">검색</span>
+        <kbd class="icon-btn-kbd" aria-hidden="true">/</kbd>
+      </button>
+      <button class="theme-btn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="theme-icon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page tools-page tool-single">
+  <nav class="crumbs" aria-label="위치"><a href="/">홈</a><span class="sep" aria-hidden="true">/</span><a href="/tools/">계산기</a><span class="sep" aria-hidden="true">/</span><span>주담대 갈아타기</span></nav>
+
+  <section class="calc" id="calc-refinance" aria-labelledby="calc-refinance-title">
+  <header class="tool-single-head">
+    <p class="kicker">집·전세·대출</p>
+    <h1 id="calc-refinance-title">주담대 갈아타기 vs 중도상환수수료 손익분기 시뮬레이터</h1>
+    <p>기존 대출을 갚을 때 내는 중도상환수수료와 새 대출 부대비용이, 매달 아끼는 이자로 언제 회수되는지 계산합니다. 잔액·두 금리·수수료율·남은 기간을 넣으면 손익분기 개월, 총 순이익, 비용선과 누적 절감선이 만나는 그래프, 금리차별 시나리오가 바로 바뀝니다. 은행 프리셋 버튼으로 2026년 공시 수수료율을 넣을 수 있습니다.</p>
+  </header>
+  <form class="calc-form" data-calc="refinance" novalidate>
+    <div class="calc-fields">
+<div class="calc-field is-slider">
+        <label class="calc-label" for="f-balance">대출 잔액</label>
+        <span class="calc-input"><input id="f-balance" type="number" name="balance" inputmode="numeric" min="0" step="1000" value="30000" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="1000" max="100000" step="1000" value="30000" data-sync="balance" aria-label="대출 잔액 슬라이더">
+        <span class="calc-hint">예: 3억원 → 30000</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-rate_old">기존 금리(연)</label>
+        <span class="calc-input"><input id="f-rate_old" type="number" name="rate_old" inputmode="numeric" min="0" step="0.1" value="5.1" autocomplete="off"> <em>%</em></span>
+        <input class="calc-range" type="range" min="1" max="10" step="0.1" value="5.1" data-sync="rate_old" aria-label="기존 금리(연) 슬라이더">
+        <span class="calc-hint">지금 내고 있는 주담대 금리</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-rate_new">갈아탈 금리(연)</label>
+        <span class="calc-input"><input id="f-rate_new" type="number" name="rate_new" inputmode="numeric" min="0" step="0.1" value="4.6" autocomplete="off"> <em>%</em></span>
+        <input class="calc-range" type="range" min="1" max="10" step="0.1" value="4.6" data-sync="rate_new" aria-label="갈아탈 금리(연) 슬라이더">
+        <span class="calc-hint">새 대출 금리, 우대조건 반영 후</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-fee_rate">중도상환수수료율</label>
+        <span class="calc-input"><input id="f-fee_rate" type="number" name="fee_rate" inputmode="numeric" min="0" step="0.01" value="0.75" autocomplete="off"> <em>%</em></span>
+        <input class="calc-range" type="range" min="0" max="2" step="0.01" value="0.75" data-sync="fee_rate" aria-label="중도상환수수료율 슬라이더">
+        <span class="calc-hint">계약서·은행 공시의 내 대출 요율</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-remain">남은 기간</label>
+        <span class="calc-input"><input id="f-remain" type="number" name="remain" inputmode="numeric" min="0" step="6" value="24" autocomplete="off"> <em>개월</em></span>
+        <input class="calc-range" type="range" min="6" max="360" step="6" value="24" data-sync="remain" aria-label="남은 기간 슬라이더">
+        <span class="calc-hint">만기까지 남은 개월</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-elapsed">대출 받은 뒤 지난 기간</label>
+        <span class="calc-input"><input id="f-elapsed" type="number" name="elapsed" inputmode="numeric" min="0" step="1" value="12" autocomplete="off"> <em>개월</em></span>
+        <input class="calc-range" type="range" min="0" max="120" step="1" value="12" data-sync="elapsed" aria-label="대출 받은 뒤 지난 기간 슬라이더">
+        <span class="calc-hint">3년(36개월)이 지나면 수수료 0원</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-extra">부대비용</label>
+        <span class="calc-input"><input id="f-extra" type="number" name="extra" inputmode="numeric" min="0" step="10" value="40" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="0" max="500" step="10" value="40" data-sync="extra" aria-label="부대비용 슬라이더">
+        <span class="calc-hint">인지세·근저당 설정·말소 등</span>
+      </div>
+      <div class="calc-presets" role="group" aria-label="은행별 중도상환수수료율 프리셋">
+        <span class="calc-presets-title">시중은행 수수료율 프리셋 <em>2026년 계약분 공시</em></span>
+        <div class="preset-row">
+        <span class="preset-kind">고정금리형</span>
+        <button type="button" class="preset-btn" data-fee="0.75" data-bank="KB국민" data-kind="고정금리형" aria-pressed="false">KB국민 0.75%</button>
+        <button type="button" class="preset-btn" data-fee="0.59" data-bank="신한" data-kind="고정금리형" aria-pressed="false">신한 0.59%</button>
+        <button type="button" class="preset-btn" data-fee="0.71" data-bank="우리" data-kind="고정금리형" aria-pressed="false">우리 0.71%</button>
+        <button type="button" class="preset-btn" data-fee="0.65" data-bank="하나" data-kind="고정금리형" aria-pressed="false">하나 0.65%</button>
+        <button type="button" class="preset-btn" data-fee="0.63" data-bank="NH농협" data-kind="고정금리형" aria-pressed="false">NH농협 0.63%</button>
+        <button type="button" class="preset-btn" data-fee="0" data-bank="카카오뱅크" data-kind="고정금리형" aria-pressed="false">카카오뱅크 0%</button>
+      </div>
+        <div class="preset-row">
+        <span class="preset-kind">변동금리형</span>
+        <button type="button" class="preset-btn" data-fee="0.55" data-bank="KB국민" data-kind="변동금리형" aria-pressed="false">KB국민 0.55%</button>
+        <button type="button" class="preset-btn" data-fee="0.69" data-bank="신한" data-kind="변동금리형" aria-pressed="false">신한 0.69%</button>
+        <button type="button" class="preset-btn" data-fee="0.95" data-bank="우리" data-kind="변동금리형" aria-pressed="false">우리 0.95%</button>
+        <button type="button" class="preset-btn" data-fee="0.78" data-bank="하나" data-kind="변동금리형" aria-pressed="false">하나 0.78%</button>
+        <button type="button" class="preset-btn" data-fee="0.93" data-bank="NH농협" data-kind="변동금리형" aria-pressed="false">NH농협 0.93%</button>
+        <button type="button" class="preset-btn" data-fee="0" data-bank="카카오뱅크" data-kind="변동금리형" aria-pressed="false">카카오뱅크 0%</button>
+      </div>
+        <p class="calc-hint calc-preset-note">은행을 누르면 수수료율 칸이 바뀝니다. 2027년 계약분 요율은 2027년 1월에 새로 공시됩니다.</p>
+      </div>
+    </div>
+    <p class="calc-nojs">자바스크립트가 꺼져 있어 자동 계산이 되지 않습니다. 아래 <strong>계산 방법과 근거</strong>의 공식으로 직접 계산하시고, 계산 예시가 담긴 근거 글을 함께 보세요.</p>
+    <div class="calc-result" data-result="refinance">
+      <p class="calc-placeholder">값을 넣으면 바로 계산됩니다.</p>
+    </div>
+    <p class="sr-only" data-live="refinance" role="status" aria-live="polite"></p>
+    <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy" data-calc-copy="refinance">결과 요약 복사</button>
+      <button type="button" class="btn ghost calc-share" data-calc-share="refinance">계산 결과 링크 복사</button>
+      <span class="calc-share-note">입력한 값이 주소(?calc=refinance)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
+    </div>
+  </form>
+  <div class="calc-related">
+    <p class="calc-related-title">이 계산 결과로 볼 글</p>
+    <ul><li><a href="/mortgage-refinance-prepayment-fee-2027/">주담대 갈아타기 vs 중도상환수수료 손익분기</a></li><li><a href="/housing-deduction-2026-comparison/">주택 공제 3종 비교</a></li></ul>
+  </div>
+  <details class="calc-how">
+    <summary>계산 방법과 근거</summary>
+    <div class="calc-how-body">
+      <ol><li>중도상환수수료 = 중도상환원금 × 수수료율 × (잔존일수 ÷ 대출기간)입니다. 대출기간이 3년을 넘으면 대출일부터 3년째 되는 날을 만기로 봅니다(금융소비자보호법 제20조 제1항 제4호 나목, 감독규정 제14조 제6항). 그래서 30년 만기 대출도 분모가 36개월이고, 받은 뒤 12개월이 지났다면 잔존 24개월분만 붙습니다.</li>
+        <li>2026년 은행권 수수료율은 고정금리형 0.59~0.75%, 변동금리형 0.55~0.95%입니다. 카카오뱅크는 2027년 6월 30일까지 면제입니다. 위 프리셋 버튼은 은행연합회 소비자포털 공시(2026년 1월 재산정)와 각 은행 안내를 대조한 값입니다.</li>
+        <li>월 이자 절감액 = 대출 잔액 × (기존 금리 − 새 금리) ÷ 12입니다. 잔액 3억원에서 0.5%포인트 차이면 월 12만 5,000원입니다.</li>
+        <li>손익분기 개월 = (중도상환수수료 + 부대비용) ÷ 월 이자 절감액입니다. 이 개월을 넘기면 그 뒤로 아끼는 이자가 그대로 이익이 됩니다.</li>
+        <li>부대비용은 인지세(1억 초과~10억 이하 15만원), 근저당권 설정 등록면허세(채권최고액의 0.2%), 기존 근저당 말소(15만~30만원), 감정평가(0~50만원)를 합친 값입니다. 은행이 지원하는 대환 상품이 많아 실제 부담은 0원에서 100만원 넘게 갈립니다(인지세법 제3조, 지방세법 제28조).</li>
+        <li>금리차 시나리오 표는 수수료·부대비용을 그대로 두고 새 금리만 바꿔 손익분기를 다시 계산한 것입니다. 0.2%포인트 안쪽이면 남은 기간이 길지 않은 한 회수하기 어렵습니다.</li>
+        <li>제외한 것: DSR·LTV 규제로 줄어드는 대환 한도, 새 대출의 우대조건이 깨질 위험, 변동금리로 바뀐 뒤의 금리 상승, 원금 분할상환에 따른 이자 감소. 잔여 기간 동안 원금은 갚지 않고 이자만 낸다고 가정했습니다.</li></ol>
+      <p class="calc-src">근거 글: <a href="/mortgage-refinance-prepayment-fee-2027/">주담대 갈아타기 vs 중도상환수수료 손익분기 가이드</a> · <a href="/jeonse-loan-vs-rent-credit-2026/">전세대출 이자 vs 월세 세액공제 2년 손익</a> · <a href="/housing-deduction-2026-comparison/">주택 공제 3종 비교</a> · 금융소비자보호법 제20조·감독규정 제14조 제6항, 은행연합회 소비자포털 공시</p>
+    </div>
+  </details>
+</section>
+
+  
+
+  <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
+    <a href="/tools/jeonse_vs_rent/">전세 vs 월세</a>
+    <a href="/tools/buy_vs_rent/">매매 vs 전세 vs 월세</a>
+    <a href="/tools/jeonse_loan/">버팀목 vs 시중은행</a>
+    <a href="/tools/dsr_limit/">스트레스 DSR 한도</a>
+    <a href="/tools/">계산기 17종 전체</a>
+  </div>
+
+  <p class="disclaimer">이 계산기는 공개된 공식 자료를 정리한 정보이며 개별 상황에 대한 세무·법률 자문이 아닙니다. 신청·신고 전에 국세청(126)이나 해당 기관에서 다시 확인하세요. 확인일: 2026년 12월 14일.</p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-about">
+      <strong>실속노트</strong>
+      <p>공식 자료에서 확인한 숫자와 마감일로 생활경제를 정리합니다. 세무·법률 자문이 아닙니다.</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 안내">
+      <a href="/posts/">전체 글</a>
+      <a href="/tools/">계산기</a>
+      <a href="/faq/">자주 묻는 질문</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="copyright">© 2026–2026 실속노트. 이 사이트의 글은 공개된 공식 자료를 정리한 정보이며, 개별 상황에 대한 세무·법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+<div class="search-modal" id="site-search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="site-search-title">
+    <p class="sr-only" id="site-search-title">글 검색</p>
+    <form class="search-form" role="search" action="/search/" method="get" data-search-form>
+      <svg class="search-form-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
+      <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
+    </form>
+    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그와 질문에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <div class="search-suggest" data-search-suggest>
+      <p class="search-suggest-label">많이 찾는 낱말</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
+    <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
+    <div class="search-empty" hidden>
+      <p>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+      <p class="search-suggest-label">이 낱말로 찾아보기</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <a href="/search/" data-search-all>통합 검색에서 직접 찾기</a>
+      <span class="search-count" data-search-count aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+<div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
+<script src="/assets/app.js?v=afa73646cf" defer></script>
+</body>
+</html>

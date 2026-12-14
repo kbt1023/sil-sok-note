@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스트레스 DSR 한도 계산기 | 실속노트</title>
+<meta name="description" content="스트레스 DSR 3단계가 적용된 주담대 최대 한도를 연봉별로 계산합니다. 수도권 3.0%·지방 0.75% 가산과 금리 유형별 반영 비율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<link rel="canonical" href="https://silsok-note.com/tools/dsr_limit/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="실속노트 편집팀">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실속노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="스트레스 DSR 한도 계산기 | 실속노트">
+<meta property="og:description" content="스트레스 DSR 3단계가 적용된 주담대 최대 한도를 연봉별로 계산합니다. 수도권 3.0%·지방 0.75% 가산과 금리 유형별 반영 비율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<meta property="og:url" content="https://silsok-note.com/tools/dsr_limit/">
+<meta property="og:image" content="https://silsok-note.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스트레스 DSR 한도 계산기 | 실속노트">
+<meta name="twitter:description" content="스트레스 DSR 3단계가 적용된 주담대 최대 한도를 연봉별로 계산합니다. 수도권 3.0%·지방 0.75% 가산과 금리 유형별 반영 비율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
+<meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
+<meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
+<script src="/assets/tools.js?v=72be97c485" defer></script>
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="실속노트 RSS" href="https://silsok-note.com/rss.xml">
+<script>
+(function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/style.css?v=22bec6839f">
+<meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
+<meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-7862877645070914">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"스트레스 DSR 한도","item":"https://silsok-note.com/tools/dsr_limit/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 스트레스 DSR 한도 계산기","url":"https://silsok-note.com/tools/dsr_limit/","description":"스트레스 DSR 3단계가 적용된 주담대 최대 한도를 연봉별로 계산합니다. 수도권 3.0%·지방 0.75% 가산과 금리 유형별 반영 비율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["스트레스 DSR 한도 — 연봉별 주담대 한도, DSR 40%·50%"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+</head>
+<body data-section="tools" id="top">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">실</span>
+      <span class="brand-text"><strong>실속노트</strong><span>생활경제를 숫자로 확인하는 곳</span></span>
+    </a>
+    <nav class="nav" aria-label="주제별 글">
+      <a href="/category/tax/">연말정산</a><a href="/category/benefit/">지원금</a><a href="/category/card/">카드·포인트</a><a href="/category/spend/">고정지출</a>
+      <a href="/tools/" aria-current="page">계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+    </nav>
+    <div class="head-tools">
+      <button class="icon-btn search-open" type="button" data-search-open aria-label="글 검색" title="글 검색 (단축키 /)">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="icon-btn-label">검색</span>
+        <kbd class="icon-btn-kbd" aria-hidden="true">/</kbd>
+      </button>
+      <button class="theme-btn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="theme-icon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page tools-page tool-single">
+  <nav class="crumbs" aria-label="위치"><a href="/">홈</a><span class="sep" aria-hidden="true">/</span><a href="/tools/">계산기</a><span class="sep" aria-hidden="true">/</span><span>스트레스 DSR 한도</span></nav>
+
+  <section class="calc" id="calc-dsr_limit" aria-labelledby="calc-dsr_limit-title">
+  <header class="tool-single-head">
+    <p class="kicker">집·전세·대출</p>
+    <h1 id="calc-dsr_limit-title">스트레스 DSR 3단계 · 연봉별 주담대 최대 한도 시뮬레이터</h1>
+    <p>세전 연소득과 신규 주담대 금리를 넣으면 지역(수도권·지방)과 금리 유형(변동·5년 혼합·5년 주기)에 따라 붙는 스트레스 가산금리와 심사 적용 금리를 먼저 구하고, DSR 40%(1금융권)와 50%(2금융권) 최대 한도를 나란히 계산합니다. 기존 대출의 연 원리금을 넣으면 그만큼 줄어드는 한도와, 기존 대출이 없을 때와의 차이도 바로 보입니다.</p>
+  </header>
+  <form class="calc-form" data-calc="dsr_limit" novalidate>
+    <div class="calc-fields">
+<div class="calc-field is-slider">
+        <label class="calc-label" for="f-dsr-income">세전 연소득(부부합산)</label>
+        <span class="calc-input"><input id="f-dsr-income" type="number" name="income" inputmode="numeric" min="0" step="100" value="5000" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="2000" max="20000" step="100" value="5000" data-sync="income" aria-label="세전 연소득(부부합산) 슬라이더">
+        <span class="calc-hint">예: 5,000만원 → 5000</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-dsr-existing">기존 대출 연간 원리금 상환액</label>
+        <span class="calc-input"><input id="f-dsr-existing" type="number" name="existing" inputmode="numeric" min="0" step="50" value="600" autocomplete="off"> <em>만원</em></span>
+        <input class="calc-range" type="range" min="0" max="6000" step="50" value="600" data-sync="existing" aria-label="기존 대출 연간 원리금 상환액 슬라이더">
+        <span class="calc-hint">주담대·전세대출·신용대출 등 모든 가계대출</span>
+      </div>
+      <div class="calc-field is-slider">
+        <label class="calc-label" for="f-dsr-rate">신규 주담대 기본 금리(연)</label>
+        <span class="calc-input"><input id="f-dsr-rate" type="number" name="rate" inputmode="numeric" min="0" step="0.01" value="4.30" autocomplete="off"> <em>%</em></span>
+        <input class="calc-range" type="range" min="2" max="8" step="0.01" value="4.30" data-sync="rate" aria-label="신규 주담대 기본 금리(연) 슬라이더">
+        <span class="calc-hint">은행이 제시한 실제 약정금리</span>
+      </div>
+      <label class="calc-field">
+        <span class="calc-label">상환 기간</span>
+        <span class="calc-select"><select name="term">
+          <option value="30" selected>30년</option>
+          <option value="40">40년</option>
+        </select></span>
+        <span class="calc-hint">기간이 길수록 월 상환액은 줄고 한도는 늘어납니다</span>
+      </label>
+      <label class="calc-field">
+        <span class="calc-label">금리 유형</span>
+        <span class="calc-select"><select name="kind">
+          <option value="variable" selected>변동형(주기 5년 미만)</option>
+          <option value="mixed">5년 혼합형(5년 고정 후 변동)</option>
+          <option value="cycle">5년 주기형(5년마다 금리 변경)</option>
+          <option value="fixed">순수 고정형(만기까지 고정)</option>
+        </select></span>
+        <span class="calc-hint">고정 기간이 길수록 스트레스 가산이 작아 한도가 큽니다</span>
+      </label>
+      <label class="calc-field">
+        <span class="calc-label">주택 소재지</span>
+        <span class="calc-select"><select name="region">
+          <option value="cap" selected>수도권·규제지역</option>
+          <option value="local">지방(비규제)</option>
+        </select></span>
+        <span class="calc-hint">수도권·규제지역은 스트레스 금리 하한 3.0%</span>
+      </label>
+      <label class="calc-field">
+        <span class="calc-label">상환 방식</span>
+        <span class="calc-select"><select name="method">
+          <option value="equal" selected>원리금균등</option>
+          <option value="principal">원금균등</option>
+        </select></span>
+        <span class="calc-hint">원금균등은 1년차 원리금(가장 큰 해)으로 심사합니다</span>
+      </label>
+    </div>
+    <p class="calc-nojs">자바스크립트가 꺼져 있어 자동 계산이 되지 않습니다. 아래 <strong>계산 방법과 근거</strong>의 공식으로 직접 계산하시고, 계산 예시가 담긴 근거 글을 함께 보세요.</p>
+    <div class="calc-result" data-result="dsr_limit">
+      <p class="calc-placeholder">값을 넣으면 바로 계산됩니다.</p>
+    </div>
+    <p class="sr-only" data-live="dsr_limit" role="status" aria-live="polite"></p>
+    <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy" data-calc-copy="dsr_limit">결과 요약 복사</button>
+      <button type="button" class="btn ghost calc-share" data-calc-share="dsr_limit">계산 결과 링크 복사</button>
+      <span class="calc-share-note">입력한 값이 주소(?calc=dsr_limit)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
+    </div>
+  </form>
+  <div class="calc-related">
+    <p class="calc-related-title">이 계산 결과로 볼 글</p>
+    <ul><li><a href="/credit-score-dsr-loan-rate-2026/">신용점수·스트레스 DSR과 주담대 한도</a></li><li><a href="/didimdol-vs-newborn-special-loan-2026/">디딤돌 vs 신생아 특례대출</a></li></ul>
+  </div>
+  <details class="calc-how">
+    <summary>계산 방법과 근거</summary>
+    <div class="calc-how-body">
+      <ol><li>스트레스 DSR은 금리가 오를 위험을 미리 반영해, 한도를 계산할 때만 실제 금리에 가산금리(스트레스 금리)를 더하는 제도입니다. 실제로 내는 이자는 계약 금리 그대로입니다. 2025년 7월 1일부터 모든 업권의 가계대출에 3단계가 적용됐고, 신용대출은 총잔액이 1억원을 넘을 때만 대상입니다.</li>
+        <li>스트레스 금리는 과거 5년 중 가장 높았던 가계대출 신규취급 가중평균금리(5.64%, 2022년 12월)와 현재 금리의 차이로 연 2회(6월·12월) 정하고, 하한 1.5%·상한 3.0%를 둡니다. 2026년 하반기 산출값은 1.18%p였지만 하한 1.5%가 적용됐습니다(은행연합회 2026.6.30 공시, 적용 2026.7.1~12.31).</li>
+        <li>수도권·규제지역 주담대는 2025년 10월 16일부터 스트레스 금리 하한이 3.0%이고, 100% 반영합니다. 지방 비규제 주담대는 3단계 적용을 유예해 1.5%의 50%인 0.75%만 붙습니다. 유예는 2026년 12월 10일 금융위원회 결정으로 2027년 6월 30일까지 다시 연장됐습니다.</li>
+        <li>금리 유형별로 반영 비율이 다릅니다. 30년 만기 기준 변동형 100%, 5년 혼합형 80%, 5년 주기형 40%를 곱합니다(지방은 2단계 비율인 60%·30%). 그래서 수도권 5년 혼합형은 3.0%×80%=2.40%p, 5년 주기형은 3.0%×40%=1.20%p가 됩니다. 만기의 70% 이상을 고정하면(예: 30년 만기 21년 이상 고정) 가산이 0입니다.</li>
+        <li>DSR은 연소득에서 모든 대출의 연 원리금이 차지하는 비율입니다. 은행 40%, 2금융권(저축은행·여전·보험 등) 50%가 상한이고, 총대출액 1억원을 넘는 차주에게 적용됩니다. 한도는 <strong>월 상환 여력 = (연소득 × DSR − 기존 대출 연 원리금) ÷ 12</strong>를 구한 뒤, 심사 적용 금리(기본금리+스트레스 가산)로 원리금균등 상환액을 역산해 계산했습니다. 원금균등은 1년차 원리금을 기준으로 했습니다.</li>
+        <li>빠진 것: LTV·주택가격별 한도, 신용대출·전세대출에 붙는 스트레스 가산, 2금융권의 실제 금리(은행보다 높음), 정책대출(디딤돌·버팀목)은 DSR 적용 제외라 이 계산기와 별개입니다. 2026년 12월 31일까지 접수하거나 매매계약을 맺은 지방 주담대는 실행일이 2027년이어도 2단계 기준을 적용받는 경과규정이 있습니다.</li></ol>
+      <p class="calc-src">근거 글: <a href="/credit-score-dsr-loan-rate-2026/">신용점수·스트레스 DSR 3단계와 주담대 한도</a> · <a href="/didimdol-vs-newborn-special-loan-2026/">디딤돌 vs 신생아 특례대출</a> · 금융위원회 「3단계 스트레스 DSR」 행정지도(공고 제2026-362호, 2026.6.30), 가계부채 점검회의 보도자료(2026.12.10), 은행연합회 스트레스금리 공시(2026.6.30)</p>
+    </div>
+  </details>
+</section>
+
+  
+
+  <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
+    <a href="/tools/jeonse_vs_rent/">전세 vs 월세</a>
+    <a href="/tools/buy_vs_rent/">매매 vs 전세 vs 월세</a>
+    <a href="/tools/refinance/">주담대 갈아타기</a>
+    <a href="/tools/jeonse_loan/">버팀목 vs 시중은행</a>
+    <a href="/tools/">계산기 17종 전체</a>
+  </div>
+
+  <p class="disclaimer">이 계산기는 공개된 공식 자료를 정리한 정보이며 개별 상황에 대한 세무·법률 자문이 아닙니다. 신청·신고 전에 국세청(126)이나 해당 기관에서 다시 확인하세요. 확인일: 2026년 12월 14일.</p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-about">
+      <strong>실속노트</strong>
+      <p>공식 자료에서 확인한 숫자와 마감일로 생활경제를 정리합니다. 세무·법률 자문이 아닙니다.</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 안내">
+      <a href="/posts/">전체 글</a>
+      <a href="/tools/">계산기</a>
+      <a href="/faq/">자주 묻는 질문</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="copyright">© 2026–2026 실속노트. 이 사이트의 글은 공개된 공식 자료를 정리한 정보이며, 개별 상황에 대한 세무·법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+<div class="search-modal" id="site-search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="site-search-title">
+    <p class="sr-only" id="site-search-title">글 검색</p>
+    <form class="search-form" role="search" action="/search/" method="get" data-search-form>
+      <svg class="search-form-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
+      <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
+    </form>
+    <p class="search-hint" id="site-search-hint">글 제목·소제목·태그와 질문에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
+    <div class="search-suggest" data-search-suggest>
+      <p class="search-suggest-label">많이 찾는 낱말</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
+    <ul class="search-results" id="site-search-results" role="listbox" aria-label="검색 결과"></ul>
+    <div class="search-empty" hidden>
+      <p>맞는 글이 없습니다. 낱말을 짧게 바꾸거나 아래에서 전체 글을 훑어보세요.</p>
+      <p class="search-suggest-label">이 낱말로 찾아보기</p>
+      <div class="search-suggest-chips">
+      <a class="suggest-chip" href="/posts/?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0" data-suggest="연말정산" data-suggest-for="modal">연말정산</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B7%BC%EB%A1%9C%EC%9E%A5%EB%A0%A4%EA%B8%88" data-suggest="근로장려금" data-suggest-for="modal">근로장려금</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC" data-suggest="실업급여" data-suggest-for="modal">실업급여</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8" data-suggest="자동차세" data-suggest-for="modal">자동차세</a>
+      <a class="suggest-chip" href="/posts/?q=%EA%B3%84%EC%82%B0%EA%B8%B0" data-suggest="계산기" data-suggest-for="modal">계산기</a>
+      <a class="suggest-chip" href="/posts/?q=%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88" data-suggest="전세보증금" data-suggest-for="modal">전세보증금</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <a href="/search/" data-search-all>통합 검색에서 직접 찾기</a>
+      <span class="search-count" data-search-count aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+<div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
+<script src="/assets/app.js?v=afa73646cf" defer></script>
+</body>
+</html>
