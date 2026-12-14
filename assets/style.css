@@ -2742,11 +2742,18 @@ html.js .calc-actions {
   display: flex;
 }
 
+.calc-actions .calc-copy,
 .calc-actions .calc-share {
   font-size: 14px;
 }
 
+.calc-actions .calc-copy-short {
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .calc-actions .calc-copy,
+.calc-actions .calc-copy-short,
 .calc-actions .calc-share {
   min-height: 44px;
 }
@@ -2758,6 +2765,7 @@ html.js .calc-actions {
   }
 
   .calc-actions .calc-copy,
+  .calc-actions .calc-copy-short,
   .calc-actions .calc-share {
     width: 100%;
     justify-content: center;

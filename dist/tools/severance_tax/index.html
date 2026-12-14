@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="퇴직금을 일시금으로 받을 때와 IRP에서 연금으로 받을 때의 세후 실수령액을 비교합니다. 근속연수공제·환산급여공제와 감면율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
 <meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
-<script src="/assets/tools.js?v=72be97c485" defer></script>
+<script src="/assets/tools.js?v=8f43f9bfd4" defer></script>
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=9faafa4cf1">
+<link rel="stylesheet" href="/assets/style.css?v=75e91c83b8">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"퇴직금·퇴직소득세","item":"https://silsok-note.com/tools/severance_tax/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 퇴직금·퇴직소득세 계산기","url":"https://silsok-note.com/tools/severance_tax/","description":"퇴직금을 일시금으로 받을 때와 IRP에서 연금으로 받을 때의 세후 실수령액을 비교합니다. 근속연수공제·환산급여공제와 감면율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["퇴직금·퇴직소득세 — 일시금과 IRP 연금 30·40·50% 감면"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"퇴직금을 5년에 나눠 받으면 감면이 왜 회수되나요?","acceptedAnswer":{"@type":"Answer","text":"연금수령한도(평가액÷(11−연금수령연차)×120%)를 넘겨 인출하면 초과분이 연금외수령이 되어 30·40·50% 감면이 사라지기 때문입니다. 1년차 한도는 평가액의 12%라, 퇴직금 1억원을 5년으로 나누면 첫해 2,000만원이 한도 1,200만원을 넘습니다. 계산기는 초과하는 연도와 회수되는 감면액을 경고로 보여 줍니다."}},{"@type":"Question","name":"IRP로 옮기기만 하면 세금이 없나요?","acceptedAnswer":{"@type":"Answer","text":"옮길 때는 퇴직소득세를 내지 않지만(과세 이연), 연금으로 받을 때 수령연차에 따라 30·40·50%를 덜 낸 세금을 냅니다. 55세 이전에 해지하거나 한도를 넘겨 인출하면 감면 없이 퇴직소득세 100%가 붙습니다."}},{"@type":"Question","name":"근속연수공제는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"2023년 1월 1일 이후 퇴직분 기준으로 5년 이하는 근속연수×100만원, 6~10년은 500만원+200만원×(근속−5), 11~20년은 1,500만원+250만원×(근속−10), 20년 초과는 4,000만원+300만원×(근속−20)입니다. 20년 근속이면 4,000만원이 공제됩니다."}}]}</script>
 </head>
 <body data-section="tools" id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -135,6 +136,7 @@
     </div>
     <p class="sr-only" data-live="severance_tax" role="status" aria-live="polite"></p>
     <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy-short" data-calc-copy-short="severance_tax" title="제목·핵심 숫자·주소 3줄만 복사합니다">핵심만 짧게 복사</button>
       <button type="button" class="btn ghost calc-copy" data-calc-copy="severance_tax">결과 요약 복사</button>
       <button type="button" class="btn ghost calc-share" data-calc-share="severance_tax">계산 결과 링크 복사</button>
       <span class="calc-share-note">입력한 값이 주소(?calc=severance_tax)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
@@ -159,7 +161,12 @@
   </details>
 </section>
 
-  
+  <section class="faq" aria-labelledby="calc-severance_tax-faq">
+    <h2 id="calc-severance_tax-faq">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>퇴직금을 5년에 나눠 받으면 감면이 왜 회수되나요?</summary><p>연금수령한도(평가액÷(11−연금수령연차)×120%)를 넘겨 인출하면 초과분이 연금외수령이 되어 30·40·50% 감면이 사라지기 때문입니다. 1년차 한도는 평가액의 12%라, 퇴직금 1억원을 5년으로 나누면 첫해 2,000만원이 한도 1,200만원을 넘습니다. 계산기는 초과하는 연도와 회수되는 감면액을 경고로 보여 줍니다.</p></details>
+    <details class="faq-item"><summary>IRP로 옮기기만 하면 세금이 없나요?</summary><p>옮길 때는 퇴직소득세를 내지 않지만(과세 이연), 연금으로 받을 때 수령연차에 따라 30·40·50%를 덜 낸 세금을 냅니다. 55세 이전에 해지하거나 한도를 넘겨 인출하면 감면 없이 퇴직소득세 100%가 붙습니다.</p></details>
+    <details class="faq-item"><summary>근속연수공제는 어떻게 계산하나요?</summary><p>2023년 1월 1일 이후 퇴직분 기준으로 5년 이하는 근속연수×100만원, 6~10년은 500만원+200만원×(근속−5), 11~20년은 1,500만원+250만원×(근속−10), 20년 초과는 4,000만원+300만원×(근속−20)입니다. 20년 근속이면 4,000만원이 공제됩니다.</p></details>
+  </section>
 
   <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
     <a href="/tools/take_home/">연봉 실수령액</a>

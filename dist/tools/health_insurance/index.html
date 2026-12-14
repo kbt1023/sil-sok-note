@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="건강보험 피부양자 탈락 여부를 소득·재산 기준으로 판정하고, 지역가입자와 임의계속가입의 월 보험료를 36개월까지 비교합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
 <meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
-<script src="/assets/tools.js?v=72be97c485" defer></script>
+<script src="/assets/tools.js?v=8f43f9bfd4" defer></script>
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=9faafa4cf1">
+<link rel="stylesheet" href="/assets/style.css?v=75e91c83b8">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"건강보험 피부양자","item":"https://silsok-note.com/tools/health_insurance/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 건강보험 피부양자 계산기","url":"https://silsok-note.com/tools/health_insurance/","description":"건강보험 피부양자 탈락 여부를 소득·재산 기준으로 판정하고, 지역가입자와 임의계속가입의 월 보험료를 36개월까지 비교합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["건강보험 피부양자 — 탈락 판정과 지역가입자 vs 임의계속가입"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"부부가 둘 다 소득이 있으면 피부양자가 될 수 없나요?","acceptedAnswer":{"@type":"Answer","text":"각자 소득요건(연 2,000만원 이하)을 따로 채워야 합니다. 배우자 소득이 2,000만원을 넘으면 신청자만 피부양자로 남는 경우가 있고, 둘 다 넘으면 두 사람 모두 지역가입자가 됩니다. 재산도 같은 세대의 것이 합산됩니다."}},{"@type":"Question","name":"임의계속가입이 항상 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"퇴직 전 보수월액이 높았다면 대체로 유리합니다. 보험료가 최근 12개월 보수월액 평균의 3.595%(7.19%의 50% 경감)이고, 최대 36개월까지만 유지되기 때문입니다. 최초 지역보험료 고지의 납부기한에서 2개월이 지나면 신청할 수 없으니 고지서를 받으면 바로 확인하세요."}},{"@type":"Question","name":"주택금융부채 공제는 자동으로 되나요?","acceptedAnswer":{"@type":"Answer","text":"자동으로 반영되지 않습니다. 공단에 따로 신청해야 하고, 신청한 다음 달 보험료부터 빠집니다. 1세대 1주택(공시가격 6억원 이하)은 대출 잔액에 공정시장가액비율(43~45%)을 곱해 최대 5,000만원, 1세대 무주택은 전·월세 대출 잔액의 30%를 재산 과표에서 빼 줍니다."}}]}</script>
 </head>
 <body data-section="tools" id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -193,6 +194,7 @@
     </div>
     <p class="sr-only" data-live="health_insurance" role="status" aria-live="polite"></p>
     <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy-short" data-calc-copy-short="health_insurance" title="제목·핵심 숫자·주소 3줄만 복사합니다">핵심만 짧게 복사</button>
       <button type="button" class="btn ghost calc-copy" data-calc-copy="health_insurance">결과 요약 복사</button>
       <button type="button" class="btn ghost calc-share" data-calc-share="health_insurance">계산 결과 링크 복사</button>
       <span class="calc-share-note">입력한 값이 주소(?calc=health_insurance)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
@@ -218,7 +220,12 @@
   </details>
 </section>
 
-  
+  <section class="faq" aria-labelledby="calc-health_insurance-faq">
+    <h2 id="calc-health_insurance-faq">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>부부가 둘 다 소득이 있으면 피부양자가 될 수 없나요?</summary><p>각자 소득요건(연 2,000만원 이하)을 따로 채워야 합니다. 배우자 소득이 2,000만원을 넘으면 신청자만 피부양자로 남는 경우가 있고, 둘 다 넘으면 두 사람 모두 지역가입자가 됩니다. 재산도 같은 세대의 것이 합산됩니다.</p></details>
+    <details class="faq-item"><summary>임의계속가입이 항상 유리한가요?</summary><p>퇴직 전 보수월액이 높았다면 대체로 유리합니다. 보험료가 최근 12개월 보수월액 평균의 3.595%(7.19%의 50% 경감)이고, 최대 36개월까지만 유지되기 때문입니다. 최초 지역보험료 고지의 납부기한에서 2개월이 지나면 신청할 수 없으니 고지서를 받으면 바로 확인하세요.</p></details>
+    <details class="faq-item"><summary>주택금융부채 공제는 자동으로 되나요?</summary><p>자동으로 반영되지 않습니다. 공단에 따로 신청해야 하고, 신청한 다음 달 보험료부터 빠집니다. 1세대 1주택(공시가격 6억원 이하)은 대출 잔액에 공정시장가액비율(43~45%)을 곱해 최대 5,000만원, 1세대 무주택은 전·월세 대출 잔액의 30%를 재산 과표에서 빼 줍니다.</p></details>
+  </section>
 
   <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
     <a href="/tools/take_home/">연봉 실수령액</a>

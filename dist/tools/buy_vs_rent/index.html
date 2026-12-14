@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="매매·전세·월세 세 가지를 2년과 5년 총비용으로 비교합니다. 취득세·보유세·주담대 이자·중개보수와 집값 상승률 시나리오를 함께 넣습니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
 <meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
-<script src="/assets/tools.js?v=72be97c485" defer></script>
+<script src="/assets/tools.js?v=8f43f9bfd4" defer></script>
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=9faafa4cf1">
+<link rel="stylesheet" href="/assets/style.css?v=75e91c83b8">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"매매 vs 전세 vs 월세","item":"https://silsok-note.com/tools/buy_vs_rent/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 매매 vs 전세 vs 월세 계산기","url":"https://silsok-note.com/tools/buy_vs_rent/","description":"매매·전세·월세 세 가지를 2년과 5년 총비용으로 비교합니다. 취득세·보유세·주담대 이자·중개보수와 집값 상승률 시나리오를 함께 넣습니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["매매 vs 전세 vs 월세 — 취득세·보유세·중개보수까지 2년·5년 비교"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"집값이 연 몇 % 올라야 매매가 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"결과의 '손익분기 상승률'이 그 값입니다. 매매의 고정비용(취득세·중개보수·이자·보유세·기회비용에서 절세를 뺀 금액)에서 전세·월세 총비용을 뺀 금액을 매매가로 나눈 비율이라, 보유 기간 동안 집값이 그만큼 올라야 본전이 됩니다. 이보다 덜 오르면 전세나 월세가 유리합니다."}},{"@type":"Question","name":"중개보수는 왜 매매에만 두 번 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"매매는 살 때와 팔 때 각각 중개보수를 내기 때문입니다. 법정 상한요율(2억~9억원 0.4%, 9~12억원 0.5%, 12~15억원 0.6%, 15억원 이상 0.7%)을 한 번씩 두 번 적용했습니다. 전세·월세는 계약할 때 한 번만 넣었습니다."}},{"@type":"Question","name":"보유세는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"공시가격을 매매가의 70%로 가정하고, 1세대 1주택 공정시장가액비율(공시 3억원 이하 43%·6억원 이하 44%·초과 45%)과 특례세율(0.05~0.35%), 도시지역분 0.14%, 지방교육세 20%로 계산했습니다. 공시가격 9억원을 넘으면 표준세율(0.1~0.4%)을 씁니다. 실제 공시가격이 다르면 결과도 달라집니다."}}]}</script>
 </head>
 <body data-section="tools" id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -215,6 +216,7 @@
     </div>
     <p class="sr-only" data-live="buy_vs_rent" role="status" aria-live="polite"></p>
     <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy-short" data-calc-copy-short="buy_vs_rent" title="제목·핵심 숫자·주소 3줄만 복사합니다">핵심만 짧게 복사</button>
       <button type="button" class="btn ghost calc-copy" data-calc-copy="buy_vs_rent">결과 요약 복사</button>
       <button type="button" class="btn ghost calc-share" data-calc-share="buy_vs_rent">계산 결과 링크 복사</button>
       <span class="calc-share-note">입력한 값이 주소(?calc=buy_vs_rent)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
@@ -241,7 +243,12 @@
   </details>
 </section>
 
-  
+  <section class="faq" aria-labelledby="calc-buy_vs_rent-faq">
+    <h2 id="calc-buy_vs_rent-faq">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>집값이 연 몇 % 올라야 매매가 유리한가요?</summary><p>결과의 '손익분기 상승률'이 그 값입니다. 매매의 고정비용(취득세·중개보수·이자·보유세·기회비용에서 절세를 뺀 금액)에서 전세·월세 총비용을 뺀 금액을 매매가로 나눈 비율이라, 보유 기간 동안 집값이 그만큼 올라야 본전이 됩니다. 이보다 덜 오르면 전세나 월세가 유리합니다.</p></details>
+    <details class="faq-item"><summary>중개보수는 왜 매매에만 두 번 들어가나요?</summary><p>매매는 살 때와 팔 때 각각 중개보수를 내기 때문입니다. 법정 상한요율(2억~9억원 0.4%, 9~12억원 0.5%, 12~15억원 0.6%, 15억원 이상 0.7%)을 한 번씩 두 번 적용했습니다. 전세·월세는 계약할 때 한 번만 넣었습니다.</p></details>
+    <details class="faq-item"><summary>보유세는 어떻게 계산하나요?</summary><p>공시가격을 매매가의 70%로 가정하고, 1세대 1주택 공정시장가액비율(공시 3억원 이하 43%·6억원 이하 44%·초과 45%)과 특례세율(0.05~0.35%), 도시지역분 0.14%, 지방교육세 20%로 계산했습니다. 공시가격 9억원을 넘으면 표준세율(0.1~0.4%)을 씁니다. 실제 공시가격이 다르면 결과도 달라집니다.</p></details>
+  </section>
 
   <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
     <a href="/tools/jeonse_vs_rent/">전세 vs 월세</a>

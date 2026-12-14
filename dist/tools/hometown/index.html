@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="고향사랑기부금의 세액공제와 답례품을 합쳐 실제 부담이 얼마인지 계산합니다. 10만원 이하 전액, 20만원 이하 44%, 20만원 초과 16.5% 구조입니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
 <meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
-<script src="/assets/tools.js?v=72be97c485" defer></script>
+<script src="/assets/tools.js?v=8f43f9bfd4" defer></script>
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=9faafa4cf1">
+<link rel="stylesheet" href="/assets/style.css?v=75e91c83b8">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"고향사랑기부 공제","item":"https://silsok-note.com/tools/hometown/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 고향사랑기부 공제 계산기","url":"https://silsok-note.com/tools/hometown/","description":"고향사랑기부금의 세액공제와 답례품을 합쳐 실제 부담이 얼마인지 계산합니다. 10만원 이하 전액, 20만원 이하 44%, 20만원 초과 16.5% 구조입니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["고향사랑기부 공제 — 10만원 전액·20만원 44%와 답례품 30%"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"30만원을 기부하면 실제로 얼마가 돌아오나요?","acceptedAnswer":{"@type":"Answer","text":"세액공제 16만 500원과 답례품 9만원(기부액의 30%)을 합쳐 25만 500원입니다. 10만원은 전액, 다음 10만원은 44%(4만 4,000원), 남은 10만원은 16.5%(1만 6,500원)로 구간을 나눠 계산하기 때문입니다. 실제 부담은 4만 9,500원입니다."}},{"@type":"Question","name":"20만원을 넘겨 기부하면 손해인가요?","acceptedAnswer":{"@type":"Answer","text":"손해는 아니지만 환급률이 크게 떨어집니다. 20만원을 넘는 금액에는 16.5%만 공제되어, 세금과 답례품을 합쳐도 낸 돈보다 적게 돌아옵니다. 특별재난지역으로 선포된 곳에 3개월 안에 기부하면 20만원 초과분에 33%가 적용되어 환급률이 다시 올라갑니다."}},{"@type":"Question","name":"12월에 기부하면 올해 연말정산에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 31일까지 결제한 금액은 2026년 귀속으로 연말정산에서 공제됩니다. 2027년 1월 1일 이후 기부는 2027년 귀속이고, 이때부터는 기부한 지자체의 지방우대지수에 따라 10만원 초과분 공제율이 55%나 27.5%로 달라집니다."}}]}</script>
 </head>
 <body data-section="tools" id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -120,6 +121,7 @@
     </div>
     <p class="sr-only" data-live="hometown" role="status" aria-live="polite"></p>
     <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy-short" data-calc-copy-short="hometown" title="제목·핵심 숫자·주소 3줄만 복사합니다">핵심만 짧게 복사</button>
       <button type="button" class="btn ghost calc-copy" data-calc-copy="hometown">결과 요약 복사</button>
       <button type="button" class="btn ghost calc-share" data-calc-share="hometown">계산 결과 링크 복사</button>
       <span class="calc-share-note">입력한 값이 주소(?calc=hometown)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
@@ -141,7 +143,12 @@
   </details>
 </section>
 
-  
+  <section class="faq" aria-labelledby="calc-hometown-faq">
+    <h2 id="calc-hometown-faq">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>30만원을 기부하면 실제로 얼마가 돌아오나요?</summary><p>세액공제 16만 500원과 답례품 9만원(기부액의 30%)을 합쳐 25만 500원입니다. 10만원은 전액, 다음 10만원은 44%(4만 4,000원), 남은 10만원은 16.5%(1만 6,500원)로 구간을 나눠 계산하기 때문입니다. 실제 부담은 4만 9,500원입니다.</p></details>
+    <details class="faq-item"><summary>20만원을 넘겨 기부하면 손해인가요?</summary><p>손해는 아니지만 환급률이 크게 떨어집니다. 20만원을 넘는 금액에는 16.5%만 공제되어, 세금과 답례품을 합쳐도 낸 돈보다 적게 돌아옵니다. 특별재난지역으로 선포된 곳에 3개월 안에 기부하면 20만원 초과분에 33%가 적용되어 환급률이 다시 올라갑니다.</p></details>
+    <details class="faq-item"><summary>12월에 기부하면 올해 연말정산에 들어가나요?</summary><p>2026년 12월 31일까지 결제한 금액은 2026년 귀속으로 연말정산에서 공제됩니다. 2027년 1월 1일 이후 기부는 2027년 귀속이고, 이때부터는 기부한 지자체의 지방우대지수에 따라 10만원 초과분 공제율이 55%나 27.5%로 달라집니다.</p></details>
+  </section>
 
   <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
     <a href="/tools/card/">카드 소득공제</a>

@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="버팀목(일반·청년·신혼) 전세대출과 시중은행 전세대출의 자격·금리·한도를 비교합니다. 같은 금액을 빌렸을 때 이자 차이를 계산합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
 <meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
-<script src="/assets/tools.js?v=72be97c485" defer></script>
+<script src="/assets/tools.js?v=8f43f9bfd4" defer></script>
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=9faafa4cf1">
+<link rel="stylesheet" href="/assets/style.css?v=75e91c83b8">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"버팀목 vs 시중은행","item":"https://silsok-note.com/tools/jeonse_loan/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 버팀목 vs 시중은행 계산기","url":"https://silsok-note.com/tools/jeonse_loan/","description":"버팀목(일반·청년·신혼) 전세대출과 시중은행 전세대출의 자격·금리·한도를 비교합니다. 같은 금액을 빌렸을 때 이자 차이를 계산합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["버팀목 vs 시중은행 — 자격 판정과 금리·한도, 이자 차이"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"자격이 되는데 한도가 계산액보다 적게 나오는 이유는?","acceptedAnswer":{"@type":"Answer","text":"한도가 보증금의 70%(2자녀 이상·신혼 80%)와 호당 한도 중 작은 금액으로 정해지기 때문입니다. 일반형은 수도권 1억 2,000만원, 수도권 외 8,000만원이 상한이라 보증금이 2억원을 넘어도 대출은 그 금액까지만 나옵니다. 모자란 금액은 시중은행 전세대출로 채우는 혼합 방식이 일반적입니다."}},{"@type":"Question","name":"신혼인데 부부합산 소득이 7,500만원을 넘으면 신청할 수 없나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 10월 19일부터는 신청인 한 사람의 소득이 5,000만원 이하이면 신청할 수 있습니다. 대신 금리에 0.3%포인트가 붙고, 신청인이 매매·임대차계약서상 계약자여야 하며 DTI는 신청인 소득과 부채로만 심사합니다. 계산기에서 대상 유형을 신혼부부전용으로 고르고 신청인 본인 연소득을 넣으면 이 완화가 적용됩니다."}},{"@type":"Question","name":"시중은행 금리는 어떤 값을 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"기본값 4.63%는 2026년 10월 예금은행 전세자금대출 신규 취급 평균입니다. 12월 5대 은행 창구 금리는 3.85~6.55%로 벌어져 있으니, 실제 상담받은 금리를 넣어야 비교가 맞습니다. 보증료는 이자와 별도로 나가며 보증기관 심사로 정해집니다."}}]}</script>
 </head>
 <body data-section="tools" id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -172,6 +173,7 @@
     </div>
     <p class="sr-only" data-live="jeonse_loan" role="status" aria-live="polite"></p>
     <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy-short" data-calc-copy-short="jeonse_loan" title="제목·핵심 숫자·주소 3줄만 복사합니다">핵심만 짧게 복사</button>
       <button type="button" class="btn ghost calc-copy" data-calc-copy="jeonse_loan">결과 요약 복사</button>
       <button type="button" class="btn ghost calc-share" data-calc-share="jeonse_loan">계산 결과 링크 복사</button>
       <span class="calc-share-note">입력한 값이 주소(?calc=jeonse_loan)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
@@ -197,7 +199,12 @@
   </details>
 </section>
 
-  
+  <section class="faq" aria-labelledby="calc-jeonse_loan-faq">
+    <h2 id="calc-jeonse_loan-faq">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>자격이 되는데 한도가 계산액보다 적게 나오는 이유는?</summary><p>한도가 보증금의 70%(2자녀 이상·신혼 80%)와 호당 한도 중 작은 금액으로 정해지기 때문입니다. 일반형은 수도권 1억 2,000만원, 수도권 외 8,000만원이 상한이라 보증금이 2억원을 넘어도 대출은 그 금액까지만 나옵니다. 모자란 금액은 시중은행 전세대출로 채우는 혼합 방식이 일반적입니다.</p></details>
+    <details class="faq-item"><summary>신혼인데 부부합산 소득이 7,500만원을 넘으면 신청할 수 없나요?</summary><p>2026년 10월 19일부터는 신청인 한 사람의 소득이 5,000만원 이하이면 신청할 수 있습니다. 대신 금리에 0.3%포인트가 붙고, 신청인이 매매·임대차계약서상 계약자여야 하며 DTI는 신청인 소득과 부채로만 심사합니다. 계산기에서 대상 유형을 신혼부부전용으로 고르고 신청인 본인 연소득을 넣으면 이 완화가 적용됩니다.</p></details>
+    <details class="faq-item"><summary>시중은행 금리는 어떤 값을 넣어야 하나요?</summary><p>기본값 4.63%는 2026년 10월 예금은행 전세자금대출 신규 취급 평균입니다. 12월 5대 은행 창구 금리는 3.85~6.55%로 벌어져 있으니, 실제 상담받은 금리를 넣어야 비교가 맞습니다. 보증료는 이자와 별도로 나가며 보증기관 심사로 정해집니다.</p></details>
+  </section>
 
   <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
     <a href="/tools/jeonse_vs_rent/">전세 vs 월세</a>

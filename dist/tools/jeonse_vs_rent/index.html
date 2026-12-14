@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="전세와 월세 중 2년 동안 나가는 돈이 적은 쪽을 계산합니다. 전세대출 이자·보증료·기회비용과 월세 세액공제를 같은 저울에 올려 손익분기를 보여 줍니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
 <meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
-<script src="/assets/tools.js?v=72be97c485" defer></script>
+<script src="/assets/tools.js?v=8f43f9bfd4" defer></script>
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=9faafa4cf1">
+<link rel="stylesheet" href="/assets/style.css?v=75e91c83b8">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"전세 vs 월세","item":"https://silsok-note.com/tools/jeonse_vs_rent/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 전세 vs 월세 계산기","url":"https://silsok-note.com/tools/jeonse_vs_rent/","description":"전세와 월세 중 2년 동안 나가는 돈이 적은 쪽을 계산합니다. 전세대출 이자·보증료·기회비용과 월세 세액공제를 같은 저울에 올려 손익분기를 보여 줍니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["전세 vs 월세 — 2년 총비용과 같아지는 월세"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"전세대출 소득공제와 월세 세액공제를 둘 다 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"같은 집에 살면서 둘 다 받을 수는 없습니다. 전세대출 소득공제는 임대인 계좌로 직접 입금된 전세자금대출에, 월세 세액공제는 월세를 낸 경우에 붙습니다. 이 계산기는 한쪽을 고르는 도구가 아니라 두 조건을 같은 2년에 놓고 비용을 비교하는 도구입니다."}},{"@type":"Question","name":"보증금이 크면 전세가 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"꼭 그렇지 않습니다. 보증금이 커지면 대출 이자와 보증료, 묶인 자기자본의 기회비용이 함께 늘어납니다. 결과의 '같아지는 월세'와 지금 내는 월세를 비교해서, 지금 월세가 그 값보다 낮으면 월세, 높으면 전세가 2년 총비용에서 유리합니다."}},{"@type":"Question","name":"왜 2년(24개월)로 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"주택임대차 표준 계약이 2년이고, 전세대출 원리금 40%(연 400만원) 소득공제와 월세 세액공제(연 1,000만원) 한도도 해마다 새로 적용되기 때문입니다. 2년을 넘겨 살 계획이면 같은 조건을 4년으로 두 번 계산해 더하는 편이 정확합니다."}}]}</script>
 </head>
 <body data-section="tools" id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -163,6 +164,7 @@
     </div>
     <p class="sr-only" data-live="jeonse_vs_rent" role="status" aria-live="polite"></p>
     <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy-short" data-calc-copy-short="jeonse_vs_rent" title="제목·핵심 숫자·주소 3줄만 복사합니다">핵심만 짧게 복사</button>
       <button type="button" class="btn ghost calc-copy" data-calc-copy="jeonse_vs_rent">결과 요약 복사</button>
       <button type="button" class="btn ghost calc-share" data-calc-share="jeonse_vs_rent">계산 결과 링크 복사</button>
       <span class="calc-share-note">입력한 값이 주소(?calc=jeonse_vs_rent)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
@@ -186,7 +188,12 @@
   </details>
 </section>
 
-  
+  <section class="faq" aria-labelledby="calc-jeonse_vs_rent-faq">
+    <h2 id="calc-jeonse_vs_rent-faq">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>전세대출 소득공제와 월세 세액공제를 둘 다 받을 수 있나요?</summary><p>같은 집에 살면서 둘 다 받을 수는 없습니다. 전세대출 소득공제는 임대인 계좌로 직접 입금된 전세자금대출에, 월세 세액공제는 월세를 낸 경우에 붙습니다. 이 계산기는 한쪽을 고르는 도구가 아니라 두 조건을 같은 2년에 놓고 비용을 비교하는 도구입니다.</p></details>
+    <details class="faq-item"><summary>보증금이 크면 전세가 유리한가요?</summary><p>꼭 그렇지 않습니다. 보증금이 커지면 대출 이자와 보증료, 묶인 자기자본의 기회비용이 함께 늘어납니다. 결과의 '같아지는 월세'와 지금 내는 월세를 비교해서, 지금 월세가 그 값보다 낮으면 월세, 높으면 전세가 2년 총비용에서 유리합니다.</p></details>
+    <details class="faq-item"><summary>왜 2년(24개월)로 계산하나요?</summary><p>주택임대차 표준 계약이 2년이고, 전세대출 원리금 40%(연 400만원) 소득공제와 월세 세액공제(연 1,000만원) 한도도 해마다 새로 적용되기 때문입니다. 2년을 넘겨 살 계획이면 같은 조건을 4년으로 두 번 계산해 더하는 편이 정확합니다.</p></details>
+  </section>
 
   <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
     <a href="/tools/buy_vs_rent/">매매 vs 전세 vs 월세</a>

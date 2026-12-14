@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="육아휴직 급여와 6+6 부모육아휴직제 수령액을 계산합니다. 1~3개월 250만·4~6개월 200만·7개월부터 160만원 상한과 부부 합산액을 보여 줍니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
 <meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
-<script src="/assets/tools.js?v=72be97c485" defer></script>
+<script src="/assets/tools.js?v=8f43f9bfd4" defer></script>
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=9faafa4cf1">
+<link rel="stylesheet" href="/assets/style.css?v=75e91c83b8">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"육아휴직 급여·6+6","item":"https://silsok-note.com/tools/parental_leave/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 육아휴직 급여·6+6 계산기","url":"https://silsok-note.com/tools/parental_leave/","description":"육아휴직 급여와 6+6 부모육아휴직제 수령액을 계산합니다. 1~3개월 250만·4~6개월 200만·7개월부터 160만원 상한과 부부 합산액을 보여 줍니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["육아휴직 급여·6+6 — 부부 합산 수령액과 월별 급여"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"육아휴직 급여에 사후지급금이 남아 있나요?","acceptedAnswer":{"@type":"Answer","text":"2025년 1월 1일 이후 휴직분부터 사후지급금이 폐지되어 매달 전액이 지급됩니다. 2025년 이전에 시작한 휴직은 종전 규정이 적용될 수 있으므로 고용센터에서 확인하세요."}},{"@type":"Question","name":"6+6 부모육아휴직제는 부부가 동시에 쉬어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 부모의 육아휴직기간이 일부만 겹쳐도 되고, 엄마가 먼저 6개월을 쓰고 아빠가 나중에 써도 됩니다. 다만 상한이 오르는 기간은 두 사람이 공통으로 쓴 기간만큼입니다."}}]}</script>
 </head>
 <body data-section="tools" id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -140,6 +141,7 @@
     </div>
     <p class="sr-only" data-live="parental_leave" role="status" aria-live="polite"></p>
     <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy-short" data-calc-copy-short="parental_leave" title="제목·핵심 숫자·주소 3줄만 복사합니다">핵심만 짧게 복사</button>
       <button type="button" class="btn ghost calc-copy" data-calc-copy="parental_leave">결과 요약 복사</button>
       <button type="button" class="btn ghost calc-share" data-calc-share="parental_leave">계산 결과 링크 복사</button>
       <span class="calc-share-note">입력한 값이 주소(?calc=parental_leave)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
@@ -164,7 +166,11 @@
   </details>
 </section>
 
-  
+  <section class="faq" aria-labelledby="calc-parental_leave-faq">
+    <h2 id="calc-parental_leave-faq">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>육아휴직 급여에 사후지급금이 남아 있나요?</summary><p>2025년 1월 1일 이후 휴직분부터 사후지급금이 폐지되어 매달 전액이 지급됩니다. 2025년 이전에 시작한 휴직은 종전 규정이 적용될 수 있으므로 고용센터에서 확인하세요.</p></details>
+    <details class="faq-item"><summary>6+6 부모육아휴직제는 부부가 동시에 쉬어야 하나요?</summary><p>아닙니다. 부모의 육아휴직기간이 일부만 겹쳐도 되고, 엄마가 먼저 6개월을 쓰고 아빠가 나중에 써도 됩니다. 다만 상한이 오르는 기간은 두 사람이 공통으로 쓴 기간만큼입니다.</p></details>
+  </section>
 
   <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
     <a href="/tools/take_home/">연봉 실수령액</a>

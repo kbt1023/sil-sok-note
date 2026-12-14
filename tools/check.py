@@ -552,7 +552,8 @@ def main():
             ph = page.read_text(encoding="utf-8")
             tools_html += ph
             for marker in (f'data-calc="{key}"', f'data-result="{key}"', f'data-calc-share="{key}"',
-                           f'data-calc-copy="{key}"', 'class="calc-nojs"', 'class="calc-related"',
+                           f'data-calc-copy="{key}"', f'data-calc-copy-short="{key}"',
+                           'class="calc-nojs"', 'class="calc-related"',
                            'href="/tools/"'):
                 if marker not in ph:
                     errors.append(f"/tools/{key}/: '{marker}' 없음")
@@ -562,6 +563,31 @@ def main():
                 errors.append(f"/tools/{key}/: h1 {ph.count('<h1')}개")
             if "WebApplication" not in ph:
                 errors.append(f"/tools/{key}/: WebApplication 스키마 없음")
+            # 계산기별 FAQ: 계산기마다 최소 2문항이 화면과 FAQPage 스키마에 있어야 한다.
+            faq_sec = re.search(
+                r'<section class="faq" aria-labelledby="calc-' + key + r'-faq">(.*?)</section>', ph, re.S
+            )
+            n_items = len(re.findall(r'<details class="faq-item">', faq_sec.group(1))) if faq_sec else 0
+            if n_items < 2:
+                errors.append(f"/tools/{key}/: 계산기별 FAQ {n_items}문항 (2문항 이상 필요)")
+            if faq_sec:
+                for q in re.findall(r"<summary>([^<]{8,})", faq_sec.group(1)):
+                    if q not in ph:
+                        errors.append(f"/tools/{key}/: FAQ 질문이 화면에서 다시 보이지 않음 — {q[:24]}")
+                        break
+                faq_ld = [b for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', ph, re.S)]
+                n_schema = 0
+                for buf in faq_ld:
+                    try:
+                        block = json.loads(buf)
+                    except json.JSONDecodeError:
+                        continue
+                    if block.get("@type") == "FAQPage":
+                        n_schema = len(block.get("mainEntity") or [])
+                if n_schema != n_items:
+                    errors.append(
+                        f"/tools/{key}/: FAQPage 스키마 {n_schema}문항 != 화면 {n_items}문항"
+                    )
         for label in ("IRP 연금수령", "실업급여", "전세 vs 월세", "주담대 갈아타기", "연봉 실수령액",
                       "매매 vs 전세 vs 월세", "건강보험 피부양자", "버팀목", "스트레스 DSR", "퇴직소득세",
                       "육아휴직", "증여세", "양도소득세", "장기보유특별공제"):
@@ -585,6 +611,20 @@ def main():
                 errors.append(f"/tools/: '{pid}' 근거 글 링크 없음")
         if "role=\"status\"" not in tools_html:
             warnings.append("/tools/: 계산 결과 영역에 role/status 없음")
+        # 계산기 레지스트리( lib/tools-page.js )와 배포된 페이지가 어긋나지 않는지.
+        registry = ROOT / "lib" / "tools-page.js"
+        if registry.exists():
+            slugs = re.findall(r"    slug: '([a-z_]+)'", registry.read_text(encoding="utf-8"))
+            if len(slugs) != len(CALC_KEYS):
+                errors.append(f"계산기 레지스트리 {len(slugs)}종 != 점검 목록 {len(CALC_KEYS)}종")
+            missing = [s for s in slugs if s not in CALC_KEYS]
+            if missing:
+                errors.append(f"CALC_KEYS에 빠진 계산기: {missing}")
+            gone = [s for s in CALC_KEYS if s not in slugs]
+            if gone:
+                errors.append(f"레지스트리에 없는 계산기 페이지: {gone}")
+        if 'data-calc-copy-short' not in tools_html:
+            errors.append("/tools/: 핵심만 짧게 복사 버튼 없음")
         for href in sorted(set(re.findall(r'href="(/[^"#?]*)', html))):
             if href.startswith("/assets/") or href == "/":
                 continue
@@ -926,10 +966,15 @@ def main():
                 errors.append(f"/tools/: 건보료 보완 '{marker}' 없음")
         if tools_html.count("결과 요약 복사") < 12:
             errors.append(f"/tools/: 결과 요약 복사 버튼 {tools_html.count('결과 요약 복사')}개 (12개 필요)")
-    for marker in ("calcJeonseLoan", "jlPolicy", "jlBaseRate", "jlBar", "jlLine", "data-calc-copy", "summaryText", "debtDed", "housing_debt"):
+        if tools_html.count("핵심만 짧게 복사") < 17:
+            errors.append(
+                f"/tools/: 핵심만 짧게 복사 버튼 {tools_html.count('핵심만 짧게 복사')}개 (17개 필요)"
+            )
+    for marker in ("calcJeonseLoan", "jlPolicy", "jlBaseRate", "jlBar", "jlLine", "data-calc-copy",
+                   "data-calc-copy-short", "shortSummaryText", "summaryText", "debtDed", "housing_debt"):
         if marker not in tools_js:
             errors.append(f"assets/tools.js: '{marker}' 없음")
-    for marker in (".calc-copy", ".calc-actions"):
+    for marker in (".calc-copy", ".calc-copy-short", ".calc-actions"):
         if marker not in css:
             errors.append(f"assets/style.css: '{marker}' 스타일 없음")
 

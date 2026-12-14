@@ -4569,6 +4569,79 @@
     return parts.join('\n');
   }
 
+  /* ---------- 핵심만 짧게 복사 (카톡 3줄) ---------- */
+
+  function clipText(text, max) {
+    var s = String(text || '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max);
+    var sp = cut.lastIndexOf(' ');
+    if (sp > max * 0.6) cut = cut.slice(0, sp);
+    return cut.replace(/[.,·\s]+$/, '') + '…';
+  }
+
+  // 제목·핵심 숫자·주소 세 줄만 남긴다. 입력한 값은 담지 않는다(공유 부담을 줄인다).
+  function shortSummaryText(key) {
+    var out = document.querySelector('[data-result="' + key + '"]');
+    var section = document.getElementById('calc-' + key);
+    if (!out || !section) return '';
+    var title = section.querySelector('h2');
+    var name = clipText(textOfNode(title), 26);
+    var bigs = [];
+    Array.prototype.forEach.call(out.querySelectorAll('.calc-big'), function (big) {
+      var label = big.querySelector('span');
+      var value = big.querySelector('strong');
+      var v = textOfNode(value);
+      if (!v) return;
+      bigs.push((label ? textOfNode(label) : '') + (label ? ' ' : '') + v);
+    });
+    if (!bigs.length) return '';
+    var second = '';
+    if (bigs.length > 1) {
+      second = bigs.slice(1, 3).join(' · ');
+    } else {
+      var sub = out.querySelector('.calc-sub');
+      var pair = out.querySelector('.calc-rows > div');
+      if (sub) second = textOfNode(sub);
+      else if (pair) second = textOfNode(pair);
+    }
+    var lines = ['[실속노트] ' + name + ' — ' + bigs[0]];
+    if (second) lines.push(clipText(second, 60));
+    lines.push('silsok-note.com/tools/' + key.replace(/^calc-/, '') + '/');
+    return lines.join('\n');
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-calc-copy-short]'), function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var text = shortSummaryText(btn.getAttribute('data-calc-copy-short'));
+      if (!text) {
+        btn.textContent = '결과가 없습니다';
+        window.setTimeout(function () {
+          btn.textContent = label;
+        }, 2000);
+        return;
+      }
+      copyText(
+        text,
+        function () {
+          btn.textContent = '3줄로 복사했습니다';
+          window.setTimeout(function () {
+            btn.textContent = label;
+          }, 2800);
+        },
+        function () {
+          btn.textContent = '복사할 수 없습니다 — 결과를 직접 선택해 주세요';
+          window.setTimeout(function () {
+            btn.textContent = label;
+          }, 2800);
+        }
+      );
+    });
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll('[data-calc-copy]'), function (btn) {
     var label = btn.textContent;
     btn.addEventListener('click', function () {

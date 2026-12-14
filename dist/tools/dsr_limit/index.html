@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="스트레스 DSR 3단계가 적용된 주담대 최대 한도를 연봉별로 계산합니다. 수도권 3.0%·지방 0.75% 가산과 금리 유형별 반영 비율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
 <meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
-<script src="/assets/tools.js?v=72be97c485" defer></script>
+<script src="/assets/tools.js?v=8f43f9bfd4" defer></script>
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=9faafa4cf1">
+<link rel="stylesheet" href="/assets/style.css?v=75e91c83b8">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"스트레스 DSR 한도","item":"https://silsok-note.com/tools/dsr_limit/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 스트레스 DSR 한도 계산기","url":"https://silsok-note.com/tools/dsr_limit/","description":"스트레스 DSR 3단계가 적용된 주담대 최대 한도를 연봉별로 계산합니다. 수도권 3.0%·지방 0.75% 가산과 금리 유형별 반영 비율을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["스트레스 DSR 한도 — 연봉별 주담대 한도, DSR 40%·50%"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"스트레스 금리는 실제로 내는 이자인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 한도를 계산할 때만 실제 금리에 더하는 값이고, 계약서에 적힌 금리대로 이자를 냅니다. 스트레스 DSR은 금리가 올랐을 때를 가정해 빌릴 수 있는 금액을 미리 줄이는 제도입니다."}},{"@type":"Question","name":"지방 주택은 왜 한도가 더 큰가요?","acceptedAnswer":{"@type":"Answer","text":"지방 비규제 주담대는 3단계 적용이 유예되어 스트레스 금리 1.5%의 50%인 0.75%만 붙기 때문입니다. 유예는 2026년 12월 10일 금융위원회 결정으로 2027년 6월 30일까지 연장됐습니다. 유예가 끝나면 같은 소득과 금리에서도 한도가 줄어듭니다."}},{"@type":"Question","name":"5년 혼합형이면 가산이 왜 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"금리 유형별 반영 비율이 달라서입니다. 30년 만기 기준 변동형 100%, 5년 혼합형 80%, 5년 주기형 40%를 곱하므로 수도권 5년 혼합형은 3.0%의 80%인 2.40%포인트, 5년 주기형은 1.20%포인트가 붙습니다. 만기의 70% 이상을 고정하면 가산이 0이 됩니다."}}]}</script>
 </head>
 <body data-section="tools" id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -159,6 +160,7 @@
     </div>
     <p class="sr-only" data-live="dsr_limit" role="status" aria-live="polite"></p>
     <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy-short" data-calc-copy-short="dsr_limit" title="제목·핵심 숫자·주소 3줄만 복사합니다">핵심만 짧게 복사</button>
       <button type="button" class="btn ghost calc-copy" data-calc-copy="dsr_limit">결과 요약 복사</button>
       <button type="button" class="btn ghost calc-share" data-calc-share="dsr_limit">계산 결과 링크 복사</button>
       <span class="calc-share-note">입력한 값이 주소(?calc=dsr_limit)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
@@ -182,7 +184,12 @@
   </details>
 </section>
 
-  
+  <section class="faq" aria-labelledby="calc-dsr_limit-faq">
+    <h2 id="calc-dsr_limit-faq">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>스트레스 금리는 실제로 내는 이자인가요?</summary><p>아닙니다. 한도를 계산할 때만 실제 금리에 더하는 값이고, 계약서에 적힌 금리대로 이자를 냅니다. 스트레스 DSR은 금리가 올랐을 때를 가정해 빌릴 수 있는 금액을 미리 줄이는 제도입니다.</p></details>
+    <details class="faq-item"><summary>지방 주택은 왜 한도가 더 큰가요?</summary><p>지방 비규제 주담대는 3단계 적용이 유예되어 스트레스 금리 1.5%의 50%인 0.75%만 붙기 때문입니다. 유예는 2026년 12월 10일 금융위원회 결정으로 2027년 6월 30일까지 연장됐습니다. 유예가 끝나면 같은 소득과 금리에서도 한도가 줄어듭니다.</p></details>
+    <details class="faq-item"><summary>5년 혼합형이면 가산이 왜 줄어드나요?</summary><p>금리 유형별 반영 비율이 달라서입니다. 30년 만기 기준 변동형 100%, 5년 혼합형 80%, 5년 주기형 40%를 곱하므로 수도권 5년 혼합형은 3.0%의 80%인 2.40%포인트, 5년 주기형은 1.20%포인트가 붙습니다. 만기의 70% 이상을 고정하면 가산이 0이 됩니다.</p></details>
+  </section>
 
   <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
     <a href="/tools/jeonse_vs_rent/">전세 vs 월세</a>

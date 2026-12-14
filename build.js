@@ -1878,7 +1878,20 @@ function build() {
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
             featureList: [`${calc.name} — ${calc.line}`],
             publisher: publisherLd
-          }
+          },
+          ...(calc.qa
+            ? [
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: calc.qa.map(([q, a]) => ({
+                    '@type': 'Question',
+                    name: q,
+                    acceptedAnswer: { '@type': 'Answer', text: a }
+                  }))
+                }
+              ]
+            : [])
         ]
       })
     );

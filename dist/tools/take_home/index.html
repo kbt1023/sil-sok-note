@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="연봉에서 4대보험료와 소득세·지방소득세를 뺀 월 실수령액을 계산합니다. 2027년 국민연금 10%·장기요양 인상 전후를 나란히 비교합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <meta name="twitter:image" content="https://silsok-note.com/assets/og/default.png">
 <meta name="twitter:image:alt" content="실속노트 — 생활경제를 숫자로 확인하는 곳">
-<script src="/assets/tools.js?v=72be97c485" defer></script>
+<script src="/assets/tools.js?v=8f43f9bfd4" defer></script>
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=9faafa4cf1">
+<link rel="stylesheet" href="/assets/style.css?v=75e91c83b8">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -60,6 +60,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"연봉 실수령액","item":"https://silsok-note.com/tools/take_home/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 연봉 실수령액 계산기","url":"https://silsok-note.com/tools/take_home/","description":"연봉에서 4대보험료와 소득세·지방소득세를 뺀 월 실수령액을 계산합니다. 2027년 국민연금 10%·장기요양 인상 전후를 나란히 비교합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["연봉 실수령액 — 4대보험·소득세를 뺀 월 실수령, 2026 vs 2027"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"총급여 7,000만원 경계에서 실수령이 왜 뚝 떨어지나요?","acceptedAnswer":{"@type":"Answer","text":"근로소득세액공제 한도가 총급여 7,000만원을 넘으면 66만원에서 50만원으로 낮아지기 때문입니다. 1원 차이로 지방소득세까지 합쳐 17만 6,000원이 줄어듭니다. 1억 2,000만원 경계에서는 한도가 50만원에서 20만원으로 내려가 33만원 줄어듭니다."}},{"@type":"Question","name":"식대 20만원은 아무 회사나 비과세인가요?","acceptedAnswer":{"@type":"Answer","text":"현물로 식사를 제공하지 않고 급여 규정이나 근로계약서에 지급 기준이 있을 때만 월 20만원까지 비과세입니다. 4대보험료와 과세소득에서 함께 빠지므로, 같은 금액을 연봉으로 올리는 것보다 실수령이 조금 더 늘어납니다."}},{"@type":"Question","name":"연금계좌에 넣으면 이번 달 월급이 줄어드는 것 아닌가요?","acceptedAnswer":{"@type":"Answer","text":"통장에 찍히는 금액은 납입액만큼 줄어드는 것이 맞습니다. 그래서 계산기는 세액공제 환급액을 더한 '연간 실질 가처분소득'을 따로 보여 줍니다. 총급여 5,500만원 이하에서 900만원을 넣으면 148만 5,000원을 돌려받아 실제 부담이 그만큼 줄어듭니다."}}]}</script>
 </head>
 <body data-section="tools" id="top">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -154,6 +155,7 @@
     </div>
     <p class="sr-only" data-live="take_home" role="status" aria-live="polite"></p>
     <div class="calc-actions">
+      <button type="button" class="btn ghost calc-copy-short" data-calc-copy-short="take_home" title="제목·핵심 숫자·주소 3줄만 복사합니다">핵심만 짧게 복사</button>
       <button type="button" class="btn ghost calc-copy" data-calc-copy="take_home">결과 요약 복사</button>
       <button type="button" class="btn ghost calc-share" data-calc-share="take_home">계산 결과 링크 복사</button>
       <span class="calc-share-note">입력한 값이 주소(?calc=take_home)에 담겨, 같은 화면을 다시 열거나 보낼 수 있습니다. 서버에는 아무것도 보내지 않습니다.</span>
@@ -179,7 +181,12 @@
   </details>
 </section>
 
-  
+  <section class="faq" aria-labelledby="calc-take_home-faq">
+    <h2 id="calc-take_home-faq">자주 묻는 질문</h2>
+    <details class="faq-item"><summary>총급여 7,000만원 경계에서 실수령이 왜 뚝 떨어지나요?</summary><p>근로소득세액공제 한도가 총급여 7,000만원을 넘으면 66만원에서 50만원으로 낮아지기 때문입니다. 1원 차이로 지방소득세까지 합쳐 17만 6,000원이 줄어듭니다. 1억 2,000만원 경계에서는 한도가 50만원에서 20만원으로 내려가 33만원 줄어듭니다.</p></details>
+    <details class="faq-item"><summary>식대 20만원은 아무 회사나 비과세인가요?</summary><p>현물로 식사를 제공하지 않고 급여 규정이나 근로계약서에 지급 기준이 있을 때만 월 20만원까지 비과세입니다. 4대보험료와 과세소득에서 함께 빠지므로, 같은 금액을 연봉으로 올리는 것보다 실수령이 조금 더 늘어납니다.</p></details>
+    <details class="faq-item"><summary>연금계좌에 넣으면 이번 달 월급이 줄어드는 것 아닌가요?</summary><p>통장에 찍히는 금액은 납입액만큼 줄어드는 것이 맞습니다. 그래서 계산기는 세액공제 환급액을 더한 '연간 실질 가처분소득'을 따로 보여 줍니다. 총급여 5,500만원 이하에서 900만원을 넣으면 148만 5,000원을 돌려받아 실제 부담이 그만큼 줄어듭니다.</p></details>
+  </section>
 
   <div class="tool-jump" aria-label="같은 묶음의 다른 계산기">
     <a href="/tools/unemployment/">실업급여 예상액</a>
