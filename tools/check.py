@@ -440,6 +440,30 @@ def check_internal_links():
         stats["link_weakest"] = ", ".join(f"{u}({len(prose_in[u])})" for u in weakest)
 
 
+def check_calc_facts():
+    """계산기 17종 핵심 수치·제도 상태가 글 58편과 어긋나지 않는지 본다(29차 신설).
+
+    28차에 수동 대조로 잡은 불일치 3건을 기준표(tools/calc-facts.json)로 옮겨
+    배포 전마다 확인한다. 상세 규칙은 tools/check_facts.py 머리말 참고.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import check_facts
+    except ImportError as exc:  # 검사기가 사라지면 조용히 통과시키지 않는다
+        errors.append(f"계산기 사실 검사기를 불러오지 못함: {exc}")
+        return
+    facts_errors, facts_warnings, stats = check_facts.run_registry()
+    errors.extend(facts_errors)
+    warnings.extend(facts_warnings)
+    stats_out["number_facts"] = stats.get("number_facts", 0)
+    stats_out["number_seen"] = stats.get("number_seen", 0)
+    stats_out["state_facts"] = stats.get("state_facts", 0)
+    stats_out["conditions"] = stats.get("conditions", 0)
+
+
+stats_out = {}
+
+
 def main():
     pages = sorted(DIST.rglob("*.html"))
     titles = {}
@@ -1483,9 +1507,11 @@ def main():
     check_readability()
     check_key_points()
     check_internal_links()
+    check_calc_facts()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 검사")
     print(f"  내부 링크: 대상 {stats.get('link_targets', 0)}개(글·계산기) · 본문 인바운드 최소 {stats.get('link_min_prose', 0)}건 — {stats.get('link_weakest', '')}")
+    print(f"  계산기 사실: 수치 {stats_out.get('number_facts', 0)}개(글에서 확인 {stats_out.get('number_seen', 0)}) · 제도 상태 {stats_out.get('state_facts', 0)}건 · 조건 {stats_out.get('conditions', 0)}건")
     print(f"  본문 문단: 가장 긴 문단 {stats.get('readability_longest', 0)}자(기준 {READABILITY_PARAGRAPH_LIMIT}자) · 넘은 문단 {stats.get('readability_long', 0)}곳")
     print(f"  3줄 요약: 가장 긴 줄 {stats.get('kp_longest', 0)}자(기준 {KEY_POINT_LIMIT}자·목표 {KEY_POINT_TARGET}자) · 합계 최대 {stats.get('kp_worst_total', 0)}자 · 목표 넘은 줄 {stats.get('kp_over_target', 0)}곳")
     shown = 0
