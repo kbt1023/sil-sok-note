@@ -524,8 +524,18 @@ function renderMarkdown(md, opts = {}) {
       // 비교 행이 4개 이상인 표만 열 제목을 눌러 정렬할 수 있게 표시한다(app.js가 버튼과 aria-sort를 붙인다).
       const sortable = body.length >= 4;
       const cls = (col) => (numericCol[col] ? ' class="num"' : '');
-      // 열이 다섯 개를 넘으면 머리글을 줄바꿈해 화면 폭 안에 들어오게 한다(390px 가로 넘침 방지).
-      const wide = head.length >= 5 ? ' class="is-wide"' : '';
+      // 열이 다섯 개를 넘는 표(와이드)는 560px 이하에서 카드형으로 펼친다. 칸마다 머리글을
+      // data-label로 붙여 두면 좁은 화면에서 '라벨: 값' 꼴로 읽힌다. 빈 칸(—)은 그 줄을 감춘다.
+      const isWide = head.length >= 5;
+      const wide = isWide ? ' class="is-wide"' : '';
+      const cellAttrs = (col, text) => {
+        const names = [];
+        if (numericCol[col]) names.push('num');
+        if (isWide && /^[\s—–\-]*$/.test(plainCell(text))) names.push('is-blank');
+        let attr = names.length ? ` class="${names.join(' ')}"` : '';
+        if (isWide) attr += ` data-label="${esc(plainCell(head[col] || ''))}"`;
+        return attr;
+      };
       out.push('<div class="table-outer">');
       out.push(
         `<div class="table-wrap${stickyFirst ? ' is-sticky-col' : ''}" role="region" aria-label="본문 표" tabindex="0"><table${wide}${sortable ? ' data-sortable' : ''}>`
@@ -535,7 +545,7 @@ function renderMarkdown(md, opts = {}) {
       );
       out.push('<tbody>');
       for (const r of body) {
-        out.push(`<tr>${r.map((c, col) => `<td${cls(col)}>${inline(c)}</td>`).join('')}</tr>`);
+        out.push(`<tr>${r.map((c, col) => `<td${cellAttrs(col, c)}>${inline(c)}</td>`).join('')}</tr>`);
       }
       out.push('</tbody></table></div>');
       out.push('<p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>');

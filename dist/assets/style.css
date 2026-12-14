@@ -3182,6 +3182,138 @@ html.js .calc-actions {
   }
 }
 
+/* 560px 이하: 5열 이상 표는 가로 스크롤 대신 줄마다 카드로 펼친다.
+   머리글은 누를 수 있는 정렬 칩으로 남겨 정렬 기능을 잃지 않게 하고,
+   첫 칸은 카드 제목, 나머지 칸은 머리글(data-label)을 붙인 값으로 읽힌다. */
+@media (max-width: 560px) {
+  .prose table.is-wide {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+    border-collapse: separate;
+  }
+
+  .prose table.is-wide thead {
+    display: block;
+    margin: 0 0 10px;
+  }
+
+  .prose table.is-wide thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .prose table.is-wide thead th {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-2);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .prose table.is-wide thead th[aria-sort="ascending"],
+  .prose table.is-wide thead th[aria-sort="descending"] {
+    border-color: var(--accent);
+  }
+
+  .prose table.is-wide thead th .th-sort {
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .prose table.is-wide thead th:not([aria-sort]) {
+    padding: 8px 12px;
+  }
+
+  .prose table.is-wide tbody {
+    display: block;
+  }
+
+  .prose table.is-wide tbody tr {
+    display: block;
+    margin: 0 0 8px;
+    padding: 10px 13px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .prose table.is-wide tbody tr:nth-child(even) {
+    background: var(--surface);
+  }
+
+  .prose table.is-wide tbody td {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: auto;
+    padding: 4px 0;
+    border: 0;
+    font-size: 14px;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .prose table.is-wide tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 84px;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  /* 첫 칸은 카드 제목: 머리글 라벨 없이 굵게 한 줄 차지 */
+  .prose table.is-wide tbody td:first-child {
+    position: static;
+    display: block;
+    padding: 0 0 6px;
+    margin-bottom: 2px;
+    border: 0;
+    box-shadow: none;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .prose table.is-wide tbody td:first-child::before {
+    display: none;
+  }
+
+  /* 값이 '—'인 칸은 카드에서 감춰 빈 줄이 쌓이지 않게 한다 */
+  .prose table.is-wide tbody td.is-blank {
+    display: none;
+  }
+
+  /* 카드 모드에서는 가로 스크롤·스티키 첫 열·흐림 힌트를 쓰지 않는다 */
+  .table-wrap:has(> table.is-wide) {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .table-wrap:has(> table.is-wide) thead th:first-child,
+  .table-wrap:has(> table.is-wide) tbody td:first-child {
+    position: static;
+    box-shadow: none;
+  }
+
+  .table-outer:has(table.is-wide) .scroll-hint,
+  .table-outer:has(table.is-wide)::after {
+    display: none;
+  }
+}
+
 /* 키보드로 표를 좌우로 넘길 때 보이는 포커스 표시 */
 .table-wrap:focus-visible {
   outline: 2px solid var(--accent);
