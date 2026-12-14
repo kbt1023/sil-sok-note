@@ -2,7 +2,7 @@
 title: "지방세·국세 카드 납부 수수료 2026"
 description: "지방세는 카드로 내도 수수료 0원, 국세는 신용 0.7%·체크 0.4%입니다. 2025년 12월 2일 인하된 요율, 300만원 납부 시 손익 계산, 부분 무이자 할부의 실제 이자, 카드로 내면 사라지는 혜택까지 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-14
+updated: 2026-12-15
 image: /assets/og/tax-payment-card-fee-2026.png
 category: card
 category_label: "카드·포인트·앱테크"

@@ -2,7 +2,7 @@
 title: "카드 할인, 전월실적 제외 항목부터 따지기"
 description: "알뜰교통카드는 2024년 5월 K-패스로 개편되며 사라졌고, 지금은 정부 환급과 카드사 추가 혜택을 나눠 봐야 합니다. 생활비 자동이체 카드는 통신비·관리비·보험료가 전월실적에서 빠지는 경우가 많아 명목 할인율과 실효 할인율이 크게 갈립니다."
 date: 2026-12-13
-updated: 2026-12-14
+updated: 2026-12-15
 image: /assets/og/card-discount-vs-spending-requirement-2026.png
 category: card
 tags: [알뜰교통카드, K-패스, 전월실적, 생활비 카드, 자동이체 할인, 카드 혜택]

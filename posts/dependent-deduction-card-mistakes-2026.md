@@ -2,7 +2,7 @@
 title: "부양가족 인적공제 실수 TOP 4"
 description: "부양가족 인적공제는 1명당 150만원이지만 소득금액 100만원, 근로소득만 있으면 총급여 500만원 요건에서 절반이 탈락합니다. 맞벌이 몰아주기 기준, 2026년 자녀 수별 카드 공제 한도, 명의와 문턱까지 실제 숫자로 짚었습니다."
 date: 2026-12-13
-updated: 2026-12-14
+updated: 2026-12-15
 image: /assets/og/dependent-deduction-card-mistakes-2026.png
 category: tax
 category_label: "연말정산·절세"
