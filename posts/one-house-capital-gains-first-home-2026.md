@@ -131,6 +131,7 @@ faq:
 
 - [가족 간 계좌이체·차용증 — 적정이자율 4.6%와 증여재산공제 한도](/gift-tax-family-loan-2026-2027/)
 - [일시적 1세대 2주택 비과세 — 종전주택 2년·3년 처분과 취득세](/temporary-two-home-capital-gains-2026/)
+- [장기보유특별공제 80%와 2028년 개편 — 거주 중심으로](/capital-gains-deduction-2028/)
 - [매매 vs 전세 vs 월세, 2년·5년 총비용과 손익분기](/buy-vs-jeonse-vs-rent-2026/)
 - [주택 공제 3종 비교 — 청약·전세대출·주담대 이자](/housing-deduction-2026-comparison/)
 - [2027년 달라지는 연말정산 — 부양가족 300만원, 월세 1,400만원](/tax-changes-2027-household/)

@@ -101,6 +101,7 @@ faq:
 ## 함께 보면 좋은 글
 
 - [1세대 1주택 양도세·생애최초 취득세 — 자금 출처와 증여](/one-house-capital-gains-first-home-2026/)
+- [장기보유특별공제 80%와 2028년 개편 — 살았는지가 절반](/capital-gains-deduction-2028/)
 - [가족 간 계좌이체·차용증 — 적정이자율 4.6%와 증여재산공제](/gift-tax-family-loan-2026-2027/)
 - [매매 vs 전세 vs 월세, 2년·5년 총비용과 손익분기](/buy-vs-jeonse-vs-rent-2026/)
 - [신생아 특례 버팀목 전세대출과 전세보증보험 거절 사유](/newborn-jeonse-loan-vs-guarantee-2026/)

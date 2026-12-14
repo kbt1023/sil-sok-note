@@ -115,6 +115,7 @@ faq:
 - [일시적 1세대 2주택 비과세·취득세·양도세 — 종전주택 2년·3년](/temporary-two-home-capital-gains-2026/)
 - [매매 vs 전세 vs 월세, 2년·5년 총비용과 손익분기](/buy-vs-jeonse-vs-rent-2026/)
 - [부모급여·아동수당·첫만남이용권 출산·육아 지원금 총정리](/childbirth-parental-allowance-2026-2027/)
+- [상속세 공제·세율 — 일괄 5억·배우자 30억, 상속인 구성이 세금을 가릅니다](/inheritance-tax-deduction-2026-2027/)
 - [청약통장 소득공제·전환·대출 정리](/housing-subscription-dream-2026-2027/)
 - [12월 31일 마감 6가지 — 에너지바우처부터 혼인신고까지](/december-2026-benefit-deadlines/)
 - [2027년 1월 달력 — 4대보험료와 연말정산 일정](/january-2027-calendar-benefit-tax/)

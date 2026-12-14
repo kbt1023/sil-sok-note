@@ -4022,6 +4022,327 @@
     return html;
   }
 
+  /* ---------- 17) 1세대 1주택 양도소득세 · 장기보유특별공제 ---------- */
+
+  var HIGH_PRICE = 1200000000; // 1세대 1주택 비과세 기준 12억원(소득세법 제89조 제1항 제3호)
+  var GAINS_BASE_DEDUCTION = 2500000; // 양도소득 기본공제 연 250만원(같은 법 제103조)
+
+  // 보유기간 공제율 — 표1(그 외 주택)은 3년 6%부터 연 2%p, 15년 이상 30%.
+  function holdRate1(years) {
+    if (years < 3) return 0;
+    return Math.min(30, 6 + (Math.floor(years) - 3) * 2) / 100;
+  }
+
+  // 1세대 1주택 표2 보유분 — 3년 12%부터 연 4%p, 10년 이상 40%.
+  function holdRate2(years) {
+    if (years < 3) return 0;
+    return Math.min(40, 12 + (Math.floor(years) - 3) * 4) / 100;
+  }
+
+  // 1세대 1주택 표2 거주분 — 2년 8%부터 연 4%p, 10년 이상 40%(2027년 양도분까지).
+  function resideRate2(years) {
+    if (years < 2) return 0;
+    return Math.min(40, 8 + (Math.floor(years) - 2) * 4) / 100;
+  }
+
+  // 2028년 양도분 — 보유 연 2%(최대 20%), 거주 연 6%(최대 60%).
+  function holdRate2_2028(years) {
+    if (years < 3) return 0;
+    return Math.min(20, 6 + (Math.floor(years) - 3) * 2) / 100;
+  }
+
+  function resideRate2_2028(years) {
+    if (years < 2) return 0;
+    return Math.min(60, 12 + (Math.floor(years) - 2) * 6) / 100;
+  }
+
+  // 2029년 이후 — 거주 연 8%만(최대 80%).
+  function resideRate2_2029(years) {
+    if (years < 2) return 0;
+    return Math.min(80, 16 + (Math.floor(years) - 2) * 8) / 100;
+  }
+
+  // 2028년 그 외 주택 — 보유 연 1%(최대 15%), 거주 연 2%(최대 30%).
+  function holdRate1_2028(years) {
+    if (years < 3) return 0;
+    return Math.min(15, 3 + (Math.floor(years) - 3) * 1) / 100;
+  }
+
+  function resideRate1(years) {
+    if (years < 2) return 0;
+    return Math.min(30, 4 + (Math.floor(years) - 2) * 2) / 100;
+  }
+
+  // 양도 시점(2027·2028·2029)별 장기보유특별공제율과 공제 한도.
+  function ltcgRate(o, year) {
+    var single = o.mode === 'single';
+    // 표2는 1세대 1주택이면서 보유 3년 이상·거주 2년 이상일 때만 적용된다(소득세법 시행령 제159조의4).
+    var table2 = single && o.hold >= 3 && o.reside >= 2;
+    var hold = 0;
+    var reside = 0;
+    var cap = Infinity;
+    if (year === 2027) {
+      if (table2) {
+        hold = holdRate2(o.hold);
+        reside = resideRate2(o.reside);
+      } else {
+        hold = holdRate1(o.hold);
+      }
+      cap = Infinity;
+    } else if (year === 2028) {
+      cap = 2000000000;
+      if (table2) {
+        hold = holdRate2_2028(o.hold);
+        reside = resideRate2_2028(o.reside);
+      } else {
+        hold = holdRate1_2028(o.hold);
+        reside = o.reside >= 2 ? resideRate1(o.reside) : 0;
+        // 그 외 주택은 보유·거주 공제율 중 높은 것만 적용한다.
+        if (reside > hold) hold = 0;
+        else reside = 0;
+      }
+    } else {
+      cap = 1000000000;
+      if (table2) {
+        reside = resideRate2_2029(o.reside);
+      } else {
+        reside = o.reside >= 2 ? resideRate1(o.reside) : 0;
+      }
+    }
+    return { rate: hold + reside, hold: hold, reside: reside, table2: table2, cap: cap };
+  }
+
+  // 한 시점(2027·2028·2029년 양도) 기준 양도소득세 계산.
+  function gainsTax(o, year) {
+    var gain = o.amount - o.cost - o.expense;
+    if (gain <= 0) {
+      return { gain: gain, ratio: 0, taxable: 0, rate: 0, deduction: 0, income: 0, base: 0, tax: 0, local: 0, total: 0 };
+    }
+    // 1세대 1주택은 양도가액 12억원 초과분 비율만 과세한다(소득세법 제95조 제3항).
+    var ratio = 1;
+    if (o.mode === 'single' && o.hold >= 2) {
+      ratio = o.amount > HIGH_PRICE ? (o.amount - HIGH_PRICE) / o.amount : 0;
+    }
+    var taxable = gain * ratio;
+    var r = ltcgRate(o, year);
+    var deduction = Math.min(gain * r.rate * ratio, r.cap);
+    var income = taxable - deduction;
+    var base = Math.max(0, income - GAINS_BASE_DEDUCTION);
+    var tax = baseTax(base);
+    var local = Math.round(tax * 0.1);
+    return {
+      gain: gain,
+      ratio: ratio,
+      taxable: taxable,
+      rate: r.rate,
+      holdRate: r.hold,
+      resideRate: r.reside,
+      table2: r.table2,
+      cap: r.cap,
+      capped: gain * r.rate * ratio > r.cap,
+      deduction: deduction,
+      income: income,
+      base: base,
+      tax: tax,
+      local: local,
+      total: tax + local
+    };
+  }
+
+  // 세 시점의 총 납부액을 세로 막대로 그린다.
+  function gainsBar(items) {
+    var max = 1;
+    items.forEach(function (it) {
+      if (it.value > max) max = it.value;
+    });
+    var x0 = 46;
+    var x1 = 400;
+    var y0 = 26;
+    var y1 = 142;
+    var slot = (x1 - x0) / items.length;
+    var bw = Math.min(64, Math.round(slot * 0.46));
+    var out = '';
+    out += '<line class="cc-axis" x1="' + x0 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + y1 + '"/>';
+    out += '<text class="cc-axis" x="0" y="' + (y0 + 4) + '">' + shortWon(max) + '</text>';
+    out += '<text class="cc-axis" x="0" y="' + (y1 + 4) + '">0원</text>';
+    items.forEach(function (it, i) {
+      var cx = x0 + slot * (i + 0.5);
+      var h = it.value > 0 ? Math.max(3, Math.round(((y1 - y0) * it.value) / max)) : 0;
+      if (h > 0) {
+        out +=
+          '<rect class="cc-bar' +
+          (it.hi ? ' is-spouse' : ' is-mine') +
+          '" x="' +
+          Math.round(cx - bw / 2) +
+          '" y="' +
+          (y1 - h) +
+          '" width="' +
+          bw +
+          '" height="' +
+          h +
+          '" rx="3"><title>' +
+          esc(it.label) +
+          ' ' +
+          won(it.value) +
+          '</title></rect>';
+        out +=
+          '<text class="cc-axis" x="' +
+          Math.round(cx) +
+          '" y="' +
+          (y1 - h - 6) +
+          '" text-anchor="middle">' +
+          shortWon(it.value) +
+          '</text>';
+      } else {
+        out +=
+          '<text class="cc-axis" x="' + Math.round(cx) + '" y="' + (y1 - 8) + '" text-anchor="middle">0원</text>';
+      }
+      out += '<text class="cc-axis" x="' + Math.round(cx) + '" y="' + (y1 + 16) + '" text-anchor="middle">' + esc(it.label) + '</text>';
+    });
+    return (
+      '<figure class="calc-chart"><figcaption>양도 시점별 총 납부세액(양도소득세+지방소득세)</figcaption>' +
+      '<svg viewBox="0 0 420 178" role="img" aria-label="2027년·2028년·2029년 양도 시 총 납부세액 막대 그래프">' +
+      out +
+      '</svg></figure>'
+    );
+  }
+
+  function calcCapitalGains(form) {
+    var o = {
+      cost: man(form, 'cost'),
+      amount: man(form, 'amount'),
+      expense: man(form, 'expense'),
+      hold: num(form, 'hold'),
+      reside: num(form, 'reside'),
+      mode: pick(form, 'mode', 'single')
+    };
+    if (o.mode !== 'single' && o.mode !== 'multi') o.mode = 'single';
+    if (!o.amount || !o.cost) {
+      return '<p class="calc-placeholder">취득가액과 양도가액을 넣으면 양도소득세와 장기보유특별공제를 한 단계씩 계산합니다.</p>';
+    }
+
+    var t2027 = gainsTax(o, 2027);
+    var t2028 = gainsTax(o, 2028);
+    var t2029 = gainsTax(o, 2029);
+    var single = o.mode === 'single';
+    var rate27 = ltcgRate(o, 2027);
+    var highPrice = o.amount > HIGH_PRICE;
+    var big = t2027.total;
+
+    var html = '';
+    if (t2027.gain <= 0) {
+      html +=
+        '<p class="calc-big"><span>양도차익이 없어 양도소득세</span><strong>0원</strong></p>' +
+        '<p class="calc-sub">취득가액(' +
+        wonBig(o.cost) +
+        ')과 필요경비(' +
+        wonBig(o.expense) +
+        ')를 더한 금액이 양도가액(' +
+        wonBig(o.amount) +
+        ')보다 큽니다. 이 경우 양도차익이 없어 세금이 붙지 않습니다.</p>';
+      return html;
+    }
+
+    html +=
+      '<p class="calc-big"><span>2027년까지 양도하면 총 납부세액</span><strong>' +
+      wonBig(big) +
+      '</strong></p>' +
+      '<p class="calc-sub">' +
+      (single && t2027.ratio === 0
+        ? '양도가액이 12억원 이하라 1세대 1주택 비과세가 적용됩니다.'
+        : '과세표준 ' +
+          wonBig(t2027.base) +
+          ' · 장기보유특별공제 ' +
+          wonBig(t2027.deduction) +
+          ' · 전체 양도차익 ' +
+          wonBig(t2027.gain) +
+          ' 대비 총 부담 ' +
+          pct(t2027.gain > 0 ? t2027.total / t2027.gain : 0, 1)) +
+      '</p>';
+
+    if (single && t2027.ratio === 0) {
+      html +=
+        '<p class="calc-tip">1세대 1주택 비과세는 보유 2년 이상(취득 당시 조정대상지역이면 거주 2년 이상)이 요건입니다. 12억원을 넘겨 팔면 넘는 비율만큼만 과세되고, 그 부분에도 아래 장기보유특별공제가 붙습니다.</p>';
+    }
+    if (single && o.hold < 2) {
+      html +=
+        '<p class="calc-warn">보유기간이 2년 미만이라 1세대 1주택 비과세를 받을 수 없습니다. 12억원 이하 부분까지 전부 과세하고, 장기보유특별공제도 받지 못합니다(3년 이상 보유부터 적용).</p>';
+    } else if (single && highPrice && o.reside < 2) {
+      html +=
+        '<p class="calc-warn">거주기간이 2년 미만이라 1세대 1주택 장기보유특별공제(표2)를 쓰지 못하고, 일반 공제율(연 2%·최대 30%)만 적용됩니다. 같은 집을 거주 2년 이상 채워 팔면 세금이 크게 줄어듭니다.</p>';
+    }
+    if (!single) {
+      html +=
+        '<p class="calc-warn">다주택으로 계산했습니다. 조정대상지역 2주택 이상은 2026년 5월 9일부터 양도세 중과가 다시 적용되어 기본세율에 20%포인트(3주택 이상 30%포인트)가 붙고 장기보유특별공제가 전부 배제됩니다. 그 경우 실제 세금은 이 결과보다 훨씬 많습니다.</p>';
+    }
+
+    var row = function (label, value, strong) {
+      return '<tr><td>' + label + '</td><td>' + (strong ? '<strong>' + value + '</strong>' : value) + '</td></tr>';
+    };
+    html +=
+      '<table class="calc-table"><caption>2027년까지 양도 기준 — 단계별 계산</caption>' +
+      '<thead><tr><th scope="col">단계</th><th scope="col">금액</th></tr></thead><tbody>' +
+      row('양도가액', wonBig(o.amount)) +
+      row('취득가액 + 필요경비', wonBig(o.cost) + ' + ' + wonBig(o.expense)) +
+      row('양도차익', wonBig(t2027.gain), true) +
+      (single && t2027.ratio > 0 && t2027.ratio < 1
+        ? row('12억원 초과 과세비율', pct(t2027.ratio, 2) + ' (과세 양도차익 ' + wonBig(t2027.taxable) + ')') +
+          ''
+        : '') +
+      row(
+        '장기보유특별공제율 (보유 ' + Math.floor(o.hold) + '년·거주 ' + Math.floor(o.reside) + '년)',
+        pct(rate27.rate, 0) + ' — 보유 ' + pct(rate27.hold, 0) + ' + 거주 ' + pct(rate27.reside, 0)
+      ) +
+      row('장기보유특별공제액', (t2027.deduction > 0 ? '−' : '') + wonBig(t2027.deduction)) +
+      row('양도소득금액', wonBig(t2027.income)) +
+      row('기본공제', (Math.min(GAINS_BASE_DEDUCTION, Math.max(0, t2027.income)) > 0 ? '−' : '') + wonBig(Math.min(GAINS_BASE_DEDUCTION, Math.max(0, t2027.income))), false) +
+      row('과세표준', wonBig(t2027.base), true) +
+      row('산출세액(기본세율 6~45%)', wonBig(t2027.tax)) +
+      row('지방소득세(10%)', wonBig(t2027.local)) +
+      row('합계', wonBig(t2027.total), true) +
+      '</tbody></table>';
+
+    var row3 = function (label, a, b, c, strong) {
+      var f = function (v) {
+        return strong ? '<strong>' + v + '</strong>' : v;
+      };
+      return '<tr><td>' + label + '</td><td>' + f(a) + '</td><td>' + f(b) + '</td><td>' + f(c) + '</td></tr>';
+    };
+    html +=
+      '<table class="calc-table"><caption>양도 시점별 비교 — 같은 집을 2027년·2028년·2029년에 팔면</caption>' +
+      '<thead><tr><th scope="col">항목</th><th scope="col">2027년까지</th><th scope="col">2028년</th><th scope="col">2029년 이후</th></tr></thead><tbody>' +
+      row3('장기보유 공제율', pct(ltcgRate(o, 2027).rate, 0), pct(ltcgRate(o, 2028).rate, 0), pct(ltcgRate(o, 2029).rate, 0)) +
+      row3('공제액', wonBig(t2027.deduction), wonBig(t2028.deduction), wonBig(t2029.deduction)) +
+      row3('과세표준', wonBig(t2027.base), wonBig(t2028.base), wonBig(t2029.base)) +
+      row3('양도소득세', wonBig(t2027.tax), wonBig(t2028.tax), wonBig(t2029.tax)) +
+      row3('지방소득세 포함', wonBig(t2027.total), wonBig(t2028.total), wonBig(t2029.total), true) +
+      '</tbody></table>';
+
+    html += gainsBar([
+      { label: '2027년', value: t2027.total, hi: false },
+      { label: '2028년', value: t2028.total, hi: false },
+      { label: '2029년 이후', value: t2029.total, hi: true }
+    ]);
+
+    if (t2028.capped || t2029.capped) {
+      html +=
+        '<p class="calc-warn">공제액이 한도를 넘었습니다. 2028년 양도분은 납세자별·주택별 각 20억원, 2029년 이후는 각 10억원까지만 공제합니다. 이 계산에서는 ' +
+        (t2028.capped ? '2028년 ' + wonBig(t2028.cap) + ' · ' : '') +
+        (t2029.capped ? '2029년 ' + wonBig(t2029.cap) + ' ' : '') +
+        '으로 잘렸습니다.</p>';
+    }
+
+    html +=
+      '<p class="calc-note-inline">' +
+      (single
+        ? '1세대 1주택 장기보유특별공제는 <strong>보유 연 4% + 거주 연 4%</strong>(각 최대 40%, 합계 80%)입니다. 10년 보유만 하고 살지 않았다면 40%에서 멈추고, 10년을 실제로 살아야 80%가 됩니다. 2028년 1월 1일 이후 양도분부터는 <strong>보유 연 2% + 거주 연 6%</strong>, 2029년부터는 <strong>거주 연 8%만</strong> 인정합니다(2026년 12월 2일 국회 의결·공포 전).'
+        : '다주택·비과세 요건 미충족 주택은 보유기간 공제만 받습니다(3년 6%부터 연 2%, 15년 이상 30%). 2028년에는 보유 공제가 절반(연 1%·최대 15%)으로 줄고 거주 공제(연 2%·최대 30%)와 비교해 높은 쪽만, 2029년부터는 거주 공제만 적용합니다.') +
+      '</p>' +
+      '<p class="calc-src">근거: <a href="/capital-gains-deduction-2028/">장기보유특별공제 80%와 2028년 개편 — 거주 중심으로</a> · <a href="/one-house-capital-gains-first-home-2026/">1세대 1주택 양도세 비과세 12억·2년</a> · <a href="/temporary-two-home-capital-gains-2026/">일시적 1세대 2주택 처분기한</a> · 소득세법 제55조·제89조·제95조·제103조, 시행령 제159조의4·제160조, 소득세법 일부개정법률안(대안, 의안 2223414)</p>';
+
+    return html;
+  }
+
   /* ---------- 연결 ---------- */
 
   var CALCS = {
@@ -4040,7 +4361,8 @@
     dsr_limit: calcDsrLimit,
     severance_tax: calcSeveranceTax,
     parental_leave: calcParentalLeave,
-    gift_tax: calcGiftTax
+    gift_tax: calcGiftTax,
+    capital_gains: calcCapitalGains
   };
 
   // 계산기 결과의 표가 모바일에서 눌려 읽기 어렵지 않게, 5열 이상은 가로 스크롤 상자에 담는다.
@@ -4332,6 +4654,9 @@
       calcSeveranceTax: calcSeveranceTax,
       calcParentalLeave: calcParentalLeave,
       calcGiftTax: calcGiftTax,
+      calcCapitalGains: calcCapitalGains,
+      gainsTax: gainsTax,
+      ltcgRate: ltcgRate,
       giftTaxOn: giftTaxOn,
       plCap: plCap,
       plPay: plPay,

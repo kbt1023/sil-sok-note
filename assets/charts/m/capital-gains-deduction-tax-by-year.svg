@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 317" width="380" height="317" role="img" aria-label="같은 집, 언제 팔면 얼마">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="317" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">같은 집, 언제 팔면 얼마</text>
+<text class="s" x="18" y="62" font-size="13">8억 취득·16억 양도·10년 보유·거주 2년 · 지방소득세</text>
+<text class="s" x="18" y="80" font-size="13">포함</text>
+<text class="t" x="18" y="104" font-size="15">2029년 이후</text>
+<text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">4,724만원</text>
+<rect class="track" x="18" y="112" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="112" width="313" height="8" rx="4"/>
+<text class="t" x="18" y="150" font-size="15">2028년</text>
+<text class="v" x="362" y="150" font-size="15" font-weight="700" text-anchor="end">3,441만원</text>
+<rect class="track" x="18" y="158" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="158" width="228" height="8" rx="4"/>
+<text class="t" x="18" y="196" font-size="15">2027년까지</text>
+<text class="v" x="362" y="196" font-size="15" font-weight="700" text-anchor="end">2,209만원</text>
+<rect class="track" x="18" y="204" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="204" width="146" height="8" rx="4"/>
+<line class="rule" x1="18" y1="229" x2="362" y2="229"/>
+<text class="s" x="18" y="246" font-size="13">2027년 2,209만 3,500원, 2028년 3,441만 3,500원,</text>
+<text class="s" x="18" y="263" font-size="13">2029년 4,724만 5,000원입니다. 거주를 10년으로</text>
+<text class="s" x="18" y="280" font-size="13">늘리면 세 시점 모두 80%가 되어 480만 1,500원으로</text>
+<text class="s" x="18" y="297" font-size="13">같아집니다.</text>
+</svg>

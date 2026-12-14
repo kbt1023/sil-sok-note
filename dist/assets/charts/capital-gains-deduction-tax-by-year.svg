@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 444" width="900" height="444" role="img" aria-label="같은 집, 언제 팔면 얼마">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="444" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">같은 집, 언제 팔면 얼마</text>
+<text class="s" x="52" y="96" font-size="20">8억 취득·16억 양도·10년 보유·거주 2년 · 지방소득세 포함</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">2029년 이후</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="359" height="30" rx="6"/>
+<text class="v" x="693" y="156" font-size="21" font-weight="700">4,724만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">2028년</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="261" height="30" rx="6"/>
+<text class="v" x="595" y="220" font-size="21" font-weight="700">3,441만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">2027년까지</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="168" height="30" rx="6"/>
+<text class="v" x="502" y="284" font-size="21" font-weight="700">2,209만원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">2027년 2,209만 3,500원, 2028년 3,441만 3,500원, 2029년 4,724만 5,000원입니다. 거주를</text>
+<text class="s" x="52" y="428" font-size="16">10년으로 늘리면 세 시점 모두 80%가 되어 480만 1,500원으로 같아집니다.</text>
+</svg>
