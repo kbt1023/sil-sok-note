@@ -635,6 +635,32 @@ function layout({
 <meta name="google-adsense-account" content="${config.adsenseClient}">`
     : '<!-- AdSense 승인 후 site.config.js의 adsenseClient를 채우면 이 위치에 광고 스크립트가 삽입됩니다. -->';
 
+  // Google 애널리틱스 4: 방문 통계용. IP는 익명화하고, 계산기 입력값이 담기는 주소 쿼리(?calc=)는
+  // page_location·page_referrer에서 지워 애널리틱스로 넘기지 않는다(개인 금액이 통계에 남지 않도록).
+  const analytics = config.gaMeasurementId
+    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${config.gaMeasurementId}"></script>
+<script>
+(function(){
+  var DROP=['calc'];
+  function clean(href){
+    try{
+      var u=new URL(href,location.href);
+      for(var i=0;i<DROP.length;i++)u.searchParams.delete(DROP[i]);
+      return u.origin+u.pathname+(u.search||'')+(u.hash||'');
+    }catch(e){return location.origin+location.pathname;}
+  }
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());
+  gtag('config','${config.gaMeasurementId}',{
+    anonymize_ip:true,
+    page_location:clean(location.href),
+    page_referrer:document.referrer?clean(document.referrer):undefined
+  });
+})();
+</script>`
+    : '';
+
   return `<!doctype html>
 <html lang="${config.lang}">
 <head>
@@ -671,6 +697,7 @@ ${themeScript()}
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 ${adsense}
+${analytics}
 ${ld}
 </head>
 <body${active ? ` data-section="${active}"` : ''} id="top">

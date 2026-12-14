@@ -22,6 +22,9 @@ module.exports = {
   contactEmail: 'kbt1023@gmail.com',
   // AdSense 게시자 ID (2026-12-13 silsok-note.com 심사 신청용)
   adsenseClient: 'ca-pub-7862877645070914',
+  // Google Analytics 4 측정 ID (2026-12-15 실속노트 전용 계정·속성 생성)
+  // build.js가 이 값을 <head>의 gtag.js에 넣고, 계산기 입력값이 담기는 ?calc= 쿼리는 전송하지 않는다.
+  gaMeasurementId: 'G-8270F8HMW4',
   startYear: 2026,
   categories: [
     {

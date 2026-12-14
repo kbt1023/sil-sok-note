@@ -37,6 +37,27 @@
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
 <meta name="google-adsense-account" content="ca-pub-7862877645070914">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8270F8HMW4"></script>
+<script>
+(function(){
+  var DROP=['calc'];
+  function clean(href){
+    try{
+      var u=new URL(href,location.href);
+      for(var i=0;i<DROP.length;i++)u.searchParams.delete(DROP[i]);
+      return u.origin+u.pathname+(u.search||'')+(u.hash||'');
+    }catch(e){return location.origin+location.pathname;}
+  }
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());
+  gtag('config','G-8270F8HMW4',{
+    anonymize_ip:true,
+    page_location:clean(location.href),
+    page_referrer:document.referrer?clean(document.referrer):undefined
+  });
+})();
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://silsok-note.com/"},{"@type":"ListItem","position":2,"name":"계산기","item":"https://silsok-note.com/tools/"},{"@type":"ListItem","position":3,"name":"주담대 갈아타기","item":"https://silsok-note.com/tools/refinance/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실속노트 주담대 갈아타기 계산기","url":"https://silsok-note.com/tools/refinance/","description":"주담대를 더 낮은 금리로 갈아탈 때 중도상환수수료와 부대비용을 회수하는 데 걸리는 개월을 계산합니다. 은행별 수수료율 프리셋과 3년 룰을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.","inLanguage":"ko-KR","applicationCategory":"FinanceApplication","applicationSubCategory":"세금·생활경제 계산기","operatingSystem":"웹 브라우저","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["주담대 갈아타기 — 중도상환수수료를 회수하는 손익분기 개월"],"publisher":{"@type":"Organization","name":"실속노트","url":"https://silsok-note.com/","logo":{"@type":"ImageObject","url":"https://silsok-note.com/assets/logo.png","width":512,"height":512}}}</script>
 </head>
