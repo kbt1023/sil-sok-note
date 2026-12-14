@@ -3129,9 +3129,7 @@ html.js .calc-actions {
     min-width: 0;
   }
 
-  .prose table:has(thead th:nth-child(5)) {
-    min-width: 540px;
-  }
+  /* 5열 이상 표의 최소 폭은 561~760px 구간에만 둔다(560px 이하에서는 카드형으로 펼친다). */
 
   /* 4열 이하 표는 머리글도 줄바꾸고 여백을 줄여 화면 폭에 맞춘다(5열 이상은 그대로 넘겨 본다). */
   .prose table:not(:has(thead th:nth-child(5))) thead th {
@@ -3179,6 +3177,12 @@ html.js .calc-actions {
 
   .table-outer.is-scrollable::after {
     height: calc(100% - 28px);
+  }
+}
+
+@media (min-width: 561px) and (max-width: 760px) {
+  .prose table:has(thead th:nth-child(5)) {
+    min-width: 540px;
   }
 }
 
