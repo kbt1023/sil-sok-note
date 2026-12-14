@@ -2,7 +2,7 @@
 title: "주담대 갈아타기, 중도상환수수료 손익분기"
 description: "금리를 0.5%포인트 낮춰도 중도상환수수료와 부대비용이 이자 절감액을 먼저 먹습니다. 2026년 은행별 수수료율과 3년 룰 계산식, 인지세·근저당 비용까지 넣어 3억·5억 대출의 손익분기 개월을 숫자로 직접 계산했습니다."
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 image: /assets/og/mortgage-refinance-prepayment-fee-2027.png
 category: spend
 tags: [주담대, 대환대출, 중도상환수수료, 금리인하, 대출갈아타기]

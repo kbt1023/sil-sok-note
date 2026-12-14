@@ -699,6 +699,12 @@
         outer.classList.add('is-sortable');
       }
 
+      // 빈 칸('—', '-', 공백)은 오름차순·내림차순 어느 쪽에서도 항상 맨 뒤로 보낸다.
+      // 카드형(560px 이하)에서 빈 칸은 화면에서 감춰지므로, 앞에 남아 있으면 정렬이 안 된 것처럼 보인다.
+      function isBlankCell(raw) {
+        return /^[\s—–\-]*$/.test(raw);
+      }
+
       var state = { col: -1, dir: 0 };
 
       function paintHeaders() {
@@ -730,27 +736,41 @@
         }
         var info = cols[state.col];
         var dir = state.dir;
-        originals
-          .map(function (r, i) {
-            var cell = r.cells[state.col];
-            var raw = cell ? cellText(cell) : '';
-            return { r: r, i: i, key: info && info.numeric ? sortKey(raw) : raw };
-          })
+        var items = originals.map(function (r, i) {
+          var cell = r.cells[state.col];
+          var raw = cell ? cellText(cell) : '';
+          var key = info && info.numeric ? sortKey(raw) : raw;
+          return { r: r, i: i, key: key, blank: isBlankCell(raw) || (info && info.numeric && key === null) };
+        });
+        var rows_ = [];
+        var blankRows = [];
+        items.forEach(function (x) {
+          (x.blank ? blankRows : rows_).push(x);
+        });
+        rows_
           .sort(function (a, b) {
             var cmp;
             if (info && info.numeric) {
-              var ka = a.key === null ? Number.NEGATIVE_INFINITY : a.key;
-              var kb = b.key === null ? Number.NEGATIVE_INFINITY : b.key;
-              cmp = ka - kb;
+              cmp = a.key - b.key;
             } else {
               cmp = String(a.key).localeCompare(String(b.key), 'ko');
             }
             if (cmp === 0) cmp = a.i - b.i;
             return dir === 1 ? cmp : -cmp;
           })
+          .concat(blankRows)
           .forEach(function (x) {
             tbody.appendChild(x.r);
           });
+      }
+
+      function hasBlank(col) {
+        var info = cols[col];
+        return originals.some(function (r) {
+          var cell = r.cells[col];
+          var raw = cell ? cellText(cell) : '';
+          return isBlankCell(raw) || (info && info.numeric && sortKey(raw) === null);
+        });
       }
 
       function setSort(col, dir) {
@@ -761,7 +781,13 @@
         if (dir === 0) {
           toast('표를 원래 순서로 되돌렸습니다.');
         } else {
-          toast(cols[col].label + ' 기준 ' + (dir === 1 ? '오름차순' : '내림차순') + '으로 정렬했습니다.');
+          toast(
+            cols[col].label +
+              ' 기준 ' +
+              (dir === 1 ? '오름차순' : '내림차순') +
+              '으로 정렬했습니다.' +
+              (hasBlank(col) ? ' 빈 칸은 맨 뒤로 보냈습니다.' : '')
+          );
         }
       }
 

@@ -2,7 +2,7 @@
 title: "퇴직금 vs IRP 연금, 세후 실수령 비교"
 description: "같은 퇴직금도 일시금이면 퇴직소득세를 다 내고, IRP 연금이면 30~50%를 덜 냅니다. 퇴직금 3,000만·5,000만·1억원의 일시금과 10년·20년 연금 실수령을 계산하고, 사적연금 1,500만원 과세 기준과 건보료 피부양자 2,000만원 기준의 차이를 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 image: /assets/og/severance-vs-retirement-pension-irp-2026.png
 category: tax
 tags: [퇴직금, 퇴직연금, IRP, 퇴직소득세, 연금수령한도, 건강보험 피부양자]

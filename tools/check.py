@@ -10,7 +10,9 @@
 - 개인정보·내부 경로 문자열 노출
 """
 import json
+import os
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -215,6 +217,42 @@ def check_image_licenses():
         if name not in used and reg.get("staleWarning", True):
             warnings.append(f"image-licenses: {name} — 등록부에는 있으나 본문에서 쓰지 않음")
     stats["official_images"] = len(used)
+
+
+def check_updated_dates():
+    """글·고정 페이지의 `updated`가 실제 마지막 수정일(커밋 날짜)보다 뒤처지지 않는지 본다.
+
+    사이트맵 lastmod와 Article.dateModified가 이 값에서 나오므로, 본문을 고치고
+    `updated`를 그대로 두면 구글에 "안 바뀌었다"고 알리는 셈이 된다(20차 발견).
+    git 기록이 없는 환경(얕은 클론 등)에서는 이 검사만 건너뜀다.
+    """
+    env = dict(os.environ, TZ="Asia/Seoul")
+    for folder in (ROOT / "posts", ROOT / "pages"):
+        for path in sorted(folder.glob("*.md")):
+            head = path.read_text(encoding="utf-8")[:1200]
+            date_m = re.search(r"^date:\s*(\d{4}-\d{2}-\d{2})\s*$", head, re.M)
+            upd_m = re.search(r"^updated:\s*(\S+)\s*$", head, re.M)
+            rel = path.relative_to(ROOT).as_posix()
+            if not date_m:
+                continue
+            updated = upd_m.group(1) if upd_m else date_m.group(1)
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
+                errors.append(f"{rel}: updated 형식 '{updated}'")
+                continue
+            if updated < date_m.group(1):
+                errors.append(f"{rel}: updated({updated})가 date({date_m.group(1)})보다 빠름")
+            if not upd_m:
+                warnings.append(f"{rel}: updated 없음(date 사용)")
+            try:
+                out = subprocess.run(
+                    ["git", "log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%d", "--", rel],
+                    cwd=ROOT, capture_output=True, text=True, timeout=15, env=env,
+                )
+            except (OSError, subprocess.SubprocessError):
+                return
+            commit = out.stdout.strip()
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", commit) and commit > updated:
+                warnings.append(f"{rel}: updated {updated} < 마지막 커밋 {commit} — tools/sync-updated.py 실행")
 
 
 def main():
@@ -1256,6 +1294,7 @@ def main():
             errors.append(f"{slug}: '{expect}' 링크 없음")
 
     check_image_licenses()
+    check_updated_dates()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 검사")
     shown = 0

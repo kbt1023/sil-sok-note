@@ -2,7 +2,7 @@
 title: "건강보험 피부양자 탈락 기준과 보험료 줄이기"
 description: "피부양자는 소득 2,000만원·사업소득·재산 과표 5.4억원 세 기준을 모두 넘겨야 탈락합니다. 탈락했을 때 지역가입자 보험료(소득월액 7.19%+재산 점수 211.5원)와 임의계속가입 보험료(퇴직 전 보수월액의 3.595%)를 사례로 비교했습니다."
 date: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 image: /assets/og/health-insurance-dependent-voluntary-2026.png
 category: benefit
 deadline: 2027-11-30

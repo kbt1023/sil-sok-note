@@ -2,7 +2,7 @@
 title: "2027년 8~12월 신고 달력 — 종부세까지"
 description: "2027년 8월부터 12월까지의 신고·납부 마감을 날짜순으로 정리했습니다. 8월 31일 주민세·법인세 중간예납, 9월 17일 근로장려금, 9월 30일 재산세, 10월 25일 부가세, 11월 30일 중간예납, 12월 15일 종부세를 2027년 달력으로 확인했습니다."
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-15
 image: /assets/og/august-december-2027-calendar-tax-benefit.png
 category: benefit
 deadline: 2027-08-31

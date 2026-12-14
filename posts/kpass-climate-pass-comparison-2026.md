@@ -2,7 +2,7 @@
 title: "K-패스 2026 — 환급률과 12월 31일 마감"
 description: "2026년 12월 K-패스는 모두의카드로 바뀌었고 기후동행카드는 8월 29일로 끝났습니다. 정률형과 정액형 손익분기 7만 7,500원, 시차출퇴근 30%p 특례, 청년·저소득 유형별 월 교통비 환급액을 직접 계산했습니다."
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 image: /assets/og/kpass-climate-pass-comparison-2026.png
 category: benefit
 category_label: "지원금·환급금"

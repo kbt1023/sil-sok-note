@@ -2,7 +2,7 @@
 title: "신용점수 관리와 스트레스 DSR 대출 한도"
 description: "2026년 11월 신용점수 인접 구간 가운데 31곳에서 금리가 역전됐습니다. KCB·NICE가 보는 항목과 900점의 의미, 스트레스 DSR 3단계가 주담대 한도를 3억 3,679만원에서 2억 8,405만원으로 줄이는 계산을 정리했습니다."
 date: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 image: /assets/og/credit-score-dsr-loan-rate-2026.png
 category: spend
 tags: [신용점수, 스트레스DSR, 주담대한도, 전세대출, 금리우대, KCB, NICE]

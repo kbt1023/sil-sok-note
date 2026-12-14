@@ -2,7 +2,7 @@
 title: "전세보증금 반환보증 — HUG·HF·SGI 보증료 비교"
 description: "전세보증금 반환보증 보증료는 HUG 연 0.097~0.211%, HF 0.04~0.18%, SGI 0.229~0.260%입니다. 공시가격 126% 룰, 계약기간 절반 신청 기한, 2026년 10월에 바뀐 가입 규칙과 최대 40만원 보증료 지원까지 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 image: /assets/og/jeonse-guarantee-hug-hf-sgi-2026.png
 category: benefit
 tags: [전세보증금반환보증, HUG, 전세지킴보증, SGI, 보증료지원, 전세사기]

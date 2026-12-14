@@ -2,7 +2,7 @@
 title: "ISA 2026 비과세 한도와 2027 생산적금융 ISA"
 description: "2026년 ISA는 일반형 200만원, 서민형·농어민형 400만원까지 비과세입니다. 12월 31일까지 채울 한도, 만기 후 60일 연금계좌 전환 공제, 2027년 생산적금융 ISA와의 차이를 법 조문과 12월 2일 국회 의결안으로 확인했습니다."
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 image: /assets/og/isa-tax-free-2026-2027.png
 category: tax
 deadline: 2026-12-31

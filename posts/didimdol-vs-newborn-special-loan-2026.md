@@ -2,7 +2,7 @@
 title: "디딤돌 vs 신생아 특례대출 — 금리·한도 비교"
 description: "2026년 12월 기준 디딤돌대출과 신생아 특례대출의 소득·순자산·주택가격·한도·LTV·금리를 한 표에 놓았습니다. 4억 5,000만원 집을 6,000만원 소득으로 살 때 한도가 2억원과 3억 1,500만원으로 갈리는 계산과 5년 뒤 금리 인상까지 정리했습니다."
 date: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 image: /assets/og/didimdol-vs-newborn-special-loan-2026.png
 category: spend
 tags: [디딤돌대출, 신생아특례대출, 정책대출, LTV, DTI, 주택도시기금, 내집마련]
@@ -142,7 +142,9 @@ faq:
 
 내 소득과 집값으로 한도를 바로 보고 싶다면 [매매 vs 전세 vs 월세 3-way 시뮬레이터](/tools/buy_vs_rent/)로 보유 비용을, [스트레스 DSR 한도 시뮬레이터](/tools/dsr_limit/)로 시중은행 주담대 한도를 함께 확인해 보세요. 정책대출은 DSR이 적용되지 않아 같은 소득이라도 한도가 크게 다릅니다. 그 구조는 [신용점수·스트레스 DSR](/credit-score-dsr-loan-rate-2026/)에 정리했습니다.
 
-청약통장 소득공제와 청년 주택드림 대출은 [청약통장 소득공제·전환](/housing-subscription-dream-2026-2027/), 취득세와 보유세까지 넣은 매매 판단은 [매매 vs 전세 vs 월세](/buy-vs-jeonse-vs-rent-2026/)에서 이어집니다. 1주택자가 비과세를 받는 조건은 [1세대 1주택 양도세](/one-house-capital-gains-first-home-2026/)에, 같은 출산 가구가 전세를 구할 때 보는 [신생아 특례 버팀목 전세대출](/newborn-jeonse-loan-vs-guarantee-2026/)은 따로 정리했습니다. 사업자라면 [노란우산 vs 연금저축·IRP](/yellow-umbrella-vs-irp-tax-2026/)로 절세 쪽을 함께 볼 수 있습니다.
+청약통장 소득공제와 청년 주택드림 대출은 [청약통장 소득공제·전환](/housing-subscription-dream-2026-2027/), 취득세와 보유세까지 넣은 매매 판단은 [매매 vs 전세 vs 월세](/buy-vs-jeonse-vs-rent-2026/)에서 이어집니다.
+
+1주택자가 비과세를 받는 조건은 [1세대 1주택 양도세](/one-house-capital-gains-first-home-2026/)에, 같은 출산 가구가 전세를 구할 때 보는 [신생아 특례 버팀목 전세대출](/newborn-jeonse-loan-vs-guarantee-2026/)은 따로 정리했습니다. 사업자라면 [노란우산 vs 연금저축·IRP](/yellow-umbrella-vs-irp-tax-2026/)로 절세 쪽을 함께 볼 수 있습니다.
 
 ## 확인한 자료
 

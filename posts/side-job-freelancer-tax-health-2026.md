@@ -2,7 +2,7 @@
 title: "투잡·프리랜서 3.3% 환급과 건보료"
 description: "3.3%를 뗀 부업 소득은 5월에 근로소득과 합산돼 15~24% 세율로 다시 계산되고, 연 2,000만원을 넘으면 건강보험 보수 외 소득월액보험료가 매달 붙습니다. 환급과 추가 납부, 월 보험료를 사례로 계산했습니다."
 date: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 image: /assets/og/side-job-freelancer-tax-health-2026.png
 category: tax
 deadline: 2027-05-31
