@@ -1499,7 +1499,9 @@
       ' · ' +
       (Math.abs(diff) < 1
         ? '차이 없음'
-        : (diff > 0 ? '월 ' + won(diff) + ' 더 받음' : '월 ' + won(-diff) + ' 적음')) +
+        : diff > 0
+        ? year + '년이 월 ' + won(diff) + ' 더 받음'
+        : otherYear + '년이 월 ' + won(-diff) + ' 더 받음') +
       '</p>';
 
     var insRows =
