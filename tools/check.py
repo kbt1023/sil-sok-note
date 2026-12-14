@@ -324,6 +324,55 @@ def check_readability():
     stats["readability_long"] = long_count
 
 
+KEY_POINT_LIMIT = 95
+KEY_POINT_TARGET = 85
+KEY_POINT_TOTAL_LIMIT = 270
+KEY_POINTS_BLOCK = re.compile(r"^key_points:\n((?:  - .*\n)+)", re.M)
+
+
+def check_key_points():
+    """첫 화면 3줄 요약(key_points)이 모바일에서 스캔되는 길이인지 본다.
+
+    25차(2026-12-15) 390px 실측: 본문 폭 346px·글자 15.5px·행간 28.9px에서
+    한 줄 85자≒4줄(116px), 95자≒5줄(145px)이다. 190자짜리 3줄은 카드가
+    846px로 한 화면(740px)을 넘었다. 그때 41편 118줄을 다시 썼으므로
+    같은 문제가 되돌아오지 않게 검사로 막는다.
+    """
+    longest = 0
+    worst_total = 0
+    over_target = 0
+    for path in sorted((ROOT / "posts").glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        if not text.startswith("---"):
+            continue
+        front = text.split("---", 2)[1]
+        block = KEY_POINTS_BLOCK.search(front)
+        if not block:
+            warnings.append(f"{path.name}: key_points(3줄 요약) 없음")
+            continue
+        lines = [l[4:].strip().strip('"') for l in block.group(1).splitlines()]
+        if len(lines) != 3:
+            warnings.append(f"{path.name}: 3줄 요약이 {len(lines)}줄")
+        total = 0
+        for line in lines:
+            total += len(line)
+            longest = max(longest, len(line))
+            if len(line) > KEY_POINT_LIMIT:
+                warnings.append(
+                    f"{path.name}: 3줄 요약 {len(line)}자 — {KEY_POINT_LIMIT}자(390px 5줄) 이하로 줄인다"
+                )
+            elif len(line) > KEY_POINT_TARGET:
+                over_target += 1
+        worst_total = max(worst_total, total)
+        if total > KEY_POINT_TOTAL_LIMIT:
+            warnings.append(
+                f"{path.name}: 3줄 요약 합계 {total}자 — {KEY_POINT_TOTAL_LIMIT}자 이하로 줄인다"
+            )
+    stats["kp_longest"] = longest
+    stats["kp_worst_total"] = worst_total
+    stats["kp_over_target"] = over_target
+
+
 A_HREF = re.compile(r'<a\b[^>]*href="([^"]+)"')
 
 
@@ -1432,11 +1481,13 @@ def main():
     check_image_licenses()
     check_updated_dates()
     check_readability()
+    check_key_points()
     check_internal_links()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 검사")
     print(f"  내부 링크: 대상 {stats.get('link_targets', 0)}개(글·계산기) · 본문 인바운드 최소 {stats.get('link_min_prose', 0)}건 — {stats.get('link_weakest', '')}")
     print(f"  본문 문단: 가장 긴 문단 {stats.get('readability_longest', 0)}자(기준 {READABILITY_PARAGRAPH_LIMIT}자) · 넘은 문단 {stats.get('readability_long', 0)}곳")
+    print(f"  3줄 요약: 가장 긴 줄 {stats.get('kp_longest', 0)}자(기준 {KEY_POINT_LIMIT}자·목표 {KEY_POINT_TARGET}자) · 합계 최대 {stats.get('kp_worst_total', 0)}자 · 목표 넘은 줄 {stats.get('kp_over_target', 0)}곳")
     shown = 0
     for w in warnings:
         if shown >= 12:
