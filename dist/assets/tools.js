@@ -4590,7 +4590,7 @@
     var section = document.getElementById('calc-' + key);
     if (!out || !section) return '';
     var title = section.querySelector('h1') || section.querySelector('h2');
-    var name = clipText(textOfNode(title).replace(/\s*(계산기|시뮬레이터)$/, ''), 22);
+    var name = clipText(textOfNode(title).replace(/\s*(계산기|시뮬레이터)$/, ''), 18);
     var bigs = [];
     Array.prototype.forEach.call(out.querySelectorAll('.calc-big'), function (big) {
       var label = big.querySelector('span');
@@ -4609,8 +4609,8 @@
       if (sub) second = textOfNode(sub);
       else if (pair) second = textOfNode(pair);
     }
-    var lines = ['[실속노트] ' + name + ' — ' + bigs[0]];
-    if (second) lines.push(clipText(second, 60));
+    var lines = ['[실속노트] ' + name + ' — ' + clipText(bigs[0], 34)];
+    if (second) lines.push(clipText(second, 56));
     lines.push('silsok-note.com/tools/' + key.replace(/^calc-/, '') + '/');
     return lines.join('\n');
   }
