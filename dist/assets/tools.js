@@ -4549,7 +4549,7 @@
     var out = document.querySelector('[data-result="' + key + '"]');
     var section = document.getElementById('calc-' + key);
     if (!out || !section) return '';
-    var title = section.querySelector('h2');
+    var title = section.querySelector('h1') || section.querySelector('h2');
     var parts = ['[실속노트 계산기] ' + textOfNode(title)];
     Array.prototype.forEach.call(out.querySelectorAll('.calc-big'), function (big) {
       var label = big.querySelector('span');
@@ -4589,8 +4589,8 @@
     var out = document.querySelector('[data-result="' + key + '"]');
     var section = document.getElementById('calc-' + key);
     if (!out || !section) return '';
-    var title = section.querySelector('h2');
-    var name = clipText(textOfNode(title), 26);
+    var title = section.querySelector('h1') || section.querySelector('h2');
+    var name = clipText(textOfNode(title).replace(/\s*(계산기|시뮬레이터)$/, ''), 22);
     var bigs = [];
     Array.prototype.forEach.call(out.querySelectorAll('.calc-big'), function (big) {
       var label = big.querySelector('span');
