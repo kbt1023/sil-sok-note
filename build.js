@@ -525,7 +525,7 @@ function renderMarkdown(md, opts = {}) {
       const sortable = body.length >= 4;
       const cls = (col) => (numericCol[col] ? ' class="num"' : '');
       // 열이 다섯 개를 넘으면 머리글을 줄바꿈해 화면 폭 안에 들어오게 한다(390px 가로 넘침 방지).
-      const wide = head.length >= 5 ? ' is-wide' : '';
+      const wide = head.length >= 5 ? ' class="is-wide"' : '';
       out.push('<div class="table-outer">');
       out.push(
         `<div class="table-wrap${stickyFirst ? ' is-sticky-col' : ''}" role="region" aria-label="본문 표" tabindex="0"><table${wide}${sortable ? ' data-sortable' : ''}>`
