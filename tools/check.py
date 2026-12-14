@@ -219,12 +219,53 @@ def check_image_licenses():
     stats["official_images"] = len(used)
 
 
+DATE_LINE = re.compile(r"^[+-](date|updated):")
+
+
+def last_content_commit_date(rel):
+    """그 파일의 '본문이 바뀐' 마지막 커밋 날짜(KST).
+
+    `date:`·`updated:` 한 줄만 바꾼 커밋은 본문 수정이 아니므로 건넌다(동기화 직후
+    다시 커밋해도 경고가 쌓이지 않게). git 기록이 없으면 None.
+    """
+    env = dict(os.environ, TZ="Asia/Seoul")
+    try:
+        log = subprocess.run(
+            ["git", "log", "-5", "--format=%H %cd", "--date=format-local:%Y-%m-%d", "--", rel],
+            cwd=ROOT, capture_output=True, text=True, timeout=15, env=env,
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    for line in log.splitlines():
+        parts = line.split()
+        if len(parts) != 2:
+            continue
+        sha, date = parts
+        try:
+            diff = subprocess.run(
+                ["git", "show", "--unified=0", "--format=", sha, "--", rel],
+                cwd=ROOT, capture_output=True, text=True, timeout=15, env=env,
+            ).stdout
+        except (OSError, subprocess.SubprocessError):
+            return None
+        changed = [
+            ln
+            for ln in diff.splitlines()
+            if (ln.startswith("+") or ln.startswith("-"))
+            and not ln.startswith(("+++", "---"))
+            and not DATE_LINE.match(ln)
+        ]
+        if changed:
+            return date
+    return None
+
+
 def check_updated_dates():
     """글·고정 페이지의 `updated`가 실제 마지막 수정일(커밋 날짜)보다 뒤처지지 않는지 본다.
 
     사이트맵 lastmod와 Article.dateModified가 이 값에서 나오므로, 본문을 고치고
     `updated`를 그대로 두면 구글에 "안 바뀌었다"고 알리는 셈이 된다(20차 발견).
-    git 기록이 없는 환경(얕은 클론 등)에서는 이 검사만 건너뜀다.
+    git 기록이 없는 환경(얕은 클론 등)에서는 이 검사만 건넌다.
     """
     env = dict(os.environ, TZ="Asia/Seoul")
     for folder in (ROOT / "posts", ROOT / "pages"):
@@ -243,16 +284,9 @@ def check_updated_dates():
                 errors.append(f"{rel}: updated({updated})가 date({date_m.group(1)})보다 빠름")
             if not upd_m:
                 warnings.append(f"{rel}: updated 없음(date 사용)")
-            try:
-                out = subprocess.run(
-                    ["git", "log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%d", "--", rel],
-                    cwd=ROOT, capture_output=True, text=True, timeout=15, env=env,
-                )
-            except (OSError, subprocess.SubprocessError):
-                return
-            commit = out.stdout.strip()
-            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", commit) and commit > updated:
-                warnings.append(f"{rel}: updated {updated} < 마지막 커밋 {commit} — tools/sync-updated.py 실행")
+            commit = last_content_commit_date(rel)
+            if commit and commit > updated:
+                warnings.append(f"{rel}: updated {updated} < 마지막 본문 수정 {commit} — tools/sync-updated.py 실행")
 
 
 def main():

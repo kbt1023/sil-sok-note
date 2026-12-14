@@ -5,13 +5,14 @@
 `updated`를 그대로 두면 구글에 "이 페이지는 안 바뀌었다"고 알리는 셈이라
 재크롤 우선순위가 올라가지 않는다.
 
+`date:`·`updated:` 한 줄만 바꾼 커밋은 본문 수정으로 치지 않는다(동기화 커밋이
+다시 날짜를 밀어 올리는 순환을 막는다). git 기록이 없는 환경(얕은 클론 등)에서는
+아무것도 하지 않고 0으로 끝난다.
+
 사용:
     python3 tools/sync-updated.py          # 실제로 고친다
     python3 tools/sync-updated.py --dry    # 무엇이 바뀔지만 본다
-
-git 기록이 없는 환경(얕은 클론 등)에서는 아무것도 하지 않고 0으로 끝난다.
 """
-import json
 import os
 import re
 import subprocess
@@ -21,19 +22,41 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TARGETS = [ROOT / "posts", ROOT / "pages"]
 DRY = "--dry" in sys.argv[1:]
+DATE_LINE = re.compile(r"^[+-](date|updated):")
 
 
-def git_last_date(rel_path):
+def git_last_content_date(rel_path):
+    """본문이 바뀐 마지막 커밋 날짜(KST). 없으면 None."""
     env = dict(os.environ, TZ="Asia/Seoul")
     try:
-        out = subprocess.run(
-            ["git", "log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%d", "--", rel_path],
+        log = subprocess.run(
+            ["git", "log", "-5", "--format=%H %cd", "--date=format-local:%Y-%m-%d", "--", rel_path],
             cwd=ROOT, capture_output=True, text=True, timeout=20, env=env,
-        )
+        ).stdout
     except (OSError, subprocess.SubprocessError):
         return None
-    value = out.stdout.strip()
-    return value if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) else None
+    for line in log.splitlines():
+        parts = line.split()
+        if len(parts) != 2:
+            continue
+        sha, date = parts
+        try:
+            diff = subprocess.run(
+                ["git", "show", "--unified=0", "--format=", sha, "--", rel_path],
+                cwd=ROOT, capture_output=True, text=True, timeout=20, env=env,
+            ).stdout
+        except (OSError, subprocess.SubprocessError):
+            return None
+        changed = [
+            ln
+            for ln in diff.splitlines()
+            if (ln.startswith("+") or ln.startswith("-"))
+            and not ln.startswith(("+++", "---"))
+            and not DATE_LINE.match(ln)
+        ]
+        if changed:
+            return date
+    return None
 
 
 def main():
@@ -42,21 +65,20 @@ def main():
     for folder in TARGETS:
         for path in sorted(folder.glob("*.md")):
             rel = path.relative_to(ROOT).as_posix()
-            head = path.read_text(encoding="utf-8")[:1200]
-            m = re.search(r"^(date|updated):\s*(\d{4}-\d{2}-\d{2})\s*$", head, re.M)
+            text = path.read_text(encoding="utf-8")
+            head = text[:1200]
             updated_m = re.search(r"^updated:\s*(\S+)\s*$", head, re.M)
             date_m = re.search(r"^date:\s*(\d{4}-\d{2}-\d{2})\s*$", head, re.M)
             if not date_m:
                 continue
-            commit_date = git_last_date(rel)
-            if commit_date is None:
+            content_date = git_last_content_date(rel)
+            if content_date is None:
                 skipped += 1
                 continue
             current = updated_m.group(1) if updated_m else date_m.group(1)
-            target = max(commit_date, date_m.group(1), current)
+            target = max(content_date, date_m.group(1), current)
             if target == current:
                 continue
-            text = path.read_text(encoding="utf-8")
             if updated_m:
                 new_text = text.replace(f"updated: {current}", f"updated: {target}", 1)
             else:
