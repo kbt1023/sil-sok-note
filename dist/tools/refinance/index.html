@@ -32,7 +32,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=8259e375c2">
+<link rel="stylesheet" href="/assets/style.css?v=69a32d054d">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -109,19 +109,19 @@
       </div>
       <div class="calc-field is-slider">
         <label class="calc-label" for="f-rate_old">기존 금리(연)</label>
-        <span class="calc-input"><input id="f-rate_old" type="number" name="rate_old" inputmode="numeric" min="0" step="0.1" value="5.1" autocomplete="off"> <em>%</em></span>
+        <span class="calc-input"><input id="f-rate_old" type="number" name="rate_old" inputmode="decimal" min="0" step="0.1" value="5.1" autocomplete="off"> <em>%</em></span>
         <input class="calc-range" type="range" min="1" max="10" step="0.1" value="5.1" data-sync="rate_old" aria-label="기존 금리(연) 슬라이더">
         <span class="calc-hint">지금 내고 있는 주담대 금리</span>
       </div>
       <div class="calc-field is-slider">
         <label class="calc-label" for="f-rate_new">갈아탈 금리(연)</label>
-        <span class="calc-input"><input id="f-rate_new" type="number" name="rate_new" inputmode="numeric" min="0" step="0.1" value="4.6" autocomplete="off"> <em>%</em></span>
+        <span class="calc-input"><input id="f-rate_new" type="number" name="rate_new" inputmode="decimal" min="0" step="0.1" value="4.6" autocomplete="off"> <em>%</em></span>
         <input class="calc-range" type="range" min="1" max="10" step="0.1" value="4.6" data-sync="rate_new" aria-label="갈아탈 금리(연) 슬라이더">
         <span class="calc-hint">새 대출 금리, 우대조건 반영 후</span>
       </div>
       <div class="calc-field is-slider">
         <label class="calc-label" for="f-fee_rate">중도상환수수료율</label>
-        <span class="calc-input"><input id="f-fee_rate" type="number" name="fee_rate" inputmode="numeric" min="0" step="0.01" value="0.75" autocomplete="off"> <em>%</em></span>
+        <span class="calc-input"><input id="f-fee_rate" type="number" name="fee_rate" inputmode="decimal" min="0" step="0.01" value="0.75" autocomplete="off"> <em>%</em></span>
         <input class="calc-range" type="range" min="0" max="2" step="0.01" value="0.75" data-sync="fee_rate" aria-label="중도상환수수료율 슬라이더">
         <span class="calc-hint">계약서·은행 공시의 내 대출 요율</span>
       </div>
