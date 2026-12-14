@@ -4,10 +4,9 @@
   var btn = document.querySelector('.theme-btn');
   var icon = document.getElementById('theme-icon');
 
+  // 기본은 밝은 테마. 다크는 머리말 버튼으로 직접 고른 사람에게만 적용한다.
   function current() {
-    var attr = root.getAttribute('data-theme');
-    if (attr) return attr;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
   function paint() {
@@ -31,10 +30,6 @@
       paint();
     });
   }
-
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-    if (!root.getAttribute('data-theme')) paint();
-  });
 
   paint();
 
