@@ -34,7 +34,7 @@ CARDS = [
         "inheritance-tax-deduction-2026-2027",
         "상속세,\n누가 받느냐가 가릅니다",
         "상속세·공제",
-        "일괄 5억+배우자 30억 · 20억 상속 1억 1,224만",
+        "일괄 5억+배우자 30억 · 20억 상속 1억 2,887만",
     ),
     (
         "temporary-two-home-capital-gains-2026",
