@@ -399,6 +399,63 @@ def check_list_markers():
     stats["list_marker_dup"] = bad
 
 
+SOURCE_SECTION = re.compile(r"^## 확인한 자료\s*$", re.M)
+MD_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+OFFICIAL_SUFFIXES = (".go.kr",)
+OFFICIAL_HOSTS = {
+    "korea.kr", "law.go.kr", "cardpoint.or.kr", "kepco.co.kr", "en-ter.co.kr",
+    "fss.or.kr", "kftc.or.kr", "giro.or.kr", "gov.kr", "bokjiro.go.kr",
+}
+
+
+def official_host(host):
+    host = host.lower().split(":")[0]
+    if host.endswith(OFFICIAL_SUFFIXES) or host in OFFICIAL_HOSTS:
+        return True
+    return any(host.endswith("." + h) for h in OFFICIAL_HOSTS)
+
+
+def check_source_links():
+    """'확인한 자료'에 적은 출처 링크가 공식 기관 원문인지 본다(32차 신설).
+
+    2026-12-15 GSC 실적에 '지방세 카드 수수료' 등 실제 검색어 노출이 잡혔지만
+    글 58편 어디에도 출처 주소가 없었다(기관·자료명만 텍스트로 적혀 있었다).
+    독자와 심사자가 값을 직접 대조할 수 있도록 공식 원문 링크를 붙이되, 블로그·
+    카페·뉴스 재인용으로 흐르지 않게 도메인을 좁힌다. http 링크도 막는다.
+    링크 접속 여부는 검사하지 않는다(빌드가 네트워크에 의존하면 안 된다) —
+    대신 글마다 링크를 붙인 날짜를 '확인일'로 함께 적는 규칙을 둔다.
+    """
+    linked = 0
+    total_links = 0
+    for path in sorted((ROOT / "posts").glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        body = text.split("---", 2)[2] if text.startswith("---") else text
+        m = SOURCE_SECTION.search(body)
+        if not m:
+            warnings.append(f"{path.name}: '## 확인한 자료' 절 없음")
+            continue
+        section = body[m.end():]
+        nxt = re.search(r"^## ", section, re.M)
+        if nxt:
+            section = section[: nxt.start()]
+        links = MD_LINK.findall(section)
+        total_links += len(links)
+        if links:
+            linked += 1
+        for label, url in links:
+            if url.startswith("http://"):
+                errors.append(f"{path.name}: 확인한 자료 링크가 http — https로 바꾼다 ({url[:50]})")
+            host = url.split("//", 1)[1].split("/")[0]
+            if not official_host(host):
+                errors.append(
+                    f"{path.name}: 확인한 자료 링크 '{host}'는 공식 기관 도메인이 아니다 — 원문 기관(go.kr 등)으로"
+                )
+            if not label.strip():
+                errors.append(f"{path.name}: 확인한 자료 링크에 설명이 없다 ({url[:50]})")
+    stats["source_link_posts"] = linked
+    stats["source_links"] = total_links
+
+
 def a_href_target(href, pages):
     """앵커 href를 사이트 안의 페이지 URL로 정규화한다. 바깥 링크·자산·파일은 None."""
     if href.startswith(("#", "mailto:", "tel:", "javascript:")):
@@ -1530,6 +1587,7 @@ def main():
     check_readability()
     check_key_points()
     check_list_markers()
+    check_source_links()
     check_internal_links()
     check_calc_facts()
 
@@ -1539,6 +1597,7 @@ def main():
     print(f"  본문 문단: 가장 긴 문단 {stats.get('readability_longest', 0)}자(기준 {READABILITY_PARAGRAPH_LIMIT}자) · 넘은 문단 {stats.get('readability_long', 0)}곳")
     print(f"  3줄 요약: 가장 긴 줄 {stats.get('kp_longest', 0)}자(기준 {KEY_POINT_LIMIT}자·목표 {KEY_POINT_TARGET}자) · 합계 최대 {stats.get('kp_worst_total', 0)}자 · 목표 넘은 줄 {stats.get('kp_over_target', 0)}곳")
     print(f"  목록 기호 중복: {stats.get('list_marker_dup', 0)}곳")
+    print(f"  확인한 자료 링크: 공식 링크 있는 글 {stats.get('source_link_posts', 0)}편 · 링크 {stats.get('source_links', 0)}개")
     shown = 0
     for w in warnings:
         if shown >= 12:
