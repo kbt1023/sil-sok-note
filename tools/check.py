@@ -405,6 +405,10 @@ OFFICIAL_SUFFIXES = (".go.kr",)
 OFFICIAL_HOSTS = {
     "korea.kr", "law.go.kr", "cardpoint.or.kr", "kepco.co.kr", "en-ter.co.kr",
     "fss.or.kr", "kftc.or.kr", "giro.or.kr", "gov.kr", "bokjiro.go.kr",
+    # kfb.or.kr: 전국은행연합회. 변동금리 대출의 기준이 되는 COFIX(자금조달비용지수)와
+    # 중도상환수수료율을 공시하는 은행권 공식 기구다
+    # (35차 2026-12-16 추가 — COFIX 2026년 11월 기준 공시를 credit-score 글에 연결).
+    "kfb.or.kr",
 }
 
 
