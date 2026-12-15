@@ -15,6 +15,8 @@
                말하는 문장(부결·철회·계류 등)은 `historical`로 건넌다.
 - conditions : 조건 누락. '청년 17%'처럼 소득요건이 함께 있어야 맞는 서술에서
                요건 문구가 같은 문장에 없으면 오류(28차 ①의 재발 방지).
+               `unless`가 있는 조건은 그 표현이 문장에 있으면 건넌다 — 링크
+               제목처럼 공제율 '서술'이 아닌 문장에 걸리지 않게 한다(30차).
 
 쓰는 법
     python3 tools/check_facts.py              # 검사(오류 0·경고 0이면 통과)
@@ -247,12 +249,14 @@ def run_registry(root=None, registry=None, posts=None, synthetic=False):
         stats["conditions"] += 1
         cond = re.compile(co["if"])
         need = re.compile(co["then"])
+        # unless: 링크 제목처럼 공제율 '서술'이 아닌 문장은 건넌다(30차 추가).
+        unless = re.compile(co["unless"]) if co.get("unless") else None
         scope = co.get("posts")
         for slug, text in posts:
             if scope and slug not in scope:
                 continue
             if co.get("scope") == "document":
-                if cond.search(text):
+                if cond.search(text) and not (unless and unless.search(text)):
                     stats["sentences_checked"] += 1
                     if not need.search(text):
                         (warnings if co.get("level") == "warn" else errors).append(
@@ -262,6 +266,8 @@ def run_registry(root=None, registry=None, posts=None, synthetic=False):
                 continue
             for s in sentences(text, prose_only=True):
                 if not cond.search(s):
+                    continue
+                if unless and unless.search(s):
                     continue
                 stats["sentences_checked"] += 1
                 if not need.search(s):
@@ -310,6 +316,12 @@ SELFTEST_CASES = (
     ("구직급여 하한 연도 누락",
      "구직급여 하한은 68,480원입니다.",
      "2027년 이직분 기준을 밝힌다", "error"),
+    ("연금 공제율을 소득세율로만 적고 지방소득세 누락(30차)",
+     "연금저축에 900만원을 넣으면 15%를 세액공제 받습니다.",
+     "지방소득세 포함 값", "error"),
+    ("연금 공제율에 지방소득세 포함 값을 함께 적은 정상 문장",
+     "연금저축에 900만원을 넣으면 15%(지방소득세 포함 16.5%)를 세액공제 받습니다.",
+     None, None),
 )
 
 

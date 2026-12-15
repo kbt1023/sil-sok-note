@@ -804,6 +804,17 @@
       "thenText": "2027년 1월 1일 이후 이직",
       "scope": "document",
       "level": "error"
+    },
+    {
+      "id": "C-PENSION-JIBANG",
+      "calc": "pension",
+      "name": "연금계좌 세액공제율을 15%·12%로 말하는 문장은 지방소득세 포함 값(16.5%·13.2%)을 같은 문장에 밝힌다",
+      "if": "(연금저축|IRP|연금계좌)[^.]{0,60}(15%|12%)",
+      "then": "16\\.5%|13\\.2%|지방소득세",
+      "thenText": "지방소득세 포함 값(16.5%·13.2%)",
+      "unless": "\\]\\(|https?://",
+      "scope": "sentence",
+      "level": "error"
     }
   ],
   "forbid": [
