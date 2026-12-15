@@ -376,6 +376,29 @@ def check_key_points():
 A_HREF = re.compile(r'<a\b[^>]*href="([^"]+)"')
 
 
+LIST_MARKER_DUP = re.compile(r"^\s*[-*+]\s+[-*+\u2022]\s")
+
+
+def check_list_markers():
+    """목록 기호를 두 번 적어 화면에 '- '가 같이 찍히는 줄을 잡는다(31차 신설).
+
+    january-2027-calendar-benefit-tax 체크리스트 한 줄이 `- - 차량이…`로 적혀
+    모바일 체크박스에 `- 차량이…`로 보였다(31차 발견). 글자 하나 차이라 눈으로는
+    지나치기 쉬운 종류라 검사로 막는다.
+    """
+    bad = 0
+    for path in sorted((ROOT / "posts").glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        body = text.split("---", 2)[2] if text.startswith("---") else text
+        for num, line in enumerate(body.split("\n"), 1):
+            if LIST_MARKER_DUP.match(line):
+                bad += 1
+                errors.append(
+                    f"{path.name}:{num}: 목록 기호가 두 번 적혀 '- '가 본문에 찍힌다 — {line.strip()[:40]}"
+                )
+    stats["list_marker_dup"] = bad
+
+
 def a_href_target(href, pages):
     """앵커 href를 사이트 안의 페이지 URL로 정규화한다. 바깥 링크·자산·파일은 None."""
     if href.startswith(("#", "mailto:", "tel:", "javascript:")):
@@ -1506,6 +1529,7 @@ def main():
     check_updated_dates()
     check_readability()
     check_key_points()
+    check_list_markers()
     check_internal_links()
     check_calc_facts()
 
@@ -1514,6 +1538,7 @@ def main():
     print(f"  계산기 사실: 수치 {stats_out.get('number_facts', 0)}개(글에서 확인 {stats_out.get('number_seen', 0)}) · 제도 상태 {stats_out.get('state_facts', 0)}건 · 조건 {stats_out.get('conditions', 0)}건")
     print(f"  본문 문단: 가장 긴 문단 {stats.get('readability_longest', 0)}자(기준 {READABILITY_PARAGRAPH_LIMIT}자) · 넘은 문단 {stats.get('readability_long', 0)}곳")
     print(f"  3줄 요약: 가장 긴 줄 {stats.get('kp_longest', 0)}자(기준 {KEY_POINT_LIMIT}자·목표 {KEY_POINT_TARGET}자) · 합계 최대 {stats.get('kp_worst_total', 0)}자 · 목표 넘은 줄 {stats.get('kp_over_target', 0)}곳")
+    print(f"  목록 기호 중복: {stats.get('list_marker_dup', 0)}곳")
     shown = 0
     for w in warnings:
         if shown >= 12:
