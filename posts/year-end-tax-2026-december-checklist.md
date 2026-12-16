@@ -2,7 +2,7 @@
 title: "연말정산, 12월 31일 전에 결정되는 5가지"
 description: "2026년 귀속 연말정산은 2027년 1~2월에 하지만, 환급액을 바꿀 수 있는 건 12월 31일까지입니다. 신용카드 소득공제 한도부터 연금저축·IRP 900만원, 고향사랑기부금, 혼인신고까지 실제 숫자와 계산 예시로 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-16
 image: /assets/og/year-end-tax-2026-december-checklist.png
 category: tax
 deadline: 2026-12-31

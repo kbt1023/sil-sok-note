@@ -2,7 +2,7 @@
 title: "연말정산 일괄제공 동의와 3월 10일 지급명세서"
 description: "2026년 귀속 연말정산은 2027년 1월 19일까지 일괄제공에 동의하고 회사는 3월 10일까지 지급명세서를 냅니다. 간소화 개통 전에 챙길 일정과 홈택스 동의 경로, 부양가족 동의·취소 방법을 국세청 12월 2일 안내로 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-16
 image: /assets/og/year-end-tax-2026-bulk-service-guide.png
 category: tax
 deadline: 2027-01-19

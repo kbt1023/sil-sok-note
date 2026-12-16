@@ -2,7 +2,7 @@
 title: "2027년 2~3월 달력 — 보수총액·3.31 신고"
 description: "2027년 2~3월에 몰리는 신고·제출 마감을 날짜순으로 정리했습니다. 2월 1일 간이지급명세서, 2월 10일 사업장현황신고, 3월 10일 지급명세서, 3월 15일 보수총액, 3월 31일 네 건과 3월 연납까지 확인했습니다."
 date: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-16
 image: /assets/og/february-march-2027-calendar-tax-benefit.png
 category: benefit
 deadline: 2027-02-01

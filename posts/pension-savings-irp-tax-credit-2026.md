@@ -2,7 +2,7 @@
 title: "연금저축·IRP 900만원, 12월 31일까지 넣으면"
 description: "연금저축 600만원과 IRP 300만원을 합친 900만원 한도, 총급여 5,500만원 기준 16.5%와 13.2%의 차이, 계좌 배분에 따라 갈리는 49만 5,000원, 실제 환급액 계산과 납입연도 전환 특례까지 2026년 12월 기준으로 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-16
 image: /assets/og/pension-savings-irp-tax-credit-2026.png
 category: tax
 category_label: "연말정산·절세"

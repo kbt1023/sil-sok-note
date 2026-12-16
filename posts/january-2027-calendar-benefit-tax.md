@@ -2,7 +2,7 @@
 title: "2027년 1월 달력 — 원천세·연말정산·부가세"
 description: "2027년 1월에 몰린 신고·신청 마감을 한 표로 정리했습니다. 11일 원천세, 19일 연말정산 일괄제공 동의, 25일 부가세 확정신고, 2월 1일 자동차세 연납과 1월 1일부터 오르는 최저임금·국민연금까지 확인했습니다."
 date: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-16
 image: /assets/og/january-2027-calendar-benefit-tax.png
 category: benefit
 deadline: 2027-01-25
