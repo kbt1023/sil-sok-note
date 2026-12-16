@@ -42,6 +42,9 @@ MONEY = re.compile(
     r"(?:(\d[\d,]*(?:\.\d+)?)\s*)?원"
 )
 SENT_END = re.compile(r"(?<=[.!?])\s+")
+# 링크 주소는 '수치'가 아니다. URL 인코딩 한글(%EC%A0%9C100%EC%A1%B0)은 '100%'처럼
+# 숫자+%로 읽혀 없는 값을 만든다(39차 — %20 오탐의 근본 원인). 검사 전에 주소를 지운다.
+URL_IN_TEXT = re.compile(r"https?://\S+|\(\s*https?://[^)]*\)")
 YEAR = re.compile(r"(20\d\d)\s*년")
 # 개정·인상처럼 '바뀐다'를 말하는 문장은 통과·시행 연도가 함께 적히므로 연도 대조에서 건넌다.
 CHANGE_WORDS = re.compile(r"개정|올리|인상|오르|오릅|통과|시행|부터|예정|신설|상향|내년|다음 해")
@@ -140,6 +143,7 @@ def all_values(fact):
 
 
 def extract(fact, sentence):
+    sentence = URL_IN_TEXT.sub(" ", sentence)
     if fact["unit"] == "percent":
         return percents(sentence, fact.get("ignorePercentPoints", False))
     basis_filter = BASIS_BEFORE if fact.get("ignoreBefore", True) else None
@@ -174,12 +178,18 @@ def run_registry(root=None, registry=None, posts=None, synthetic=False):
         stale = {v for v in fact.get("stale", [])}
         stale_why = fact.get("staleWhy", "")
         topic = re.compile(fact["match"])
+        # 사실 단위 unless: 같은 낱말('지역가입자'·'보험료율')을 쓰지만 다른 제도를
+        # 말하는 문장은 이 사실의 대조 대상이 아니다(37차 유형 — 39차 추가).
+        # 예) 건강보험료율 사실은 '국민연금'이 함께 나오는 문장을 건넌다.
+        unless = re.compile(fact["unless"]) if fact.get("unless") else None
         seen_any = False
         for slug, text in posts:
             if scope and slug not in scope:
                 continue
             for s in sentences(text):
                 if not topic.search(s):
+                    continue
+                if unless and unless.search(s):
                     continue
                 values = extract(fact, s)
                 if not values:
@@ -321,6 +331,12 @@ SELFTEST_CASES = (
      "지방소득세 포함 값", "error"),
     ("연금 공제율에 지방소득세 포함 값을 함께 적은 정상 문장",
      "연금저축에 900만원을 넣으면 15%(지방소득세 포함 16.5%)를 세액공제 받습니다.",
+     None, None),
+    ("사실 단위 unless — 다른 제도를 함께 적은 문장은 건넌다(39차)",
+     "건강보험료율과 국민연금 보험료율은 2027년 9%입니다.",
+     None, None),
+    ("링크 주소의 인코딩 숫자는 %로 읽지 않는다(39차)",
+     "- [국민연금법 제100조의4](https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95/%EC%A0%9C100%EC%A1%B0%EC%9D%984) — 연금보험료 지원, 국민연금 보험료율 10%",
      None, None),
 )
 
