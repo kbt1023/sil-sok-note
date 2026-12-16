@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="기부금 금액별 세액공제">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">기부금 금액별 세액공제</text>
+<text class="s" x="52" y="96" font-size="20">2026년 귀속 · 특례·일반기부금 기준</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">500만원</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="21" height="30" rx="6"/>
+<text class="v" x="355" y="156" font-size="21" font-weight="700">75만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">1,000만원</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="42" height="30" rx="6"/>
+<text class="v" x="376" y="220" font-size="21" font-weight="700">150만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">1,500만원</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="85" height="30" rx="6"/>
+<text class="v" x="419" y="284" font-size="21" font-weight="700">300만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">3,000만원</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="212" height="30" rx="6"/>
+<text class="v" x="546" y="348" font-size="21" font-weight="700">750만원</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">5,000만원</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="381" height="30" rx="6"/>
+<text class="v" x="715" y="412" font-size="21" font-weight="700">1,350만원</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">1,000만원까지는 15%, 넘는 금액은 30%를 적용합니다. 산출세액을 넘는 금액은 10년간 이월됩니다.</text>
+</svg>
