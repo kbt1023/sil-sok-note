@@ -145,6 +145,7 @@ faq:
 ## 함께 보면 좋은 글
 
 - [2027년 1월 달력 — 11일 원천세, 19일 연말정산 동의, 25일 부가세](/january-2027-calendar-benefit-tax/)
+- [연말정산 환급금, 2월 급여에 붙나요 — 조회·회사별 차이](/year-end-tax-refund-timing-2027/)
 - [2027년 4~5월 달력 — 4월 26일 부가세, 4월 30일 법인지방소득세, 5월 31일 종합소득세](/april-may-2027-calendar-tax-benefit/)
 - [4대보험 보수총액 신고, 2027년 3월 15일이 마지막입니다](/wage-total-report-2027-four-insurances/)
 - [2027년 8~12월 달력 — 9월 17일 근로장려금부터 12월 15일 종부세까지](/august-december-2027-calendar-tax-benefit/)

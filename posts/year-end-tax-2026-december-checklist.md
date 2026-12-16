@@ -181,7 +181,7 @@ faq:
 - [주택청약저축·전세대출·주담대 이자, 공제 3종 비교](/housing-deduction-2026-comparison/)
 - [2027년 달라지는 연말정산 12가지](/tax-changes-2027-household/)
 - [ISA 2026, 비과세 200만·400만과 2027년 생산적금융 ISA](/isa-tax-free-2026-2027/)
-- [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 2월 10일 제출까지](/year-end-tax-2026-bulk-service-guide/)
+- [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 3월 10일 지급명세서](/year-end-tax-2026-bulk-service-guide/)
 - [자녀 세액공제·보육수당, 2026~2027 달라지는 기준](/child-tax-credit-childcare-allowance-2026/)
 - [고향사랑기부 12월 31일 마감, 20만원이 가장 남는 이유](/hometown-donation-2026-2027-tax-credit/)
 
