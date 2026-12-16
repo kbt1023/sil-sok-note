@@ -105,6 +105,7 @@ faq:
 | 부양가족·카드 공제가 헷갈린다 | [부양가족 인적공제 실수 TOP 4](/dependent-deduction-card-mistakes-2026/) | [카드 소득공제](/tools/card/) |
 | 월세를 내고 있다 | [월세 세액공제 vs 현금영수증](/monthly-rent-tax-credit-vs-cash-receipt/) | [전세 vs 월세](/tools/jeonse_vs_rent/) |
 | 연금저축·IRP를 넣으려 한다 | [연금계좌 세액공제](/pension-savings-irp-tax-credit-2026/) | [연금저축·IRP](/tools/pension/) |
+| 공제 항목과 한도가 궁금하다 | [연말정산 공제 한도 총정리](/year-end-tax-deduction-limits-2026/) | [카드 소득공제](/tools/card/) |
 | 2027년 제도가 바뀐다던데 | [2027년 달라지는 연말정산 12가지](/tax-changes-2027-household/) | — |
 
 ## 12월 남은 보름에 할 일
