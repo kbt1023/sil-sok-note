@@ -226,6 +226,24 @@ a:hover {
   font-weight: 600;
 }
 
+/* 좁은 화면에서 주제 메뉴가 화면 밖으로 넘칠 때: 오른쪽을 흐리게 해 '잘린 글자'가
+   아니라 '더 넘길 수 있다'로 읽히게 한다. 끝까지 넘기면 그쪽 흐림은 거둔다.
+   (app.js가 is-scrollable·is-at-start·is-at-end를 단다) */
+.nav.is-scrollable:not(.is-at-start):not(.is-at-end) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+}
+
+.nav.is-scrollable.is-at-start {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
+}
+
+.nav.is-scrollable.is-at-end {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px);
+  mask-image: linear-gradient(to right, transparent 0, #000 16px);
+}
+
 .theme-btn {
   flex: none;
   display: grid;
@@ -1690,11 +1708,41 @@ a.fchip {
   text-decoration: none;
 }
 
+/* 질문 허브의 주제 바로 가기. 위의 필터 칩과 같은 모양이면 무엇을 누르는지
+   헷갈리므로, 알약 대신 밑줄 친 글자 링크로 둔다. */
 .faq-jump {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 20px 0 6px;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 18px 0 6px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  font-size: 13.5px;
+}
+
+.faq-jump::before {
+  content: "주제로 바로 가기";
+  margin-right: 2px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.faq-jump .fchip {
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-jump .fchip:hover {
+  border-color: transparent;
+  background: none;
+  color: var(--accent);
 }
 
 .faq-group {
@@ -2009,6 +2057,21 @@ a.fchip {
   }
 
   .brand-text span {
+    display: none;
+  }
+
+  /* 좁은 화면에서는 메뉴 항목이 한 개라도 더 들어가게 간격을 줄인다. */
+  .nav {
+    gap: 2px;
+  }
+
+  .nav a {
+    padding: 7px 9px;
+  }
+
+  /* 검색 버튼: 예시 문구와 '/' 키 안내는 데스크톱 이야기라 좁은 화면에서는 덜어 낸다. */
+  .hero-search-btn kbd,
+  .hero-search-btn .hs-ex {
     display: none;
   }
 
@@ -3593,6 +3656,7 @@ html.js .calc-nojs {
 
 .calc-rows {
   display: grid;
+  align-content: start; /* 옆 칸이 길어도 행 사이를 벌리지 않는다 */
   gap: 0;
   margin-top: 12px;
 }

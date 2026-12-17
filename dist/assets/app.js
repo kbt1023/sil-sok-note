@@ -15,8 +15,25 @@
       btn.setAttribute('aria-label', dark ? '라이트 모드로 보기' : '다크 모드로 보기');
       btn.setAttribute('title', dark ? '라이트 모드로 보기' : '다크 모드로 보기');
     }
+    // 해는 선으로, 달은 면으로 그린다. 해 광선은 채우면 넓이가 없어 사라지고
+    // 가운데 원만 점처럼 남으므로 stroke로 바꿔 준다.
     if (icon) {
-      icon.setAttribute('d', dark ? 'M12 4v1M12 19v1M4 12h1M19 12h1M6.3 6.3l.7.7M17 17l.7.7M17.7 6.3l-.7.7M7 17l-.7.7M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z' : 'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z');
+      if (dark) {
+        icon.setAttribute(
+          'd',
+          'M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9 6.3 6.3M17.7 17.7l1.4 1.4M19.1 4.9 17.7 6.3M6.3 17.7 4.9 19.1M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z'
+        );
+        icon.setAttribute('fill', 'none');
+        icon.setAttribute('stroke', 'currentColor');
+        icon.setAttribute('stroke-width', '1.8');
+        icon.setAttribute('stroke-linecap', 'round');
+      } else {
+        icon.setAttribute('d', 'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z');
+        icon.setAttribute('fill', 'currentColor');
+        icon.setAttribute('stroke', 'none');
+        icon.removeAttribute('stroke-width');
+        icon.removeAttribute('stroke-linecap');
+      }
     }
   }
 
@@ -108,6 +125,40 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.table-wrap, .chart-scroll'), watchOverflow);
+
+  /* 좁은 화면의 주제 메뉴: 넘치는지에 따라 가장자리 흐림을 켜고,
+     지금 보고 있는 항목이 잘려 있지 않게 그쪽으로 맞춰 둔다. */
+  (function () {
+    var nav = document.querySelector('.nav');
+    if (!nav) return;
+    var currentLink = nav.querySelector('[aria-current="page"]');
+    var paintNav = function () {
+      var max = nav.scrollWidth - nav.clientWidth;
+      nav.classList.toggle('is-scrollable', max > 4);
+      nav.classList.toggle('is-at-start', nav.scrollLeft <= 2);
+      nav.classList.toggle('is-at-end', nav.scrollLeft >= max - 2);
+    };
+    var alignCurrent = function () {
+      if (!currentLink) return;
+      var nr = nav.getBoundingClientRect();
+      var cr = currentLink.getBoundingClientRect();
+      if (cr.right > nr.right - 6) nav.scrollLeft += cr.right - nr.right + 14;
+      else if (cr.left < nr.left + 6) nav.scrollLeft -= nr.left - cr.left + 14;
+    };
+    alignCurrent();
+    paintNav();
+    nav.addEventListener('scroll', paintNav, { passive: true });
+    window.addEventListener('resize', function () {
+      alignCurrent();
+      paintNav();
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        alignCurrent();
+        paintNav();
+      });
+    }
+  })();
 
   /* 글 목록 검색·주제 필터 (자바스크립트가 없으면 목록 전체가 그대로 보임)
      검색어와 선택한 주제·태그를 URL 쿼리에 남겨 새로고침·공유·뒤로가기에도 유지한다. */

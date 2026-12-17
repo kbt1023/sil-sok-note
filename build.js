@@ -1323,14 +1323,14 @@ function build() {
     <div class="hero-search">
       <button class="hero-search-btn" type="button" data-search-open>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span>궁금한 제도·금액으로 찾기 — 예: 연말정산, 전세보증금</span>
+        <span>궁금한 제도·금액으로 찾기<span class="hs-ex"> — 예: 연말정산, 전세보증금</span></span>
         <kbd aria-hidden="true">/</kbd>
       </button>
     </div>
     <div class="hero-cta">
       ${
         firstGroup
-          ? `<a class="btn" href="/posts/?sort=deadline">마감 ${upcomingTotal}건 마감 임박순</a>`
+          ? `<a class="btn" href="/posts/?sort=deadline">마감 ${upcomingTotal}건 보기</a>`
           : `<a class="btn" href="/posts/">글 ${posts.length}편 보기</a>`
       }
       <a class="btn ghost" href="/tools/">계산기 17종</a>
@@ -1432,7 +1432,7 @@ function build() {
     <a class="cat-card" href="/tools/hometown/">
       <strong>고향사랑기부</strong>
       <span>10만원 전액 공제와 12월 31일 납부 마감</span>
-      <em>마감</em>
+      <em>연말정산</em>
     </a>
     <a class="cat-card" href="/tools/capital_gains/">
       <strong>양도세·장특공</strong>
@@ -1975,7 +1975,7 @@ function build() {
         <strong>${esc(nextGroupForPost.items[0].deadline_label || nextGroupForPost.items[0].title)}</strong>
         ${nextGroupForPost.items.length > 1 ? `<span class="post-next-sub">외 ${nextGroupForPost.items.length - 1}건</span>` : ''}
       </a>
-      <a class="post-next-more" href="/posts/?sort=deadline">다가오는 마감 ${upcomingTotal}건 마감 임박순으로 보기 →</a>
+      <a class="post-next-more" href="/posts/?sort=deadline">다가오는 마감 ${upcomingTotal}건, 임박한 순서로 보기 →</a>
     </div>`
         : ''
     }
