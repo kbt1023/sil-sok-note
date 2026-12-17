@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="2027년 급여별 선정기준(월)">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">2027년 급여별 선정기준(월)</text>
+<text class="s" x="52" y="96" font-size="20">생계급여 32% · 의료급여 40%</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">4인 의료급여</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="365" height="30" rx="6"/>
+<text class="v" x="699" y="156" font-size="21" font-weight="700">277.2만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">4인 생계급여</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="196" width="292" height="30" rx="6"/>
+<text class="v" x="626" y="220" font-size="21" font-weight="700">221.8만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">1인 의료급여</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="144" height="30" rx="6"/>
+<text class="v" x="478" y="284" font-size="21" font-weight="700">109.4만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">1인 생계급여</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="324" width="115" height="30" rx="6"/>
+<text class="v" x="449" y="348" font-size="21" font-weight="700">87.6만원</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">보건복지부고시 제2026-157호. 기준 중위소득 6.70% 인상 반영</text>
+</svg>
