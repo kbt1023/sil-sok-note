@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 572" width="900" height="572" role="img" aria-label="간이과세자 업종별 부가가치율">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="572" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">간이과세자 업종별 부가가치율</text>
+<text class="s" x="52" y="96" font-size="20">부가가치세법 시행령 제111조 제2항 · 2026년 기준</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">소매업·음식점업</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="148" height="30" rx="6"/>
+<text class="v" x="482" y="156" font-size="21" font-weight="700">15%</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">제조업·농림어업</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="198" height="30" rx="6"/>
+<text class="v" x="532" y="220" font-size="21" font-weight="700">20%</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">숙박업</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="247" height="30" rx="6"/>
+<text class="v" x="581" y="284" font-size="21" font-weight="700">25%</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">건설업·정보통신업</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="296" height="30" rx="6"/>
+<text class="v" x="630" y="348" font-size="21" font-weight="700">30%</text>
+<text class="t" x="300" y="412" font-size="18" text-anchor="end">부동산임대업·전문서비스업</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="388" width="395" height="30" rx="6"/>
+<text class="v" x="729" y="412" font-size="21" font-weight="700">40%</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">납부세액 = 공급대가 × 업종별 부가가치율 × 10% − 공제세액. 공급대가 4,800만원 미만이면 납부의무가</text>
+<text class="s" x="52" y="556" font-size="16">면제됩니다.</text>
+</svg>
