@@ -24,6 +24,9 @@ const esc = (s) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+// 화면에 보이는 글자(카드 설명·글 리드·질문)에만 숫자 묶기를 적용한다.
+// 속성·메타·JSON-LD에는 쓰지 않는다(값 자체가 검색 결과에 그대로 나가므로).
+const escText = (s) => bindNumberUnits(esc(s));
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -350,6 +353,12 @@ function themesFor(slug) {
 
 /* ---------------------------------------------------------------- markdown */
 
+/* 금액이 줄바꿈에서 '4인 221만 / 7,563원'처럼 끊기면 읽는 사람이 다른 수로 오해한다.
+   만·억·조 단위와 바로 뒤따르는 숫자를 줄바꿈 없는 공백(NBSP)으로 묶는다.
+   '1억 2,000만원', '34만 9,700원', '10만 명'처럼 한 단위로 읽혀야 하는 자리에만 적용한다. */
+const BIND_UNIT_RE = /([\d,]+(?:만|억|조|천))[ \t]+(?=[\d,]+[ \t]*(?:[가-힣]{0,2}원|만|억|천|명|건|개|%|년|개월))/g;
+const bindNumberUnits = (s) => s.replace(BIND_UNIT_RE, (m, unit) => `${unit}\u00A0`);
+
 function inline(text) {
   const codes = [];
   let s = text.replace(/`([^`]+)`/g, (_, code) => {
@@ -357,6 +366,7 @@ function inline(text) {
     return `\u0000C${codes.length - 1}\u0000`;
   });
   s = esc(s);
+  s = bindNumberUnits(s);
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
     const external = /^https?:\/\//i.test(href);
     const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
@@ -814,7 +824,7 @@ function postCard(post, filterable = false, level = 3) {
   <a class="card-link" href="/${post.slug}/">
     <span class="card-top"><span class="chip">${esc(post.categoryName)}</span>${badge}</span>
     <h${level}>${esc(post.title)}</h${level}>
-    <p>${esc(post.description)}</p>
+    <p>${escText(post.description)}</p>
     <span class="card-meta"><time datetime="${post.date}">${formatKoDate(post.date)}</time> · ${post.reading}분</span>
   </a>
   ${cardTags(post)}
@@ -873,7 +883,7 @@ function categoryFaqSection(cat, list) {
     ${picked
       .map(
         (item) => `<details class="faq-item">
-      <summary><span class="faq-q">Q. ${esc(item.q)}</span></summary>
+      <summary><span class="faq-q">Q. ${escText(item.q)}</span></summary>
       <p>${inline(item.a)}</p>
       <p class="faq-src"><a href="/${item.post.slug}/">${esc(item.post.title)}</a>에서 확인</p>
     </details>`
@@ -1454,7 +1464,7 @@ function build() {
   </div>
   <p class="section-note">마감이 가까운 글부터, 이어서 최근에 확인한 글을 골랐습니다.</p>
   <div class="cards">
-    ${homePicks.map(postCard).join('\n    ')}
+    ${homePicks.map((p) => postCard(p, false, 3)).join('\n    ')}
   </div>
   <p class="section-foot"><a class="btn ghost" href="/posts/">글 ${posts.length}편 모두 보기 <span aria-hidden="true">→</span></a></p>
 </section>
@@ -1736,7 +1746,7 @@ function build() {
           (item) => `<details class="faq-item" data-faq-item data-faqcat="${g.cat.slug}" data-q="${esc(
             [item.q, item.a, item.post.title, item.post.categoryName].join(' ').toLowerCase()
           )}">
-        <summary><span class="faq-q">Q. ${esc(item.q)}</span></summary>
+        <summary><span class="faq-q">Q. ${escText(item.q)}</span></summary>
         <p>${inline(item.a)}</p>
         <p class="faq-src"><a href="/${item.post.slug}/">${esc(item.post.title)}</a>에서 확인</p>
       </details>`
@@ -2065,7 +2075,7 @@ function build() {
   <header class="article-head">
     <a class="chip" href="/category/${post.categorySlug}/">${esc(post.categoryName)}</a>
     <h1>${esc(post.title)}</h1>
-    <p class="article-desc">${esc(post.description)}</p>
+    <p class="article-desc">${escText(post.description)}</p>
     <div class="article-meta">
       <span>${esc(config.author.name)}</span>
       <span>작성 <time datetime="${post.date}">${formatKoDate(post.date)}</time></span>

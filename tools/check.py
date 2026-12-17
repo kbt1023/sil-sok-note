@@ -27,6 +27,16 @@ errors = []
 warnings = []
 stats = {"pages": 0, "posts": 0, "jsonld": 0, "tables": 0, "images": 0}
 
+
+def page_html(path):
+    """화면 글자를 대조하는 검사용 읽기.
+
+    금액은 '221만\u00a07,563원'처럼 NBSP로 묶여 나온다(줄바꿈으로 숫자가 쪼개지지 않게).
+    검사는 보통 공백으로 바꿔 비교한다.
+    """
+    return path.read_text(encoding="utf-8").replace("\u00a0", " ")
+
+
 # 공개되어서는 안 되는 내부 경로와 개인정보 패턴
 # 저장소에 경로 문자열 자체가 남지 않도록 조각을 붙여 검사한다.
 WORKSPACE_PATH = "/work" + "space"
@@ -557,6 +567,11 @@ def main():
         rel = page.relative_to(DIST)
         html = page.read_text(encoding="utf-8")
         stats["pages"] += 1
+        # 템플릿에 값을 넘기는 자리가 잘못되면 화면에 [object Object]가 그대로 찍힌다.
+        # 48차에 홈 '선별 글' 카드에서 map(postCard)가 (post, index, array)를 넘겨
+        # 제목이 <h[object Object],…>가 된 것을 이 검사로 막는다.
+        if "[object Object]" in html:
+            errors.append(f"{rel}: 템플릿 값이 그대로 찍힘([object Object])")
         c = Checker()
         c.feed(html)
         c.close()
@@ -1334,7 +1349,7 @@ def main():
             errors.append(f"/{slug}/: 소제목이 6개 미만")
     bult = DIST / "jeonse-loan-bultimmok-vs-bank-2026" / "index.html"
     if bult.exists():
-        bh = bult.read_text(encoding="utf-8")
+        bh = page_html(bult)
         if "/tools/jeonse_loan/" not in bh:
             errors.append("jeonse-loan 글: 버팀목 계산기 링크 없음")
         for other in ("jeonse-loan-vs-rent-credit-2026", "jeonse-guarantee-hug-hf-sgi-2026",
@@ -1399,7 +1414,7 @@ def main():
     par = DIST / "parental-leave-benefit-2026-2027" / "index.html"
     mid = DIST / "mid-year-resignation-tax-refund-2026" / "index.html"
     if par.exists():
-        ph = par.read_text(encoding="utf-8")
+        ph = page_html(par)
         if "/mid-year-resignation-tax-refund-2026/" not in ph:
             errors.append("육아휴직 글: 중도퇴사 글 링크 없음")
         if "/tools/health_insurance/" not in ph or "/tools/take_home/" not in ph:
@@ -1408,7 +1423,7 @@ def main():
             if marker not in ph:
                 errors.append(f"육아휴직 글: '{marker}' 없음")
     if mid.exists():
-        mh = mid.read_text(encoding="utf-8")
+        mh = page_html(mid)
         if "/parental-leave-benefit-2026-2027/" not in mh:
             errors.append("중도퇴사 글: 육아휴직 글 링크 없음")
         if "/tools/severance_tax/" not in mh:

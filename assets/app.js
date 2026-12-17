@@ -55,6 +55,16 @@
   var toTop = document.querySelector('.to-top');
   var tocFab = document.querySelector('.toc-fab');
   var ticking = false;
+  // 아래로 내려 읽는 동안에는 떠 있는 '목차'·'맨 위로' 버튼을 잠시 숨긴다.
+  // 좁은 화면에서 이 버튼들이 본문(특히 금액이 든 표)을 가리는 문제를 줄인다.
+  var lastY = null;
+  var away = false;
+
+  function setAway(next) {
+    if (next === away) return;
+    away = next;
+    document.body.classList.toggle('is-scroll-away', away);
+  }
 
   // 목차(본문 상단 목차 + 모바일 목차 서랍)의 링크를 소제목과 연결해 두고,
   // 화면 위쪽(180px)을 지난 마지막 소제목을 현재 위치로 표시한다.
@@ -99,6 +109,14 @@
       if (toTop) toTop.hidden = y < 700;
       // 글 상단의 목차가 화면에서 벗어난 뒤에만 떠 있는 '목차' 버튼을 보여 준다.
       if (tocFab) tocFab.hidden = y < 620;
+      // 스크롤 방향: 내려가는 중에는 숨기고, 올라가거나 바닥에 닿으면 다시 보인다.
+      if (lastY === null) lastY = y;
+      var delta = y - lastY;
+      if (Math.abs(delta) > 8) {
+        var atBottom = max - y < 160;
+        setAway(delta > 0 && y > 700 && !atBottom);
+        lastY = y;
+      }
       markToc();
       ticking = false;
     });

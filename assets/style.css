@@ -1943,6 +1943,11 @@ a.fchip {
 .prose figure.official img {
   border-color: var(--accent);
   max-width: 520px;
+  /* 세로로 긴 공식 포스터(665×945)가 390px에서 738px까지 커져 한 화면을 넘기던 문제.
+     가로·세로 어느 쪽이든 520px을 넘지 않게 하고 비율은 그대로 둔다. */
+  max-height: 520px;
+  width: auto;
+  object-fit: contain;
   margin-inline: auto;
 }
 
@@ -2716,6 +2721,27 @@ html[data-read="large"] .faq-item summary .faq-q {
 
   .to-top {
     bottom: 76px;
+  }
+
+  /* 읽으며 내려가는 동안에는 떠 있는 버튼을 잠시 숨겨 본문·표를 가리지 않게 한다.
+     (app.js가 스크롤 방향을 보고 body.is-scroll-away를 켜고 끈다) */
+  .toc-fab,
+  .to-top {
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+
+  body.is-scroll-away .toc-fab,
+  body.is-scroll-away .to-top {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc-fab,
+    .to-top {
+      transition: none;
+    }
   }
 }
 
