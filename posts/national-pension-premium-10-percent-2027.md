@@ -108,6 +108,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [기초연금 2027년 1월은 얼마 — 38만원은 4월부터](/basic-pension-2027-january-amount/)
 - [연봉별 실수령액과 2027년 4대보험](/salary-take-home-2026-2027/)
 - [투잡·프리랜서 3.3% 환급과 건보료](/side-job-freelancer-tax-health-2026/)
 - [건강보험 피부양자 탈락 기준과 보험료 줄이기](/health-insurance-dependent-voluntary-2026/)

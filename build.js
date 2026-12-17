@@ -1858,11 +1858,15 @@ function build() {
 
   // --- 계산기 개별 페이지: 계산기 하나만 담아 가볍게(허브는 17종을 고르는 색인 역할만 한다).
   for (const calc of toolsPage.CALCS) {
+    // 46차: 검색 노출이 잡힌 계산기는 제목·설명에 검색어와 실제 계산값을 넣는다(seoTitle·seoDesc).
+    const toolTitle = `${calc.seoTitle || `${calc.name} 계산기`} | ${config.name}`;
+    const toolDesc =
+      calc.seoDesc || `${calc.desc} 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.`;
     writeFile(
       `tools/${calc.slug}/index.html`,
       layout({
-        title: `${calc.name} 계산기 | ${config.name}`,
-        description: `${calc.desc} 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.`,
+        title: toolTitle,
+        description: toolDesc,
         canonical: `${SITE_URL}/tools/${calc.slug}/`,
         body: toolsPage.toolBody(calc.slug),
         active: 'tools',
@@ -1878,7 +1882,7 @@ function build() {
             '@type': 'WebApplication',
             name: `실속노트 ${calc.name} 계산기`,
             url: `${SITE_URL}/tools/${calc.slug}/`,
-            description: `${calc.desc} 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.`,
+            description: toolDesc,
             inLanguage: 'ko-KR',
             applicationCategory: 'FinanceApplication',
             applicationSubCategory: '세금·생활경제 계산기',
