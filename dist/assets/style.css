@@ -3355,12 +3355,14 @@ html.js .calc-actions {
   }
 
   /* 첫 칸은 카드 제목: 머리글 라벨 없이 굵게 한 줄 차지 */
-  .prose table.is-wide tbody td:first-child {
+  .prose table.is-wide tbody td:first-child,
+  .prose table.is-wide tbody tr:nth-child(even) td:first-child {
     position: static;
     display: block;
     padding: 0 0 6px;
     margin-bottom: 2px;
     border: 0;
+    background: transparent; /* 좌우 스크롤용 첫 열 배경·지브라가 카드 안에 줄무늬로 남지 않게 */
     box-shadow: none;
     color: var(--ink);
     font-size: 15px;
