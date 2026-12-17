@@ -1441,16 +1441,16 @@ mark.q-hit {
   background: var(--surface);
 }
 
-.prose figure.chart-inline svg.chart-m {
+.prose figure.chart-inline .chart-scroll svg.chart-m {
   display: none;
 }
 
 @media (max-width: 640px) {
-  .prose figure.chart-inline.has-mobile svg.chart-d {
+  .prose figure.chart-inline.has-mobile .chart-scroll svg.chart-d {
     display: none;
   }
 
-  .prose figure.chart-inline.has-mobile svg.chart-m {
+  .prose figure.chart-inline.has-mobile .chart-scroll svg.chart-m {
     display: block;
   }
 }
