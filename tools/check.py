@@ -628,8 +628,13 @@ def main():
 
         # --- 캐시 버스팅 (CSS·JS)
         for attr in re.findall(r'<link rel="stylesheet" href="([^"]+)"', html):
-            if not re.search(r"\?v=[0-9a-f]{6,}", attr):
-                errors.append(f"{rel}: CSS 캐시 버스팅 없음 {attr}")
+            if re.search(r"\?v=[0-9a-f]{6,}", attr):
+                continue
+            # 외부 CDN 스타일시트는 경로에 고정 버전(@v1.3.9)이 있으면 그 자체가 캐시 키다.
+            # (2026-12-17 타이포그래피 개편 — Pretendard Variable 웹폰트 CSS)
+            if attr.startswith("https://") and re.search(r"@v?\d+\.\d+\.\d+", attr):
+                continue
+            errors.append(f"{rel}: CSS 캐시 버스팅 없음 {attr}")
         for attr in re.findall(r'<script src="([^"]+)"', html):
             if attr.startswith("/assets/") and not re.search(r"\?v=", attr):
                 errors.append(f"{rel}: JS 캐시 버스팅 없음 {attr}")

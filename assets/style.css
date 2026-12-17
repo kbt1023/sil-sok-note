@@ -15,9 +15,14 @@
   --zebra: #f6f3ea;
   --shadow: 0 1px 2px rgba(27, 28, 24, 0.04), 0 8px 24px rgba(27, 28, 24, 0.05);
   --radius: 14px;
-  --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", "Batang", Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
-    "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  /* 2026-12-17 타이포그래피 개편: 웹폰트(Pretendard Variable)를 실제로 불러온다.
+     그전까지 --serif의 "Noto Serif KR"은 어디에도 실리지 않아, 윈도우·안드로이드에서
+     제목이 바탕체/명조 폴백으로 떨어졌다(그래서 촌스러워 보였다). 이제 본문·제목·UI 모두
+     같은 가족을 쓰고, 위계는 굵기·자간·크기로 만든다. */
+  --display: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -151,7 +156,7 @@ a:hover {
   border-radius: 10px;
   background: var(--accent);
   color: #fff;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 19px;
   font-weight: 700;
   letter-spacing: 0;
@@ -174,9 +179,10 @@ a:hover {
 }
 
 .brand-text strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 19px;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .brand-text span {
@@ -259,11 +265,12 @@ a:hover {
 
 .hero h1 {
   margin: 0 0 18px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(30px, 5.4vw, 52px);
   line-height: 1.24;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   font-weight: 700;
+  text-wrap: balance;
 }
 
 .hero h1 em {
@@ -409,9 +416,10 @@ a:hover {
 
 .section-head h2 {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(21px, 2.6vw, 26px);
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .more {
@@ -534,10 +542,11 @@ a:hover {
 .card h2,
 .card h3 {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 19px;
+  font-weight: 700;
   line-height: 1.45;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink);
 }
 
@@ -586,7 +595,7 @@ a:hover {
 }
 
 .cat-card strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 17.5px;
   letter-spacing: -0.02em;
 }
@@ -718,7 +727,7 @@ a:hover {
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 14px;
   color: var(--accent);
 }
@@ -752,7 +761,7 @@ a:hover {
 
 .page-head h1 {
   margin: 0 0 12px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(28px, 4vw, 38px);
   line-height: 1.3;
   letter-spacing: -0.03em;
@@ -818,7 +827,7 @@ a:hover {
 }
 
 .post-list strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 19px;
   line-height: 1.45;
   letter-spacing: -0.02em;
@@ -1066,11 +1075,12 @@ mark.q-hit {
 
 .article-head h1 {
   margin: 14px 0 14px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(27px, 4.2vw, 40px);
-  line-height: 1.34;
-  letter-spacing: -0.035em;
+  line-height: 1.32;
+  letter-spacing: -0.03em;
   font-weight: 700;
+  text-wrap: balance;
 }
 
 .article-desc {
@@ -1247,7 +1257,7 @@ mark.q-hit {
 
 .prose {
   font-size: 17px;
-  line-height: 1.86;
+  line-height: 1.8;
   color: var(--ink);
 }
 
@@ -1265,10 +1275,11 @@ mark.q-hit {
   margin-bottom: 0.75em;
   padding-top: 1.05em;
   border-top: 1px solid var(--line);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(21px, 3vw, 25px);
+  font-weight: 700;
   line-height: 1.4;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   scroll-margin-top: 96px;
 }
 
@@ -1294,8 +1305,9 @@ mark.q-hit {
 .prose h3 {
   margin-top: 1.7em;
   margin-bottom: 0.5em;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 19px;
+  font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.02em;
 }
@@ -1458,6 +1470,7 @@ p.scroll-hint {
   border-collapse: collapse;
   font-size: 14.5px;
   line-height: 1.6;
+  font-variant-numeric: tabular-nums;
   min-width: 420px;
 }
 
@@ -1488,6 +1501,7 @@ p.scroll-hint {
   border-bottom: 1px solid var(--line);
   vertical-align: top;
   color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .prose tbody tr:last-child td {
@@ -1645,7 +1659,7 @@ p.scroll-hint {
 
 .faq > h2 {
   margin: 0 0 18px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 21px;
   letter-spacing: -0.02em;
 }
@@ -1791,7 +1805,7 @@ a.fchip {
 .author-box strong {
   display: block;
   margin-bottom: 6px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 16px;
   color: var(--ink);
 }
@@ -1914,7 +1928,7 @@ a.fchip {
 }
 
 .foot-about strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 16px;
   color: var(--ink);
 }
@@ -2322,7 +2336,7 @@ body.is-drawer-open {
 }
 
 .search-result-title {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.45;
@@ -2930,7 +2944,7 @@ html.js .calc-actions {
 }
 
 .post-next-deadline strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 15.5px;
   line-height: 1.45;
   letter-spacing: -0.02em;
@@ -3021,7 +3035,7 @@ html.js .calc-actions {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 15px;
   line-height: 1.45;
   letter-spacing: -0.02em;
@@ -3425,7 +3439,7 @@ html.js .calc-actions {
 
 .calc-head h2 {
   margin-top: 4px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 23px;
   letter-spacing: -0.02em;
 }
@@ -3546,6 +3560,7 @@ html.js .calc-nojs {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface-2);
+  font-variant-numeric: tabular-nums;
 }
 
 .calc-big {
@@ -3561,8 +3576,10 @@ html.js .calc-nojs {
 }
 
 .calc-big strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--accent-ink);
@@ -3907,7 +3924,7 @@ html.js .calc-nojs {
 }
 
 .tools-note h2 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 20px;
 }
 
@@ -4945,7 +4962,7 @@ html:not(.js) .faq-filter {
 }
 
 .theme-card strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 17px;
   letter-spacing: -0.02em;
   padding-right: 44px;
@@ -5150,7 +5167,7 @@ html:not(.js) .faq-filter {
 
 .calc-hub-group > h2 {
   margin: 0 0 4px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 19px;
   letter-spacing: -0.02em;
 }
@@ -5223,7 +5240,7 @@ html:not(.js) .faq-filter {
 
 .tool-single-head h1 {
   margin: 10px 0 10px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(25px, 3.6vw, 34px);
   line-height: 1.32;
   letter-spacing: -0.03em;
@@ -5313,7 +5330,7 @@ html:not(.js) .faq-filter {
 }
 
 .action-card strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 19px;
   letter-spacing: -0.02em;
 }
