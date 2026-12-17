@@ -89,6 +89,30 @@ function imageDims(src) {
   return null;
 }
 
+// 49차: 차트 SVG를 인라인으로 넣는다. <img>로 실으면 SVG가 페이지 웹폰트(Pretendard)를
+// 쓸 수 없어 차트 글자만 시스템 글꼴(Malgun Gothic 등)로 어긋났다. 인라인하면 글꼴을
+// 페이지에서 상속하고 색은 style.css의 차트 변수(라이트·다크 테마)를 따른다.
+// 모바일용 판(380px, 큰 글자)은 CSS 미디어쿼리로 골라 보여 준다.
+const chartSvgCache = new Map();
+function inlineChartSvg(src, variant) {
+  const key = `${src}|${variant}`;
+  if (chartSvgCache.has(key)) return chartSvgCache.get(key);
+  let svg = '';
+  try {
+    svg = fs.readFileSync(path.join(ROOT, src.slice(1)), 'utf8');
+  } catch (err) {
+    chartSvgCache.set(key, '');
+    return '';
+  }
+  svg = svg
+    .replace(/<\?xml[^>]*\?>\s*/, '')
+    .replace(/<style>[\s\S]*?<\/style>\s*/, '')
+    .trim()
+    .replace(/^<svg\b/, `<svg class="chart-svg ${variant === 'm' ? 'chart-m' : 'chart-d'}"`);
+  chartSvgCache.set(key, svg);
+  return svg;
+}
+
 function figureHtml(alt, src, caption, priority = false) {
   const dims = imageDims(src);
   const size = dims ? ` width="${dims.w}" height="${dims.h}"` : '';
@@ -101,6 +125,22 @@ function figureHtml(alt, src, caption, priority = false) {
     : 'loading="lazy" decoding="async"';
   // 본문 차트는 900px 가로 그림이라 390px 화면에서는 글자가 작아진다.
   // 같은 차트를 모바일용(380px, 큰 글자)으로 한 벌 더 그려 두고, 좁은 화면에서만 그쪽을 쓴다.
+  // 본문 차트: 인라인 SVG(위 그림) — 아래 <picture> 경로는 차트 파일을 찾지 못했을 때만 쓴다.
+  if (src.indexOf('/assets/charts/') === 0) {
+    const dSvg = inlineChartSvg(src, 'd');
+    if (dSvg) {
+      const mSrc = src.replace('/assets/charts/', '/assets/charts/m/');
+      const mSvg = fs.existsSync(path.join(ROOT, mSrc.slice(1))) ? inlineChartSvg(mSrc, 'm') : '';
+      const mobileClass = mSvg ? ' has-mobile' : '';
+      return `<figure class="chart chart-inline${mobileClass}">
+  <div class="chart-outer">
+    <div class="chart-scroll">${dSvg}${mSvg}</div>
+    <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
+  </div>
+  ${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}
+</figure>`;
+    }
+  }
   let source = '';
   let mobileClass = '';
   if (src.indexOf('/assets/charts/') === 0) {

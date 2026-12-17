@@ -42,7 +42,7 @@
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8b85d57ba4">
+<link rel="stylesheet" href="/assets/style.css?v=4b3907f8de">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -222,9 +222,54 @@
 </tbody></table></div>
 <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
 </div>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/mileage-discount.svg?v=a1d32a5f33" width="380" height="311"><img src="/assets/charts/mileage-discount.svg?v=e7b6789ad8" alt="주행거리별 마일리지 특약 할인율 막대 차트: 2,000km 이하 37%, 5,000km 이하 29%, 1만km 이하 20%, 1만5,000km 이하 8%" width="900" height="486" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="주행거리 특약 할인율(공시 상한)">
+<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">주행거리 특약 할인율(공시 상한)</text>
+<text class="s" x="52" y="96" font-size="20">손해보험협회 공시 범위의 최대값 · 자동차보험</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">2,000km 이하</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="365" height="30" rx="6"/>
+<text class="v" x="699" y="156" font-size="21" font-weight="700">37%</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">5,000km 이하</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="286" height="30" rx="6"/>
+<text class="v" x="620" y="220" font-size="21" font-weight="700">29%</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">1만km 이하</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="198" height="30" rx="6"/>
+<text class="v" x="532" y="284" font-size="21" font-weight="700">20%</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">1만5,000km 이하</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="79" height="30" rx="6"/>
+<text class="v" x="413" y="348" font-size="21" font-weight="700">8%</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">2,000km 이하 34~37%, 5,000km 이하 23~29%, 1만km 이하 12~20%, 1만5,000km 이하 1~8%</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 311" width="380" height="311" role="img" aria-label="주행거리 특약 할인율(공시 상한)">
+<rect class="bg" x="0" y="0" width="380" height="311" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">주행거리 특약 할인율(공시 상한)</text>
+<text class="s" x="18" y="62" font-size="13">손해보험협회 공시 범위의 최대값 · 자동차보험</text>
+<text class="t" x="18" y="86" font-size="15">2,000km 이하</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">37%</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="318" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">5,000km 이하</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">29%</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="249" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">1만km 이하</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">20%</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="172" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">1만5,000km 이하</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">8%</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="69" height="8" rx="4"/>
+<line class="rule" x1="18" y1="257" x2="362" y2="257"/>
+<text class="s" x="18" y="274" font-size="13">2,000km 이하 34~37%, 5,000km 이하 23~29%, 1만km</text>
+<text class="s" x="18" y="291" font-size="13">이하 12~20%, 1만5,000km 이하 1~8%</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>자료: 손해보험협회 공시실 자동차보험 할인형 특별약관. 공시 범위의 상한이며 보험사와 특약에 따라 다릅니다.</figcaption>

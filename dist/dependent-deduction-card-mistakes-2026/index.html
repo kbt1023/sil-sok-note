@@ -42,7 +42,7 @@
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8b85d57ba4">
+<link rel="stylesheet" href="/assets/style.css?v=4b3907f8de">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -212,9 +212,62 @@
 </tbody></table></div>
 <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
 </div>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/dependent-credit-amounts.svg?v=75ed485032" width="380" height="357"><img src="/assets/charts/dependent-credit-amounts.svg?v=7c321c1b4a" alt="부양가족 1명당 공제 금액 막대 차트: 장애인 200만원, 기본공제 150만원, 경로우대·한부모 100만원, 부녀자 50만원" width="900" height="550" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="부양가족 1명당 공제 금액">
+<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">부양가족 1명당 공제 금액</text>
+<text class="s" x="52" y="96" font-size="20">기본공제 150만원 위에 붙는 추가공제 · 2026년 귀속</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">장애인</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="316" height="30" rx="6"/>
+<text class="v" x="650" y="156" font-size="21" font-weight="700">200만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">기본공제</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="196" width="237" height="30" rx="6"/>
+<text class="v" x="571" y="220" font-size="21" font-weight="700">150만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">경로우대(70세 이상)</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="158" height="30" rx="6"/>
+<text class="v" x="492" y="284" font-size="21" font-weight="700">100만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">한부모</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="158" height="30" rx="6"/>
+<text class="v" x="492" y="348" font-size="21" font-weight="700">100만원</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">부녀자</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="79" height="30" rx="6"/>
+<text class="v" x="413" y="412" font-size="21" font-weight="700">50만원</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">장애인·경로우대는 기본공제 대상자에게만 추가, 부녀자·한부모는 세대 기준 1회</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 357" width="380" height="357" role="img" aria-label="부양가족 1명당 공제 금액">
+<rect class="bg" x="0" y="0" width="380" height="357" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">부양가족 1명당 공제 금액</text>
+<text class="s" x="18" y="62" font-size="13">기본공제 150만원 위에 붙는 추가공제 · 2026년 귀속</text>
+<text class="t" x="18" y="86" font-size="15">장애인</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">200만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="275" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">기본공제</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">150만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="140" width="206" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">경로우대(70세 이상)</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">100만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="138" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">한부모</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">100만원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="138" height="8" rx="4"/>
+<text class="t" x="18" y="270" font-size="15">부녀자</text>
+<text class="v" x="362" y="270" font-size="15" font-weight="700" text-anchor="end">50만원</text>
+<rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="278" width="69" height="8" rx="4"/>
+<line class="rule" x1="18" y1="303" x2="362" y2="303"/>
+<text class="s" x="18" y="320" font-size="13">장애인·경로우대는 기본공제 대상자에게만 추가,</text>
+<text class="s" x="18" y="337" font-size="13">부녀자·한부모는 세대 기준 1회</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>자료: 소득세법 제50조·제51조·제53조. 추가공제는 기본공제 대상자일 때만 붙습니다.</figcaption>

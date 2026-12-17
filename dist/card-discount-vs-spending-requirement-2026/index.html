@@ -42,7 +42,7 @@
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8b85d57ba4">
+<link rel="stylesheet" href="/assets/style.css?v=4b3907f8de">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -240,9 +240,57 @@
 </div>
 <p>세 번째 줄이 핵심입니다. 혜택 1만원을 받으려고 27만원을 더 쓰면, 카드사가 말하는 10% 할인은 실제 결제액 기준 1.7%로 줄어듭니다. 쓰지 않아도 될 돈을 만들어 내는 순간 카드 혜택은 손해가 됩니다.</p>
 <p>전월실적과 연말정산 카드 소득공제는 기준이 다릅니다. 소득공제는 총급여의 25%를 넘긴 사용액부터 계산하고, 국세·지방세·공과금처럼 실적에서 빠지는 결제는 공제에서도 빠집니다. 내 카드 사용액이 공제로 얼마 돌아오는지는 <a href="/tools/card/">카드 소득공제 계산기</a>에 총급여와 결제 수단별 금액을 넣어 확인할 수 있습니다.</p>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/card-spend-needed.svg?v=35c9c59e72" width="380" height="353"><img src="/assets/charts/card-spend-needed.svg?v=4b6366636e" alt="전월실적 30만원을 채우는 실제 결제액 막대 차트: 무이자할부 30만원이 포함되면 60만원, 세금·공과금 20만원이 포함되면 50만원, 상품권 10만원이 포함되면 40만원, 전부 실적 인정이면 30만원" width="900" height="508" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 508" width="900" height="508" role="img" aria-label="전월실적 30만원을 채우는 실제 결제액">
+<rect class="bg" x="0" y="0" width="900" height="508" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">전월실적 30만원을 채우는 실제 결제액</text>
+<text class="s" x="52" y="96" font-size="20">제외 항목이 섞였을 때 · 계산 예시</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">무이자할부 30만 포함</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="339" height="30" rx="6"/>
+<text class="v" x="673" y="156" font-size="21" font-weight="700">60만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">세금·공과금 20만 포함</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="282" height="30" rx="6"/>
+<text class="v" x="616" y="220" font-size="21" font-weight="700">50만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">상품권 10만 포함</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="226" height="30" rx="6"/>
+<text class="v" x="560" y="284" font-size="21" font-weight="700">40만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">전부 실적 인정</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="324" width="169" height="30" rx="6"/>
+<text class="v" x="503" y="348" font-size="21" font-weight="700">30만원</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">세금·상품권·무이자할부의 실적 인정 여부는 카드사·상품별로 다릅니다. 전부 인정되는 카드라면</text>
+<text class="s" x="52" y="492" font-size="16">30만원으로 충분</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 353" width="380" height="353" role="img" aria-label="전월실적 30만원을 채우는 실제 결제액">
+<rect class="bg" x="0" y="0" width="380" height="353" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">전월실적 30만원을 채우는 실제</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">결제액</text>
+<text class="s" x="18" y="87" font-size="13">제외 항목이 섞였을 때 · 계산 예시</text>
+<text class="t" x="18" y="111" font-size="15">무이자할부 30만 포함</text>
+<text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">60만원</text>
+<rect class="track" x="18" y="119" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="119" width="295" height="8" rx="4"/>
+<text class="t" x="18" y="157" font-size="15">세금·공과금 20만 포함</text>
+<text class="v" x="362" y="157" font-size="15" font-weight="700" text-anchor="end">50만원</text>
+<rect class="track" x="18" y="165" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="165" width="246" height="8" rx="4"/>
+<text class="t" x="18" y="203" font-size="15">상품권 10만 포함</text>
+<text class="v" x="362" y="203" font-size="15" font-weight="700" text-anchor="end">40만원</text>
+<rect class="track" x="18" y="211" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="211" width="197" height="8" rx="4"/>
+<text class="t" x="18" y="249" font-size="15">전부 실적 인정</text>
+<text class="v" x="362" y="249" font-size="15" font-weight="700" text-anchor="end">30만원</text>
+<rect class="track" x="18" y="257" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="257" width="147" height="8" rx="4"/>
+<line class="rule" x1="18" y1="282" x2="362" y2="282"/>
+<text class="s" x="18" y="299" font-size="13">세금·상품권·무이자할부의 실적 인정 여부는</text>
+<text class="s" x="18" y="316" font-size="13">카드사·상품별로 다릅니다. 전부 인정되는 카드라면</text>
+<text class="s" x="18" y="333" font-size="13">30만원으로 충분</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>자료: 카드사 상품설명서의 전월실적 제외 항목을 바탕으로 계산한 예시. 제외 항목과 인정 여부는 카드사·상품별로 다릅니다.</figcaption>

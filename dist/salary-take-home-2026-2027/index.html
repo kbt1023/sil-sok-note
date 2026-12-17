@@ -41,7 +41,7 @@
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8b85d57ba4">
+<link rel="stylesheet" href="/assets/style.css?v=4b3907f8de">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -208,9 +208,79 @@
 <p>연봉 협상에서 말하는 연봉은 보통 세전 총급여입니다. 여기서 4대보험료(근로자 부담)와 소득세·지방소득세를 빼야 통장에 들어오는 금액이 됩니다.</p>
 <p>계산 순서는 다음과 같습니다.</p>
 <ol><li><strong>총급여</strong>에서 비과세 소득(식대 월 20만원 등)을 뺍니다.</li><li><strong>4대보험료</strong>를 냅니다. 국민연금 4.75%, 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험 0.9%입니다(2026년 근로자 부담).</li><li><strong>근로소득공제</strong>를 빼서 근로소득금액을 구합니다.</li><li>기본공제·연금보험료공제를 빼서 <strong>과세표준</strong>을 구하고, 기본세율을 곱해 <strong>산출세액</strong>을 냅니다.</li><li>근로소득세액공제·표준세액공제(13만원)를 빼 <strong>결정세액</strong>을 구하고, 그 10%를 <strong>지방소득세</strong>로 냅니다.</li></ol>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/takehome-by-salary-2026.svg?v=ab8a79dd98" width="380" height="467"><img src="/assets/charts/takehome-by-salary-2026.svg?v=449323669d" alt="총급여별 월 실수령액: 1억원 643만 2,000원, 8,000만원 526만 6,000원, 7,000만원 472만 5,000원, 6,000만원 411만 2,000원, 5,000만원 348만 4,000원, 4,000만원 284만 9,000원, 3,000만원 221만 3,000원" width="900" height="678" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 678" width="900" height="678" role="img" aria-label="총급여별 월 실수령액 (2026년)">
+<rect class="bg" x="0" y="0" width="900" height="678" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">총급여별 월 실수령액 (2026년)</text>
+<text class="s" x="52" y="96" font-size="20">본인 기본공제·표준세액공제만 반영 · 비과세 식대 없음</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">1억원</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="318" height="30" rx="6"/>
+<text class="v" x="652" y="156" font-size="21" font-weight="700">643.2만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">8,000만원</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="260" height="30" rx="6"/>
+<text class="v" x="594" y="220" font-size="21" font-weight="700">526.6만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">7,000만원</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="233" height="30" rx="6"/>
+<text class="v" x="567" y="284" font-size="21" font-weight="700">472.5만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">6,000만원</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="203" height="30" rx="6"/>
+<text class="v" x="537" y="348" font-size="21" font-weight="700">411.2만원</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">5,000만원</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="172" height="30" rx="6"/>
+<text class="v" x="506" y="412" font-size="21" font-weight="700">348.4만원</text>
+<text class="t" x="300" y="476" font-size="21" text-anchor="end">4,000만원</text>
+<rect class="bar" x="320" y="452" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="452" width="141" height="30" rx="6"/>
+<text class="v" x="475" y="476" font-size="21" font-weight="700">284.9만원</text>
+<text class="t" x="300" y="540" font-size="21" text-anchor="end">3,000만원</text>
+<rect class="bar" x="320" y="516" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="516" width="109" height="30" rx="6"/>
+<text class="v" x="443" y="540" font-size="21" font-weight="700">221.3만원</text>
+<line class="rule" x1="52" y1="632" x2="848" y2="632"/>
+<text class="s" x="52" y="662" font-size="16">총급여 3,000만원 221만 3,000원, 5,000만원 348만 4,000원, 1억원 643만 2,000원입니다.</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 467" width="380" height="467" role="img" aria-label="총급여별 월 실수령액 (2026년)">
+<rect class="bg" x="0" y="0" width="380" height="467" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">총급여별 월 실수령액 (2026년)</text>
+<text class="s" x="18" y="62" font-size="13">본인 기본공제·표준세액공제만 반영 · 비과세 식대</text>
+<text class="s" x="18" y="80" font-size="13">없음</text>
+<text class="t" x="18" y="104" font-size="15">1억원</text>
+<text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">643.2만원</text>
+<rect class="track" x="18" y="112" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="112" width="277" height="8" rx="4"/>
+<text class="t" x="18" y="150" font-size="15">8,000만원</text>
+<text class="v" x="362" y="150" font-size="15" font-weight="700" text-anchor="end">526.6만원</text>
+<rect class="track" x="18" y="158" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="158" width="226" height="8" rx="4"/>
+<text class="t" x="18" y="196" font-size="15">7,000만원</text>
+<text class="v" x="362" y="196" font-size="15" font-weight="700" text-anchor="end">472.5만원</text>
+<rect class="track" x="18" y="204" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="204" width="203" height="8" rx="4"/>
+<text class="t" x="18" y="242" font-size="15">6,000만원</text>
+<text class="v" x="362" y="242" font-size="15" font-weight="700" text-anchor="end">411.2만원</text>
+<rect class="track" x="18" y="250" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="250" width="177" height="8" rx="4"/>
+<text class="t" x="18" y="288" font-size="15">5,000만원</text>
+<text class="v" x="362" y="288" font-size="15" font-weight="700" text-anchor="end">348.4만원</text>
+<rect class="track" x="18" y="296" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="296" width="150" height="8" rx="4"/>
+<text class="t" x="18" y="334" font-size="15">4,000만원</text>
+<text class="v" x="362" y="334" font-size="15" font-weight="700" text-anchor="end">284.9만원</text>
+<rect class="track" x="18" y="342" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="342" width="123" height="8" rx="4"/>
+<text class="t" x="18" y="380" font-size="15">3,000만원</text>
+<text class="v" x="362" y="380" font-size="15" font-weight="700" text-anchor="end">221.3만원</text>
+<rect class="track" x="18" y="388" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="388" width="95" height="8" rx="4"/>
+<line class="rule" x1="18" y1="413" x2="362" y2="413"/>
+<text class="s" x="18" y="430" font-size="13">총급여 3,000만원 221만 3,000원, 5,000만원 348만</text>
+<text class="s" x="18" y="447" font-size="13">4,000원, 1억원 643만 2,000원입니다.</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>2026년 기준 월 실수령액. 본인 기본공제와 표준세액공제만 반영하고, 비과세 식대는 넣지 않았습니다.</figcaption>
@@ -250,9 +320,65 @@
 <p>연봉이 올라도 실수령률은 계속 내려갑니다. 3,000만원은 88.5%가 남지만 1억원은 77.2%만 남습니다. 4대보험료가 소득에 비례하고, 소득세는 누진세율이기 때문입니다.</p>
 <p>2027년 최저임금 월급(2,236,300원) 기준 월 실수령액은 198만 5,610원입니다. 시급·주휴수당과 함께 <a href="/minimum-wage-2027-hourly-monthly/">2027년 최저임금 10,700원 — 주휴수당·월급 실수령</a>에서 계산했습니다.</p>
 <h2 id="h-4">연봉 100만원이 오르면 월 실수령은 얼마나 오를까</h2>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/salary-marginal-keep.svg?v=a75bf61187" width="380" height="399"><img src="/assets/charts/salary-marginal-keep.svg?v=42532d877b" alt="구간별 실수령 유지율: 3,000→3,100만원 78.5%, 5,000→5,100만원 75.4%, 7,500→7,600만원 66.5%, 7,000→7,100만원 48.9%, 1억→1억 100만원 69.2%" width="900" height="572" loading="lazy" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 572" width="900" height="572" role="img" aria-label="연봉 100만원 오르면 월 실수령은 얼마 오르나">
+<rect class="bg" x="0" y="0" width="900" height="572" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">연봉 100만원 오르면 월 실수령은 얼마 오르나</text>
+<text class="s" x="52" y="96" font-size="20">4대보험·소득세를 뺀 뒤 손에 남는 비율</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">3,000→3,100만</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="345" height="30" rx="6"/>
+<text class="v" x="679" y="156" font-size="21" font-weight="700">78.5%</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">5,000→5,100만</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="331" height="30" rx="6"/>
+<text class="v" x="665" y="220" font-size="21" font-weight="700">75.4%</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">7,500→7,600만</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="292" height="30" rx="6"/>
+<text class="v" x="626" y="284" font-size="21" font-weight="700">66.5%</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">7,000→7,100만</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="324" width="215" height="30" rx="6"/>
+<text class="v" x="549" y="348" font-size="21" font-weight="700">48.9%</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">10,000→10,100만</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="304" height="30" rx="6"/>
+<text class="v" x="638" y="412" font-size="21" font-weight="700">69.2%</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">총급여 7,000만원을 1원이라도 넘기면 근로소득세액공제 한도가 66만→50만원으로 줄어 실수령이 17만</text>
+<text class="s" x="52" y="556" font-size="16">6,000원 줄어듭니다.</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 399" width="380" height="399" role="img" aria-label="연봉 100만원 오르면 월 실수령은 얼마 오르나">
+<rect class="bg" x="0" y="0" width="380" height="399" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">연봉 100만원 오르면 월 실수령은</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">얼마 오르나</text>
+<text class="s" x="18" y="87" font-size="13">4대보험·소득세를 뺀 뒤 손에 남는 비율</text>
+<text class="t" x="18" y="111" font-size="15">3,000→3,100만</text>
+<text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">78.5%</text>
+<rect class="track" x="18" y="119" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="119" width="300" height="8" rx="4"/>
+<text class="t" x="18" y="157" font-size="15">5,000→5,100만</text>
+<text class="v" x="362" y="157" font-size="15" font-weight="700" text-anchor="end">75.4%</text>
+<rect class="track" x="18" y="165" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="165" width="288" height="8" rx="4"/>
+<text class="t" x="18" y="203" font-size="15">7,500→7,600만</text>
+<text class="v" x="362" y="203" font-size="15" font-weight="700" text-anchor="end">66.5%</text>
+<rect class="track" x="18" y="211" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="211" width="254" height="8" rx="4"/>
+<text class="t" x="18" y="249" font-size="15">7,000→7,100만</text>
+<text class="v" x="362" y="249" font-size="15" font-weight="700" text-anchor="end">48.9%</text>
+<rect class="track" x="18" y="257" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="257" width="187" height="8" rx="4"/>
+<text class="t" x="18" y="295" font-size="15">10,000→10,100만</text>
+<text class="v" x="362" y="295" font-size="15" font-weight="700" text-anchor="end">69.2%</text>
+<rect class="track" x="18" y="303" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="303" width="264" height="8" rx="4"/>
+<line class="rule" x1="18" y1="328" x2="362" y2="328"/>
+<text class="s" x="18" y="345" font-size="13">총급여 7,000만원을 1원이라도 넘기면</text>
+<text class="s" x="18" y="362" font-size="13">근로소득세액공제 한도가 66만→50만원으로 줄어</text>
+<text class="s" x="18" y="379" font-size="13">실수령이 17만 6,000원 줄어듭니다.</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>총급여 100만원 인상분 중 4대보험·소득세를 빼고 손에 남는 비율입니다. 7,000→7,100만원 구간이 유난히 낮은 것은 근로소득세액공제 한도가 줄기 때문입니다.</figcaption>

@@ -24,6 +24,10 @@
   --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  /* 49차: 인라인 차트 SVG의 테마 색 (make-charts.py가 쓰던 값 그대로) */
+  --chart-bg: #fbfaf6;
+  --chart-bar: #dcd7c9;
+  --chart-track: #eeeade;
 }
 
 :root[data-theme="dark"] {
@@ -40,6 +44,9 @@
   --warm: #e0a469;
   --zebra: #1e211a;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --chart-bg: #191b16;
+  --chart-bar: #3a3d33;
+  --chart-track: #262a20;
 }
 
 /* 기본은 항상 밝은 종이 테마. 다크 모드는 머리말 버튼으로 고른 사람에게만 적용한다.
@@ -1390,6 +1397,64 @@ mark.q-hit {
   border-radius: 12px;
 }
 
+/* 49차: 본문 차트를 인라인 SVG로 넣으면서 글꼴은 페이지 웹폰트(Pretendard)를 상속하고
+   색은 라이트·다크 테마 변수를 따른다(이전에는 <img> 안 SVG라 시스템 글꼴로 떨어졌다). */
+.chart-svg text {
+  font-family: var(--sans);
+}
+
+.chart-svg .bg {
+  fill: var(--chart-bg);
+}
+
+.chart-svg .t,
+.chart-svg .v {
+  fill: var(--ink);
+}
+
+.chart-svg .s {
+  fill: var(--muted);
+}
+
+.chart-svg .bar {
+  fill: var(--chart-bar);
+}
+
+.chart-svg .track {
+  fill: var(--chart-track);
+}
+
+.chart-svg .hi {
+  fill: var(--accent);
+}
+
+.chart-svg .rule {
+  stroke: var(--line);
+}
+
+.prose figure.chart-inline .chart-scroll svg.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.prose figure.chart-inline svg.chart-m {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .prose figure.chart-inline.has-mobile svg.chart-d {
+    display: none;
+  }
+
+  .prose figure.chart-inline.has-mobile svg.chart-m {
+    display: block;
+  }
+}
+
 .prose figure img {
   display: block;
   width: 100%;
@@ -2095,12 +2160,14 @@ a.fchip {
     min-width: 420px;
   }
 
-  .prose .chart-scroll img {
+  .prose .chart-scroll img,
+  .prose .chart-scroll svg.chart-svg {
     min-width: 600px;
   }
 
   /* 모바일용 차트(큰 글자)가 있는 그림은 가로 스크롤 없이 화면 폭에 맞춰 보여 준다. */
-  .prose figure.has-mobile .chart-scroll img {
+  .prose figure.has-mobile .chart-scroll img,
+  .prose figure.has-mobile .chart-scroll svg.chart-svg {
     min-width: 0;
     width: 100%;
   }

@@ -44,7 +44,7 @@
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8b85d57ba4">
+<link rel="stylesheet" href="/assets/style.css?v=4b3907f8de">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -243,9 +243,62 @@
 <p>정치자금기부금과 고향사랑기부금은 10만원 이하 구간에 100/110을 적용합니다. 10만원을 기부하면 9만 909원이 세액공제되는데, 지방소득세까지 합치면 10만원이 그대로 돌아오는 구조입니다. 고향사랑기부금은 2027년부터 지방우대 공제율이 달라지므로, 2027년에 기부할 계획이라면 <a href="/hometown-donation-2026-2027-tax-credit/">고향사랑기부 세액공제 안내</a>를 함께 보세요.</p>
 <h2 id="h-4">1,500만원 기부하면 세액공제 300만원</h2>
 <p>일반기부금으로 1,500만원을 냈다면 1,000만원까지는 15%인 150만원, 나머지 500만원은 30%인 150만원을 더해 <strong>300만원</strong>이 세액공제됩니다. 지방소득세를 포함하면 330만원만큼 세금이 줄어듭니다.</p>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/donation-tax-credit-amount.svg?v=c9007b1277" width="380" height="357"><img src="/assets/charts/donation-tax-credit-amount.svg?v=bcb8b53184" alt="기부금 금액별 세액공제액 막대 차트: 500만원 75만원, 1,000만원 150만원, 1,500만원 300만원, 3,000만원 750만원, 5,000만원 1,350만원" width="900" height="550" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="기부금 금액별 세액공제">
+<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">기부금 금액별 세액공제</text>
+<text class="s" x="52" y="96" font-size="20">2026년 귀속 · 특례·일반기부금 기준</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">500만원</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="21" height="30" rx="6"/>
+<text class="v" x="355" y="156" font-size="21" font-weight="700">75만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">1,000만원</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="42" height="30" rx="6"/>
+<text class="v" x="376" y="220" font-size="21" font-weight="700">150만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">1,500만원</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="85" height="30" rx="6"/>
+<text class="v" x="419" y="284" font-size="21" font-weight="700">300만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">3,000만원</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="212" height="30" rx="6"/>
+<text class="v" x="546" y="348" font-size="21" font-weight="700">750만원</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">5,000만원</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="381" height="30" rx="6"/>
+<text class="v" x="715" y="412" font-size="21" font-weight="700">1,350만원</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">1,000만원까지는 15%, 넘는 금액은 30%를 적용합니다. 산출세액을 넘는 금액은 10년간 이월됩니다.</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 357" width="380" height="357" role="img" aria-label="기부금 금액별 세액공제">
+<rect class="bg" x="0" y="0" width="380" height="357" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">기부금 금액별 세액공제</text>
+<text class="s" x="18" y="62" font-size="13">2026년 귀속 · 특례·일반기부금 기준</text>
+<text class="t" x="18" y="86" font-size="15">500만원</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">75만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="94" width="18" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">1,000만원</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">150만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="37" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">1,500만원</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">300만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="186" width="74" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">3,000만원</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">750만원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="184" height="8" rx="4"/>
+<text class="t" x="18" y="270" font-size="15">5,000만원</text>
+<text class="v" x="362" y="270" font-size="15" font-weight="700" text-anchor="end">1,350만원</text>
+<rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="278" width="332" height="8" rx="4"/>
+<line class="rule" x1="18" y1="303" x2="362" y2="303"/>
+<text class="s" x="18" y="320" font-size="13">1,000만원까지는 15%, 넘는 금액은 30%를 적용합니다.</text>
+<text class="s" x="18" y="337" font-size="13">산출세액을 넘는 금액은 10년간 이월됩니다.</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>자료: 소득세법 제59조의4 제8항(1,000만원 이하 15%·초과분 30%). 지방소득세는 빼고 계산한 금액이며, 산출세액을 넘는 금액은 이월됩니다.</figcaption>

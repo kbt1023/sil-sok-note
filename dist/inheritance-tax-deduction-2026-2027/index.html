@@ -42,7 +42,7 @@
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8b85d57ba4">
+<link rel="stylesheet" href="/assets/style.css?v=4b3907f8de">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -267,9 +267,56 @@
 <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
 </div>
 <p>산출세액은 과세표준 × 세율 − 누진공제입니다. 여기서 기한 내 신고하면 산출세액의 3%를 신고세액공제로 빼고, 2억원을 넘는 세액은 분납할 수 있습니다(2억원 초과~10억원 이하는 2억원 초과분을 2개월, 10억원 초과는 납부세액의 50% 이하를 6개월).</p>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/inheritance-tax-by-estate.svg?v=744c56bd61" width="380" height="328"><img src="/assets/charts/inheritance-tax-by-estate.svg?v=7ef910729d" alt="상속재산별 상속세" width="900" height="508" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 508" width="900" height="508" role="img" aria-label="상속재산별 상속세">
+<rect class="bg" x="0" y="0" width="900" height="508" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">상속재산별 상속세</text>
+<text class="s" x="52" y="96" font-size="20">배우자+자녀 2명 · 채무 없음 · 신고세액공제 3% 반영</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">50억원</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="375" height="30" rx="6"/>
+<text class="v" x="709" y="156" font-size="21" font-weight="700">75,937만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">30억원</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="156" height="30" rx="6"/>
+<text class="v" x="490" y="220" font-size="21" font-weight="700">31,594만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">20억원</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="64" height="30" rx="6"/>
+<text class="v" x="398" y="284" font-size="21" font-weight="700">12,887만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">15억원</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="29" height="30" rx="6"/>
+<text class="v" x="363" y="348" font-size="21" font-weight="700">5,959만원</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">배우자가 법정상속분(3/7)대로 받는다고 가정했습니다. 재산이 커질수록 정률 공제보다 누진세율이 빨리</text>
+<text class="s" x="52" y="492" font-size="16">오릅니다.</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 328" width="380" height="328" role="img" aria-label="상속재산별 상속세">
+<rect class="bg" x="0" y="0" width="380" height="328" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">상속재산별 상속세</text>
+<text class="s" x="18" y="62" font-size="13">배우자+자녀 2명 · 채무 없음 · 신고세액공제 3% 반영</text>
+<text class="t" x="18" y="86" font-size="15">50억원</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">75,937만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="327" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">30억원</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">31,594만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="136" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">20억원</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">12,887만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="55" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">15억원</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">5,959만원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="26" height="8" rx="4"/>
+<line class="rule" x1="18" y1="257" x2="362" y2="257"/>
+<text class="s" x="18" y="274" font-size="13">배우자가 법정상속분(3/7)대로 받는다고 가정했습니다.</text>
+<text class="s" x="18" y="291" font-size="13">재산이 커질수록 정률 공제보다 누진세율이 빨리</text>
+<text class="s" x="18" y="308" font-size="13">오릅니다.</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>배우자와 자녀 2명이 법정상속분대로 받고 채무가 없다고 가정했습니다. 15억원 5,959만원, 20억원 1억 2,887만원, 30억원 3억 1,594만원, 50억원 7억 5,937만원입니다.</figcaption>
@@ -303,9 +350,48 @@
 </tbody></table></div>
 <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
 </div>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/inheritance-deduction-by-heirs.svg?v=9cd4030cd6" width="380" height="282"><img src="/assets/charts/inheritance-deduction-by-heirs.svg?v=e1948cbc57" alt="상속인 구성별 상속공제액" width="900" height="444" loading="lazy" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 444" width="900" height="444" role="img" aria-label="같은 20억, 누가 받느냐">
+<rect class="bg" x="0" y="0" width="900" height="444" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">같은 20억, 누가 받느냐</text>
+<text class="s" x="52" y="96" font-size="20">상속인 구성별 상속공제액</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">배우자만</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="362" height="30" rx="6"/>
+<text class="v" x="696" y="156" font-size="21" font-weight="700">220,000만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">배우자+자녀 2명</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="223" height="30" rx="6"/>
+<text class="v" x="557" y="220" font-size="21" font-weight="700">135,714만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">자녀 2명만</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="82" height="30" rx="6"/>
+<text class="v" x="416" y="284" font-size="21" font-weight="700">50,000만원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">배우자만 받으면 기초공제 2억+배우자공제 20억으로 과세표준이 0원이 됩니다. 자녀만 받으면 일괄공제</text>
+<text class="s" x="52" y="428" font-size="16">5억뿐입니다.</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 282" width="380" height="282" role="img" aria-label="같은 20억, 누가 받느냐">
+<rect class="bg" x="0" y="0" width="380" height="282" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">같은 20억, 누가 받느냐</text>
+<text class="s" x="18" y="62" font-size="13">상속인 구성별 상속공제액</text>
+<text class="t" x="18" y="86" font-size="15">배우자만</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">220,000만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="315" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">배우자+자녀 2명</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">135,714만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="195" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">자녀 2명만</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">50,000만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="72" height="8" rx="4"/>
+<line class="rule" x1="18" y1="211" x2="362" y2="211"/>
+<text class="s" x="18" y="228" font-size="13">배우자만 받으면 기초공제 2억+배우자공제 20억으로</text>
+<text class="s" x="18" y="245" font-size="13">과세표준이 0원이 됩니다. 자녀만 받으면 일괄공제</text>
+<text class="s" x="18" y="262" font-size="13">5억뿐입니다.</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>같은 20억원인데 상속공제가 배우자만 22억원, 배우자+자녀 2명 13억 5,714만원, 자녀 2명만 5억원으로 갈립니다. 공제 차이가 세금 차이를 만듭니다.</figcaption>

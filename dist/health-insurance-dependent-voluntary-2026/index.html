@@ -43,7 +43,7 @@
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8b85d57ba4">
+<link rel="stylesheet" href="/assets/style.css?v=4b3907f8de">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -251,9 +251,40 @@
 <p>사례로 계산해 보겠습니다. 보수월액 400만원이던 사람이 퇴직해 연금 1,200만원과 금융·기타소득 1,200만원, 재산 과표 3억원을 갖게 된 경우입니다.</p>
 <ul><li>소득월액 = (금융·기타 1,200만원 + 연금 1,200만원×50%) ÷ 12 = 150만원 → 소득분 10만 7,850원</li><li>재산 = 3억원 − 1억원 = 2억원 → 24등급 586점 → 586 × 211.5원 = 12만 3,939원</li><li>건강보험료 23만 1,780원 + 장기요양 3만 450원 = <strong>월 26만 2,230원</strong></li></ul>
 <p>소득이 없고 재산도 1억원 이하라면 최저보험료 20,160원에 장기요양을 더해 월 2만 2,800원입니다. 반대로 재산 과표가 6억원이면 812점(17만 1,738원), 10억원이면 1,001점(21만 1,712원)으로 재산분만 빠르게 커집니다.</p>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/hi-region-vs-voluntary.svg?v=4081ba40b4" width="380" height="262"><img src="/assets/charts/hi-region-vs-voluntary.svg?v=ee02953135" alt="지역가입자와 임의계속가입 월 보험료 비교" width="900" height="358" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 358" width="900" height="358" role="img" aria-label="퇴직 후 월 보험료, 지역가입자 vs 임의계속가입">
+<rect class="bg" x="0" y="0" width="900" height="358" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">퇴직 후 월 보험료, 지역가입자 vs 임의계속가입</text>
+<text class="s" x="52" y="96" font-size="20">보수월액 400만원 · 소득 2,400만원 · 재산 과표 3억원 · 2026년</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">지역가입자</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="345" height="30" rx="6"/>
+<text class="v" x="679" y="156" font-size="21" font-weight="700">26.2만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">임의계속가입</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="196" width="241" height="30" rx="6"/>
+<text class="v" x="575" y="220" font-size="21" font-weight="700">18.3만원</text>
+<line class="rule" x1="52" y1="312" x2="848" y2="312"/>
+<text class="s" x="52" y="342" font-size="16">피부양자로 남을 수 있으면 0원입니다. 임의계속가입은 최대 36개월까지만 유지됩니다.</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 262" width="380" height="262" role="img" aria-label="퇴직 후 월 보험료, 지역가입자 vs 임의계속가입">
+<rect class="bg" x="0" y="0" width="380" height="262" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">퇴직 후 월 보험료, 지역가입자 vs</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">임의계속가입</text>
+<text class="s" x="18" y="87" font-size="13">보수월액 400만원 · 소득 2,400만원 · 재산 과표</text>
+<text class="s" x="18" y="105" font-size="13">3억원 · 2026년</text>
+<text class="t" x="18" y="129" font-size="15">지역가입자</text>
+<text class="v" x="362" y="129" font-size="15" font-weight="700" text-anchor="end">26.2만원</text>
+<rect class="track" x="18" y="137" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="137" width="300" height="8" rx="4"/>
+<text class="t" x="18" y="175" font-size="15">임의계속가입</text>
+<text class="v" x="362" y="175" font-size="15" font-weight="700" text-anchor="end">18.3만원</text>
+<rect class="track" x="18" y="183" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="183" width="210" height="8" rx="4"/>
+<line class="rule" x1="18" y1="208" x2="362" y2="208"/>
+<text class="s" x="18" y="225" font-size="13">피부양자로 남을 수 있으면 0원입니다. 임의계속가입은</text>
+<text class="s" x="18" y="242" font-size="13">최대 36개월까지만 유지됩니다.</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>보수월액 400만원, 소득 2,400만원(연금 1,200만원 포함), 재산 과표 3억원, 2026년 요율 기준. 지역가입자 26만 2,230원, 임의계속가입 18만 3,020원으로 월 7만 9,210원 차이입니다.</figcaption>

@@ -41,7 +41,7 @@
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8b85d57ba4">
+<link rel="stylesheet" href="/assets/style.css?v=4b3907f8de">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -234,9 +234,62 @@
 <p>계산할 때는 공제율이 낮은 신용카드 사용분부터 25% 문턱을 채운다고 봅니다. 그래서 같은 금액을 써도 신용카드 비중이 낮고 체크카드·전통시장 비중이 높으면 공제액이 커집니다.</p>
 <p>내 숫자로 보려면 <a href="/tools/card/">카드 소득공제 계산기</a>에 총급여와 결제 수단별 사용액을 넣으면 됩니다. 아래 예시(총급여 5,000만원, 신용 1,400만원·체크 600만원·대중교통 120만원)를 그대로 넣으면 250만 5,000원이 나옵니다.</p>
 <p>카드·주택·연금계좌·월세를 포함해 다섯 항목의 한도를 한 표에서 비교하려면 <a href="/year-end-tax-deduction-limits-2026/">연말정산 공제 한도 총정리</a>를 보세요.</p>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/tax-deduction-rates.svg?v=58814310d1" width="380" height="357"><img src="/assets/charts/tax-deduction-rates.svg?v=43e5a845d4" alt="결제 수단별 소득공제율 막대 차트: 전통시장과 대중교통 40%, 체크카드·현금영수증 30%, 문화체육 30%, 신용카드 15%" width="900" height="550" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="결제 수단별 소득공제율">
+<rect class="bg" x="0" y="0" width="900" height="550" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">결제 수단별 소득공제율</text>
+<text class="s" x="52" y="96" font-size="20">2026년 사용분 · 총급여의 25%를 넘는 금액에 적용</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">전통시장</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="395" height="30" rx="6"/>
+<text class="v" x="729" y="156" font-size="21" font-weight="700">40%</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">대중교통</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="196" width="395" height="30" rx="6"/>
+<text class="v" x="729" y="220" font-size="21" font-weight="700">40%</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">체크카드·현금영수증</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="296" height="30" rx="6"/>
+<text class="v" x="630" y="284" font-size="21" font-weight="700">30%</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">문화체육</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="296" height="30" rx="6"/>
+<text class="v" x="630" y="348" font-size="21" font-weight="700">30%</text>
+<text class="t" x="300" y="412" font-size="21" text-anchor="end">신용카드</text>
+<rect class="bar" x="320" y="388" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="388" width="148" height="30" rx="6"/>
+<text class="v" x="482" y="412" font-size="21" font-weight="700">15%</text>
+<line class="rule" x1="52" y1="504" x2="848" y2="504"/>
+<text class="s" x="52" y="534" font-size="16">문화체육(도서·공연·영화·수영장 등) 30%는 총급여 7,000만원 이하만 적용</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 357" width="380" height="357" role="img" aria-label="결제 수단별 소득공제율">
+<rect class="bg" x="0" y="0" width="380" height="357" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">결제 수단별 소득공제율</text>
+<text class="s" x="18" y="62" font-size="13">2026년 사용분 · 총급여의 25%를 넘는 금액에 적용</text>
+<text class="t" x="18" y="86" font-size="15">전통시장</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">40%</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="344" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">대중교통</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">40%</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="140" width="344" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">체크카드·현금영수증</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">30%</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="258" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">문화체육</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">30%</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="258" height="8" rx="4"/>
+<text class="t" x="18" y="270" font-size="15">신용카드</text>
+<text class="v" x="362" y="270" font-size="15" font-weight="700" text-anchor="end">15%</text>
+<rect class="track" x="18" y="278" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="278" width="129" height="8" rx="4"/>
+<line class="rule" x1="18" y1="303" x2="362" y2="303"/>
+<text class="s" x="18" y="320" font-size="13">문화체육(도서·공연·영화·수영장 등) 30%는 총급여</text>
+<text class="s" x="18" y="337" font-size="13">7,000만원 이하만 적용</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>자료: 조세특례제한법 제126조의2, 국세청 연말정산 안내. 공제율은 총급여 25%를 넘는 사용액에 적용됩니다.</figcaption>
@@ -282,9 +335,46 @@
 </tbody></table></div>
 <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
 </div>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/pension-tax-credit.svg?v=65d2ae1dfa" width="380" height="265"><img src="/assets/charts/pension-tax-credit.svg?v=3dbe5b651a" alt="연금계좌 납입액별 세액공제 막대 차트: 900만원 148.5만원, 600만원 99만원, 300만원 49.5만원" width="900" height="422" loading="lazy" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 422" width="900" height="422" role="img" aria-label="연금계좌 납입액별 세액공제">
+<rect class="bg" x="0" y="0" width="900" height="422" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">연금계좌 납입액별 세액공제</text>
+<text class="s" x="52" y="96" font-size="20">총급여 5,500만원 이하 기준 · 지방소득세 포함 16.5%</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">900만원 납입</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="391" height="30" rx="6"/>
+<text class="v" x="725" y="156" font-size="21" font-weight="700">148.5만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">600만원 납입</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="261" height="30" rx="6"/>
+<text class="v" x="595" y="220" font-size="21" font-weight="700">99만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">300만원 납입</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="130" height="30" rx="6"/>
+<text class="v" x="464" y="284" font-size="21" font-weight="700">49.5만원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">연금저축 단독 600만원, IRP 합산 900만원까지 공제 대상</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 265" width="380" height="265" role="img" aria-label="연금계좌 납입액별 세액공제">
+<rect class="bg" x="0" y="0" width="380" height="265" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">연금계좌 납입액별 세액공제</text>
+<text class="s" x="18" y="62" font-size="13">총급여 5,500만원 이하 기준 · 지방소득세 포함 16.5%</text>
+<text class="t" x="18" y="86" font-size="15">900만원 납입</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">148.5만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="341" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">600만원 납입</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">99만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="227" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">300만원 납입</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">49.5만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="114" height="8" rx="4"/>
+<line class="rule" x1="18" y1="211" x2="362" y2="211"/>
+<text class="s" x="18" y="228" font-size="13">연금저축 단독 600만원, IRP 합산 900만원까지 공제</text>
+<text class="s" x="18" y="245" font-size="13">대상</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>자료: 국세청 연금계좌 세액공제 안내. 총급여 5,500만원 이하, 지방소득세 포함 16.5% 기준입니다.</figcaption>

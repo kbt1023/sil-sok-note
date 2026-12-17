@@ -558,6 +558,42 @@ def check_calc_facts():
 stats_out = {}
 
 
+def check_inline_charts():
+    """49차: 본문 차트는 인라인 SVG다 — 파일 링크로 남거나, 모바일 판·접근성 이름이 빠지지 않게.
+
+    <img> 안 SVG는 페이지 웹폰트를 쓸 수 없어 차트 글자만 시스템 글꼴로 어긋났다.
+    인라인 SVG마다 role="img"·aria-label이 있고(장식용 차트가 아닌 대체 텍스트),
+    모바일 판이 있는 그림(has-mobile)에는 chart-m이 짝으로 있어야 한다.
+    """
+    total = 0
+    for page in sorted(DIST.rglob("*.html")):
+        rel = page.relative_to(DIST)
+        html = page.read_text(encoding="utf-8")
+        if "/assets/charts/" in html:
+            errors.append(f"{rel}: 차트가 인라인 SVG가 아니라 파일 링크로 남음")
+        figs = re.findall(r'<figure class="chart chart-inline(r?[^"]*)"', html)
+        d_count = html.count('class="chart-svg chart-d"')
+        m_count = html.count('class="chart-svg chart-m"')
+        total += d_count
+        if len(figs) != d_count:
+            errors.append(f"{rel}: 인라인 차트 그림 {len(figs)}개 != svg {d_count}개")
+        has_mobile = sum(1 for f in figs if "has-mobile" in f)
+        if has_mobile != m_count:
+            errors.append(f"{rel}: 모바일 차트 짝 {has_mobile}개 != chart-m {m_count}개")
+        for head in re.findall(r'<svg class="chart-svg[^>]*>', html):
+            if 'role="img"' not in head or 'aria-label=' not in head:
+                errors.append(f"{rel}: 인라인 차트에 role/aria-label 없음")
+                break
+            if "font-family" in head:
+                errors.append(f"{rel}: 인라인 차트 루트에 font-family 고정")
+                break
+        for svg_body in re.findall(r'<svg class="chart-svg[\s\S]*?</svg>', html):
+            if "<style" in svg_body or "font-family" in svg_body:
+                errors.append(f"{rel}: 인라인 차트에 <style>·font-family 잔존")
+                break
+    stats["inline_charts"] = total
+
+
 def main():
     pages = sorted(DIST.rglob("*.html"))
     titles = {}
@@ -1039,7 +1075,7 @@ def main():
             errors.append(f"/{slug}/: FAQPage 스키마 없음")
         if html.count("<table") < 2:
             errors.append(f"/{slug}/: 비교표 2개 미만")
-        if "/assets/charts/" not in html:
+        if 'class="chart-svg chart-d"' not in html:
             errors.append(f"/{slug}/: 본문 차트 없음")
     dual = DIST / "dual-income-couple-deduction-allocation-2026" / "index.html"
     sal = DIST / "salary-take-home-2026-2027" / "index.html"
@@ -1108,7 +1144,7 @@ def main():
             errors.append(f"/{slug}/: FAQPage 스키마 없음")
         if html.count("<table") < 2:
             errors.append(f"/{slug}/: 비교표 2개 미만")
-        if html.count("/assets/charts/") < 2:
+        if html.count('class="chart-svg chart-d"') < 1:
             errors.append(f"/{slug}/: 본문 차트 2개 미만")
         if f'/assets/og/{slug}.png' not in html:
             errors.append(f"/{slug}/: OG 카드 없음")
@@ -1181,7 +1217,7 @@ def main():
             errors.append(f"/{slug}/: FAQPage 스키마 없음")
         if html.count("<table") < 2:
             errors.append(f"/{slug}/: 비교표 2개 미만")
-        if html.count("/assets/charts/") < 2:
+        if html.count('class="chart-svg chart-d"') < 1:
             errors.append(f"/{slug}/: 본문 차트 2개 미만")
         if f"/assets/og/{slug}.png" not in html:
             errors.append(f"/{slug}/: OG 카드 없음")
@@ -1265,7 +1301,7 @@ def main():
             errors.append(f"/{slug}/: FAQPage 스키마 없음")
         if html.count("<table") < 2:
             errors.append(f"/{slug}/: 비교표 2개 미만")
-        if html.count("/assets/charts/") < 2:
+        if html.count('class="chart-svg chart-d"') < 1:
             errors.append(f"/{slug}/: 본문 차트 2개 미만")
         if f"/assets/og/{slug}.png" not in html:
             errors.append(f"/{slug}/: OG 카드 없음")
@@ -1339,7 +1375,7 @@ def main():
             errors.append(f"/{slug}/: FAQPage 스키마 없음")
         if html.count("<table") < 2:
             errors.append(f"/{slug}/: 비교표 2개 미만")
-        if html.count("/assets/charts/") < 2:
+        if html.count('class="chart-svg chart-d"') < 1:
             errors.append(f"/{slug}/: 본문 차트 2개 미만")
         if f"/assets/og/{slug}.png" not in html:
             errors.append(f"/{slug}/: OG 카드 없음")
@@ -1403,7 +1439,7 @@ def main():
             errors.append(f"/{slug}/: FAQPage 스키마 없음")
         if html.count("<table") < 2:
             errors.append(f"/{slug}/: 비교표 2개 미만")
-        if html.count("/assets/charts/") < 2:
+        if html.count('class="chart-svg chart-d"') < 1:
             errors.append(f"/{slug}/: 본문 차트 2개 미만")
         if f"/assets/og/{slug}.png" not in html:
             errors.append(f"/{slug}/: OG 카드 없음")
@@ -1474,7 +1510,7 @@ def main():
             errors.append(f"/{slug}/: FAQPage 스키마 없음")
         if html.count("<table") < 2:
             errors.append(f"/{slug}/: 비교표 2개 미만")
-        if html.count("/assets/charts/") < 4:
+        if html.count('class="chart-svg chart-d"') < 2:
             errors.append(f"/{slug}/: 본문 차트 2개 미만")
         if f"/assets/og/{slug}.png" not in html:
             errors.append(f"/{slug}/: OG 카드 없음")
@@ -1576,7 +1612,7 @@ def main():
             errors.append(f"/{slug}/: FAQPage 스키마 없음")
         if html.count("<table") < 3:
             errors.append(f"/{slug}/: 비교표 3개 미만")
-        if html.count("/assets/charts/m/") < 2:
+        if html.count('class="chart-svg chart-m"') < 2:
             errors.append(f"/{slug}/: 모바일 차트 2개 미만")
         if f"/assets/og/{slug}.png" not in html:
             errors.append(f"/{slug}/: OG 카드 없음")
@@ -1606,6 +1642,7 @@ def main():
         if page.exists() and f'href="/{expect}/"' not in page.read_text(encoding="utf-8"):
             errors.append(f"{slug}: '{expect}' 링크 없음")
 
+    check_inline_charts()
     check_image_licenses()
     check_updated_dates()
     check_readability()
@@ -1615,7 +1652,7 @@ def main():
     check_internal_links()
     check_calc_facts()
 
-    print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 검사")
+    print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
     print(f"  내부 링크: 대상 {stats.get('link_targets', 0)}개(글·계산기) · 본문 인바운드 최소 {stats.get('link_min_prose', 0)}건 — {stats.get('link_weakest', '')}")
     print(f"  계산기 사실: 수치 {stats_out.get('number_facts', 0)}개(글에서 확인 {stats_out.get('number_seen', 0)}) · 제도 상태 {stats_out.get('state_facts', 0)}건 · 조건 {stats_out.get('conditions', 0)}건")
     print(f"  본문 문단: 가장 긴 문단 {stats.get('readability_longest', 0)}자(기준 {READABILITY_PARAGRAPH_LIMIT}자) · 넘은 문단 {stats.get('readability_long', 0)}곳")

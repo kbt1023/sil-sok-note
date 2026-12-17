@@ -43,7 +43,7 @@
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8b85d57ba4">
+<link rel="stylesheet" href="/assets/style.css?v=4b3907f8de">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -235,9 +235,55 @@
 <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
 </div>
 <p>공제액은 <strong>납입액과 구간 한도 중 적은 금액</strong>에, 사업소득금액에서 부동산임대업 소득금액을 뺀 비율을 곱해 정합니다. 임대업 소득만 있으면 비율이 0이라 공제가 없습니다. 2019년 1월 1일 이후 가입자부터 적용됩니다.</p>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/yellow-umbrella-deduction.svg?v=744dba938c" width="380" height="328"><img src="/assets/charts/yellow-umbrella-deduction.svg?v=b68126ad38" alt="노란우산 소득공제 한도" width="900" height="486" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" role="img" aria-label="노란우산 소득공제 한도">
+<rect class="bg" x="0" y="0" width="900" height="486" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">노란우산 소득공제 한도</text>
+<text class="s" x="52" y="96" font-size="20">2026년 귀속 · 사업소득금액 구간별</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">4천만원 이하</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="132" width="395" height="30" rx="6"/>
+<text class="v" x="729" y="156" font-size="21" font-weight="700">600만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">4천만~6천만원</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="329" height="30" rx="6"/>
+<text class="v" x="663" y="220" font-size="21" font-weight="700">500만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">6천만~1억원</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="260" width="263" height="30" rx="6"/>
+<text class="v" x="597" y="284" font-size="21" font-weight="700">400만원</text>
+<text class="t" x="300" y="348" font-size="21" text-anchor="end">1억원 초과</text>
+<rect class="bar" x="320" y="324" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="324" width="132" height="30" rx="6"/>
+<text class="v" x="466" y="348" font-size="21" font-weight="700">200만원</text>
+<line class="rule" x1="52" y1="440" x2="848" y2="440"/>
+<text class="s" x="52" y="470" font-size="16">기준은 매출이 아니라 필요경비를 뺀 사업소득금액입니다. 납입한도(연 1,800만원)와 별개입니다.</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 328" width="380" height="328" role="img" aria-label="노란우산 소득공제 한도">
+<rect class="bg" x="0" y="0" width="380" height="328" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">노란우산 소득공제 한도</text>
+<text class="s" x="18" y="62" font-size="13">2026년 귀속 · 사업소득금액 구간별</text>
+<text class="t" x="18" y="86" font-size="15">4천만원 이하</text>
+<text class="v" x="362" y="86" font-size="15" font-weight="700" text-anchor="end">600만원</text>
+<rect class="track" x="18" y="94" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="94" width="344" height="8" rx="4"/>
+<text class="t" x="18" y="132" font-size="15">4천만~6천만원</text>
+<text class="v" x="362" y="132" font-size="15" font-weight="700" text-anchor="end">500만원</text>
+<rect class="track" x="18" y="140" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="140" width="287" height="8" rx="4"/>
+<text class="t" x="18" y="178" font-size="15">6천만~1억원</text>
+<text class="v" x="362" y="178" font-size="15" font-weight="700" text-anchor="end">400만원</text>
+<rect class="track" x="18" y="186" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="186" width="229" height="8" rx="4"/>
+<text class="t" x="18" y="224" font-size="15">1억원 초과</text>
+<text class="v" x="362" y="224" font-size="15" font-weight="700" text-anchor="end">200만원</text>
+<rect class="track" x="18" y="232" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="232" width="115" height="8" rx="4"/>
+<line class="rule" x1="18" y1="257" x2="362" y2="257"/>
+<text class="s" x="18" y="274" font-size="13">기준은 매출이 아니라 필요경비를 뺀</text>
+<text class="s" x="18" y="291" font-size="13">사업소득금액입니다. 납입한도(연 1,800만원)와</text>
+<text class="s" x="18" y="308" font-size="13">별개입니다.</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>2026년 귀속 기준입니다. 사업소득금액이 4,000만원 이하면 600만원, 6,000만원 이하면 500만원, 1억원 이하면 400만원, 1억원을 넘으면 200만원입니다. 매출이 아니라 필요경비를 뺀 사업소득금액으로 판단합니다.</figcaption>
@@ -271,9 +317,49 @@
 </tbody></table></div>
 <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
 </div>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/yellow-umbrella-vs-pension-saving.svg?v=7568d11211" width="380" height="300"><img src="/assets/charts/yellow-umbrella-vs-pension-saving.svg?v=f0aee84ed7" alt="900만원 넣었을 때 줄어드는 세금" width="900" height="444" loading="lazy" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 444" width="900" height="444" role="img" aria-label="900만원 넣었을 때 줄어드는 세금">
+<rect class="bg" x="0" y="0" width="900" height="444" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">900만원 넣었을 때 줄어드는 세금</text>
+<text class="s" x="52" y="96" font-size="20">사업소득 3,500만원 · 한계세율 16.5%(지방세 포함) 가정</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">노란우산 600만원</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="156" height="30" rx="6"/>
+<text class="v" x="490" y="156" font-size="21" font-weight="700">99만원</text>
+<text class="t" x="300" y="220" font-size="21" text-anchor="end">연금저축·IRP 900만원</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="196" width="235" height="30" rx="6"/>
+<text class="v" x="569" y="220" font-size="21" font-weight="700">148.5만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">둘 다</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="391" height="30" rx="6"/>
+<text class="v" x="725" y="284" font-size="21" font-weight="700">247.5만원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">노란우산은 소득공제, 연금계좌는 세액공제라 함께 받을 수 있습니다. 실제 절세액은 과세표준 구간에</text>
+<text class="s" x="52" y="428" font-size="16">따라 달라집니다.</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" width="380" height="300" role="img" aria-label="900만원 넣었을 때 줄어드는 세금">
+<rect class="bg" x="0" y="0" width="380" height="300" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">900만원 넣었을 때 줄어드는 세금</text>
+<text class="s" x="18" y="62" font-size="13">사업소득 3,500만원 · 한계세율 16.5%(지방세 포함)</text>
+<text class="s" x="18" y="80" font-size="13">가정</text>
+<text class="t" x="18" y="104" font-size="15">노란우산 600만원</text>
+<text class="v" x="362" y="104" font-size="15" font-weight="700" text-anchor="end">99만원</text>
+<rect class="track" x="18" y="112" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="112" width="136" height="8" rx="4"/>
+<text class="t" x="18" y="150" font-size="15">연금저축·IRP 900만원</text>
+<text class="v" x="362" y="150" font-size="15" font-weight="700" text-anchor="end">148.5만원</text>
+<rect class="track" x="18" y="158" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="158" width="204" height="8" rx="4"/>
+<text class="t" x="18" y="196" font-size="15">둘 다</text>
+<text class="v" x="362" y="196" font-size="15" font-weight="700" text-anchor="end">247.5만원</text>
+<rect class="track" x="18" y="204" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="204" width="341" height="8" rx="4"/>
+<line class="rule" x1="18" y1="229" x2="362" y2="229"/>
+<text class="s" x="18" y="246" font-size="13">노란우산은 소득공제, 연금계좌는 세액공제라 함께 받을</text>
+<text class="s" x="18" y="263" font-size="13">수 있습니다. 실제 절세액은 과세표준 구간에 따라</text>
+<text class="s" x="18" y="280" font-size="13">달라집니다.</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>사업소득 3,500만원·한계세율 16.5% 가정입니다. 노란우산 600만원만 넣으면 99만원, 연금계좌 900만원만 넣으면 148만5,000원, 둘 다 넣으면 247만5,000원이 줄어듭니다. 같은 돈을 넣어도 제도에 따라 효과가 다릅니다.</figcaption>

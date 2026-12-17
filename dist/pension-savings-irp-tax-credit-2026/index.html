@@ -42,7 +42,7 @@
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8b85d57ba4">
+<link rel="stylesheet" href="/assets/style.css?v=4b3907f8de">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -241,9 +241,47 @@
 </tbody></table></div>
 <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 표 전체 보기</p>
 </div>
-<figure class="chart has-mobile">
+<figure class="chart chart-inline has-mobile">
   <div class="chart-outer">
-    <div class="chart-scroll"><picture><source media="(max-width: 640px)" srcset="/assets/charts/m/pension-account-split.svg?v=e12d649366" width="380" height="290"><img src="/assets/charts/pension-account-split.svg?v=9a5ab77008" alt="계좌 배분별 세액공제 막대 차트: 연금저축 900만원은 99만원, 연금저축 600만원과 IRP 300만원은 148.5만원" width="900" height="422" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+    <div class="chart-scroll"><svg class="chart-svg chart-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 422" width="900" height="422" role="img" aria-label="같은 900만원, 계좌 배분별 세액공제">
+<rect class="bg" x="0" y="0" width="900" height="422" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">같은 900만원, 계좌 배분별 세액공제</text>
+<text class="s" x="52" y="96" font-size="20">총급여 5,500만원 이하 · 지방소득세 포함 16.5%</text>
+<text class="t" x="300" y="156" font-size="21" text-anchor="end">연금저축 900만원</text>
+<rect class="bar" x="320" y="132" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="132" width="230" height="30" rx="6"/>
+<text class="v" x="564" y="156" font-size="21" font-weight="700">99만원</text>
+<text class="t" x="300" y="220" font-size="20" text-anchor="end">연금저축 600 + IRP 300</text>
+<rect class="bar" x="320" y="196" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="196" width="345" height="30" rx="6"/>
+<text class="v" x="679" y="220" font-size="21" font-weight="700">148.5만원</text>
+<text class="t" x="300" y="284" font-size="21" text-anchor="end">IRP 900만원</text>
+<rect class="bar" x="320" y="260" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="260" width="345" height="30" rx="6"/>
+<text class="v" x="679" y="284" font-size="21" font-weight="700">148.5만원</text>
+<line class="rule" x1="52" y1="376" x2="848" y2="376"/>
+<text class="s" x="52" y="406" font-size="16">연금저축 단독 한도는 600만원. IRP는 900만원 전액이 공제 대상</text>
+</svg><svg class="chart-svg chart-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 290" width="380" height="290" role="img" aria-label="같은 900만원, 계좌 배분별 세액공제">
+<rect class="bg" x="0" y="0" width="380" height="290" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">같은 900만원, 계좌 배분별</text>
+<text class="t" x="18" y="61" font-size="20" font-weight="700">세액공제</text>
+<text class="s" x="18" y="87" font-size="13">총급여 5,500만원 이하 · 지방소득세 포함 16.5%</text>
+<text class="t" x="18" y="111" font-size="15">연금저축 900만원</text>
+<text class="v" x="362" y="111" font-size="15" font-weight="700" text-anchor="end">99만원</text>
+<rect class="track" x="18" y="119" width="344" height="8" rx="4"/>
+<rect class="bar" x="18" y="119" width="200" height="8" rx="4"/>
+<text class="t" x="18" y="157" font-size="15">연금저축 600 + IRP 300</text>
+<text class="v" x="362" y="157" font-size="15" font-weight="700" text-anchor="end">148.5만원</text>
+<rect class="track" x="18" y="165" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="165" width="300" height="8" rx="4"/>
+<text class="t" x="18" y="203" font-size="15">IRP 900만원</text>
+<text class="v" x="362" y="203" font-size="15" font-weight="700" text-anchor="end">148.5만원</text>
+<rect class="track" x="18" y="211" width="344" height="8" rx="4"/>
+<rect class="hi" x="18" y="211" width="300" height="8" rx="4"/>
+<line class="rule" x1="18" y1="236" x2="362" y2="236"/>
+<text class="s" x="18" y="253" font-size="13">연금저축 단독 한도는 600만원. IRP는 900만원 전액이</text>
+<text class="s" x="18" y="270" font-size="13">공제 대상</text>
+</svg></div>
     <p class="scroll-hint" aria-hidden="true">좌우로 넘겨서 크게 보기</p>
   </div>
   <figcaption>자료: 소득세법 제59조의3, 국세청 연금계좌 세액공제 안내. 총급여 5,500만원 이하, 지방소득세 포함 16.5% 기준입니다.</figcaption>
