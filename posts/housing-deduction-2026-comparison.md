@@ -2,7 +2,7 @@
 title: "청약·전세대출·주담대 이자 공제 3종 비교"
 description: "청약통장 120만원, 전세대출 400만원, 주담대 이자 2,000만원. 2026년 귀속 연말정산에서 세 가지 주택 공제가 각각 얼마까지 되고 서로 어떻게 한도를 나눠 쓰는지, 국세청 안내와 법 조문으로 확인해 계산 예시로 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-16
+updated: 2026-12-18
 image: /assets/og/housing-deduction-2026-comparison.png
 category: tax
 tags: [주택청약종합저축, 전세자금대출, 주택담보대출, 연말정산, 무주택확인서]
@@ -142,6 +142,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [2026년 연말정산 공제 한도 총정리 — 소득공제·세액공제 한 표](/year-end-tax-deduction-limits-2026/)
 - [1세대 1주택 양도세 비과세 — 12억·2년과 일시적 2주택](/one-house-capital-gains-first-home-2026/)
 - [매매 vs 전세 vs 월세, 2년·5년 총비용과 손익분기](/buy-vs-jeonse-vs-rent-2026/)
 - [청약통장 소득공제·청년주택드림 전환과 대출](/housing-subscription-dream-2026-2027/)

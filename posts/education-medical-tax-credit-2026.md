@@ -2,7 +2,7 @@
 title: "교육비·의료비 세액공제 한도와 조건"
 description: "교육비는 낸 금액의 15%를 세액공제하고 취학 전·초중고 1명당 300만원, 대학생 900만원이 한도입니다. 의료비는 총급여 3%를 넘는 금액부터 15%를 공제하며 실손보험금을 먼저 빼야 합니다. 2026년에 달라진 두 가지와 계산 예시를 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-16
+updated: 2026-12-18
 image: /assets/og/education-medical-tax-credit-2026.png
 category: tax
 tags: [교육비 세액공제, 의료비 세액공제, 취학 전 학원비, 실손보험금, 교복 구입비, 산후조리원]
@@ -151,6 +151,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [2026년 연말정산 공제 한도 총정리 — 소득공제·세액공제 한 표](/year-end-tax-deduction-limits-2026/)
 - [맞벌이 공제 몰아주기 — 의료비 3% 문턱은 누가 넘나](/dual-income-couple-deduction-allocation-2026/)
 - [연말정산 간소화에 안 뜨는 서류 6가지](/missing-receipts-year-end-tax-2026/)
 - [부양가족 인적공제 실수 TOP 4](/dependent-deduction-card-mistakes-2026/)
