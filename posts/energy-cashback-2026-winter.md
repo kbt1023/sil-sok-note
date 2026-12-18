@@ -2,7 +2,7 @@
 title: "에너지캐시백 신청과 환급액 계산"
 description: "한전 에너지캐시백은 2026년 12월 검침분까지 1%만 줄여도 kWh당 30원, 20% 이상은 120원을 다음 달 요금에서 차감합니다. 도시가스 캐시백은 2026년 12월~2027년 3월 3% 이상 줄이면 ㎥당 50~200원을 계좌로 줍니다. 마감일과 계산 예시를 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-19
 category: spend
 deadline: 2026-12-31
 deadline_label: "에너지캐시백 12월 검침분"
@@ -129,6 +129,7 @@ faq:
 - [통신비·구독료, 12월에 한 번에 줄이는 점검표](/telecom-subscription-cost-checklist/)
 - [K-패스·기후동행패스 비교, 12월 31일 사라지는 30%p](/kpass-climate-pass-comparison-2026/)
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
+- [소상공인 경영안정 바우처 25만원 — 12월 31일 오후 6시까지](/small-business-stability-voucher-2026/)
 
 ## 확인한 자료
 

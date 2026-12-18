@@ -2,7 +2,7 @@
 title: "노란우산공제 vs 연금저축·IRP 절세 비교"
 description: "노란우산공제는 소득공제 최대 600만원, 연금저축·IRP는 세액공제 900만원으로 계산 방식이 다릅니다. 사업소득 3,500만·5,000만·8,000만원별 절세액과 둘을 함께 넣을 때의 순서, 받을 때 붙는 세금까지 2026년 기준으로 정리했습니다."
 date: 2026-12-14
-updated: 2026-12-18
+updated: 2026-12-19
 image: /assets/og/yellow-umbrella-vs-irp-tax-2026.png
 category: tax
 tags: [노란우산공제, 연금저축, IRP, 소득공제, 세액공제, 종합소득세, 절세]
@@ -132,7 +132,9 @@ faq:
 
 IRP 연금수령한도와 퇴직소득세 감면은 [IRP 연금수령 시뮬레이터](/tools/irp/), 퇴직금과 IRP의 세금 차이는 [퇴직금 vs 퇴직연금·IRP](/severance-vs-retirement-pension-irp-2026/), 연금 수령 시점의 과세는 [퇴직연금 인출 세금](/retirement-pension-withdrawal-tax-2027/)에 정리했습니다.
 
-사업자라면 [프리랜서 3.3%와 건보료](/side-job-freelancer-tax-health-2026/), [2027년 세법 개정](/tax-changes-2027-household/)도 함께 보세요. 집을 살 계획이라면 [디딤돌 vs 신생아 특례대출](/didimdol-vs-newborn-special-loan-2026/)에서 정책대출 한도를 확인할 수 있습니다.
+사업자라면 [프리랜서 3.3%와 건보료](/side-job-freelancer-tax-health-2026/), [2027년 세법 개정](/tax-changes-2027-household/)도 함께 보세요.
+
+사업장 공과금·4대보험료에 쓸 수 있는 [소상공인 경영안정 바우처 25만원](/small-business-stability-voucher-2026/)(12월 31일 오후 6시 신청 마감)도 확인해 보세요. 집을 살 계획이라면 [디딤돌 vs 신생아 특례대출](/didimdol-vs-newborn-special-loan-2026/)에서 정책대출 한도를 확인할 수 있습니다.
 
 ## 확인한 자료
 
