@@ -419,6 +419,10 @@ OFFICIAL_HOSTS = {
     # 중도상환수수료율을 공시하는 은행권 공식 기구다
     # (35차 2026-12-16 추가 — COFIX 2026년 11월 기준 공시를 credit-score 글에 연결).
     "kfb.or.kr",
+    # koreanair.com: 대한항공 공식 누리집(마일리지 통합 안내 oneskypass.koreanair.com).
+    # 2026-12-17 대한항공·아시아나항공 마일리지 통합을 안내하는 항공사 원문이다
+    # (56차 2026-12-19 추가 — expiring-points 글의 통합 안내 링크).
+    "koreanair.com",
 }
 
 
