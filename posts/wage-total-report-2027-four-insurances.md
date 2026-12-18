@@ -2,7 +2,7 @@
 title: "4대보험 보수총액 신고, 2027년 3월 15일"
 description: "2026년 귀속 보수총액 신고는 고용·산재가 2027년 3월 15일, 건강보험이 3월 31일이 기한입니다. 2027년부터 고용·산재는 매월 신고로 바뀌어 이번이 마지막 연 1회 신고입니다. 4월 정산 금액 계산과 과태료, 분할납부까지 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-16
+updated: 2026-12-18
 image: /assets/og/wage-total-report-2027-four-insurances.png
 category: benefit
 deadline: 2027-03-15
@@ -164,6 +164,7 @@ faq:
 - [건강보험료 연말정산, 3월 통보와 4월 정산](/health-insurance-premium-cut-2026/)
 - [퇴직 후 건강보험, 피부양자 탈락과 임의계속가입 비교](/health-insurance-dependent-voluntary-2026/)
 - [육아휴직 급여 2026~2027 — 휴직 중 4대보험 처리와 250만원 상한](/parental-leave-benefit-2026-2027/)
+- [육아휴직 급여 계산기 — 통상임금별 수령액·6+6 합산](/tools/parental_leave/)
 - [2026년 귀속 연말정산 일괄제공·간소화 일정](/year-end-tax-2026-bulk-service-guide/)
 - [2027년 1월 달력 — 원천세부터 부가세까지](/january-2027-calendar-benefit-tax/)
 - [2027년 달라지는 연말정산, 늘어나는 공제와 끝나는 공제](/tax-changes-2027-household/)
