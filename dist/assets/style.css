@@ -5412,6 +5412,43 @@ html:not(.js) .faq-filter {
   line-height: 1.7;
 }
 
+/* 390px 첫 화면: 긴 소개가 계산기 입력을 화면 밖으로 밀지 않게 폼 뒤로 보낸다 */
+@media (max-width: 560px) {
+  .tool-single .calc {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tool-single .tool-single-head {
+    display: contents;
+  }
+
+  .tool-single-head .kicker {
+    order: 1;
+  }
+
+  .tool-single-head h1 {
+    order: 2;
+  }
+
+  .tool-single .calc-form {
+    order: 3;
+  }
+
+  .tool-single-head > p:not(.kicker) {
+    order: 4;
+    margin-top: 16px;
+  }
+
+  .tool-single .calc-related {
+    order: 5;
+  }
+
+  .tool-single .calc-how {
+    order: 6;
+  }
+}
+
 .tool-jump {
   display: flex;
   flex-wrap: wrap;
