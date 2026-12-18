@@ -872,9 +872,21 @@ def main():
     posts_html = DIST / "posts" / "index.html"
     if posts_html.exists():
         list_html = posts_html.read_text(encoding="utf-8")
+        if 'id="sn-synonyms"' not in list_html:
+            errors.append("/posts/: 동의어 사전(#sn-synonyms) 없음")
+        if 'data-q="' in list_html:
+            errors.append("/posts/: 목록 항목에 data-q가 남아 있음(화면 글자에서 읽어야 함)")
         for term in ("종소세", "건보", "청약", "원천징수"):
             if term not in list_html:
-                errors.append(f"/posts/: 동의어 '{term}'이 목록 검색어(data-q)에 없음")
+                errors.append(f"/posts/: 동의어 '{term}'이 동의어 사전(#sn-synonyms)에 없음")
+    for cat_slug in ("tax", "benefit", "card", "spend"):
+        cat_page = DIST / "category" / cat_slug / "index.html"
+        if cat_page.exists():
+            cat_html = cat_page.read_text(encoding="utf-8")
+            if 'id="sn-synonyms"' not in cat_html:
+                errors.append(f"/category/{cat_slug}/: 동의어 사전(#sn-synonyms) 없음")
+            if 'data-q="' in cat_html:
+                errors.append(f"/category/{cat_slug}/: 카드에 data-q가 남아 있음(화면 글자에서 읽어야 함)")
     if idx_path.exists():
         try:
             idx = json.loads(idx_path.read_text(encoding="utf-8"))
@@ -1029,9 +1041,14 @@ def main():
             errors.append("/faq/: 질문 검색 폼(faq-filter) 없음")
         if 'id="faq-q"' not in faq_html:
             errors.append("/faq/: 검색 입력(faq-q) 없음")
-        faq_items = re.findall(r'data-faq-item data-faqcat="[a-z]+" data-q="', faq_html)
+        faq_items = re.findall(r'data-faq-item data-faqcat="[a-z]+"', faq_html)
         if len(faq_items) < 100:
             errors.append(f"/faq/: 검색 대상 질문 {len(faq_items)}개 (100개 미만)")
+        if 'data-q="' in faq_html:
+            errors.append("/faq/: 질문 항목에 data-q가 남아 있음(HTML 경량화 회귀)")
+        faq_bytes = len(faq_html.encode("utf-8"))
+        if faq_bytes > 320000:
+            errors.append(f"/faq/: HTML {faq_bytes:,}B — 320KB 상한 초과")
         for marker in ("data-faq-status", "data-faq-empty", "data-faq-count"):
             if marker not in faq_html:
                 errors.append(f"/faq/: '{marker}' 없음")
@@ -1113,6 +1130,14 @@ def main():
             errors.append(f"/search/: 글 항목 {post_hits}개 != 글 {stats['posts']}편")
         if faq_hits < 126:
             errors.append(f"/search/: 질문 항목 {faq_hits}개 (126개 미만)")
+        sq = len(re.findall(r'data-q="', s_html))
+        if sq != 17:
+            errors.append(f"/search/: data-q {sq}개 (계산기 17개만 허용 — 글·질문은 화면 글자에서 읽음)")
+        if 'id="sn-synonyms"' not in s_html:
+            errors.append("/search/: 동의어 사전(#sn-synonyms) 없음")
+        s_bytes = len(s_html.encode("utf-8"))
+        if s_bytes > 270000:
+            errors.append(f"/search/: HTML {s_bytes:,}B — 270KB 상한 초과")
         for term in ("실수령", "양도세", "퇴직연금"):
             if term not in s_html:
                 errors.append(f"/search/: 추천 낱말 '{term}' 없음")
@@ -1129,7 +1154,7 @@ def main():
         if 'class="search-form" role="search" action="/search/"' not in h:
             errors.append(f"{pg.relative_to(DIST)}: 검색 모달 action이 /search/가 아님")
             break
-    for marker in ("data-search-page", "data-search-page-suggest", "search-group-count"):
+    for marker in ("data-search-page", "data-search-page-suggest", "search-group-count", "sn-synonyms"):
         if marker not in (DIST / "assets" / "app.js").read_text(encoding="utf-8"):
             errors.append(f"assets/app.js: '{marker}' 처리 없음")
 

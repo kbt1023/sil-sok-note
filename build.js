@@ -288,7 +288,7 @@ function synonymExtras(text) {
 }
 
 /* 검색 창이 비어 있을 때 바로 눌러 보는 인기 검색어. 실제로 결과가 있는 낱말만 쓴다.
-   모달은 검색 색인(글+계산기 허브)을 뒤지고, 목록은 글 카드의 data-q를 거르므로
+   모달은 검색 색인(글+계산기 허브)을 뒤지고, 목록은 글 카드에 보이는 글자·태그·동의어 사전을 거르므로
    '계산기'는 모달에서만 검색어로 쓰고 목록에서는 계산기 허브로 바로 가는 링크로 둔다. */
 const MODAL_SUGGEST = ['연말정산', '근로장려금', '실업급여', '자동차세', '계산기', '전세보증금'];
 const LIST_SUGGEST = ['연말정산', '근로장려금', '실업급여', '자동차세', '전세보증금', '종소세'];
@@ -850,14 +850,11 @@ function cardTags(post, max = 2) {
 }
 
 function postCard(post, filterable = false, level = 3) {
-  const haystack = esc(
-    [post.title, post.description, post.categoryName, (post.tags || []).join(' '), post.syn || '']
-      .join(' ')
-      .toLowerCase()
-  );
+  // 검색어(data-q)는 싣지 않는다. 카드에 보이는 글자와 data-tags·data-syn(본문에서 찾은 동의어, 68편 합쳐 약 4KB)을
+  // app.js가 실행 시점에 읽는다(HTML 30KB 이상 절감).
   const upcoming = post.deadline && post.deadline >= TODAY;
   const attrs = filterable
-    ? ` data-filter-item data-cat="${post.categorySlug}" data-q="${haystack}" data-tags="${esc((post.tags || []).join('|').toLowerCase())}" data-date="${post.date}" data-chars="${post.charCount}" data-deadline="${upcoming ? post.deadline : ''}"`
+    ? ` data-filter-item data-cat="${post.categorySlug}" data-tags="${esc((post.tags || []).join('|').toLowerCase())}" data-syn="${esc(post.syn || '')}" data-date="${post.date}" data-chars="${post.charCount}" data-deadline="${upcoming ? post.deadline : ''}"`
     : '';
   const badge = deadlineBadge(post);
   return `<article class="card"${attrs}>
@@ -1198,17 +1195,11 @@ function searchPageBody(posts, faqGroups, faqTotal) {
     </li>`
   ).join('\n');
 
+  // 글 항목의 숨은 검색어(태그·동의어·소제목)는 HTML에 넣지 않는다.
+  // 검색 입력이 시작되면 /search-index.json(모달 검색이 쓰는 같은 색인)을 받아 붙인다.
   const postItems = posts
     .map((p) => {
-      const hay = [
-        p.title,
-        p.description,
-        p.categoryName,
-        (p.tags || []).join(' '),
-        p.syn || '',
-        p.headings.map((h) => h.text).join(' ')
-      ].join(' ');
-      return `<li class="search-hit" data-search-item data-kind="post" data-q="${q(hay)}">
+      return `<li class="search-hit" data-search-item data-kind="post">
       <a href="/${p.slug}/"><span class="search-kind">글</span><strong data-mark>${esc(p.title)}</strong><span class="search-hit-desc">${esc(p.description)}</span><span class="search-hit-meta">${esc(p.categoryName)} · ${formatKoDate(p.date)}</span></a>
     </li>`;
     })
@@ -1217,8 +1208,8 @@ function searchPageBody(posts, faqGroups, faqTotal) {
   const faqItems = faqGroups
     .flatMap((g) => g.items)
     .map((item) => {
-      const hay = [item.q, item.a, item.post.title, item.post.categoryName, synonymExtras(item.q + ' ' + item.a)].join(' ');
-      return `<li class="search-hit is-faq" data-search-item data-kind="faq" data-q="${q(hay)}">
+      // 질문·답·글 제목은 화면에 보이는 글자를 그대로 읽고, 글 주제(data-cat)와 동의어(#sn-synonyms)만 덧붙인다.
+      return `<li class="search-hit is-faq" data-search-item data-kind="faq" data-cat="${esc(item.post.categoryName)}">
       <details><summary><span class="search-kind">질문</span><span data-mark>${esc(item.q)}</span></summary>
         <p>${inline(item.a)}</p>
         <p class="search-hit-meta"><a href="/${item.post.slug}/">${esc(item.post.title)}</a>에서 확인</p>
@@ -1277,7 +1268,8 @@ function searchPageBody(posts, faqGroups, faqTotal) {
     <ul class="search-hits">${faqItems}</ul>
   </section>
   <p class="note">찾는 내용이 없으면 <a href="/contact/">문의</a>로 알려 주세요. 글 전체 목록은 <a href="/posts/">전체 글</a>, 계산기는 <a href="/tools/">계산기 허브</a>에서도 볼 수 있습니다.</p>
-</div>`;
+</div>
+<script type="application/json" id="sn-synonyms">${JSON.stringify(SYNONYM_GROUPS)}</script>`;
 }
 
 /* ------------------------------------------------------------------- build */
@@ -1602,11 +1594,7 @@ function build() {
   <ul class="post-list">
     ${posts
       .map(
-        (p) => `<li data-filter-item data-cat="${p.categorySlug}" data-q="${esc(
-          [p.title, p.description, p.categoryName, (p.tags || []).join(' '), p.syn || '']
-            .join(' ')
-            .toLowerCase()
-        )}" data-tags="${esc((p.tags || []).join('|').toLowerCase())}" data-themes="${p.themes.join(' ')}" data-date="${p.date}" data-chars="${p.charCount}" data-deadline="${p.deadline && p.deadline >= TODAY ? p.deadline : ''}">
+        (p) => `<li data-filter-item data-cat="${p.categorySlug}" data-tags="${esc((p.tags || []).join('|').toLowerCase())}" data-syn="${esc(p.syn || '')}" data-themes="${p.themes.join(' ')}" data-date="${p.date}" data-chars="${p.charCount}" data-deadline="${p.deadline && p.deadline >= TODAY ? p.deadline : ''}">
       <a href="/${p.slug}/">
         <span class="post-list-top"><span class="chip">${esc(p.categoryName)}</span>${deadlineBadge(p)}</span>
         <strong>${esc(p.title)}</strong>
@@ -1618,7 +1606,8 @@ function build() {
       )
       .join('\n    ')}
   </ul>
-</div>`;
+</div>
+<script type="application/json" id="sn-synonyms">${JSON.stringify(SYNONYM_GROUPS)}</script>`;
   writeFile(
     'posts/index.html',
     layout({
@@ -1695,7 +1684,8 @@ function build() {
       : `<p class="note">이 주제의 글을 준비하고 있습니다.</p>`
   }
   ${categoryFaqSection(cat, list)}
-</div>`;
+</div>
+<script type="application/json" id="sn-synonyms">${JSON.stringify(SYNONYM_GROUPS)}</script>`;
     const canonical = `${SITE_URL}/category/${cat.slug}/`;
     writeFile(
       `category/${cat.slug}/index.html`,
@@ -1783,9 +1773,7 @@ function build() {
     <div class="faq">
       ${g.items
         .map(
-          (item) => `<details class="faq-item" data-faq-item data-faqcat="${g.cat.slug}" data-q="${esc(
-            [item.q, item.a, item.post.title, item.post.categoryName].join(' ').toLowerCase()
-          )}">
+          (item) => `<details class="faq-item" data-faq-item data-faqcat="${g.cat.slug}">
         <summary><span class="faq-q">Q. ${escText(item.q)}</span></summary>
         <p>${inline(item.a)}</p>
         <p class="faq-src"><a href="/${item.post.slug}/">${esc(item.post.title)}</a>에서 확인</p>

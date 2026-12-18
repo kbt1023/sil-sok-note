@@ -4,6 +4,54 @@
   var btn = document.querySelector('.theme-btn');
   var icon = document.getElementById('theme-icon');
 
+  /* 검색 동의어 사전: 목록·질문·통합 검색 페이지에 한 번만 실린 #sn-synonyms(JSON)를 읽는다.
+     예전에는 글마다 data-q에 숨은 검색어(태그·동의어·소제목)를 반복해 실었는데,
+     이제 검색 대상은 화면에 보이는 글자에서 읽고 동의어만 여기서 펼친다. */
+  var SYN_GROUPS = (function () {
+    var el = document.getElementById('sn-synonyms');
+    if (!el) return [];
+    try {
+      var data = JSON.parse(el.textContent || '[]');
+      if (!Array.isArray(data)) return [];
+      return data.map(function (g) {
+        return (Array.isArray(g) ? g : []).map(function (w) {
+          return String(w).toLowerCase();
+        });
+      });
+    } catch (e) {
+      return [];
+    }
+  })();
+
+  // 입력한 낱말 t가 검색 대상 글자(hay)에 있나. 없으면 같은 동의어 묶음의 다른 낱말로 한 번 더 찾는다.
+  var hasTerm = function (hay, term) {
+    if (hay.indexOf(term) > -1) return true;
+    for (var i = 0; i < SYN_GROUPS.length; i++) {
+      var g = SYN_GROUPS[i];
+      var inGroup = false;
+      for (var j = 0; j < g.length; j++) {
+        if (g[j].indexOf(term) > -1) {
+          inGroup = true;
+          break;
+        }
+      }
+      if (!inGroup) continue;
+      for (var k = 0; k < g.length; k++) {
+        if (hay.indexOf(g[k]) > -1) return true;
+      }
+    }
+    return false;
+  };
+
+  // 화면에 보이는 글자를 검색 대상으로 쓴다. 금액의 NBSP(\u00a0)는 보통 공백으로 되돌린다.
+  var hayText = function (el) {
+    return String((el && el.textContent) || '')
+      .replace(/\u00a0/g, ' ')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  };
+
   // 기본은 밝은 테마. 다크는 머리말 버튼으로 직접 고른 사람에게만 적용한다.
   function current() {
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -192,6 +240,12 @@
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-filter-item]'));
     var wrap = items.length ? items[0].parentElement : null;
     var total = items.length;
+    // 검색 대상 글자: 카드에 보이는 글자 + 전체 태그(data-tags) + 본문에서 찾은 동의어(data-syn, 작음).
+    items.forEach(function (li) {
+      var tags = (li.getAttribute('data-tags') || '').replace(/\|/g, ' ');
+      var syn = li.getAttribute('data-syn') || '';
+      li._hay = (hayText(li) + ' ' + tags + ' ' + syn).toLowerCase().replace(/\s+/g, ' ').trim();
+    });
     var suggestRow = form.querySelector('[data-suggest-row]');
     // 검색어를 카드 제목·설명에서 강조할 때, 원래 글자를 잃지 않도록 한 번만 저장해 둔다.
     var marks = [];
@@ -331,7 +385,7 @@
       var terms = normalize(input ? input.value : '').split(' ').filter(Boolean);
       var shown = 0;
       items.forEach(function (li) {
-        var hay = li.getAttribute('data-q') || '';
+        var hay = li._hay || '';
         var catOk = activeCat === 'all' || li.getAttribute('data-cat') === activeCat;
         var tags = (li.getAttribute('data-tags') || '').split('|');
         var wantTag = activeTag.toLowerCase();
@@ -339,7 +393,7 @@
         var themeOk =
           activeTheme === 'all' || (li.getAttribute('data-themes') || '').split(' ').indexOf(activeTheme) > -1;
         var termOk = terms.every(function (t) {
-          return hay.indexOf(t) > -1;
+          return hasTerm(hay, t);
         });
         var match = catOk && tagOk && themeOk && termOk;
         li.hidden = !match;
@@ -490,7 +544,8 @@
 
   /* ------------------------------------------------ FAQ 허브 검색·주제 필터
      질문 100여 개를 한 화면에서 찾을 수 있게 낱말과 주제로 바로 거른다.
-     질문·답을 data-q에 넣어 두고, 고른 조건은 주소(?q=·?cat=)에 남긴다. */
+     검색 대상은 항목에 보이는 질문·답·글 제목과 주제 이름에서 읽는다(data-q 없음).
+     고른 조건은 주소(?q=·?cat=)에 남긴다. */
 
   (function initFaqFilter() {
     var form = document.querySelector('.faq-filter');
@@ -505,6 +560,12 @@
     var total = items.length;
     var activeCat = 'all';
     var timer = null;
+
+    items.forEach(function (el) {
+      var sec = el.closest ? el.closest('.faq-group') : null;
+      var head = sec ? sec.querySelector('h2') : null;
+      el._hay = (hayText(el) + ' ' + (head ? hayText(head) : '')).replace(/\s+/g, ' ').trim();
+    });
 
     var normalize = function (s) {
       return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -571,7 +632,7 @@
       var terms = normalize(input ? input.value : '').split(' ').filter(Boolean);
       var shown = 0;
       items.forEach(function (el) {
-        var hay = el.getAttribute('data-q') || '';
+        var hay = el._hay || '';
         var catOk = activeCat === 'all' || el.getAttribute('data-faqcat') === activeCat;
         var termOk = terms.every(function (t) {
           return hay.indexOf(t) > -1;
@@ -1511,6 +1572,61 @@
     });
     var timer = null;
 
+    /* 검색 대상 글자: 계산기 항목은 숨은 키워드(data-q, 작음)를 그대로 쓰고,
+       글 항목은 화면 글자에서 만들고 태그·동의어·소제목은 검색 입력이 시작될 때
+       /search-index.json(검색 모달이 쓰는 같은 색인)을 받아 덧붙인다. */
+    Array.prototype.forEach.call(root.querySelectorAll('[data-search-item]'), function (li) {
+      if (li.hasAttribute('data-q')) {
+        li._hay = li.getAttribute('data-q') || '';
+      } else {
+        var base = hayText(li);
+        var cat = li.getAttribute('data-cat');
+        li._hay = cat ? (base + ' ' + cat.toLowerCase()).replace(/\s+/g, ' ').trim() : base;
+      }
+    });
+
+    var extraLoaded = false;
+    var extraLoading = false;
+    function loadExtras() {
+      if (extraLoaded || extraLoading || !window.fetch) return;
+      extraLoading = true;
+      fetch('/search-index.json', { credentials: 'same-origin' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          var bySlug = {};
+          (Array.isArray(data) ? data : []).forEach(function (it) {
+            if (it && it.s) bySlug[it.s] = it;
+          });
+          Array.prototype.forEach.call(root.querySelectorAll('[data-search-item][data-kind="post"]'), function (li) {
+            var a = li.querySelector('a[href^="/"]');
+            var slug = a ? a.getAttribute('href').replace(/^\/|\/$/g, '') : '';
+            var it = bySlug[slug];
+            if (!it) return;
+            var heads = (it.h || [])
+              .map(function (h) {
+                return String(h[1] || '');
+              })
+              .join(' ');
+            var extra = [(it.g || []).join(' '), it.k || '', heads]
+              .join(' ')
+              .replace(/\u00a0/g, ' ')
+              .toLowerCase()
+              .replace(/\s+/g, ' ')
+              .trim();
+            if (extra) li._hay = (li._hay || '') + ' ' + extra;
+          });
+          extraLoaded = true;
+          extraLoading = false;
+          apply(normalize(input.value), 'none');
+        })
+        .catch(function () {
+          extraLoading = false;
+        });
+    }
+
     /* 최근 검색어 — 이 브라우저에 최대 6개를 저장하고, 칩으로 보여 주며 개별·전체 삭제를 지원한다. */
     var recentBox = root.querySelector('[data-recent-search]');
     var recentChips = root.querySelector('[data-recent-chips]');
@@ -1651,9 +1767,9 @@
         var kind = g.getAttribute('data-search-group');
         var items = Array.prototype.slice.call(g.querySelectorAll('[data-search-item]'));
         items.forEach(function (li) {
-          var hay = li.getAttribute('data-q') || '';
+          var hay = li._hay || '';
           var ok = terms.every(function (t) {
-            return hay.indexOf(t) > -1;
+            return hasTerm(hay, t);
           });
           li.hidden = !ok;
           if (ok) {
@@ -1698,6 +1814,7 @@
       var params = new URLSearchParams(location.search);
       input.value = params.get('q') || '';
       apply(normalize(input.value), 'none');
+      if (normalize(input.value)) loadExtras();
     }
 
     function onChange() {
@@ -1705,6 +1822,7 @@
       timer = window.setTimeout(function () {
         apply(normalize(input.value), 'replace');
       }, 120);
+      if (normalize(input.value)) loadExtras();
       // 입력이 멈춘 뒤에만 최근 검색어로 남긴다(타이핑 중간 글자가 쌓이지 않게).
       window.clearTimeout(recentTimer);
       recentTimer = window.setTimeout(function () {
@@ -1714,6 +1832,7 @@
 
     var recentTimer = null;
 
+    input.addEventListener('focus', loadExtras);
     input.addEventListener('input', onChange);
     input.addEventListener('search', onChange);
     form.addEventListener('submit', function (e) {
