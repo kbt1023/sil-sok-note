@@ -822,7 +822,8 @@ ${searchModalHtml()}
 
 function deadlineBadge(post) {
   // 다가오는 마감만 배지로 보여 준다. 지난 마감은 빌드 시점에 자동으로 빠진다.
-  if (!post.deadline || post.deadline < TODAY) return '';
+  // deadline_kind: schedule(고시 기한·제도 시행일)은 독자 행동 마감이 아니라 배지를 달지 않는다.
+  if (!post.deadline || post.deadline < TODAY || post.deadline_kind === 'schedule') return '';
   const n = daysUntil(post.deadline);
   const text = n === 0 ? '오늘 마감' : `D-${n}`;
   const label = post.deadline_label ? `${post.deadline_label} ` : '';
@@ -852,7 +853,7 @@ function cardTags(post, max = 2) {
 function postCard(post, filterable = false, level = 3) {
   // 검색어(data-q)는 싣지 않는다. 카드에 보이는 글자와 data-tags·data-syn(본문에서 찾은 동의어, 68편 합쳐 약 4KB)을
   // app.js가 실행 시점에 읽는다(HTML 30KB 이상 절감).
-  const upcoming = post.deadline && post.deadline >= TODAY;
+  const upcoming = post.deadline && post.deadline >= TODAY && post.deadline_kind !== 'schedule';
   const attrs = filterable
     ? ` data-filter-item data-cat="${post.categorySlug}" data-tags="${esc((post.tags || []).join('|').toLowerCase())}" data-syn="${esc(post.syn || '')}" data-date="${post.date}" data-chars="${post.charCount}" data-deadline="${upcoming ? post.deadline : ''}"`
     : '';
@@ -1333,9 +1334,11 @@ function build() {
   // --- home
   // 글 frontmatter의 deadline/deadline_label에서 다가오는 마감만 모아 홈 상단을 만든다.
   // 날짜가 지난 글은 빌드할 때 자동으로 빠지므로, 지난 안내가 홈에 남지 않는다.
+  // deadline_kind: schedule은 고시 기한·제도 시행일처럼 독자가 그 날까지 해야 할 일이
+  // 아닌 국가 절차 일정이다(56차). '지금 챙길 마감'·'가장 가까운 마감'·마감 임박순에서 뺀다.
   const deadlineMap = new Map();
   for (const p of posts) {
-    if (!p.deadline || p.deadline < TODAY) continue;
+    if (!p.deadline || p.deadline < TODAY || p.deadline_kind === 'schedule') continue;
     if (!deadlineMap.has(p.deadline)) deadlineMap.set(p.deadline, []);
     deadlineMap.get(p.deadline).push(p);
   }
@@ -1594,7 +1597,7 @@ function build() {
   <ul class="post-list">
     ${posts
       .map(
-        (p) => `<li data-filter-item data-cat="${p.categorySlug}" data-tags="${esc((p.tags || []).join('|').toLowerCase())}" data-syn="${esc(p.syn || '')}" data-themes="${p.themes.join(' ')}" data-date="${p.date}" data-chars="${p.charCount}" data-deadline="${p.deadline && p.deadline >= TODAY ? p.deadline : ''}">
+        (p) => `<li data-filter-item data-cat="${p.categorySlug}" data-tags="${esc((p.tags || []).join('|').toLowerCase())}" data-syn="${esc(p.syn || '')}" data-themes="${p.themes.join(' ')}" data-date="${p.date}" data-chars="${p.charCount}" data-deadline="${p.deadline && p.deadline >= TODAY && p.deadline_kind !== 'schedule' ? p.deadline : ''}">
       <a href="/${p.slug}/">
         <span class="post-list-top"><span class="chip">${esc(p.categoryName)}</span>${deadlineBadge(p)}</span>
         <strong>${esc(p.title)}</strong>
