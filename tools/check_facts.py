@@ -232,9 +232,11 @@ def run_registry(root=None, registry=None, posts=None, synthetic=False):
             if scope and slug not in scope:
                 continue
             body_has_current = any(c.search(text) for c in current)
+            topic_in_post = False
             for s in sentences(text):
                 if not topic.search(s):
                     continue
+                topic_in_post = True
                 mentioned += 1
                 if any(h.search(s) for h in historical):
                     continue
@@ -245,7 +247,12 @@ def run_registry(root=None, registry=None, posts=None, synthetic=False):
                             f"{st.get('currentText', '현재 상태')} ({s[:90]})"
                         )
                         break
-            if st.get("requireCurrent") and body_has_current is False and not synthetic:
+            if (
+                st.get("requireCurrent")
+                and body_has_current is False
+                and topic_in_post
+                and (not synthetic or st.get("selftest"))
+            ):
                 has_new = any(re.compile(p).search(text) for p in st.get("newRule", []))
                 if has_new:
                     warnings.append(
@@ -337,6 +344,12 @@ SELFTEST_CASES = (
      None, None),
     ("링크 주소의 인코딩 숫자는 %로 읽지 않는다(39차)",
      "- [국민연금법 제100조의4](https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95/%EC%A0%9C100%EC%A1%B0%EC%9D%984) — 연금보험료 지원, 국민연금 보험료율 10%",
+     None, None),
+    ("53차 12월 2일 통과 개정안 공포 전 누락",
+     "국회 통과 개정안은 2027년 1월 1일부터 생산적금융 ISA를 신설합니다. 2026년 12월 2일 국회 본회의를 통과했습니다.",
+     "공포 전 상태를 본문에 밝힌다", "warn"),
+    ("53차 12월 2일 통과 개정안 정상 문장",
+     "2026년 12월 2일 국회 본회의를 통과한 개정안(공포 전)은 2027년 1월 1일부터 생산적금융 ISA를 신설합니다.",
      None, None),
 )
 
