@@ -742,6 +742,8 @@ def check_touch44_66():
         ("상단 브랜드 링크", r"\.brand", r"min-height:\s*44px"),
         ("섹션 '더 보기' 링크", r"\.more", r"min-height:\s*44px"),
         ("태그 칩", r"\.tag-chip", r"min-height:\s*44px"),
+        ("태그 칩 가로", r"\.tag-chip", r"min-width:\s*44px"),
+        ("질문 더 보기 링크", r"\.faq-more a", r"min-height:\s*44px"),
         ("글 상단 주제 칩 링크", r"a\.chip", r"min-height:\s*44px"),
         ("빵부스러기", r"\.crumbs a", r"min-height:\s*44px"),
         ("목록 지우기 버튼", r"\.filter-clear", r"min-height:\s*44px"),

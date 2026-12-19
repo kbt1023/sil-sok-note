@@ -511,6 +511,8 @@ a:hover {
 .tag-chip {
   display: inline-flex; /* 66차: 터치 타겟 44px (31→44) */
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   padding: 5px 10px;
   border: 1px solid var(--line);
@@ -1958,6 +1960,13 @@ a.fchip {
   margin: 16px 0 4px;
   font-size: 14px;
   color: var(--ink-soft);
+}
+
+/* 66차: '질문 더 보기' 단독 링크도 터치 높이 44px (문장 속 인라인 링크 .faq-hub-more는 그대로) */
+.faq-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .faq-hub-more {
