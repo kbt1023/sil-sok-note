@@ -453,6 +453,8 @@ a:hover {
 }
 
 .more {
+  display: inline-block;
+  padding: 4px 0;
   font-size: 13.5px;
   color: var(--muted);
   text-decoration: none;
@@ -822,7 +824,7 @@ a:hover {
 
 .crumbs a {
   display: inline-block;
-  padding: 5px 6px;
+  padding: 5px 8px;
   margin: -5px -6px;
   border-radius: 6px;
   color: var(--muted);
@@ -2184,7 +2186,7 @@ a.fchip {
   }
 
   .nav a {
-    padding: 7px 9px;
+    padding: 7px 10px;
   }
 
   /* 검색 버튼: 예시 문구와 '/' 키 안내는 데스크톱 이야기라 좁은 화면에서는 덜어 낸다. */
@@ -4885,7 +4887,7 @@ html:not(.js) .faq-filter {
 
 /* 질문 허브 주제 칩은 손가락으로 누르기 쉽게 조금 더 높인다 */
 .faq-filter .fchip {
-  min-height: 40px;
+  min-height: 44px;
   padding-top: 8px;
   padding-bottom: 8px;
 }
