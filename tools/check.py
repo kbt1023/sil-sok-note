@@ -724,6 +724,45 @@ def check_deadline_board_65():
                 break
 
 
+def check_touch44_66():
+    """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
+
+    check.py는 computed style을 볼 수 없으므로 style.css의 해당 규칙에
+    min-height:44px(아이콘 버튼은 width 44px)가 있는지 글자로 확인한다.
+    실제 높이는 배포 뒤 390px iframe에서 잰다. 63차 감사의 '44px 미만 잔여 컨트롤'
+    (B-2678: select 35·filter-clear 33·tool-btn 34·recent-del 40·태그칩 31·푸터 38 등)을 지킨다.
+    """
+    css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+
+    def block(selector_regex):
+        m = re.search(selector_regex + r"\s*\{([^}]*)\}", css)
+        return m.group(1) if m else None
+
+    targets = [
+        ("상단 브랜드 링크", r"\.brand", r"min-height:\s*44px"),
+        ("섹션 '더 보기' 링크", r"\.more", r"min-height:\s*44px"),
+        ("태그 칩", r"\.tag-chip", r"min-height:\s*44px"),
+        ("글 상단 주제 칩 링크", r"a\.chip", r"min-height:\s*44px"),
+        ("빵부스러기", r"\.crumbs a", r"min-height:\s*44px"),
+        ("목록 지우기 버튼", r"\.filter-clear", r"min-height:\s*44px"),
+        ("정렬 선택", r"\.filter-sort select", r"min-height:\s*44px"),
+        ("태그 필터 칩 행", r"\.filter-chips\.is-tag-row \.fchip", r"min-height:\s*44px"),
+        ("읽기 도구 버튼", r"\.tool-btn", r"min-height:\s*44px"),
+        ("글 하단 마감 링크", r"\.post-next-more", r"min-height:\s*44px"),
+        ("최근 검색 삭제(×)", r"\.recent-del", r"(?:width|min-width):\s*44px"),
+        ("최근 검색 전체 삭제", r"\.recent-clear", r"min-height:\s*44px"),
+        ("푸터 링크", r"\.foot-links a", r"min-height:\s*44px"),
+    ]
+    for name, sel, need in targets:
+        body = block(sel)
+        if body is None:
+            errors.append(f"style.css: 66차 터치 타겟 검사 --- {name}({sel}) 규칙 없음")
+            continue
+        if not re.search(need, body):
+            errors.append(f"style.css: 66차 터치 타겟 검사 --- {name}({sel})에 44px 없음")
+    stats["touch44_rules"] = len(targets)
+
+
 def check_ui_a11y_63():
     """63차 신설 — check.py가 놓치던 접근성·모바일 UI·성능 회귀를 막는다.
 
@@ -1871,6 +1910,7 @@ def main():
     check_ui_a11y_63()
     check_deadline_counts_64()
     check_deadline_board_65()
+    check_touch44_66()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
     print(f"  내부 링크: 대상 {stats.get('link_targets', 0)}개(글·계산기) · 본문 인바운드 최소 {stats.get('link_min_prose', 0)}건 — {stats.get('link_weakest', '')}")
@@ -1879,7 +1919,7 @@ def main():
     print(f"  3줄 요약: 가장 긴 줄 {stats.get('kp_longest', 0)}자(기준 {KEY_POINT_LIMIT}자·목표 {KEY_POINT_TARGET}자) · 합계 최대 {stats.get('kp_worst_total', 0)}자 · 목표 넘은 줄 {stats.get('kp_over_target', 0)}곳")
     print(f"  목록 기호 중복: {stats.get('list_marker_dup', 0)}곳")
     print(f"  확인한 자료 링크: 공식 링크 있는 글 {stats.get('source_link_posts', 0)}편 · 링크 {stats.get('source_links', 0)}개")
-    print(f"  공식 이미지 전송량: {stats.get('official_bytes_kb', 0)}KB · 검색 입력 aria-label·대비·D-day data-deadline 검사 포함")
+    print(f"  공식 이미지 전송량: {stats.get('official_bytes_kb', 0)}KB · 검색 입력 aria-label·대비·D-day data-deadline·터치 44px 규칙 {stats.get('touch44_rules', 0)}개 검사 포함")
     shown = 0
     for w in warnings:
         if shown >= 12:

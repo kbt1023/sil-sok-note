@@ -151,6 +151,7 @@ a:hover {
 .brand {
   display: inline-flex;
   align-items: center;
+  min-height: 44px; /* 66차: 터치 타겟 44px */
   gap: 11px;
   color: var(--ink);
   text-decoration: none;
@@ -453,7 +454,9 @@ a:hover {
 }
 
 .more {
-  display: inline-block;
+  display: inline-flex; /* 66차: 터치 타겟 44px */
+  align-items: center;
+  min-height: 44px;
   padding: 4px 0;
   font-size: 13.5px;
   color: var(--muted);
@@ -506,8 +509,10 @@ a:hover {
 }
 
 .tag-chip {
-  display: inline-block;
-  padding: 5px 9px;
+  display: inline-flex; /* 66차: 터치 타겟 44px (31→44) */
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
@@ -541,6 +546,14 @@ a:hover {
   font-weight: 600;
   letter-spacing: 0;
   text-decoration: none;
+}
+
+/* 66차: 글 상단 주제 칩 링크(a.chip)만 터치 높이 44px — 카드 안 span.chip은 그대로 */
+a.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 3px 12px;
 }
 
 /* 카드 상단: 주제 칩 + 다가오는 마감 D-day 배지 */
@@ -823,9 +836,13 @@ a:hover {
 }
 
 .crumbs a {
-  display: inline-block;
+  display: inline-flex; /* 66차: 터치 타겟 44px — 음수 여백으로 줄 높이는 유지 */
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   padding: 5px 8px;
-  margin: -5px -6px;
+  margin: -11px -6px;
   border-radius: 6px;
   color: var(--muted);
   text-decoration: none;
@@ -971,6 +988,7 @@ html:not(.js) .post-filter {
 
 .filter-clear {
   flex: 0 0 auto;
+  min-height: 44px; /* 66차: 터치 타겟 44px */
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -994,6 +1012,7 @@ html:not(.js) .post-filter {
 }
 
 .filter-sort select {
+  min-height: 44px; /* 66차: 터치 타겟 44px */
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -1024,7 +1043,7 @@ html:not(.js) .post-filter {
 }
 
 .filter-chips.is-tag-row .fchip {
-  min-height: 32px;
+  min-height: 44px; /* 66차: 32→44 터치 타겟 */
   padding: 6px 10px;
   font-size: 12px;
 }
@@ -2118,8 +2137,10 @@ a.fchip {
 }
 
 .foot-links a {
-  display: inline-block;
-  min-width: 24px;
+  display: inline-flex; /* 66차: 터치 타겟 44px */
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
   padding: 7px 0;
   color: var(--ink-soft);
   text-decoration: none;
@@ -2651,6 +2672,7 @@ body.is-drawer-open {
 .tool-btn {
   display: inline-flex;
   align-items: center;
+  min-height: 44px; /* 66차: 터치 타겟 44px */
   gap: 6px;
   padding: 7px 12px;
   border: 1px solid var(--line);
@@ -3183,7 +3205,7 @@ html.js .calc-actions {
 .post-next-more {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px; /* 66차: 40→44 */
   margin-top: 4px;
   font-size: 12.5px;
   color: var(--accent);
@@ -4954,8 +4976,8 @@ html:not(.js) .faq-filter {
 }
 
 .recent-del {
-  width: 34px;
-  min-height: 40px;
+  width: 44px; /* 66차: 40→44 터치 타겟 */
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -4973,7 +4995,7 @@ html:not(.js) .faq-filter {
 
 .recent-clear {
   margin-left: auto;
-  min-height: 40px;
+  min-height: 44px; /* 66차: 40→44 */
   padding: 0 10px;
   border: 0;
   border-radius: 8px;
@@ -5002,7 +5024,7 @@ html:not(.js) .faq-filter {
   }
 
   .recent-del {
-    width: 40px;
+    width: 44px;
     min-height: 44px;
   }
 
