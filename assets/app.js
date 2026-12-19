@@ -1867,16 +1867,69 @@
   /* D-day 새로 고침 (63차)
      D-day 배지("D-12")는 빌드 시점에 구워진다. 배포 없이 날짜가 지나면 틀린 숫자가 되므로
      data-deadline이 붙은 배지를 방문 시점의 한국 날짜로 다시 계산하고,
-     지난 마감은 홈 '지금 챙길 마감'에서 숨기고 목록의 마감 정렬값도 비운다. */
+     지난 마감은 홈 '지금 챙길 마감'에서 숨기고 목록의 마감 정렬값도 비운다.
+     마감 건수 텍스트("마감 26건"·"12월 31일 마감 12건부터"·"다가오는 마감 26건")도
+     #sn-deadlines의 날짜별 건수로 방문 시점에 다시 센다(64차). */
   (function refreshDday() {
     var ddays = document.querySelectorAll('.dday[data-deadline]');
     var items = document.querySelectorAll('[data-deadline-item]');
-    if (!ddays.length && !items.length) return;
+    var totals = document.querySelectorAll('[data-deadline-total]');
+    var firsts = document.querySelectorAll('[data-deadline-first]');
+    if (!ddays.length && !items.length && !totals.length && !firsts.length) return;
     var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
     var todayMs = Date.parse(today + 'T00:00:00+09:00');
     function daysLeft(iso) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return NaN;
       return Math.round((Date.parse(iso + 'T00:00:00+09:00') - todayMs) / 86400000);
+    }
+    function monthDay(iso) {
+      return Number(iso.slice(5, 7)) + '월 ' + Number(iso.slice(8, 10)) + '일';
+    }
+    var groupsEl = document.getElementById('sn-deadlines');
+    if (groupsEl) {
+      var groups = [];
+      try {
+        groups = JSON.parse(groupsEl.textContent || '[]');
+      } catch (e) {
+        groups = [];
+      }
+      if (!Array.isArray(groups)) groups = [];
+      groups = groups.filter(function (g) {
+        return g && typeof g.date === 'string' && g.n > 0 && daysLeft(g.date) >= 0;
+      });
+      var total = groups.reduce(function (n, g) {
+        return n + Number(g.n || 0);
+      }, 0);
+      var first = groups[0] || null;
+      Array.prototype.forEach.call(totals, function (el) {
+        var kind = el.getAttribute('data-deadline-total');
+        if (kind === 'more') {
+          if (total > 0) el.textContent = '다가오는 마감 ' + total + '건, 임박한 순서로 보기 →';
+          else el.hidden = true;
+        } else if (kind === 'button') {
+          if (total > 0) {
+            el.textContent = '마감 ' + total + '건 보기';
+          } else {
+            el.textContent = '글 ' + (el.getAttribute('data-post-count') || '') + '편 보기';
+            el.setAttribute('href', '/posts/');
+          }
+        } else {
+          el.textContent = '마감 ' + total + '건';
+        }
+      });
+      Array.prototype.forEach.call(firsts, function (el) {
+        if (!first) {
+          el.textContent = '이번 달에 끝나는 마감이 없습니다';
+          return;
+        }
+        var badge = el.querySelector('.dday');
+        if (badge) {
+          badge.setAttribute('data-deadline', first.date);
+          if (el.firstChild && el.firstChild.nodeType === 3) {
+            el.firstChild.nodeValue = monthDay(first.date) + ' 마감 ' + first.n + '건부터 · ';
+          }
+        }
+      });
     }
     Array.prototype.forEach.call(ddays, function (el) {
       var n = daysLeft(el.getAttribute('data-deadline'));

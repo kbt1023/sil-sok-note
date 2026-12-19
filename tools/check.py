@@ -619,6 +619,61 @@ def _contrast(a, b):
     return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
 
 
+def check_deadline_counts_64():
+    """64차 신설 — 마감 건수 텍스트가 방문 시점에 다시 계산되도록 묶인 채 남아 있는지 본다.
+
+    홈 "마감 26건"·"12월 31일 마감 12건부터"·"다가오는 마감 26건"은 빌드 시점 값이므로
+    #sn-deadlines(날짜별 건수 JSON)와 data-deadline-total·data-deadline-first가 함께 있어야
+    app.js refreshDday()가 다시 센다.
+    """
+    home = DIST / "index.html"
+    if not home.exists():
+        return
+    html = home.read_text(encoding="utf-8")
+    m = re.search(r'<script type="application/json" id="sn-deadlines">(.*?)</script>', html, re.S)
+    if not m:
+        if "data-deadline-total" in html:
+            errors.append("dist/index.html: 마감 건수 요소가 있는데 #sn-deadlines JSON이 없다")
+        return
+    try:
+        groups = json.loads(m.group(1))
+    except Exception as e:
+        errors.append(f"#sn-deadlines JSON 파싱 오류 — {e}")
+        return
+    if not isinstance(groups, list):
+        errors.append("#sn-deadlines가 배열이 아니다")
+        return
+    total = sum(int(g.get("n", 0)) for g in groups if isinstance(g, dict))
+    kicker = re.search(r'<span class="action-kicker" data-deadline-total="kicker">마감 (\d+)건</span>', html)
+    if not kicker:
+        errors.append('dist/index.html: data-deadline-total="kicker" 없음 — 마감 건수가 방문 시점에 갱신되지 않는다')
+    elif total > 0 and int(kicker.group(1)) != total:
+        errors.append(f"dist/index.html: 홈 '마감 {kicker.group(1)}건' ≠ #sn-deadlines 합계 {total}건")
+    if groups:
+        first = groups[0]
+        fm = re.search(
+            r'<span data-deadline-first>\d+월 \d+일 마감 (\d+)건부터 · <span class="dday[^"]*" data-deadline="([\d-]+)"',
+            html,
+        )
+        if not fm:
+            errors.append("dist/index.html: data-deadline-first 첫 마감 표시 없음")
+        elif fm.group(2) != first.get("date") or int(fm.group(1)) != int(first.get("n", 0)):
+            errors.append(
+                f"dist/index.html: 첫 마감 표시({fm.group(2)}·{fm.group(1)}건) ≠ #sn-deadlines 첫 묶음({first.get('date')}·{first.get('n')}건)"
+            )
+        if 'data-deadline-total="button"' not in html:
+            errors.append('dist/index.html: data-deadline-total="button" 없음')
+    for page in DIST.rglob("index.html"):
+        h = page.read_text(encoding="utf-8")
+        mm = re.search(r'data-deadline-total="more">다가오는 마감 (\d+)건', h)
+        if not mm:
+            continue
+        if 'id="sn-deadlines"' not in h:
+            errors.append(f"{page.relative_to(DIST)}: data-deadline-total=more가 있는데 #sn-deadlines 없음")
+        elif int(mm.group(1)) != total:
+            errors.append(f"{page.relative_to(DIST)}: 다가오는 마감 {mm.group(1)}건 ≠ #sn-deadlines 합계 {total}건")
+
+
 def check_ui_a11y_63():
     """63차 신설 — check.py가 놓치던 접근성·모바일 UI·성능 회귀를 막는다.
 
@@ -1764,6 +1819,7 @@ def main():
     check_internal_links()
     check_calc_facts()
     check_ui_a11y_63()
+    check_deadline_counts_64()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
     print(f"  내부 링크: 대상 {stats.get('link_targets', 0)}개(글·계산기) · 본문 인바운드 최소 {stats.get('link_min_prose', 0)}건 — {stats.get('link_weakest', '')}")

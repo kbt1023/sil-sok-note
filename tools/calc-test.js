@@ -134,6 +134,10 @@ for (const key of Object.keys(SPEC)) {
   ok(h(10).includes('세액공제 합계 10만원'), 'hometown 10만원 전액 공제');
   ok(h(20).includes('14만 4,000원'), 'hometown 20만원 44% 구간 = 14만 4,000원');
   ok(h(20.1).includes('14만 4,165원'), 'hometown 20만 1,000원 16.5% 구간');
+  ok(h(2000).includes('341만 1,000원') && !h(2000).includes('한도인 2,000만원까지만'), 'hometown 2,000만원은 한도 내라 경고 없음');
+  const hOver = h(3000);
+  ok(hOver.includes('연간 2,000만원(지역 합산) 한도') && hOver.includes('3,000만원 가운데 한도인 2,000만원까지만'), 'hometown 2,000만원 초과 시 한도 경고 — 64차 회귀');
+  ok(hOver.includes('세액공제 합계 341만 1,000원') && hOver.includes('600만원'), 'hometown 초과 입력도 2,000만원까지만 계산');
   const g = (o) => strip(T.calcGiftTax(form('gift_tax', o)));
   ok(g({ amount: '30000', rate: '0', relation: 'adult_child' }).includes('차용증으로 빌리면 증여세 0원'), 'gift_tax 성인자녀 3억 무이자(차액 1,380만)');
   ok(g({ amount: '1000', rate: '0', relation: 'spouse' }).includes('바로 증여하면 증여세 0원'), 'gift_tax 배우자 1,000만원 비과세');
@@ -146,6 +150,10 @@ for (const key of Object.keys(SPEC)) {
   const un = (o) => strip(T.calcUnemployment(form('unemployment', o)));
   ok(un({ when: '2027' }).includes('68,480원'), 'unemployment 2027 하한 68,480원');
   ok(un({ when: '2026' }).includes('66,048원'), 'unemployment 2026 하한 66,048원');
+  ok(un({ hours: '0' }).includes('1시간으로 계산'), 'unemployment hours=0은 1시간으로 막고 경고한다 — 64차 회귀');
+  ok(!un({ hours: '0' }).includes('8시간 근로자'), 'unemployment hours=0을 8시간으로 바꿔 읽지 않는다');
+  ok(!un({ hours: '' }).includes('1시간으로 계산'), 'unemployment hours 빈 칸은 8시간 기본값(경고 없음)');
+  ok(un({ wage: '100', hours: '4', when: '2027' }).includes('34,240원'), 'unemployment 4시간 하한 34,240원(10,700×4×80%)');
   const sev = strip(T.calcSeveranceTax(form('severance_tax', { pay: '10000', years: '20', rate: '0', period: '10' })));
   ok(sev.includes('123만 2,000원'), 'severance_tax 퇴직금 1억·근속 20년 일시금 123만 2,000원');
   const ct = (w) => strip(T.calcCartax(form('cartax', { annual: '52', when: w })));

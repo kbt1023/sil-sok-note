@@ -822,6 +822,7 @@ ${body}
 </a>
 ${searchModalHtml()}
 <div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
+${DEADLINE_GROUPS.length ? `<script type="application/json" id="sn-deadlines">${JSON.stringify(DEADLINE_GROUPS)}</script>` : ''}
 <script src="/assets/app.js?v=${JS_V}" defer></script>
 </body>
 </html>
@@ -844,6 +845,8 @@ function deadlineBadge(post) {
 
 // 태그는 글마다 대부분 하나씩만 붙어 있어, 여러 글에 겹치는 태그를 앞세워 카드에 노출한다.
 let TAG_COUNTS = new Map();
+// 날짜별 다가오는 마감 건수 — app.js가 방문 시점에 "마감 N건" 텍스트를 다시 세도록 모든 페이지에 JSON으로 싣는다(64차).
+let DEADLINE_GROUPS = [];
 
 function cardTags(post, max = 2) {
   const tags = post.tags || [];
@@ -1359,6 +1362,8 @@ function build() {
     .map(([date, items]) => ({ date, items }));
   const firstGroup = upcomingGroups[0];
   const upcomingTotal = upcomingGroups.reduce((n, g) => n + g.items.length, 0);
+  // 마감 건수 텍스트("마감 26건"·"12월 31일 마감 12건부터")도 방문 시점에 다시 세도록 날짜별 건수를 싣는다(64차).
+  DEADLINE_GROUPS = upcomingGroups.map((g) => ({ date: g.date, n: g.items.length }));
   const benefitCount = posts.filter((p) => p.categorySlug === 'benefit').length;
   // 홈 '선별 글': 마감이 가까운 시즌 글을 먼저, 그다음 최근 확인 글. 중복 없이 8편.
   const seasonalPicks = upcomingGroups.flatMap((g) => g.items).slice(0, 3);
@@ -1369,7 +1374,7 @@ function build() {
   }
   // 행동별 진입 카드의 부제 — 계산으로 채운다(숫자를 손으로 적지 않는다).
   const actionDeadline = firstGroup
-    ? `${monthDay(firstGroup.date)} 마감 ${firstGroup.items.length}건부터 · <span class="dday" data-deadline="${firstGroup.date}">D-${daysUntil(firstGroup.date)}</span>`
+    ? `<span data-deadline-first>${monthDay(firstGroup.date)} 마감 ${firstGroup.items.length}건부터 · <span class="dday" data-deadline="${firstGroup.date}">D-${daysUntil(firstGroup.date)}</span></span>`
     : '이번 달에 끝나는 마감이 없습니다';
   const homeBody = `
 <section class="hero">
@@ -1387,7 +1392,7 @@ function build() {
     <div class="hero-cta">
       ${
         firstGroup
-          ? `<a class="btn" href="/posts/?sort=deadline">마감 ${upcomingTotal}건 보기</a>`
+          ? `<a class="btn" href="/posts/?sort=deadline" data-deadline-total="button" data-post-count="${posts.length}">마감 ${upcomingTotal}건 보기</a>`
           : `<a class="btn" href="/posts/">글 ${posts.length}편 보기</a>`
       }
       <a class="btn ghost" href="/tools/">계산기 17종</a>
@@ -1412,7 +1417,7 @@ function build() {
       <span>연봉 실수령액부터 카드 소득공제·양도세·퇴직소득세까지 숫자 몇 개로 계산합니다.</span>
     </a>
     <a class="action-card" href="/posts/?sort=deadline">
-      <span class="action-kicker">마감 ${upcomingTotal}건</span>
+      <span class="action-kicker" data-deadline-total="kicker">마감 ${upcomingTotal}건</span>
       <strong>이번 달 마감 확인</strong>
       <span>${actionDeadline}</span>
     </a>
@@ -2028,7 +2033,7 @@ function build() {
         <strong>${esc(nextGroupForPost.items[0].deadline_label || nextGroupForPost.items[0].title)}</strong>
         ${nextGroupForPost.items.length > 1 ? `<span class="post-next-sub">외 ${nextGroupForPost.items.length - 1}건</span>` : ''}
       </a>
-      <a class="post-next-more" href="/posts/?sort=deadline">다가오는 마감 ${upcomingTotal}건, 임박한 순서로 보기 →</a>
+      <a class="post-next-more" href="/posts/?sort=deadline" data-deadline-total="more">다가오는 마감 ${upcomingTotal}건, 임박한 순서로 보기 →</a>
     </div>`
         : ''
     }

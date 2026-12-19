@@ -3,6 +3,6 @@
   "private": true,
   "scripts": {
     "build": "node build.js",
-    "test": "node tools/calc-test.js"
+    "test": "node tools/calc-test.js && node tools/deadline-test.js"
   }
 }

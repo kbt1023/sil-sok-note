@@ -257,14 +257,13 @@
   /* ---------- ③ 고향사랑기부 세액공제·답례품 ---------- */
 
   function calcHometown(form) {
-    var gift = man(form, 'gift');
+    var rawGift = man(form, 'gift');
     var disaster = pick(form, 'disaster', 'no') === 'yes';
-    if (!gift) {
+    if (!rawGift) {
       return '<p class="calc-placeholder">기부액을 넣으면 세액공제액과 답례품을 함께 계산합니다.</p>';
     }
-    if (gift > 20000000) {
-      gift = 20000000;
-    }
+    var overLimit = rawGift > 20000000;
+    var gift = overLimit ? 20000000 : rawGift;
     var first = Math.min(gift, 100000);
     var second = Math.max(0, Math.min(gift, 200000) - 100000);
     var third = Math.max(0, gift - 200000);
@@ -277,6 +276,11 @@
       '<p class="calc-big"><span>세액공제 + 답례품</span><strong>' +
       won(totalBack) +
       '</strong></p>' +
+      (overLimit
+        ? '<p class="calc-warn">고향사랑기부금은 개인당 연간 2,000만원(지역 합산) 한도입니다. 입력한 ' +
+          won(rawGift) +
+          ' 가운데 한도인 2,000만원까지만 계산했습니다. 한도를 넘는 금액은 기부할 수 없습니다.</p>'
+        : '') +
       '<dl class="calc-rows">' +
       '<div><dt>10만원까지(전액)</dt><dd>' +
       won(first) +
@@ -433,7 +437,11 @@
 
   function calcUnemployment(form) {
     var wage = man(form, 'wage');
-    var hours = Math.min(24, Math.max(1, num(form, 'hours') || 8));
+    // 빈 칸은 8시간으로 보되, 0·음수 시간을 8시간으로 바꿔 읽지 않고 1시간으로 막는다.
+    var hoursEl = form.elements.hours;
+    var hoursRaw = hoursEl ? parseFloat(String(hoursEl.value).replace(/,/g, '')) : NaN;
+    var hours = isFinite(hoursRaw) ? Math.min(24, Math.max(1, hoursRaw)) : 8;
+    var hoursClamped = isFinite(hoursRaw) && hoursRaw < 1;
     var over50 = pick(form, 'age', 'under50') === 'over50';
     var period = BENEFIT_DAYS[pick(form, 'period', 'y5to10')] || BENEFIT_DAYS.y5to10;
     var is2027 = pick(form, 'when', '2027') === '2027';
@@ -495,6 +503,11 @@
       ')</dt><dd>' +
       days +
       '일</dd></div></dl>';
+
+    if (hoursClamped) {
+      html +=
+        '<p class="calc-warn">1일 소정근로시간은 1시간 이상이어야 해서 1시간으로 계산했습니다. 실제 근로시간을 넣어 다시 계산하세요.</p>';
+    }
 
     if (reversal) {
       html +=

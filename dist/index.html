@@ -105,7 +105,7 @@
       </button>
     </div>
     <div class="hero-cta">
-      <a class="btn" href="/posts/?sort=deadline">마감 26건 보기</a>
+      <a class="btn" href="/posts/?sort=deadline" data-deadline-total="button" data-post-count="72">마감 26건 보기</a>
       <a class="btn ghost" href="/tools/">계산기 17종</a>
     </div>
   </div>
@@ -128,9 +128,9 @@
       <span>연봉 실수령액부터 카드 소득공제·양도세·퇴직소득세까지 숫자 몇 개로 계산합니다.</span>
     </a>
     <a class="action-card" href="/posts/?sort=deadline">
-      <span class="action-kicker">마감 26건</span>
+      <span class="action-kicker" data-deadline-total="kicker">마감 26건</span>
       <strong>이번 달 마감 확인</strong>
-      <span>12월 31일 마감 12건부터 · <span class="dday" data-deadline="2026-12-31">D-12</span></span>
+      <span><span data-deadline-first>12월 31일 마감 12건부터 · <span class="dday" data-deadline="2026-12-31">D-12</span></span></span>
     </a>
     <a class="action-card" href="/hidden-money-official-channels/">
       <span class="action-kicker">숨은 돈</span>
@@ -428,6 +428,7 @@
   </div>
 </div>
 <div class="toast" id="sn-toast" role="status" aria-live="polite" hidden></div>
-<script src="/assets/app.js?v=5f40ac1b45" defer></script>
+<script type="application/json" id="sn-deadlines">[{"date":"2026-12-31","n":12},{"date":"2027-01-19","n":1},{"date":"2027-01-25","n":2},{"date":"2027-01-31","n":1},{"date":"2027-02-01","n":2},{"date":"2027-03-15","n":2},{"date":"2027-04-12","n":1},{"date":"2027-05-31","n":2},{"date":"2027-06-10","n":1},{"date":"2027-08-31","n":1},{"date":"2027-11-30","n":1}]</script>
+<script src="/assets/app.js?v=466adfeddb" defer></script>
 </body>
 </html>
