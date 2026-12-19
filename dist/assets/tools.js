@@ -1470,7 +1470,8 @@
   function calcTakeHome(form) {
     var total = man(form, 'salary');
     var meal = man(form, 'meal');
-    var deps = Math.min(5, Math.max(1, Math.round(num(form, 'deps') || 1)));
+    // 선택지가 8명 이상까지 있다(2026-12-19 63차). 5로 자르면 6~8명 선택이 5명으로 계산된다.
+    var deps = Math.min(8, Math.max(1, Math.round(num(form, 'deps') || 1)));
     var kids = Math.min(3, Math.max(0, Math.round(num(form, 'kids') || 0)));
     var pension = man(form, 'pension');
     var year = pick(form, 'year', '2026') === '2027' ? 2027 : 2026;
@@ -1780,7 +1781,10 @@
     var equity = Math.min(o.cash, o.price);
     var loan = Math.max(0, o.price - equity);
     var acq = acquisitionTax(o.price, o.firstHome);
-    var yearsArr = o.payoff === 'amort' ? amortYears(loan, o.mortgage, o.years) : null;
+    // 현금이 매매가 이상이면 대출이 0이라 amortYears가 빈 배열을 돌려준다.
+    // 빈 배열을 그대로 쓰면 yearsArr[y].interest에서 예외가 나 계산기가 아무 결과도 못 보여 준다(63차).
+    var amort = o.payoff === 'amort' ? amortYears(loan, o.mortgage, o.years) : [];
+    var yearsArr = amort.length ? amort : null;
     var interest = 0;
     var principalPaid = 0;
     var yInt = [];

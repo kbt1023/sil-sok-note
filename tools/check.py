@@ -602,6 +602,85 @@ def check_inline_charts():
     stats["inline_charts"] = total
 
 
+def _hex_luminance(hexv):
+    h = hexv.strip().lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+    def f(v):
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def _contrast(a, b):
+    la, lb = _hex_luminance(a), _hex_luminance(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def check_ui_a11y_63():
+    """63차 신설 — check.py가 놓치던 접근성·모바일 UI·성능 회귀를 막는다.
+
+    - 검색 모달 입력(#site-search)에 접근 가능한 이름(aria-label)
+    - 통합 검색(/search/) 입력창 스타일(.search-page-form input[type=search]) 누락 방지
+    - 목록 검색 입력 글꼴 16px 이상(iOS Safari 포커스 자동 확대 방지)
+    - 라이트·다크 --muted의 보조 표면 대비 4.5:1(WCAG AA) 이상
+    - D-day 배지는 data-deadline을 가져야 방문 시점에 다시 계산된다
+    - 공식 이미지 전송량(개별 150KB·합계 1.2MB 초과는 경고)
+    """
+    css_text = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+    # 1) 검색 모달 입력 이름
+    for page in DIST.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r'<input id="site-search"[^>]*>', html)
+        if m and "aria-label=" not in m.group(0):
+            errors.append(f"{page.relative_to(DIST)}: 검색 모달 입력 #site-search에 aria-label 없음")
+            break
+    # 2) 통합 검색 입력 스타일·목록 검색 글꼴
+    if '.search-page-form input[type="search"]' not in css_text:
+        errors.append("style.css: .search-page-form input[type=search] 스타일 없음(/search/ 입력이 브라우저 기본 입력으로 보임)")
+    sp = re.search(r'\.post-filter input\[type="search"\]\s*\{([^}]*)\}', css_text)
+    if not sp:
+        errors.append("style.css: .post-filter input[type=search] 규칙 없음")
+    else:
+        fm = re.search(r"font-size:\s*([\d.]+)px", sp.group(1))
+        if not fm or float(fm.group(1)) < 16:
+            errors.append("style.css: .post-filter input[type=search] font-size 16px 미만 — iOS에서 포커스할 때 화면이 확대된다")
+    # 3) --muted 대비 (라이트·다크)
+    for label, sel in (("라이트", r":root\s*\{"), ("다크", r':root\[data-theme="dark"\]\s*\{')):
+        block = re.search(sel + r"([^}]*)\}", css_text)
+        if not block:
+            continue
+        vals = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{3,6})", block.group(1)))
+        if "muted" not in vals:
+            continue
+        for surface in ("bg", "surface-2", "accent-soft", "zebra"):
+            if surface not in vals:
+                continue
+            ratio = _contrast(vals["muted"], vals[surface])
+            if ratio < 4.5:
+                errors.append(f"style.css: {label} --muted({vals['muted']}) on --{surface}({vals[surface]}) 대비 {ratio:.2f}:1 < 4.5:1")
+    # 4) D-day 배지 data-deadline
+    for page in DIST.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        for span in re.findall(r'<span class="dday[^"]*"[^>]*>', html):
+            if "data-deadline=" not in span:
+                errors.append(f"{page.relative_to(DIST)}: D-day 배지에 data-deadline 없음 — {span[:80]}")
+                break
+    # 5) 공식 이미지 전송량
+    official_dir = ROOT / "assets" / "official"
+    if official_dir.exists():
+        files = [p for p in official_dir.iterdir() if p.is_file()]
+        total = sum(p.stat().st_size for p in files)
+        for p in files:
+            if p.stat().st_size > 150_000:
+                warnings.append(f"공식 이미지 {p.name} {p.stat().st_size // 1024}KB — 150KB 초과(WebP 재인코딩 검토)")
+        if total > 1_200_000:
+            warnings.append(f"공식 이미지 합계 {total // 1024}KB — 1.2MB 초과(전송량 점검)")
+        stats["official_bytes_kb"] = total // 1024
+
+
 def main():
     pages = sorted(DIST.rglob("*.html"))
     titles = {}
@@ -1684,6 +1763,7 @@ def main():
     check_source_links()
     check_internal_links()
     check_calc_facts()
+    check_ui_a11y_63()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
     print(f"  내부 링크: 대상 {stats.get('link_targets', 0)}개(글·계산기) · 본문 인바운드 최소 {stats.get('link_min_prose', 0)}건 — {stats.get('link_weakest', '')}")
@@ -1692,6 +1772,7 @@ def main():
     print(f"  3줄 요약: 가장 긴 줄 {stats.get('kp_longest', 0)}자(기준 {KEY_POINT_LIMIT}자·목표 {KEY_POINT_TARGET}자) · 합계 최대 {stats.get('kp_worst_total', 0)}자 · 목표 넘은 줄 {stats.get('kp_over_target', 0)}곳")
     print(f"  목록 기호 중복: {stats.get('list_marker_dup', 0)}곳")
     print(f"  확인한 자료 링크: 공식 링크 있는 글 {stats.get('source_link_posts', 0)}편 · 링크 {stats.get('source_links', 0)}개")
+    print(f"  공식 이미지 전송량: {stats.get('official_bytes_kb', 0)}KB · 검색 입력 aria-label·대비·D-day data-deadline 검사 포함")
     shown = 0
     for w in warnings:
         if shown >= 12:

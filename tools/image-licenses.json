@@ -3,114 +3,148 @@
   "verified_at": "2026-12-15",
   "images": [
     {
-      "file": "minimumwage-2027-poster.jpg",
+      "file": "minimumwage-2027-poster.webp",
       "agency": "최저임금위원회·고용노동부",
       "material": "2027년 적용 최저임금 안내 포스터",
       "published": "2026-11-11",
       "basis": "statutory",
       "basisNote": "중앙행정기관(고용노동부 및 소속 위원회)이 업무상 작성해 누리집에 공표한 홍보물. 이미지에 공공누리 제2·4유형(상업적 이용금지) 표시 없음. 출처·게시일을 캡션에 표시.",
       "verified": "2026-12-15",
-      "posts": ["january-2027-calendar-benefit-tax", "minimum-wage-2027-hourly-monthly"]
+      "posts": [
+        "january-2027-calendar-benefit-tax",
+        "minimum-wage-2027-hourly-monthly"
+      ],
+      "delivery": "원본 JPG → WebP(q=82) 재인코딩(치수·내용 동일)"
     },
     {
-      "file": "moel-childcare-budget-2026-cover.jpg",
+      "file": "moel-childcare-budget-2026-cover.webp",
       "agency": "고용노동부",
       "material": "2026년 대한민국 육아정책 카드뉴스 1장",
       "published": "2025-09-09",
       "basis": "kogl1",
       "basisNote": "이미지 오른쪽 아래에 공공누리 제1유형(출처표시) 마크가 표시되어 있음을 직접 확인.",
       "verified": "2026-12-15",
-      "posts": ["parental-leave-benefit-2026-2027"]
+      "posts": [
+        "parental-leave-benefit-2026-2027"
+      ],
+      "delivery": "원본 JPG → WebP(q=82) 재인코딩(치수·내용 동일)"
     },
     {
-      "file": "mohw-welfare-service-2026-cover.png",
+      "file": "mohw-welfare-service-2026-cover.webp",
       "agency": "보건복지부",
       "material": "2026 나에게 힘이 되는 복지서비스(임신·출산·영유아) 표지",
       "published": "2026-06-01",
       "basis": "kogl1",
       "basisNote": "표지 오른쪽 위에 공공누리 제1유형(출처표시) 마크가 표시되어 있음을 직접 확인.",
       "verified": "2026-12-15",
-      "posts": ["child-tax-credit-childcare-allowance-2026"]
+      "posts": [
+        "child-tax-credit-childcare-allowance-2026"
+      ],
+      "delivery": "원본 PNG → WebP(q=82) 재인코딩(치수·내용 동일)"
     },
     {
-      "file": "mois-hometown-credit-2026.jpg",
+      "file": "mois-hometown-credit-2026.webp",
       "agency": "행정안전부",
       "material": "고향사랑기부제 세액공제 안내 웹툰",
       "published": "2026-12-01",
       "basis": "statutory",
       "basisNote": "중앙행정기관이 업무상 작성해 자체 누리집 홍보자료로 공표. 공공누리 제2·4유형 표시 없음.",
       "verified": "2026-12-15",
-      "posts": ["hometown-donation-2026-2027-tax-credit"]
+      "posts": [
+        "hometown-donation-2026-2027-tax-credit"
+      ],
+      "delivery": "원본 JPG → WebP(q=82) 재인코딩(치수·내용 동일)"
     },
     {
-      "file": "mois-local-income-tax-2026-guide.png",
+      "file": "mois-local-income-tax-2026-guide.webp",
       "agency": "행정안전부",
       "material": "2026년 5월 개인지방소득세·종합소득세 신고·납부의 달 카드뉴스 2쪽",
       "published": "2026-04-29",
       "basis": "statutory",
       "basisNote": "중앙행정기관이 업무상 작성한 카드뉴스. 공공누리 제2·4유형 표시 없음.",
       "verified": "2026-12-15",
-      "posts": ["freelancer-income-tax-2027-refund-expense-rate"]
+      "posts": [
+        "freelancer-income-tax-2027-refund-expense-rate"
+      ],
+      "delivery": "원본 PNG → WebP(q=82) 재인코딩(치수·내용 동일)"
     },
     {
-      "file": "mois-local-income-tax-2026-etax.png",
+      "file": "mois-local-income-tax-2026-etax.webp",
       "agency": "행정안전부",
       "material": "2026년 5월 개인지방소득세·종합소득세 신고·납부의 달 카드뉴스 3쪽",
       "published": "2026-04-29",
       "basis": "statutory",
       "basisNote": "중앙행정기관이 업무상 작성한 카드뉴스. 공공누리 제2·4유형 표시 없음.",
       "verified": "2026-12-15",
-      "posts": ["freelancer-income-tax-2027-refund-expense-rate"]
+      "posts": [
+        "freelancer-income-tax-2027-refund-expense-rate"
+      ],
+      "delivery": "원본 PNG → WebP(q=82) 재인코딩(치수·내용 동일)"
     },
     {
-      "file": "molit-jeonse-guarantee-fee.png",
+      "file": "molit-jeonse-guarantee-fee.webp",
       "agency": "국토교통부",
       "material": "전세보증금 반환보증 보증료 지원 안내 포스터",
       "published": "2026-05-28",
       "basis": "statutory",
       "basisNote": "국토교통부가 제작·배포한 포스터(지자체 지원센터 게시본). 제작기관이 중앙행정기관이므로 제24조의2 제1항 적용. 공공누리 제2·4유형 표시 없음.",
       "verified": "2026-12-15",
-      "posts": ["jeonse-guarantee-hug-hf-sgi-2026"]
+      "posts": [
+        "jeonse-guarantee-hug-hf-sgi-2026"
+      ],
+      "delivery": "원본 PNG → WebP(q=82) 재인코딩(치수·내용 동일)"
     },
     {
-      "file": "nts-eitc-half-year-2026.png",
+      "file": "nts-eitc-half-year-2026.webp",
       "agency": "국세청",
       "material": "2026년 근로장려금 반기 신청·지급제도 카드뉴스 2쪽",
       "published": "2026-06-29",
       "basis": "statutory",
       "basisNote": "중앙행정기관이 업무상 작성한 카드뉴스. 공공누리 제2·4유형 표시 없음. 캡션에 기관·게시일 표시.",
       "verified": "2026-12-15",
-      "posts": ["eitc-2027-application-half-year-vs-regular"]
+      "posts": [
+        "eitc-2027-application-half-year-vs-regular"
+      ],
+      "delivery": "원본 PNG → WebP(q=82) 재인코딩(치수·내용 동일)"
     },
     {
-      "file": "nts-jongbuse-2026-notice.png",
+      "file": "nts-jongbuse-2026-notice.webp",
       "agency": "국세청",
       "material": "2026년 종합부동산세 납부 안내 보도참고자료 1면",
       "published": "2026-11-26",
       "basis": "statutory",
       "basisNote": "중앙행정기관 보도참고자료. 공공누리 제2·4유형 표시 없음.",
       "verified": "2026-12-15",
-      "posts": ["august-december-2027-calendar-tax-benefit"]
+      "posts": [
+        "august-december-2027-calendar-tax-benefit"
+      ],
+      "delivery": "원본 PNG → WebP(q=82) 재인코딩(치수·내용 동일)"
     },
     {
-      "file": "nts-jongso-guide-2026.png",
+      "file": "nts-jongso-guide-2026.webp",
       "agency": "국세청",
       "material": "신규사업자세금길라잡이 03 종합소득세",
       "published": "2026-12-01",
       "basis": "statutory",
       "basisNote": "중앙행정기관이 납세자권익 포털에 공표한 안내물. 공공누리 제2·4유형 표시 없음.",
       "verified": "2026-12-15",
-      "posts": ["april-may-2027-calendar-tax-benefit"]
+      "posts": [
+        "april-may-2027-calendar-tax-benefit"
+      ],
+      "delivery": "원본 PNG → WebP(q=82) 재인코딩(치수·내용 동일)"
     },
     {
-      "file": "nts-year-end-tax-guide-2026.png",
+      "file": "nts-year-end-tax-guide-2026.webp",
       "agency": "국세청",
       "material": "2026년 귀속 연말정산 신고안내 표지",
       "published": "2026-12-01",
       "basis": "data_portal",
       "basisNote": "공공데이터포털 '국세청_근로자를 위한 연말정산 신고안내'(data.go.kr/data/15050749) 이용허락범위 '제한 없음' 확인.",
       "verified": "2026-12-15",
-      "posts": ["year-end-tax-2026-bulk-service-guide"]
+      "posts": [
+        "year-end-tax-2026-bulk-service-guide"
+      ],
+      "delivery": "원본 PNG → WebP(q=82) 재인코딩(치수·내용 동일)"
     }
   ],
   "removed": [
@@ -121,7 +155,9 @@
       "basis": "none",
       "reason": "책자 표지에 공공누리 표시가 없고, 국세청 저작권정책은 미표시 자료에 대해 담당부서 사전 협의를 요구한다. 간행물은 삽화의 제3자 권리가 섞일 수 있어 제거. 글의 표·차트로 내용 유지.",
       "removedAt": "2026-12-15",
-      "posts": ["inheritance-tax-deduction-2026-2027"]
+      "posts": [
+        "inheritance-tax-deduction-2026-2027"
+      ]
     },
     {
       "file": "nhis-premium-rate-2026.png",
@@ -130,7 +166,10 @@
       "basis": "none",
       "reason": "공공기관(공단) 자료로 공공누리 표시가 없어 제24조의2 제1항의 직접 적용 대상이 아니고, 공단 저작권정책은 미표시 자료에 사전 협의를 요구한다. 제거.",
       "removedAt": "2026-12-15",
-      "posts": ["health-insurance-dependent-voluntary-2026", "side-job-freelancer-tax-health-2026"]
+      "posts": [
+        "health-insurance-dependent-voluntary-2026",
+        "side-job-freelancer-tax-health-2026"
+      ]
     },
     {
       "file": "nhis-checkup-2026-leaflet.jpg",
@@ -139,7 +178,9 @@
       "basis": "none",
       "reason": "공단 자료·공공누리 표시 미확인. 제거.",
       "removedAt": "2026-12-15",
-      "posts": ["december-2026-benefit-deadlines"]
+      "posts": [
+        "december-2026-benefit-deadlines"
+      ]
     },
     {
       "file": "nps-2026-worksite-guide-cover.jpg",
@@ -148,7 +189,9 @@
       "basis": "none",
       "reason": "공공기관 자료·공공누리 표시 미확인. 제거.",
       "removedAt": "2026-12-15",
-      "posts": ["wage-total-report-2027-four-insurances"]
+      "posts": [
+        "wage-total-report-2027-four-insurances"
+      ]
     },
     {
       "file": "kepco-energy-cashback-2026-poster.jpg",
@@ -157,7 +200,9 @@
       "basis": "none",
       "reason": "공동 제작에 공공기관(한전)이 포함되고 공공누리 표시를 확인하지 못했다. 제거하고 본문 단가표·차트로 유지.",
       "removedAt": "2026-12-15",
-      "posts": ["energy-cashback-2026-winter"]
+      "posts": [
+        "energy-cashback-2026-winter"
+      ]
     },
     {
       "file": "energy-voucher-2026-poster.jpg",
@@ -166,7 +211,9 @@
       "basis": "none",
       "reason": "공공기관 자료·공공누리 표시 미확인. 제거하고 세대원 수별 표·차트로 유지.",
       "removedAt": "2026-12-15",
-      "posts": ["december-2026-benefit-deadlines"]
+      "posts": [
+        "december-2026-benefit-deadlines"
+      ]
     },
     {
       "file": "moel-unemployment-reform-2026.jpg",
@@ -175,7 +222,10 @@
       "basis": "none",
       "reason": "공공누리 표시 없음. 카드에 이미지 제작 도구 표기가 있어 AI 생성 이미지 금지 원칙과도 충돌. 제거.",
       "removedAt": "2026-12-15",
-      "posts": ["unemployment-benefit-2027-limits-guide"]
+      "posts": [
+        "unemployment-benefit-2027-limits-guide"
+      ]
     }
-  ]
+  ],
+  "_formatNote": "2026-12-19 63차: 공식 이미지 11장을 모두 WebP(품질 82)로 재인코딩해 배포한다. 치수·내용은 원본 그대로이고, 모바일 전송량이 3.0MB에서 0.7MB로 줄었다. 원본 PNG/JPG는 git 이력에 남아 있다."
 }

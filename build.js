@@ -67,6 +67,16 @@ function imageDims(src) {
       if (vb) return { w: Math.round(Number(vb[1])), h: Math.round(Number(vb[2])) };
     }
     if (src.endsWith('.png')) return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+    if (src.endsWith('.webp')) {
+      // 63차: 공식 이미지를 WebP로 재인코딩했다(전송량 3.0→0.7MB). RIFF 컨테이너의 첫 청크를 읽는다.
+      const fourcc = buf.slice(12, 16).toString('ascii');
+      if (fourcc === 'VP8X') return { w: 1 + buf.readUIntLE(24, 3), h: 1 + buf.readUIntLE(27, 3) };
+      if (fourcc === 'VP8 ') return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+      if (fourcc === 'VP8L') {
+        const bits = buf.readUInt32LE(21);
+        return { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 };
+      }
+    }
     if (src.endsWith('.jpg') || src.endsWith('.jpeg')) {
       // SOF0~SOF15 마커에서 높이·너비를 읽는다 (프로그레시브 JPEG 포함)
       let i = 2;
@@ -643,7 +653,7 @@ function searchModalHtml() {
     <p class="sr-only" id="site-search-title">글 검색</p>
     <form class="search-form" role="search" action="/search/" method="get" data-search-form>
       <svg class="search-form-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
+      <input id="site-search" name="q" type="search" placeholder="연말정산, 전세보증금, 카드포인트…" autocomplete="off" spellcheck="false" aria-label="사이트에서 글 찾기" aria-controls="site-search-results" aria-autocomplete="list" aria-describedby="site-search-hint">
       <button class="search-close" type="button" data-search-close aria-label="검색 닫기">Esc</button>
     </form>
     <p class="search-hint" id="site-search-hint">글 제목·소제목·태그와 질문에서 찾습니다. '종소세'처럼 줄여 써도 '종합소득세' 글을 찾습니다. <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기</span></p>
@@ -804,7 +814,7 @@ ${body}
       <a href="/rss.xml">RSS</a>
       <a href="/sitemap.xml">사이트맵</a>
     </nav>
-    <p class="copyright">© ${config.startYear}–${new Date().getFullYear()} ${esc(config.name)}. 이 사이트의 글은 공개된 공식 자료를 정리한 정보이며, 개별 상황에 대한 세무·법률 자문이 아닙니다.</p>
+    <p class="copyright">© ${config.startYear === new Date().getFullYear() ? config.startYear : `${config.startYear}–${new Date().getFullYear()}`} ${esc(config.name)}. 이 사이트의 글은 공개된 공식 자료를 정리한 정보이며, 개별 상황에 대한 세무·법률 자문이 아닙니다.</p>
   </div>
 </footer>
 <a class="to-top" href="#top" aria-label="글 맨 위로" hidden>
@@ -827,7 +837,9 @@ function deadlineBadge(post) {
   const n = daysUntil(post.deadline);
   const text = n === 0 ? '오늘 마감' : `D-${n}`;
   const label = post.deadline_label ? `${post.deadline_label} ` : '';
-  return `<span class="dday${n <= 7 ? ' is-soon' : ''}" title="${esc(label)}${monthDay(post.deadline)} 마감">${text}</span>`;
+  // D-day 배지는 빌드 시점에 구워지므로 배포 없이 날짜가 지나면 틀린 숫자가 된다(63차).
+  // data-deadline을 붙여 두면 app.js가 방문 시점의 KST 날짜로 다시 계산한다.
+  return `<span class="dday${n <= 7 ? ' is-soon' : ''}" data-deadline="${post.deadline}" title="${esc(label)}${monthDay(post.deadline)} 마감">${text}</span>`;
 }
 
 // 태그는 글마다 대부분 하나씩만 붙어 있어, 여러 글에 겹치는 태그를 앞세워 카드에 노출한다.
@@ -1357,7 +1369,7 @@ function build() {
   }
   // 행동별 진입 카드의 부제 — 계산으로 채운다(숫자를 손으로 적지 않는다).
   const actionDeadline = firstGroup
-    ? monthDay(firstGroup.date) + ' 마감 ' + firstGroup.items.length + '건부터 · D-' + daysUntil(firstGroup.date)
+    ? `${monthDay(firstGroup.date)} 마감 ${firstGroup.items.length}건부터 · <span class="dday" data-deadline="${firstGroup.date}">D-${daysUntil(firstGroup.date)}</span>`
     : '이번 달에 끝나는 마감이 없습니다';
   const homeBody = `
 <section class="hero">
@@ -1423,11 +1435,11 @@ function build() {
       .reduce((acc, g) => acc.concat(g.items.map((post) => ({ post, date: g.date }))), [])
       .slice(0, 4)
       .map(
-        ({ post, date }) => `<li>
+        ({ post, date }) => `<li data-deadline-item="${date}">
       <a href="/${post.slug}/">
         <span class="deadline-cat">${esc(post.categoryName)}</span>
         <span class="deadline-label">${esc(post.deadline_label || post.title)}</span>
-        <span class="deadline-date">${monthDay(date)} 마감 <span class="dday${daysUntil(date) <= 7 ? ' is-soon' : ''}">D-${daysUntil(date)}</span></span>
+        <span class="deadline-date">${monthDay(date)} 마감 <span class="dday${daysUntil(date) <= 7 ? ' is-soon' : ''}" data-deadline="${date}">D-${daysUntil(date)}</span></span>
       </a>
     </li>`
       )
@@ -2012,7 +2024,7 @@ function build() {
       <a class="post-next-deadline" href="/${nextGroupForPost.items[0].slug}/">
         <span class="post-next-date">${monthDay(nextGroupForPost.date)} 마감 <span class="dday${
             daysUntil(nextGroupForPost.date) <= 7 ? ' is-soon' : ''
-          }">D-${daysUntil(nextGroupForPost.date)}</span></span>
+          }" data-deadline="${nextGroupForPost.date}">D-${daysUntil(nextGroupForPost.date)}</span></span>
         <strong>${esc(nextGroupForPost.items[0].deadline_label || nextGroupForPost.items[0].title)}</strong>
         ${nextGroupForPost.items.length > 1 ? `<span class="post-next-sub">외 ${nextGroupForPost.items.length - 1}건</span>` : ''}
       </a>

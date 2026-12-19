@@ -6,7 +6,9 @@
   --surface-2: #f4f1e9;
   --ink: #1b1c18;
   --ink-soft: #4a4b44;
-  --muted: #6f7068;
+  /* 63차: #6f7068은 surface-2(#f4f1e9) 위에서 4.44:1, accent-soft 위에서 4.33:1로 WCAG AA(4.5:1) 미달.
+     #62635b는 모든 보조 표면에서 5.25:1 이상(허용 여유). */
+  --muted: #62635b;
   --line: #e3ded1;
   --accent: #14614b;
   --accent-soft: #e6f1eb;
@@ -214,6 +216,9 @@ a:hover {
 
 .nav a {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 7px 11px;
   border-radius: 999px;
   color: var(--ink-soft);
@@ -500,7 +505,7 @@ a:hover {
 
 .tag-chip {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 5px 9px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
@@ -562,6 +567,13 @@ a:hover {
   background: var(--warm);
   border-color: var(--warm);
   color: var(--bg);
+}
+
+/* 63차: 빌드 뒤 날짜가 지난 마감은 app.js가 글자를 '마감됨'으로 바꾸고 이 색으로 둔다. */
+.dday.is-over {
+  color: var(--muted);
+  border-color: var(--line);
+  background: transparent;
 }
 
 .card h2,
@@ -809,6 +821,10 @@ a:hover {
 }
 
 .crumbs a {
+  display: inline-block;
+  padding: 5px 6px;
+  margin: -5px -6px;
+  border-radius: 6px;
   color: var(--muted);
   text-decoration: none;
 }
@@ -905,8 +921,35 @@ html:not(.js) .post-filter {
   background: var(--bg);
   color: var(--ink);
   font-family: inherit;
-  font-size: 15px;
+  /* 63차: 15px은 iOS Safari가 입력창에 포커스할 때 화면을 확대한다(16px 이상이어야 안 한다). */
+  font-size: 16px;
   line-height: 1.4;
+}
+
+/* 63차: 통합 검색(/search/) 입력창은 .post-filter 밖(.search-page-form)이라 규칙을 못 받아
+   브라우저 기본 입력(높이 21px)으로 보였다. 같은 모양으로 맞춘다. */
+.search-page-form input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.search-page-form input[type="search"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.search-page-form input[type="search"]::placeholder {
+  color: var(--muted);
 }
 
 .post-filter input[type="search"]:focus {
@@ -974,7 +1017,8 @@ html:not(.js) .post-filter {
 }
 
 .filter-chips.is-tag-row .fchip {
-  padding: 4px 10px;
+  min-height: 32px;
+  padding: 6px 10px;
   font-size: 12px;
 }
 
@@ -982,6 +1026,7 @@ html:not(.js) .post-filter {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   padding: 6px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -1821,7 +1866,7 @@ a.fchip {
 
 .faq-item summary {
   position: relative;
-  padding-right: 28px;
+  padding: 8px 28px 8px 0;
   list-style: none;
   cursor: pointer;
 }
@@ -1843,7 +1888,7 @@ a.fchip {
   content: "+";
   position: absolute;
   right: 2px;
-  top: -3px;
+  top: 6px;
   font-size: 19px;
   line-height: 1;
   color: var(--muted);
@@ -2060,10 +2105,13 @@ a.fchip {
 .foot-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  gap: 0 16px;
 }
 
 .foot-links a {
+  display: inline-block;
+  min-width: 24px;
+  padding: 7px 0;
   color: var(--ink-soft);
   text-decoration: none;
   font-size: 13.5px;
@@ -3986,6 +4034,8 @@ html.js .calc-nojs {
 
 .search-hit summary {
   cursor: pointer;
+  padding: 10px 0;
+  min-height: 44px;
   font-size: 14.5px;
   line-height: 1.6;
 }

@@ -1863,4 +1863,37 @@
     window.addEventListener('popstate', read);
     read();
   })();
+
+  /* D-day 새로 고침 (63차)
+     D-day 배지("D-12")는 빌드 시점에 구워진다. 배포 없이 날짜가 지나면 틀린 숫자가 되므로
+     data-deadline이 붙은 배지를 방문 시점의 한국 날짜로 다시 계산하고,
+     지난 마감은 홈 '지금 챙길 마감'에서 숨기고 목록의 마감 정렬값도 비운다. */
+  (function refreshDday() {
+    var ddays = document.querySelectorAll('.dday[data-deadline]');
+    var items = document.querySelectorAll('[data-deadline-item]');
+    if (!ddays.length && !items.length) return;
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+    var todayMs = Date.parse(today + 'T00:00:00+09:00');
+    function daysLeft(iso) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return NaN;
+      return Math.round((Date.parse(iso + 'T00:00:00+09:00') - todayMs) / 86400000);
+    }
+    Array.prototype.forEach.call(ddays, function (el) {
+      var n = daysLeft(el.getAttribute('data-deadline'));
+      if (isNaN(n)) return;
+      el.classList.toggle('is-soon', n >= 0 && n <= 7);
+      el.classList.toggle('is-over', n < 0);
+      el.textContent = n < 0 ? '마감됨' : n === 0 ? '오늘 마감' : 'D-' + n;
+    });
+    Array.prototype.forEach.call(items, function (li) {
+      var n = daysLeft(li.getAttribute('data-deadline-item'));
+      if (!isNaN(n) && n < 0) li.hidden = true;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-filter-item][data-deadline]'), function (el) {
+      var iso = el.getAttribute('data-deadline');
+      if (!iso) return;
+      var n = daysLeft(iso);
+      if (!isNaN(n) && n < 0) el.setAttribute('data-deadline', '');
+    });
+  })();
 })();

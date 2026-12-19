@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+/* 계산기 17종 회귀·경계 테스트 (2026-12-19 63차 신설)
+ *
+ * assets/tools.js를 문서 객체 스텁과 함께 Node vm에서 불러(같은 파일이 module.exports를 제공한다)
+ * 각 계산 함수에 빈 값·0·음수·큰 값·경계값을 넣어 ① 예외 없이 결과 HTML을 내는지
+ * ② NaN·Infinity·undefined가 찍히지 않는지 ③ 공식 경계에서 값이 맞는지 본다.
+ * 실행: node tools/calc-test.js   (실패하면 종료코드 1)
+ */
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const code = fs.readFileSync(path.join(ROOT, 'assets/tools.js'), 'utf8');
+const stubDoc = {
+  querySelectorAll: () => [],
+  querySelector: () => null,
+  getElementById: () => null,
+  addEventListener() {},
+  createElement: () => ({}),
+  documentElement: { style: {}, setAttribute() {}, getAttribute: () => null },
+  body: { appendChild() {}, removeChild() {} }
+};
+const mod = { exports: {} };
+const ctx = {
+  document: stubDoc,
+  window: { setTimeout, clearTimeout },
+  location: { search: '' },
+  navigator: {},
+  URLSearchParams,
+  console,
+  setTimeout,
+  clearTimeout,
+  module: mod
+};
+vm.createContext(ctx);
+vm.runInContext(code, ctx);
+const T = mod.exports;
+
+// 각 계산기의 입력 칸 이름·기본값·선택지 — dist/tools/*/index.html의 폼에서 뽑은 것과 같은 정의
+const SPEC = {
+  card: { fn: 'calcCard', fields: { salary: '5000', credit: '1400', check: '600', market: '0', transit: '120' } },
+  pension: { fn: 'calcPension', fields: { salary: '5000', saving: '600', irp: '300' } },
+  hometown: { fn: 'calcHometown', fields: { gift: '20', disaster: 'no' }, selects: { disaster: ['no', 'yes'] } },
+  cartax: { fn: 'calcCartax', fields: { annual: '52', when: 'jan' }, selects: { when: ['jan', 'mar', 'jun', 'sep'] } },
+  irp: { fn: 'calcIrp', fields: { balance: '12000', year: '1', retire_tax: '123.2' } },
+  unemployment: { fn: 'calcUnemployment', fields: { wage: '300', hours: '8', age: 'under50', period: 'y5to10', when: '2027' }, selects: { age: ['under50', 'over50'], period: ['lt1', 'y1to3', 'y3to5', 'y5to10', 'y10'], when: ['2027', '2026'] } },
+  jeonse_vs_rent: { fn: 'calcJeonse', fields: { deposit: '20000', loan_share: '40', loan_rate: '4.6', guarantee_fee: '0.13', rent: '70', rent_deposit: '2000', save_rate: '3.6', salary: '5500', homes: 'none' }, selects: { homes: ['none', 'own'] } },
+  refinance: { fn: 'calcRefinance', fields: { balance: '30000', rate_old: '5.1', rate_new: '4.6', fee_rate: '0.75', remain: '24', elapsed: '12', extra: '40' } },
+  take_home: { fn: 'calcTakeHome', fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: ['1', '2', '3', '4', '5', '6', '7', '8'], kids: ['0', '1', '2', '3'], year: ['2026', '2027'] } },
+  buy_vs_rent: { fn: 'calcBuyVsRent', fields: { price: '60000', deposit: '36000', rent_deposit: '3000', rent: '90', cash: '20000', mortgage: '4.3', jeonse_rate: '4.6', save: '3.6', grow: '2', fee: '0.13', salary: '5500', years: '2', first: 'no', payoff: 'amort', ded: '2000', broker: 'yes' }, selects: { years: ['2', '5'], first: ['no', 'yes'], payoff: ['amort', 'interest'], ded: ['2000', '1800', '800', '600'], broker: ['yes', 'no'] } },
+  health_insurance: { fn: 'calcHealthInsurance', fields: { retire_pay: '400', income: '2400', pension: '1200', biz_income: '0', property: '30000', housing_debt: '0', business: 'no', rent: 'no', housing_kind: 'none', family: 'yes', months: '36', year: '2026' }, selects: { business: ['no', 'yes'], rent: ['no', 'yes'], housing_kind: ['none', 'own', 'rent'], family: ['yes', 'no'], months: ['12', '24', '36'], year: ['2026', '2027'] } },
+  jeonse_loan: { fn: 'calcJeonseLoan', fields: { deposit: '20000', income: '4500', own_income: '4500', asset: '3', bank_rate: '4.63', type: 'normal', region: 'cap', kids: '0', term: '2' }, selects: { type: ['normal', 'youth', 'newlywed'], region: ['cap', 'local'], kids: ['0', '1', '2', '3'], term: ['2', '4'] } },
+  dsr_limit: { fn: 'calcDsrLimit', fields: { income: '5000', existing: '600', rate: '4.30', term: '30', kind: 'variable', region: 'cap', method: 'equal' }, selects: { term: ['30', '40'], kind: ['variable', 'mixed', 'cycle', 'fixed'], region: ['cap', 'local'], method: ['equal', 'principal'] } },
+  severance_tax: { fn: 'calcSeveranceTax', fields: { pay: '10000', years: '20', rate: '0', period: '10' }, selects: { period: ['5', '10', '15', '21'] } },
+  parental_leave: { fn: 'calcParentalLeave', fields: { wage: '400', spouse_wage: '400', months: '12', spouse_months: '6', type: 'general' }, selects: { type: ['general', 'six', 'single'] } },
+  gift_tax: { fn: 'calcGiftTax', fields: { amount: '30000', prior: '0', rate: '0', relation: 'adult_child', marriage: 'no' }, selects: { relation: ['spouse', 'adult_child', 'minor_child', 'parent', 'other'], marriage: ['no', 'yes'] } },
+  capital_gains: { fn: 'calcCapitalGains', fields: { cost: '80000', amount: '160000', expense: '0', hold: '10', reside: '10', mode: 'single' }, selects: { mode: ['single', 'multi'] } }
+};
+
+function form(key, override) {
+  const spec = SPEC[key];
+  const els = {};
+  for (const [name, val] of Object.entries(spec.fields)) {
+    const v = override && Object.prototype.hasOwnProperty.call(override, name) ? override[name] : val;
+    els[name] = { value: v == null ? '' : String(v), tagName: spec.selects && spec.selects[name] ? 'SELECT' : 'INPUT' };
+  }
+  return { elements: els };
+}
+const strip = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+let pass = 0;
+let fail = 0;
+const failures = [];
+function ok(cond, msg) {
+  if (cond) pass++;
+  else { fail++; failures.push(msg); }
+}
+
+/* ① 모든 계산기: 기본값은 숫자 결과를 내고, 빈 값·0·음수·아주 큰 값·문자열에도 예외 없이 안전한 문구/결과 */
+const BAD = /(NaN|Infinity|undefined|\bnull\b|\[object)/;
+for (const key of Object.keys(SPEC)) {
+  const spec = SPEC[key];
+  let html;
+  try { html = T[spec.fn](form(key)); ok(html && html.length > 20, `${key}: 기본 결과 없음`); }
+  catch (e) { fail++; failures.push(`${key}: 기본값에서 예외 ${e.message}`); continue; }
+  ok(!BAD.test(strip(html)), `${key}: 기본 결과에 NaN/Infinity/undefined (${(strip(html).match(BAD) || [])[0]})`);
+
+  const empty = {};
+  for (const n of Object.keys(spec.fields)) empty[n] = spec.selects && spec.selects[n] ? spec.selects[n][0] : '';
+  const zeros = {};
+  for (const n of Object.keys(spec.fields)) zeros[n] = spec.selects && spec.selects[n] ? spec.selects[n][0] : '0';
+  const negs = {};
+  for (const n of Object.keys(spec.fields)) negs[n] = spec.selects && spec.selects[n] ? spec.selects[n][0] : '-5';
+  const junk = {};
+  for (const n of Object.keys(spec.fields)) junk[n] = spec.selects && spec.selects[n] ? spec.selects[n][0] : 'abc';
+  const huge = {};
+  for (const n of Object.keys(spec.fields)) huge[n] = spec.selects && spec.selects[n] ? spec.selects[n][spec.selects[n].length - 1] : '999999999';
+  const cases = { empty, zeros, negs, junk, huge, decimals: Object.fromEntries(Object.keys(spec.fields).map((n) => [n, spec.selects && spec.selects[n] ? spec.selects[n][0] : '1.5'])) };
+  for (const [cname, ov] of Object.entries(cases)) {
+    try {
+      const out = strip(T[spec.fn](form(key, ov)));
+      ok(out.length > 0, `${key}/${cname}: 빈 결과`);
+      ok(!BAD.test(out), `${key}/${cname}: ${(out.match(BAD) || [])[0]} 표시 — ${out.slice(0, 80)}`);
+    } catch (e) { fail++; failures.push(`${key}/${cname}: 예외 ${e.message}`); }
+  }
+}
+
+/* ② 회귀: 63차에 고친 것 — 연봉 실수령액 부양가족 수가 6·7·8명 선택에서 5명으로 잘리던 문제 */
+{
+  const row = (deps) => strip(T.calcTakeHome(form('take_home', { salary: '5000', deps: String(deps), kids: '0', year: '2026' })));
+  ok(row(5).includes('기본공제(5명)') && row(5).includes('750만원'), 'take_home deps=5 기본공제 750만원');
+  ok(row(6).includes('기본공제(6명)') && row(6).includes('900만원'), 'take_home deps=6 기본공제 900만원 — 5명으로 잘림');
+  ok(row(7).includes('기본공제(7명)') && row(7).includes('1,050만원'), 'take_home deps=7 기본공제 1,050만원');
+  ok(row(8).includes('기본공제(8명)') && row(8).includes('1,200만원'), 'take_home deps=8 기본공제 1,200만원');
+  const m5 = row(5).match(/월 실수령액 · \d{4}년 ([0-9,만원]+)/);
+  const m8 = row(8).match(/월 실수령액 · \d{4}년 ([0-9,만원]+)/);
+  ok(m5 && m8 && m5[1] !== m8[1], 'take_home deps=8이 deps=5보다 실수령이 달라야 한다');
+}
+
+/* ③ 공식 경계값 */
+{
+  const p = (o) => strip(T.calcPension(form('pension', o)));
+  ok(p({ salary: '5500', saving: '600', irp: '300' }).includes('16.5%'), 'pension 총급여 5,500만원은 16.5%');
+  ok(p({ salary: '5501', saving: '600', irp: '300' }).includes('13.2%'), 'pension 총급여 5,501만원은 13.2%');
+  ok(p({ salary: '5000', saving: '900', irp: '900' }).includes('900만원 한도 초과'), 'pension 합산 900만원 초과 안내');
+  const c = (o) => strip(T.calcCard(form('card', { salary: '5000', credit: '0', check: '0', market: '0', transit: '0', ...o })));
+  ok(c({ credit: '1250' }).includes('예상 소득공제액 0원'), 'card 총급여 25% 정확히 쓰면 공제 0원');
+  ok(!c({ credit: '1251' }).includes('예상 소득공제액 0원'), 'card 25% 초과분부터 공제');
+  const buy = (o) => strip(T.calcBuyVsRent(form('buy_vs_rent', o)));
+  ok(buy({ cash: '60000' }).includes('2년 순비용이 가장 낮은 쪽'), 'buy_vs_rent 전액 현금 매수(현금=매매가)도 결과를 낸다 — 63차 회귀');
+  ok(buy({ cash: '80000' }).includes('2년 순비용이 가장 낮은 쪽'), 'buy_vs_rent 현금이 매매가보다 많아도 결과를 낸다 — 63차 회귀');
+  ok(buy({ price: '10000', deposit: '5000', rent: '50', cash: '20000' }).includes('순비용'), 'buy_vs_rent 저가 주택 전액 현금 매수 — 63차 회귀');
+  const h = (g) => strip(T.calcHometown(form('hometown', { gift: String(g) })));
+  ok(h(10).includes('세액공제 합계 10만원'), 'hometown 10만원 전액 공제');
+  ok(h(20).includes('14만 4,000원'), 'hometown 20만원 44% 구간 = 14만 4,000원');
+  ok(h(20.1).includes('14만 4,165원'), 'hometown 20만 1,000원 16.5% 구간');
+  const g = (o) => strip(T.calcGiftTax(form('gift_tax', o)));
+  ok(g({ amount: '30000', rate: '0', relation: 'adult_child' }).includes('차용증으로 빌리면 증여세 0원'), 'gift_tax 성인자녀 3억 무이자(차액 1,380만)');
+  ok(g({ amount: '1000', rate: '0', relation: 'spouse' }).includes('바로 증여하면 증여세 0원'), 'gift_tax 배우자 1,000만원 비과세');
+  const cg = (o) => strip(T.calcCapitalGains(form('capital_gains', o)));
+  ok(cg({ cost: '80000', amount: '120000', hold: '10', reside: '10' }).includes('12억원 이하라 1세대 1주택 비과세'), 'capital_gains 12억원 이하 비과세');
+  ok(cg({ cost: '80000', amount: '160000', hold: '10', reside: '10' }).includes('장기보유특별공제 80%'), 'capital_gains 보유10·거주10 80%');
+  const irp = (y) => strip(T.calcIrp(form('irp', { balance: '12000', year: String(y), retire_tax: '100' })));
+  ok(irp(1).includes('1,440만원'), 'irp 1년차 한도 1,440만원(12,000÷10×120%)');
+  ok(irp(11).includes('계산식 없음'), 'irp 11년차부터 한도 계산식 없음');
+  const un = (o) => strip(T.calcUnemployment(form('unemployment', o)));
+  ok(un({ when: '2027' }).includes('68,480원'), 'unemployment 2027 하한 68,480원');
+  ok(un({ when: '2026' }).includes('66,048원'), 'unemployment 2026 하한 66,048원');
+  const sev = strip(T.calcSeveranceTax(form('severance_tax', { pay: '10000', years: '20', rate: '0', period: '10' })));
+  ok(sev.includes('123만 2,000원'), 'severance_tax 퇴직금 1억·근속 20년 일시금 123만 2,000원');
+  const ct = (w) => strip(T.calcCartax(form('cartax', { annual: '52', when: w })));
+  ok(ct('jan').includes('4.58%'), 'cartax 1월 연납 4.58%');
+  const jl = strip(T.calcJeonseLoan(form('jeonse_loan')));
+  ok(/버팀목|자격/.test(jl), 'jeonse_loan 결과 문구');
+}
+
+console.log(`계산기 테스트: 통과 ${pass} · 실패 ${fail}`);
+if (fail) {
+  failures.slice(0, 30).forEach((f) => console.log('  ✗ ' + f));
+  process.exit(1);
+}
