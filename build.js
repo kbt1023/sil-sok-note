@@ -1429,18 +1429,17 @@ function build() {
   </div>
 </section>
 
-<section class="wrap section home-deadlines">
+<section class="wrap section home-deadlines" data-deadline-section>
   <div class="section-head">
     <h2>지금 챙길 마감</h2>
     <a class="more" href="/posts/?sort=deadline">마감 임박순 전체</a>
   </div>
-  <p class="section-note">신청이 끝나는 것과 이미 받은 돈을 써야 하는 것이 섞여 있습니다. 날짜가 지난 마감은 목록에서 자동으로 빠집니다.</p>
-  <ul class="deadline-board">
+  <p class="section-note">신청이 끝나는 것과 이미 받은 돈을 써야 하는 것이 섞여 있습니다. 날짜가 지난 마감은 목록에서 자동으로 빠지고, 다음 마감이 빈자리를 채웁니다.</p>
+  <ul class="deadline-board" data-deadline-board>
     ${upcomingGroups
       .reduce((acc, g) => acc.concat(g.items.map((post) => ({ post, date: g.date }))), [])
-      .slice(0, 4)
       .map(
-        ({ post, date }) => `<li data-deadline-item="${date}">
+        ({ post, date }, i) => `<li data-deadline-item="${date}"${i < 4 ? '' : ' hidden'}>
       <a href="/${post.slug}/">
         <span class="deadline-cat">${esc(post.categoryName)}</span>
         <span class="deadline-label">${esc(post.deadline_label || post.title)}</span>

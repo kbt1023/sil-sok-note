@@ -427,6 +427,10 @@ OFFICIAL_HOSTS = {
     # (voucher.sbiz24.kr). 2026년 소상공인 경영안정 바우처의 신청 안내와 기한 변경을 안내하는
     # 공고 원문이다 (57차 2026-12-19 추가 — 소상공인 경영안정 바우처 글).
     "sbiz24.kr",
+    # nps.or.kr: 국민연금공단 공식 누리집. 2027년 1월 청년 생애 첫 연금보험료 지원의
+    # 신청 자격·방법·보도자료와 국민연금법 공포 안내의 원문이다
+    # (65차 2026-12-20 추가 — national-pension-first-premium-2027 글).
+    "nps.or.kr",
 }
 
 
@@ -672,6 +676,52 @@ def check_deadline_counts_64():
             errors.append(f"{page.relative_to(DIST)}: data-deadline-total=more가 있는데 #sn-deadlines 없음")
         elif int(mm.group(1)) != total:
             errors.append(f"{page.relative_to(DIST)}: 다가오는 마감 {mm.group(1)}건 ≠ #sn-deadlines 합계 {total}건")
+
+
+def check_deadline_board_65():
+    """65차 신설 --- 홈 '지금 챙길 마감' 판이 지난 항목을 빼고 다음 마감으로 빈자리를 채우는지 본다.
+
+    build.js는 마감 항목을 모두 싣고 앞 4개만 보이며 나머지는 hidden으로 둔다(65차).
+    app.js refreshDday()가 [data-deadline-board]를 찾아 4개까지 다시 채우므로,
+    HTML에서 data-deadline-board·data-deadline-section과 hidden 예비 항목이 빠지면
+    안 된다.
+    """
+    home = DIST / "index.html"
+    if not home.exists():
+        return
+    html = home.read_text(encoding="utf-8")
+    m = re.search(r'<script type="application/json" id="sn-deadlines">(.*?)</script>', html, re.S)
+    if not m:
+        return
+    try:
+        groups = json.loads(m.group(1))
+    except Exception:
+        return
+    total = sum(int(g.get("n", 0)) for g in groups if isinstance(g, dict))
+    if not re.search(r'<section[^>]*class="[^"]*home-deadlines[^"]*"[^>]*data-deadline-section', html):
+        errors.append("dist/index.html: 홈 마감판 section에 data-deadline-section 없음 --- 마감이 모두 지나도 판이 숨지 않는다")
+    bm = re.search(r'<ul[^>]*class="deadline-board"[^>]*data-deadline-board[^>]*>(.*?)</ul>', html, re.S)
+    if not bm:
+        errors.append("dist/index.html: ul.deadline-board에 data-deadline-board 없음 --- 지난 마감 후 빈자리를 다시 채우지 않는다")
+        return
+    lis = re.findall(r'<li data-deadline-item="([\d-]+)"([^>]*)>(.*?)</li>', bm.group(1), re.S)
+    # 빈자리 채우기 전제: 마감 항목이 #sn-deadlines 합계와 같고 앞 4개만 노출
+    visible = [d for d, attrs, _ in lis if " hidden" not in attrs]
+    spare = [d for d, attrs, _ in lis if " hidden" in attrs]
+    if total > 0:
+        if len(lis) != total:
+            errors.append(f"dist/index.html: 마감판 항목 {len(lis)}개 ≠ #sn-deadlines 합계 {total}건 --- 예비 항목이 없으면 빈자리를 채울 수 없다")
+        if len(visible) != min(4, total):
+            errors.append(f"dist/index.html: 마감판 노출 항목 {len(visible)}개(4개여야 함)")
+        if total > 4 and not spare:
+            errors.append("dist/index.html: 마감판 hidden 예비 항목 없음 --- 12월 31일 지난 뒤 판이 비어 버린다")
+        flat = [g["date"] for g in groups for _ in range(int(g.get("n", 0)))]
+        if [d for d, _, _ in lis] != flat:
+            errors.append("dist/index.html: 마감판 항목 날짜 순서가 #sn-deadlines와 다르다")
+        for d, _, inner in lis:
+            if f'data-deadline="{d}"' not in inner:
+                errors.append(f"dist/index.html: 마감판 {d} 항목에 data-deadline 배지 없음")
+                break
 
 
 def check_ui_a11y_63():
@@ -1820,6 +1870,7 @@ def main():
     check_calc_facts()
     check_ui_a11y_63()
     check_deadline_counts_64()
+    check_deadline_board_65()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
     print(f"  내부 링크: 대상 {stats.get('link_targets', 0)}개(글·계산기) · 본문 인바운드 최소 {stats.get('link_min_prose', 0)}건 — {stats.get('link_weakest', '')}")

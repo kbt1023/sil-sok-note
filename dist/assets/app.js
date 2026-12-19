@@ -1938,10 +1938,30 @@
       el.classList.toggle('is-over', n < 0);
       el.textContent = n < 0 ? '마감됨' : n === 0 ? '오늘 마감' : 'D-' + n;
     });
-    Array.prototype.forEach.call(items, function (li) {
-      var n = daysLeft(li.getAttribute('data-deadline-item'));
-      if (!isNaN(n) && n < 0) li.hidden = true;
-    });
+    // 홈 '지금 챙길 마감' 판은 4건만 보이고 나머지는 hidden 예비 항목이다(65차).
+    // 방문 시점에 지난 항목을 빼고, 뒤에 남은 항목으로 빈자리를 채운다.
+    var board = document.querySelector('[data-deadline-board]');
+    if (board) {
+      var shown = 0;
+      Array.prototype.forEach.call(items, function (li) {
+        var n = daysLeft(li.getAttribute('data-deadline-item'));
+        var future = isNaN(n) || n >= 0;
+        if (future && shown < 4) {
+          li.hidden = false;
+          shown++;
+        } else {
+          li.hidden = true;
+        }
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-deadline-section]'), function (sec) {
+        sec.hidden = shown === 0;
+      });
+    } else {
+      Array.prototype.forEach.call(items, function (li) {
+        var n = daysLeft(li.getAttribute('data-deadline-item'));
+        if (!isNaN(n) && n < 0) li.hidden = true;
+      });
+    }
     Array.prototype.forEach.call(document.querySelectorAll('[data-filter-item][data-deadline]'), function (el) {
       var iso = el.getAttribute('data-deadline');
       if (!iso) return;

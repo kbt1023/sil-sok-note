@@ -1090,7 +1090,9 @@ html:not(.js) .post-filter {
 }
 
 .post-list > li[hidden],
-.cards > .card[hidden] {
+.cards > .card[hidden],
+.deadline-board li[hidden],
+.home-deadlines[hidden] {
   display: none;
 }
 
