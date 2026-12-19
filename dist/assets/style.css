@@ -865,6 +865,11 @@ a:hover {
   padding: 8px 0 0;
 }
 
+/* 63차: 목록 안 태그 칩은 `.post-list li a { padding: 0 }`에 눌려 패딩이 0이 되고 터치 높이가 21px로 줄었다. */
+.post-list .tag-chip {
+  padding: 5px 9px;
+}
+
 .post-list li a:hover strong {
   color: var(--accent);
 }
