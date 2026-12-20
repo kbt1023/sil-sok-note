@@ -1,5 +1,17 @@
 /* 실속노트 — 에디토리얼 스타일 (라이트/다크) */
 
+/* 2026-12-20 68차: Pretendard Variable v1.3.9(SIL OFL 1.1) 서브셋을 직접 호스팅한다.
+   사이트에 실제로 쓰이는 글자만 남긴 가변폰트 한 파일이라, 모바일에서 페이지마다 19~40개
+   서브셋(약 480KB~1MB)을 받던 것을 한 번에(약 170KB) 받는다. Reserved Font Name 규칙에 따라
+   수정본(서브셋)의 폰트 이름은 "Silsok Note Sans" 로 두었다. 파일·URL 버전은 tools/font-subset.py가 만든다. */
+@font-face {
+  font-family: "Silsok Note Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 45 920;
+  src: url("/assets/fonts/silsok-sans.woff2?v=fc181a61d0") format("woff2-variations");
+}
+
 :root {
   --bg: #fbfaf6;
   --surface: #ffffff;
@@ -20,10 +32,11 @@
   /* 2026-12-17 타이포그래피 개편: 웹폰트(Pretendard Variable)를 실제로 불러온다.
      그전까지 --serif의 "Noto Serif KR"은 어디에도 실리지 않아, 윈도우·안드로이드에서
      제목이 바탕체/명조 폴백으로 떨어졌다(그래서 촌스러워 보였다). 이제 본문·제목·UI 모두
-     같은 가족을 쓰고, 위계는 굵기·자간·크기로 만든다. */
-  --display: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+     같은 가족을 쓰고, 위계는 굵기·자간·크기로 만든다.
+     68차부터는 Pretendard Variable 서브셋을 "Silsok Note Sans" 이름으로 직접 호스팅한다(위 @font-face). */
+  --display: "Silsok Note Sans", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+  --sans: "Silsok Note Sans", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   /* 49차: 인라인 차트 SVG의 테마 색 (make-charts.py가 쓰던 값 그대로) */

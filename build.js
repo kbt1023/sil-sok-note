@@ -39,6 +39,18 @@ const assetVersion = (rel) => {
   }
 };
 const CSS_V = assetVersion('assets/style.css');
+// 2026-12-20 68차: 모바일 FCP·LCP 개선 — Pretendard 동적 서브셋(jsDelivr, 페이지마다 19~40개·약 480KB~1MB)을
+// 사이트 글자만 남긴 직접 호스팅 가변폰트 한 파일(약 180KB, tools/font-subset.py 생성)로 바꾸고,
+// <head>에서 preload로 가장 먼저 받는다. @font-face는 assets/style.css 맨 위에 있다.
+const FONT_V = assetVersion('assets/fonts/silsok-sans.woff2');
+const FONT_GLYPHS = (() => {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/fonts/silsok-sans-glyphs.json'), 'utf8'));
+    return new Set(j.codepoints || []);
+  } catch (err) {
+    return null;
+  }
+})();
 const JS_V = assetVersion('assets/app.js');
 const TOOLS_V = assetVersion('assets/tools.js');
 // 빌드 시점(한국 시간) 기준 날짜. 홈의 마감 안내와 글 노출을 여기에 맞춘다.
@@ -736,7 +748,7 @@ function layout({
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=${FONT_V}" as="font" type="font/woff2" crossorigin>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
@@ -764,7 +776,6 @@ ${extraMeta}${extraHead}
 <link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.name)} RSS" href="${SITE_URL}/rss.xml">
 ${themeScript()}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/style.css?v=${CSS_V}">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
@@ -2488,6 +2499,40 @@ ${posts
   };
   walk(DIST);
 
+  // --- 웹폰트 서브셋 글자 검사 (68차): 화면에 그리는 글자가 모두 서브셋에 있어야 시스템 폰트 폴백이 섞이지 않는다.
+  // 새 글에 처음 나온 글자가 있으면 빌드를 멈추고 tools/font-subset.py 재생성을 안내한다.
+  const missingGlyphs = new Set();
+  if (FONT_GLYPHS) {
+    const scan = (text) => {
+      for (const ch of text) {
+        const cp = ch.codePointAt(0);
+        if (cp >= 0x20 && !FONT_GLYPHS.has(cp)) missingGlyphs.add(ch);
+      }
+    };
+    const walkText = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, entry.name);
+        if (entry.isDirectory()) walkText(p);
+        else if (entry.name.endsWith('.html')) {
+          const text = fs
+            .readFileSync(p, 'utf8')
+            .replace(/<script[\s\S]*?<\/script>/gi, '')
+            .replace(/<style[\s\S]*?<\/style>/gi, '')
+            .replace(/<[^>]+>/g, '');
+          scan(text);
+        }
+      }
+    };
+    walkText(DIST);
+    for (const rel of ['assets/app.js', 'assets/tools.js']) {
+      try {
+        scan(fs.readFileSync(path.join(DIST, rel), 'utf8'));
+      } catch (err) {
+        /* 파일이 없으면 check.py가 잡는다 */
+      }
+    }
+  }
+
   // --- report
   const short = posts.filter((p) => p.charCount < 1800);
   console.log(`\n${config.name} 빌드 완료 (${Date.now() - started}ms)`);
@@ -2507,6 +2552,13 @@ ${posts
     process.exitCode = 1;
   } else {
     console.log('  내부 링크 검사: 이상 없음');
+  }
+  if (missingGlyphs.size) {
+    console.error(`\n웹폰트 서브셋에 없는 글자 ${missingGlyphs.size}개: ${[...missingGlyphs].join(' ')}`);
+    console.error('  → python3 tools/font-subset.py 를 실행해 서브셋을 다시 만든 뒤 빌드하세요.');
+    process.exitCode = 1;
+  } else if (FONT_GLYPHS) {
+    console.log('  웹폰트 서브셋 글자 검사: 이상 없음');
   }
   if (!config.contactEmail) console.log('  ! site.config.js의 contactEmail이 비어 있어 문의 페이지에 임시 주소가 표시됩니다.');
   if (!config.adsenseClient) console.log('  · adsenseClient 비어 있음 (승인 후 입력)');
