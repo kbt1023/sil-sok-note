@@ -1573,15 +1573,15 @@
     var timer = null;
 
     /* 검색 대상 글자: 계산기 항목은 숨은 키워드(data-q, 작음)를 그대로 쓰고,
-       글 항목은 화면 글자에서 만들고 태그·동의어·소제목은 검색 입력이 시작될 때
-       /search-index.json(검색 모달이 쓰는 같은 색인)을 받아 덧붙인다. */
+       글·질문 항목은 화면 글자에서 만든다. 태그·동의어·소제목과 질문의 글 주제(c)는
+       검색 입력이 시작될 때 /search-index.json(검색 모달이 쓰는 같은 색인)을 받아 덧붙인다.
+       (74차: 질문 항목의 data-cat 속성은 HTML에서 걷어내고 색인의 c로 붙인다.) */
     Array.prototype.forEach.call(root.querySelectorAll('[data-search-item]'), function (li) {
       if (li.hasAttribute('data-q')) {
         li._hay = li.getAttribute('data-q') || '';
       } else {
-        var base = hayText(li);
-        var cat = li.getAttribute('data-cat');
-        li._hay = cat ? (base + ' ' + cat.toLowerCase()).replace(/\s+/g, ' ').trim() : base;
+        // 질문 항목의 '질문' 배지는 HTML에서 걷어냈으므로(CSS ::before) 검색 글자에는 여기서 붙인다.
+        li._hay = hayText(li) + (li.getAttribute('data-kind') === 'faq' ? ' 질문' : '');
       }
     });
 
@@ -1617,6 +1617,13 @@
               .replace(/\s+/g, ' ')
               .trim();
             if (extra) li._hay = (li._hay || '') + ' ' + extra;
+          });
+          Array.prototype.forEach.call(root.querySelectorAll('[data-search-item][data-kind="faq"]'), function (li) {
+            var a = li.querySelector('a[href^="/"]');
+            var slug = a ? a.getAttribute('href').replace(/^\/|\/$/g, '') : '';
+            var it = bySlug[slug];
+            if (!it || !it.c) return;
+            li._hay = (li._hay || '') + ' ' + String(it.c).toLowerCase();
           });
           extraLoaded = true;
           extraLoading = false;

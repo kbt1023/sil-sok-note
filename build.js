@@ -1241,11 +1241,13 @@ function searchPageBody(posts, faqGroups, faqTotal) {
   const faqItems = faqGroups
     .flatMap((g) => g.items)
     .map((item) => {
-      // 질문·답·글 제목은 화면에 보이는 글자를 그대로 읽고, 글 주제(data-cat)와 동의어(#sn-synonyms)만 덧붙인다.
-      return `<li class="search-hit is-faq" data-search-item data-kind="faq" data-cat="${esc(item.post.categoryName)}">
-      <details><summary><span class="search-kind">질문</span><span data-mark>${esc(item.q)}</span></summary>
+      // 질문·답·글 제목은 화면에 보이는 글자를 그대로 검색 대상으로 읽는다. 글 주제(data-cat 속성)는
+      // 검색 입력 때 /search-index.json의 c(글 항목과 같은 색인)에서 붙인다. '질문' 배지와 '에서 확인'은
+      // style.css(::before·::after)가 그려 HTML에서 반복 글자를 덜어낸다(74차 — 270KB 상한 여유).
+      return `<li class="search-hit is-faq" data-search-item data-kind="faq">
+      <details><summary data-mark>${esc(item.q)}</summary>
         <p>${inline(item.a)}</p>
-        <p class="search-hit-meta"><a href="/${item.post.slug}/">${esc(item.post.title)}</a>에서 확인</p>
+        <p class="search-hit-meta"><a href="/${item.post.slug}/">${esc(item.post.title)}</a></p>
       </details>
     </li>`;
     })
@@ -1822,6 +1824,10 @@ function build() {
     .join('\n  ')}
   <p class="faq-hub-more">찾는 질문이 없으면 <a href="/posts/">전체 글 ${posts.length}편</a>에서 낱말로 찾거나 <a href="/contact/">문의</a>로 알려 주세요.</p>
 </div>`;
+  // 질문 허브는 글별 FAQPage(77편 각각의 글에 있음)를 모아 보여 주는 목록이다. 같은 231문항·답을
+  // 123KB FAQPage JSON-LD로 한 번 더 싣던 것을 74차에 걷어냈다 — FAQ 리치 결과는 Google이 정부·의료
+  // 사이트로 제한해 노출 유형이 없고, 글별 구조화 데이터와 내용이 겹친다. BreadcrumbList·CollectionPage만 둔다.
+  // 태그 사이 공백도 걷어낸다(/search/와 같은 방식 — 화면 글자는 그대로).
   writeFile(
     'faq/index.html',
     layout({
@@ -1841,25 +1847,15 @@ function build() {
           name: '자주 묻는 질문',
           url: `${SITE_URL}/faq/`,
           isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: faqGroups.flatMap((g) =>
-            g.items.map((item) => ({
-              '@type': 'Question',
-              name: item.q,
-              acceptedAnswer: { '@type': 'Answer', text: item.a }
-            }))
-          )
         }
       ]
-    })
+    }).replace(/>\s*\n\s*</g, '><')
   );
   hrefs.push('/faq/');
 
   // --- 통합 검색: 글·계산기·질문을 한 화면에서. 검색어는 ?q=로 남는다.
-  // 태그 사이 공백만 걷어낸다(화면 글자는 그대로) — 질문 222개가 실려 270KB 상한에 바짝 닿는다(71차).
+  // 태그 사이 공백만 걷어낸다(화면 글자는 그대로) — 질문 231개가 실려 270KB 상한에 바짝 닿는다(71차).
+  // 74차: 질문 항목의 data-cat·배지 span·'에서 확인' 글자를 덜어 268→246KB로 줄였다(270KB 상한 여유).
   writeFile(
     'search/index.html',
     layout({

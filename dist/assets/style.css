@@ -4074,6 +4074,24 @@ html.js .calc-nojs {
   vertical-align: 2px;
 }
 
+/* 74차: /search/ 질문 항목의 '질문' 배지·'에서 확인' 문구는 HTML에서 덜어내고 CSS가 그린다(270KB 상한 여유). */
+.search-hit.is-faq summary::before {
+  content: "질문";
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft, #e6f1eb);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+.search-hit details .search-hit-meta::after {
+  content: "에서 확인";
+}
+
 .search-hit-desc {
   display: block;
   margin-top: 3px;

@@ -1282,6 +1282,8 @@ def main():
         faq_bytes = len(faq_html.encode("utf-8"))
         if faq_bytes > 320000:
             errors.append(f"/faq/: HTML {faq_bytes:,}B — 320KB 상한 초과")
+        if '"@type":"FAQPage"' in faq_html or '"@type": "FAQPage"' in faq_html:
+            errors.append("/faq/: FAQPage JSON-LD가 다시 들어옴 — 질문 허브는 글별 FAQPage로 일원화(74차 경량화)")
         for marker in ("data-faq-status", "data-faq-empty", "data-faq-count"):
             if marker not in faq_html:
                 errors.append(f"/faq/: '{marker}' 없음")
@@ -1371,6 +1373,8 @@ def main():
         s_bytes = len(s_html.encode("utf-8"))
         if s_bytes > 270000:
             errors.append(f"/search/: HTML {s_bytes:,}B — 270KB 상한 초과")
+        if '<span class="search-kind">질문</span>' in s_html or 'data-kind="faq" data-cat=' in s_html:
+            errors.append("/search/: 질문 항목에 배지 쓰임·data-cat이 다시 들어옴 — CSS ::before·색인 c로 그린다(74차 경량화)")
         for term in ("실수령", "양도세", "퇴직연금"):
             if term not in s_html:
                 errors.append(f"/search/: 추천 낱말 '{term}' 없음")
