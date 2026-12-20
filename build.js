@@ -39,6 +39,11 @@ const assetVersion = (rel) => {
   }
 };
 const CSS_V = assetVersion('assets/style.css');
+// 2026-12-20 68차: 모바일 FCP·LCP 개선(1) — Pretendard 웹폰트 CSS를 렌더 차단에서 빼낸다.
+// preload로 받아 onload에서 stylesheet로 바꿔 적용하므로, 폰트 CSS(서드파티 jsDelivr)가
+// 첫 페인트를 막지 않는다. 폰트 자체는 font-display:swap이라 적용 전에는 시스템 폰트로 먼저 그린다.
+const FONT_CSS_HREF =
+  'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 const JS_V = assetVersion('assets/app.js');
 const TOOLS_V = assetVersion('assets/tools.js');
 // 빌드 시점(한국 시간) 기준 날짜. 홈의 마감 안내와 글 노출을 여기에 맞춘다.
@@ -764,7 +769,8 @@ ${extraMeta}${extraHead}
 <link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.name)} RSS" href="${SITE_URL}/rss.xml">
 ${themeScript()}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="style" href="${FONT_CSS_HREF}" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="${FONT_CSS_HREF}"></noscript>
 <link rel="stylesheet" href="/assets/style.css?v=${CSS_V}">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
