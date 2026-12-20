@@ -1853,6 +1853,7 @@ function build() {
   hrefs.push('/faq/');
 
   // --- 통합 검색: 글·계산기·질문을 한 화면에서. 검색어는 ?q=로 남는다.
+  // 태그 사이 공백만 걷어낸다(화면 글자는 그대로) — 질문 222개가 실려 270KB 상한에 바짝 닿는다(71차).
   writeFile(
     'search/index.html',
     layout({
@@ -1876,7 +1877,7 @@ function build() {
           isPartOf: { '@type': 'WebSite', name: config.name, url: `${SITE_URL}/` }
         }
       ]
-    })
+    }).replace(/>\s*\n\s*</g, '><')
   );
   hrefs.push('/search/');
 
