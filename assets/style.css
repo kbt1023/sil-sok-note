@@ -3418,6 +3418,14 @@ html.js .calc-actions {
     overflow-wrap: anywhere;
   }
 
+  /* 정렬 버튼 글자는 단어 단위로만 줄을 바꾼다 — overflow-wrap:anywhere가 flex 안쪽 글자를
+     한 글자 폭까지 줄여 '공제 여부'가 세로로 한 글자씩 쪼개지던 것(71차). */
+  .prose thead th .th-sort .th-sort-label {
+    min-width: 0;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
   /* 한국어가 단어 중간에서 끊기지 않도록 띄어쓰기 단위로 줄을 바꾼다. */
   .prose th,
   .prose td {
