@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 340" width="380" height="340" role="img" aria-label="월 보수별 4대보험 근로자 부담 합계(2027년): 250만원 249,868원부터 700만원 679,129원">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="340" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">월 보수별 4대보험 본인 부담 (2027년)</text>
+<text class="s" x="18" y="60" font-size="13">근로자 부담 · 고용보험 1.8% · 건강보험 7.19% 동결</text>
+<text class="t" x="18" y="85" font-size="14">250만원</text>
+<text class="v" x="362" y="85" font-size="14" font-weight="700" text-anchor="end">249,868원</text>
+<rect class="track" x="18" y="91" width="344" height="7" rx="3.5"/>
+<rect class="hi" x="18" y="91" width="123" height="7" rx="3.5"/>
+<text class="t" x="18" y="121" font-size="14">300만원</text>
+<text class="v" x="362" y="121" font-size="14" font-weight="700" text-anchor="end">299,841원</text>
+<rect class="track" x="18" y="127" width="344" height="7" rx="3.5"/>
+<rect class="hi" x="18" y="127" width="147" height="7" rx="3.5"/>
+<text class="t" x="18" y="157" font-size="14">400만원</text>
+<text class="v" x="362" y="157" font-size="14" font-weight="700" text-anchor="end">399,788원</text>
+<rect class="track" x="18" y="163" width="344" height="7" rx="3.5"/>
+<rect class="hi" x="18" y="163" width="196" height="7" rx="3.5"/>
+<text class="t" x="18" y="193" font-size="14">500만원</text>
+<text class="v" x="362" y="193" font-size="14" font-weight="700" text-anchor="end">499,735원</text>
+<rect class="track" x="18" y="199" width="344" height="7" rx="3.5"/>
+<rect class="hi" x="18" y="199" width="246" height="7" rx="3.5"/>
+<text class="t" x="18" y="229" font-size="14">600만원</text>
+<text class="v" x="362" y="229" font-size="14" font-weight="700" text-anchor="end">599,682원</text>
+<rect class="track" x="18" y="235" width="344" height="7" rx="3.5"/>
+<rect class="hi" x="18" y="235" width="295" height="7" rx="3.5"/>
+<text class="t" x="18" y="265" font-size="14">700만원</text>
+<text class="v" x="362" y="265" font-size="14" font-weight="700" text-anchor="end">679,129원</text>
+<rect class="track" x="18" y="271" width="344" height="7" rx="3.5"/>
+<rect class="hi" x="18" y="271" width="334" height="7" rx="3.5"/>
+<line class="rule" x1="18" y1="294" x2="362" y2="294"/>
+<text class="s" x="18" y="312" font-size="13">비과세 식대를 뺀 월 보수 기준입니다. 700만원의</text>
+<text class="s" x="18" y="328" font-size="13">국민연금은 상한 659만원의 5.0%인 329,500원입니다.</text>
+</svg>

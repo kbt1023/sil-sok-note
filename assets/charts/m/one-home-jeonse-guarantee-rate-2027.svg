@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 286" width="380" height="286" role="img" aria-label="1주택자 전세대출 보증비율: 수도권·규제지역 80%→70%, 그 외 90%→80%">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="380" height="286" rx="12"/>
+<text class="t" x="18" y="36" font-size="20" font-weight="700">1주택자 전세대출 보증비율</text>
+<text class="s" x="18" y="60" font-size="13">2027년 1월 1일 · 보증기관이 책임지는 비중</text>
+<text class="t" x="18" y="85" font-size="14">수도권·규제 2026년</text>
+<text class="v" x="362" y="85" font-size="14" font-weight="700" text-anchor="end">80%</text>
+<rect class="track" x="18" y="91" width="344" height="7" rx="3.5"/>
+<rect class="bar" x="18" y="91" width="306" height="7" rx="3.5"/>
+<text class="t" x="18" y="121" font-size="14">수도권·규제 2027년</text>
+<text class="v" x="362" y="121" font-size="14" font-weight="700" text-anchor="end">70%</text>
+<rect class="track" x="18" y="127" width="344" height="7" rx="3.5"/>
+<rect class="hi" x="18" y="127" width="268" height="7" rx="3.5"/>
+<text class="t" x="18" y="157" font-size="14">그 외 지역 2026년</text>
+<text class="v" x="362" y="157" font-size="14" font-weight="700" text-anchor="end">90%</text>
+<rect class="track" x="18" y="163" width="344" height="7" rx="3.5"/>
+<rect class="bar" x="18" y="163" width="344" height="7" rx="3.5"/>
+<text class="t" x="18" y="193" font-size="14">그 외 지역 2027년</text>
+<text class="v" x="362" y="193" font-size="14" font-weight="700" text-anchor="end">80%</text>
+<rect class="track" x="18" y="199" width="344" height="7" rx="3.5"/>
+<rect class="hi" x="18" y="199" width="306" height="7" rx="3.5"/>
+<line class="rule" x1="18" y1="236" x2="362" y2="236"/>
+<text class="s" x="18" y="254" font-size="13">자료: 금융위원회 금융 종합대책(2026. 8. 13.). 무주택자는</text>
+<text class="s" x="18" y="270" font-size="13">수도권·규제지역 80%, 그 외 90%가 그대로입니다.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 444" width="900" height="444" role="img" aria-label="1주택자 전세대출 보증비율: 수도권·규제지역 80%에서 70%로, 그 외 지역 90%에서 80%로 2027년 1월 1일 인하">
+<style>text{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}.bg{fill:#fbfaf6}.t{fill:#1b1c18}.s{fill:#6f7068}.v{fill:#1b1c18}.bar{fill:#dcd7c9}.hi{fill:#14614b}.track{fill:#eeeade}.rule{stroke:#e3ded1}@media (prefers-color-scheme: dark){.bg{fill:#191b16}.t{fill:#ece9df}.s{fill:#9d9b8f}.v{fill:#ece9df}.bar{fill:#3a3d33}.hi{fill:#7ed3ae}.track{fill:#262a20}.rule{stroke:#2e3128}}</style>
+<rect class="bg" x="0" y="0" width="900" height="444" rx="14"/>
+<text class="t" x="52" y="62" font-size="34" font-weight="700">1주택자 전세대출 보증비율 (2027년 1월 1일)</text>
+<text class="s" x="52" y="96" font-size="20">보증기관이 책임지는 비중 · 무주택자는 80%·90% 그대로</text>
+<text class="t" x="300" y="152" font-size="21" text-anchor="end">수도권·규제 2026년 (80%)</text>
+<rect class="bar" x="320" y="128" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="128" width="351" height="30" rx="6"/>
+<text class="v" x="681" y="152" font-size="21" font-weight="700">80%</text>
+<text class="t" x="300" y="208" font-size="21" text-anchor="end">수도권·규제 2027년 (70%)</text>
+<rect class="bar" x="320" y="184" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="184" width="307" height="30" rx="6"/>
+<text class="v" x="637" y="208" font-size="21" font-weight="700">70%</text>
+<text class="t" x="300" y="264" font-size="21" text-anchor="end">그 외 지역 2026년 (90%)</text>
+<rect class="bar" x="320" y="240" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="bar" x="320" y="240" width="395" height="30" rx="6"/>
+<text class="v" x="725" y="264" font-size="21" font-weight="700">90%</text>
+<text class="t" x="300" y="320" font-size="21" text-anchor="end">그 외 지역 2027년 (80%)</text>
+<rect class="bar" x="320" y="296" width="395" height="30" rx="6" opacity="0.35"/>
+<rect class="hi" x="320" y="296" width="351" height="30" rx="6"/>
+<text class="v" x="681" y="320" font-size="21" font-weight="700">80%</text>
+<line class="rule" x1="52" y1="372" x2="848" y2="372"/>
+<text class="s" x="52" y="400" font-size="16">자료: 금융위원회 「부동산 시장 안정을 위한 금융 종합대책」(2026. 8. 13.). 보증비율은 대출 한도가</text>
+<text class="s" x="52" y="424" font-size="16">아니라 대출금 중 보증기관이 책임지는 비중입니다.</text>
+</svg>
