@@ -131,6 +131,7 @@ faq:
 
 ## 함께 보면 좋은 글
 
+- [2027년 달라지는 것 — 월급·세금·복지 15가지](/2027-changes-summary/)
 - [생계급여 2027년 조건 — 4인 221만 7,563원, 부양의무자도 봅니다](/livelihood-benefit-2027-criteria/)
 - [12월 31일 마감 생활 지원금 6가지](/december-2026-benefit-deadlines/)
 - [2027년 1월 달력 — 원천세·연말정산·부가세](/january-2027-calendar-benefit-tax/)
