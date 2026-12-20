@@ -80,6 +80,9 @@
 
   function calcCard(form) {
     var salary = man(form, 'salary');
+    // 2026년 사용분부터 자녀가 기본공제 대상이면 기본한도가 자녀 1명 50만원(7,000만원 초과 25만원) 늘어난다.
+    // 자녀 3명 이상도 '2명 이상' 한도(7,000만원 이하 400만원·초과 300만원)가 적용된다.
+    var kids = Math.min(9, Math.round(num(form, 'kids')));
     var use = {
       credit: man(form, 'credit'),
       check: man(form, 'check'),
@@ -130,7 +133,17 @@
     });
     var generalNet = Math.max(0, rawDeduction - subtracted - mtNet);
 
-    var baseLimit = salary <= 70000000 ? 3000000 : 2500000;
+    var baseLimit = salary <= 70000000
+      ? kids >= 2
+        ? 4000000
+        : kids === 1
+          ? 3500000
+          : 3000000
+      : kids >= 2
+        ? 3000000
+        : kids === 1
+          ? 2750000
+          : 2500000;
     var extraLimit = 2000000; // 전통시장·대중교통 공제액 합계 한도
     var generalApplied = Math.min(generalNet, baseLimit);
     var mtApplied = Math.min(mtNet, extraLimit);
@@ -140,7 +153,10 @@
       ['최저사용금액(총급여 25%)', won(threshold)],
       ['공제율 적용 전 계산', won(rawDeduction)],
       ['문턱 차감액', '−' + won(subtracted)],
-      ['기본한도 적용(' + won(baseLimit) + ' 이내)', won(generalApplied)],
+      [
+        '기본한도 적용(' + won(baseLimit) + ' 이내' + (kids ? ' · 자녀 ' + (kids >= 2 ? '2명 이상' : '1명') : '') + ')',
+        won(generalApplied)
+      ],
       ['전통시장·대중교통 추가한도(' + won(extraLimit) + ' 이내)', won(mtApplied)]
     ];
     var html =
@@ -160,6 +176,14 @@
         '<p class="calc-tip">기본한도(' +
         won(baseLimit) +
         ')를 이미 채웠습니다. 총급여 7,000만원 이하라면 문화체육 사용분까지 더해 추가한도가 300만원으로 늘어납니다.</p>';
+    }
+    if (kids > 0) {
+      html +=
+        '<p class="calc-tip">자녀 ' +
+        (kids >= 2 ? '2명 이상' : '1명') +
+        '을 기본공제 대상으로 보고 기본한도 ' +
+        won(baseLimit) +
+        '을 적용했습니다. 자녀가 실제로 기본공제 대상인지(소득금액 100만원 또는 총급여 500만원 이하)는 부양가족 인적공제 글의 표로 확인하세요.</p>';
     }
 
     // 소득공제는 과세표준을 줄이는 제도라, 실제 절세액은 적용 세율만큼만 줄어든다.

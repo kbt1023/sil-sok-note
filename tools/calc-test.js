@@ -39,7 +39,7 @@ const T = mod.exports;
 
 // 각 계산기의 입력 칸 이름·기본값·선택지 — dist/tools/*/index.html의 폼에서 뽑은 것과 같은 정의
 const SPEC = {
-  card: { fn: 'calcCard', fields: { salary: '5000', credit: '1400', check: '600', market: '0', transit: '120' } },
+  card: { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120' } },
   pension: { fn: 'calcPension', fields: { salary: '5000', saving: '600', irp: '300' } },
   hometown: { fn: 'calcHometown', fields: { gift: '20', disaster: 'no' }, selects: { disaster: ['no', 'yes'] } },
   cartax: { fn: 'calcCartax', fields: { annual: '52', when: 'jan' }, selects: { when: ['jan', 'mar', 'jun', 'sep'] } },
@@ -126,6 +126,13 @@ for (const key of Object.keys(SPEC)) {
   const c = (o) => strip(T.calcCard(form('card', { salary: '5000', credit: '0', check: '0', market: '0', transit: '0', ...o })));
   ok(c({ credit: '1250' }).includes('예상 소득공제액 0원'), 'card 총급여 25% 정확히 쓰면 공제 0원');
   ok(!c({ credit: '1251' }).includes('예상 소득공제액 0원'), 'card 25% 초과분부터 공제');
+  ok(c({ credit: '5000', kids: '1' }).includes('예상 소득공제액 350만원'), 'card 자녀 1명·총급여 5,000만원 기본한도 350만원(2026 개정)');
+  ok(c({ credit: '5000', kids: '2' }).includes('예상 소득공제액 400만원'), 'card 자녀 2명 이상 기본한도 400만원');
+  ok(c({ credit: '5000', kids: '3' }).includes('예상 소득공제액 400만원'), 'card 자녀 3명도 2명 이상 한도 400만원');
+  ok(c({ salary: '7500', credit: '8000', kids: '1' }).includes('예상 소득공제액 275만원'), 'card 총급여 7,000만원 초과·자녀 1명 275만원');
+  ok(c({ salary: '7500', credit: '8000', kids: '2' }).includes('예상 소득공제액 300만원'), 'card 총급여 7,000만원 초과·자녀 2명 이상 300만원');
+  ok(c({ salary: '7500', credit: '8000' }).includes('기본한도 적용(250만원 이내)'), 'card 총급여 7,000만원 초과·자녀 0명 기본한도 250만원');
+  ok(c({ credit: '1251' }).includes('기본한도 적용(300만원 이내)'), 'card 자녀 0명 기본한도 300만원 그대로');
   const buy = (o) => strip(T.calcBuyVsRent(form('buy_vs_rent', o)));
   ok(buy({ cash: '60000' }).includes('2년 순비용이 가장 낮은 쪽'), 'buy_vs_rent 전액 현금 매수(현금=매매가)도 결과를 낸다 — 63차 회귀');
   ok(buy({ cash: '80000' }).includes('2년 순비용이 가장 낮은 쪽'), 'buy_vs_rent 현금이 매매가보다 많아도 결과를 낸다 — 63차 회귀');

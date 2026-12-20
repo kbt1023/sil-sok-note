@@ -396,10 +396,10 @@
   </url>
   <url>
     <loc>https://silsok-note.com/expiring-points-miles-december-2026/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <image:image><image:loc>https://silsok-note.com/assets/og/expiring-points-miles-december-2026.png</image:loc><image:title>12월 소멸 카드포인트·마일리지, 진짜 사라지는 것 — 실속노트</image:title></image:image>
+    <image:image><image:loc>https://silsok-note.com/assets/og/expiring-points-miles-december-2026.png</image:loc><image:title>12월 31일 소멸 카드포인트·마일리지, 진짜 사라지는 것은 — 실속노트</image:title></image:image>
   </url>
   <url>
     <loc>https://silsok-note.com/one-house-capital-gains-first-home-2026/</loc>
@@ -407,6 +407,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://silsok-note.com/assets/og/one-house-capital-gains-first-home-2026.png</image:loc><image:title>1세대 1주택 양도세 비과세 — 12억·2년 — 실속노트</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://silsok-note.com/salary-take-home-2026-2027/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://silsok-note.com/assets/og/salary-take-home-2026-2027.png</image:loc><image:title>2027 연봉 실수령액 표 — 5,000만원 347만 4,075원, 국민연금 10% 반영 — 실속노트</image:title></image:image>
   </url>
   <url>
     <loc>https://silsok-note.com/january-2027-calendar-benefit-tax/</loc>
@@ -514,13 +521,6 @@
     <image:image><image:loc>https://silsok-note.com/assets/og/hidden-money-official-channels.png</image:loc><image:title>숨은 보험금 조회, 카드포인트·미환급금까지 공식 창구 6곳 — 실속노트</image:title></image:image>
   </url>
   <url>
-    <loc>https://silsok-note.com/insurance-renewal-checklist-2026/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image><image:loc>https://silsok-note.com/assets/og/insurance-renewal-checklist-2026.png</image:loc><image:title>실손·자동차보험 갱신 전 비교 체크리스트 — 실속노트</image:title></image:image>
-  </url>
-  <url>
     <loc>https://silsok-note.com/unemployment-benefit-2027-limits-guide/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -563,18 +563,11 @@
     <image:image><image:loc>https://silsok-note.com/assets/og/year-end-tax-2026-december-checklist.png</image:loc><image:title>연말정산, 12월 31일 전에 결정되는 5가지 — 실속노트</image:title></image:image>
   </url>
   <url>
-    <loc>https://silsok-note.com/salary-take-home-2026-2027/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image><image:loc>https://silsok-note.com/assets/og/salary-take-home-2026-2027.png</image:loc><image:title>연봉별 실수령액 2027년 4대보험 — 5,000만원은 348만원 — 실속노트</image:title></image:image>
-  </url>
-  <url>
     <loc>https://silsok-note.com/monthly-rent-tax-credit-vs-cash-receipt/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <image:image><image:loc>https://silsok-note.com/assets/og/monthly-rent-tax-credit-vs-cash-receipt.png</image:loc><image:title>월세 세액공제 vs 현금영수증, 유리한 쪽은 — 실속노트</image:title></image:image>
+    <image:image><image:loc>https://silsok-note.com/assets/og/monthly-rent-tax-credit-vs-cash-receipt.png</image:loc><image:title>월세 세액공제 vs 현금영수증 — 960만원이면 어느 쪽이 유리한가 — 실속노트</image:title></image:image>
   </url>
   <url>
     <loc>https://silsok-note.com/child-tax-credit-childcare-allowance-2026/</loc>
@@ -582,6 +575,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://silsok-note.com/assets/og/child-tax-credit-childcare-allowance-2026.png</image:loc><image:title>자녀세액공제 2026 — 1명 25만·2명 55만, 보육수당 월 20만 비과세 — 실속노트</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://silsok-note.com/insurance-renewal-checklist-2026/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://silsok-note.com/assets/og/insurance-renewal-checklist-2026.png</image:loc><image:title>자동차보험 갱신, 만기 30일 전 3곳 비교부터 — 실손보험 전환 체크리스트 — 실속노트</image:title></image:image>
   </url>
   <url>
     <loc>https://silsok-note.com/car-tax-prepayment-january-2027/</loc>
@@ -613,10 +613,10 @@
   </url>
   <url>
     <loc>https://silsok-note.com/tax-payment-card-fee-2026/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <image:image><image:loc>https://silsok-note.com/assets/og/tax-payment-card-fee-2026.png</image:loc><image:title>지방세 카드납부 수수료 0원, 국세 카드 납부 수수료는 0.7%·0.4% — 실속노트</image:title></image:image>
+    <image:image><image:loc>https://silsok-note.com/assets/og/tax-payment-card-fee-2026.png</image:loc><image:title>지방세 카드 수수료 0원, 국세는 0.7%·0.4% — 0.8%는 옛말 — 실속노트</image:title></image:image>
   </url>
   <url>
     <loc>https://silsok-note.com/youth-support-2026-2027-comparison/</loc>
@@ -662,17 +662,17 @@
   </url>
   <url>
     <loc>https://silsok-note.com/freelancer-income-tax-2027-refund-expense-rate/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <image:image><image:loc>https://silsok-note.com/assets/og/freelancer-income-tax-2027-refund-expense-rate.png</image:loc><image:title>프리랜서 3.3% 환급과 2027년 5월 종소세 — 실속노트</image:title></image:image>
+    <image:image><image:loc>https://silsok-note.com/assets/og/freelancer-income-tax-2027-refund-expense-rate.png</image:loc><image:title>프리랜서 3.3% 환급, 2027년 5월 종소세 — 경비율은 3,600만원에서 갈립니다 — 실속노트</image:title></image:image>
   </url>
   <url>
     <loc>https://silsok-note.com/isa-tax-free-2026-2027/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <image:image><image:loc>https://silsok-note.com/assets/og/isa-tax-free-2026-2027.png</image:loc><image:title>ISA 2026 비과세 한도 200만·400만원, 2027 생산적금융 ISA — 실속노트</image:title></image:image>
+    <image:image><image:loc>https://silsok-note.com/assets/og/isa-tax-free-2026-2027.png</image:loc><image:title>ISA 2026 비과세 한도 200만·400만원, 12월 31일 마감 — 2027 생산적금융 ISA — 실속노트</image:title></image:image>
   </url>
   <url>
     <loc>https://silsok-note.com/kpass-climate-pass-comparison-2026/</loc>

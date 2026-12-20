@@ -208,6 +208,12 @@ function rfc822(iso) {
   return `${days[d.getUTCDay()]}, ${pad(d.getUTCDate())} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()} 00:00:00 +0900`;
 }
 
+// 스키마 datePublished·dateModified는 시간대가 붙은 ISO 8601이어야 한다.
+// 날짜만 적으면 구글 리치 결과 테스트가 'datetime 값이 잘못됨·시간대 누락(선택사항)'을 띄운다(72차).
+function isoDateTime(iso) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T09:00:00+09:00` : iso;
+}
+
 function writeFile(rel, content) {
   const target = path.join(DIST, rel);
   fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -1196,7 +1202,7 @@ const CALC_SEARCH = [
   ['calc-health_insurance', '건강보험 피부양자 탈락·지역가입자 vs 임의계속가입', '소득 2,000만원·재산 과표 5.4억원 판정, 소득월액 7.19%·재산 211.5원', '건강보험 건보료 피부양자 지역가입자 임의계속가입 소득월액 재산 과표 재산보험료 장기요양 퇴직 건강보험료 주택금융부채'],
   ['calc-jeonse_loan', '버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교', '소득 5,000만·순자산 3.45억·보증금 3억 자격 판정, 연 1.9~3.5% 금리와 한도', '버팀목 전세대출 청년버팀목 신혼부부버팀목 전세자금대출 주택도시기금 기금e든든 전세대출 금리 전세대출 한도 순자산 보증금 임차보증금'],
   ['calc-dsr_limit', '스트레스 DSR 3단계 · 주담대 최대 한도', '수도권 3.0%·지방 0.75% 가산, DSR 40·50% 한도와 월 상환액', '스트레스DSR DSR 주담대 주택담보대출 한도 수도권 규제지역 지방 변동 혼합형 주기형 연봉 소득 원리금균등 원금균등 LTV'],
-  ['calc-card', '신용·체크카드 소득공제', '25% 문턱, 기본한도, 전통시장·대중교통 추가한도', '카드 소득공제 체크카드 현금영수증 전통시장 대중교통 연말정산'],
+  ['calc-card', '신용·체크카드 소득공제', '25% 문턱, 2026년 자녀 수별 기본한도(350만·400만원), 전통시장·대중교통 추가한도', '카드 소득공제 체크카드 현금영수증 전통시장 대중교통 연말정산 자녀 자녀수 한도 350 400'],
   ['calc-pension', '연금저축·IRP 세액공제', '16.5%·13.2%, 600만·900만원 한도', '연금저축 IRP 세액공제 900만 600만 환급'],
   ['calc-hometown', '고향사랑기부 세액공제·답례품', '10만원 전액, 20만원 44%, 답례품 30%', '고향사랑 기부 답례품 세액공제 10만원 20만원'],
   ['calc-cartax', '자동차세 연납 할인', '1·3·6·9월 시기별 공제액과 납부액', '자동차세 연납 1월 3월 6월 9월 지방세'],
@@ -2195,8 +2201,8 @@ ${(post.tags || []).map((t) => `<meta property="article:tag" content="${esc(t)}"
             '@type': 'Article',
             headline: post.title,
             description: post.description,
-            datePublished: post.date,
-            dateModified: post.updated || post.date,
+            datePublished: isoDateTime(post.date),
+            dateModified: isoDateTime(post.updated || post.date),
             inLanguage: 'ko-KR',
             articleSection: post.categoryName,
             keywords: (post.tags || []).join(', '),
@@ -2335,6 +2341,39 @@ Sitemap: ${SITE_URL}/sitemap.xml
     pubId
       ? `google.com, ${pubId}, DIRECT, f08c47fec0942fa0\n`
       : `# Google AdSense 승인 후 아래 주석을 풀고 본인의 게시자 ID로 바꾸세요.\n# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n`
+  );
+
+  // --- llms.txt (AI 검색·LLM 크롤러용 사이트 안내 — llmstxt.org 제안 형식, 72차)
+  // robots.txt는 모든 크롤러를 허용하지만, AI 도구가 사이트 구조와 편집 원칙을 한 번에 읽을 수 있게 요약을 둔다.
+  writeFile(
+    'llms.txt',
+    `# ${config.name}
+
+> ${config.description}
+
+${config.name}(${SITE_URL})는 국세청·금융위원회·지자체 공고·법령 원문을 직접 확인한 숫자와 마감일을 표로 정리하는 한국어 생활경제 정보 사이트입니다. 글마다 확인일·공식 출처 링크·자주 묻는 질문을 제공하고, 계산기는 브라우저 안에서만 계산합니다. 세무·법률 자문이 아닙니다.
+
+## 주요 안내
+
+- [사이트 소개·검증 절차·편집 원칙](${SITE_URL}/about/): 글을 만드는 방식, 확인한 자료와 확인일, 공식 이미지 이용 조건
+- [전체 글 목록](${SITE_URL}/posts/): ${posts.length}편
+- [자주 묻는 질문 모음](${SITE_URL}/faq/)
+- [생활경제 계산기 ${toolsPage.CALCS.length}종](${SITE_URL}/tools/)
+- [사이트맵](${SITE_URL}/sitemap.xml) · [RSS](${SITE_URL}/rss.xml)
+
+## 최신 글 (최근 갱신순 10편)
+
+${[...posts]
+  .sort((a, b) => (a.updated || a.date) < (b.updated || b.date) ? 1 : -1)
+  .slice(0, 10)
+  .map((p) => `- [${p.title}](${SITE_URL}/${p.slug}/): ${p.description}`)
+  .join('\n')}
+
+## 인용할 때
+
+- 숫자·마감일은 글에 적힌 확인일 기준입니다. 날짜가 지난 내용은 최신 글과 공식 기관 안내를 다시 확인하세요.
+- 출처 표기: ${config.name} (${SITE_URL})
+`
   );
 
   // --- sitemap.xml

@@ -1,8 +1,8 @@
 ---
-title: "월세 세액공제 vs 현금영수증, 유리한 쪽은"
+title: "월세 세액공제 vs 현금영수증 — 960만원이면 어느 쪽이 유리한가"
 description: "월세 세액공제와 현금영수증 소득공제는 같은 월세로 둘 다 받을 수 없습니다. 2026년 귀속 기준 공제율 17%·15%, 한도 1,000만원으로 월세 960만원을 직접 계산해 어느 쪽이 얼마나 유리한지 비교했습니다."
 date: 2026-12-13
-updated: 2026-12-18
+updated: 2026-12-21
 image: /assets/og/monthly-rent-tax-credit-vs-cash-receipt.png
 category: tax
 tags: [월세 세액공제, 현금영수증 소득공제, 연말정산, 무주택]
