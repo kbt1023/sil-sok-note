@@ -1021,11 +1021,8 @@ const CALC_PROMOS = {
   'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension'],
   'dependent-deduction-card-mistakes-2026': ['calc-card'],
   'card-discount-vs-spending-requirement-2026': ['calc-card'],
-  'monthly-rent-tax-credit-vs-cash-receipt': ['calc-card'],
   'pension-savings-irp-tax-credit-2026': ['calc-pension', 'calc-irp'],
-  'retirement-pension-withdrawal-tax-2027': ['calc-irp', 'calc-pension'],
   'unemployment-benefit-2027-limits-guide': ['calc-unemployment'],
-  'wage-total-report-2027-four-insurances': ['calc-unemployment'],
   'isa-tax-free-2026-2027': ['calc-pension'],
   'tax-changes-2027-household': ['calc-card', 'calc-pension', 'calc-hometown'],
   'hometown-donation-2026-2027-tax-credit': ['calc-hometown'],
@@ -1037,10 +1034,14 @@ const CALC_PROMOS = {
   'jeonse-loan-vs-rent-credit-2026': ['calc-jeonse_vs_rent', 'calc-buy_vs_rent'],
   'mortgage-refinance-prepayment-fee-2027': ['calc-refinance', 'calc-jeonse_vs_rent'],
   'housing-deduction-2026-comparison': ['calc-jeonse_vs_rent'],
-  'monthly-rent-tax-credit-vs-cash-receipt': ['calc-jeonse_vs_rent'],
+  // 81차: 아래 키들은 한때 두 번씩 적혀 앞 배열이 조용히 덮였다(JS 객체는 같은 키를 마지막 값으로 쓴다).
+  // 덮여 있던 계산기까지 합쳐 하나만 남긴다.
+  'monthly-rent-tax-credit-vs-cash-receipt': ['calc-jeonse_vs_rent', 'calc-card'],
+  'retirement-pension-withdrawal-tax-2027': ['calc-severance_tax', 'calc-irp', 'calc-pension'],
   'jeonse-guarantee-hug-hf-sgi-2026': ['calc-jeonse_vs_rent'],
   'salary-take-home-2026-2027': ['calc-take_home', 'calc-pension'],
-  'severance-vs-retirement-pension-irp-2026': ['calc-irp', 'calc-pension'],
+  'severance-vs-retirement-pension-irp-2026': ['calc-severance_tax', 'calc-irp', 'calc-health_insurance', 'calc-pension'],
+  'wage-total-report-2027-four-insurances': ['calc-unemployment', 'calc-health_insurance'],
   'dual-income-couple-deduction-allocation-2026': ['calc-take_home', 'calc-card'],
   'buy-vs-jeonse-vs-rent-2026': ['calc-buy_vs_rent'],
   'housing-subscription-dream-2026-2027': ['calc-buy_vs_rent'],
@@ -1049,14 +1050,10 @@ const CALC_PROMOS = {
   'side-job-freelancer-tax-health-2026': ['calc-health_insurance', 'calc-take_home'],
   'health-insurance-premium-cut-2026': ['calc-health_insurance'],
   'freelancer-income-tax-2027-refund-expense-rate': ['calc-health_insurance', 'calc-take_home'],
-  'severance-vs-retirement-pension-irp-2026': ['calc-irp', 'calc-pension', 'calc-health_insurance'],
-  'wage-total-report-2027-four-insurances': ['calc-unemployment', 'calc-health_insurance'],
   'jeonse-loan-bultimmok-vs-bank-2026': ['calc-jeonse_loan', 'calc-jeonse_vs_rent'],
   'credit-score-dsr-loan-rate-2026': ['calc-dsr_limit', 'calc-jeonse_loan'],
   'didimdol-vs-newborn-special-loan-2026': ['calc-dsr_limit', 'calc-jeonse_loan'],
   'yellow-umbrella-vs-irp-tax-2026': ['calc-pension', 'calc-irp'],
-  'retirement-pension-withdrawal-tax-2027': ['calc-severance_tax', 'calc-irp'],
-  'severance-vs-retirement-pension-irp-2026': ['calc-severance_tax', 'calc-irp', 'calc-health_insurance'],
   'mid-year-resignation-tax-refund-2026': ['calc-take_home', 'calc-severance_tax'],
   'parental-leave-benefit-2026-2027': ['calc-parental_leave', 'calc-take_home'],
   'childbirth-parental-allowance-2026-2027': ['calc-parental_leave', 'calc-health_insurance'],
@@ -1370,9 +1367,14 @@ function build() {
   // 날짜가 지난 글은 빌드할 때 자동으로 빠지므로, 지난 안내가 홈에 남지 않는다.
   // deadline_kind: schedule은 고시 기한·제도 시행일처럼 독자가 그 날까지 해야 할 일이
   // 아닌 국가 절차 일정이다(56차). '지금 챙길 마감'·'가장 가까운 마감'·마감 임박순에서 뺀다.
+  // 81차: 같은 마감을 다루는 글이 둘 이상일 때(예: 1/25 부가세 — 1월 달력 글과 부가세 글,
+  // 5/31 종합소득세 — 프리랜서 글 두 편, 12/31 연금저축·IRP — 연금저축 글과 퇴직연금 글) 홈 판에
+  // 같은 마감이 두 번 실리지 않도록, 대표 글이 아닌 글에 frontmatter `deadline_board: false`를 둔다.
+  // 그 글의 마감 배지·목록 정렬·다른 글의 '가장 가까운 마감' 계산은 그대로 둔다.
   const deadlineMap = new Map();
   for (const p of posts) {
     if (!p.deadline || p.deadline < TODAY || p.deadline_kind === 'schedule') continue;
+    if (p.deadline_board === 'false') continue;
     if (!deadlineMap.has(p.deadline)) deadlineMap.set(p.deadline, []);
     deadlineMap.get(p.deadline).push(p);
   }
@@ -1546,7 +1548,7 @@ function build() {
     <li><strong>날짜와 계산을 적습니다.</strong> 글마다 확인일을 남기고, "많이 돌려받는다" 대신 어떤 금액에 어떤 비율을 곱해 얼마가 되는지 씁니다.</li>
     <li><strong>대신 신청해 드리지 않습니다.</strong> 신청 창구와 순서만 안내합니다. 수수료를 받고 대행하는 곳은 공식 창구가 아닙니다.</li>
   </ol>
-  <p class="note">글을 만들고 확인하는 방식과 공식 자료 이미지의 이용 조건은 <a href="/about/">소개</a>에 적었습니다. 다루지 못한 제도나 지역별로 다른 내용은 <a href="/contact/">문의</a>로 알려 주시면 확인해 반영합니다.</p>
+  <p class="note">글을 만들고 확인하는 방식과 공식 자료 이미지의 이용 조건, 최근 정정 기록은 <a href="/about/">소개</a>에 적었습니다. 다루지 못한 제도나 지역별로 다른 내용은 <a href="/contact/">문의</a>로 알려 주시면 확인해 반영합니다.</p>
 </section>
 `;
   hrefs.push('/');
@@ -1864,6 +1866,10 @@ function build() {
       canonical: `${SITE_URL}/search/`,
       body: searchPageBody(posts, faqGroups, faqTotal),
       active: 'search',
+      // 81차: 통합 검색은 글 77편·질문 231개를 그대로 펼쳐 보여 주는 검색 도구 화면이다.
+      // /faq/ 허브·글과 내용이 겹쳐 검색에 실릴 고유 페이지가 아니므로 noindex,follow로 두고
+      // 사이트맵에서도 뺀다(주소는 그대로 살아 있고 검색 모달·검색 동작에 영향이 없다).
+      noindex: true,
       jsonLd: [
         breadcrumbLd([
           { name: '홈', url: '/' },
@@ -2159,7 +2165,7 @@ ${postBodyHtml}
   <aside class="ad-slot" aria-hidden="true"><!-- AdSense 광고 단위 삽입 위치 --></aside>
   <section class="author-box">
     <strong>${esc(config.author.name)}</strong>
-    <p>${esc(config.author.bio)} 이 글에서 확인한 자료와 확인 날짜는 본문 마지막에 적었습니다. 바뀐 내용을 발견하시면 <a href="/contact/">문의</a>로 알려 주세요.</p>
+    <p>${esc(config.author.bio)} 이 글에서 확인한 자료와 확인 날짜는 본문 마지막에 적었습니다. 바뀐 내용을 발견하시면 <a href="/contact/">문의</a>로 알려 주세요. 정정 기록은 <a href="/about/">소개</a>에 남깁니다.</p>
   </section>
   <p class="disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 개인의 소득·가구 상황에 따라 적용 결과가 달라질 수 있으므로, 신청·신고 전에 국세청(126)이나 해당 기관에 한 번 더 확인하시기 바랍니다.</p>
   ${postNextHtml}
@@ -2389,7 +2395,7 @@ ${[...posts]
     pushUrl(`/category/${cat.slug}/`, list[0] ? list[0].date : posts[0].date, '0.7');
   }
   pushUrl('/faq/', posts[0].updated || posts[0].date, '0.6');
-  pushUrl('/search/', posts[0].updated || posts[0].date, '0.6');
+  // 81차: /search/는 noindex 검색 도구 화면이라 사이트맵에서 뺀다.
   pushUrl('/tools/', posts[0].updated || posts[0].date, '0.8');
   for (const calc of toolsPage.CALCS) pushUrl(`/tools/${calc.slug}/`, posts[0].updated || posts[0].date, '0.7');
   for (const post of posts) {

@@ -724,6 +724,77 @@ def check_deadline_board_65():
                 break
 
 
+def check_deadline_board_81():
+    """81차 신설 --- 홈 '지금 챙길 마감' 판에 같은 마감이 두 번 실리지 않는지 본다.
+
+    81차 감사에서 1/25 부가세(1월 달력 글·부가세 글), 5/31 종합소득세(프리랜서 글 2편),
+    12/31 연금저축·IRP(연금저축 글·퇴직연금 글)가 같은 날 같은 일로 두 번 올라와 있었다.
+    대표 글이 아닌 글에 frontmatter `deadline_board: false`를 두어 홈 판에서만 뺐다(그 글의
+    마감 배지·목록 정렬은 그대로). 이 검사는 그 세 글이 다시 판에 들어오거나, 같은 날짜에
+    같은 이름의 마감이 두 번 생기면 잡는다.
+    """
+    DEADLINE_BOARD_EXCLUDE_81 = {
+        "january-2027-calendar-benefit-tax": "2027-01-25",
+        "retirement-pension-withdrawal-tax-2027": "2026-12-31",
+        "side-job-freelancer-tax-health-2026": "2027-05-31",
+    }
+    home = DIST / "index.html"
+    if not home.exists():
+        return
+    html = home.read_text(encoding="utf-8")
+    bm = re.search(r'<ul[^>]*class="deadline-board"[^>]*data-deadline-board[^>]*>(.*?)</ul>', html, re.S)
+    if not bm:
+        return
+    board = bm.group(1)
+    board_slugs = re.findall(r'<a href="/([^/"]+)/">', board)
+    for slug in DEADLINE_BOARD_EXCLUDE_81:
+        if slug in board_slugs:
+            errors.append(
+                f"dist/index.html: 홈 마감판에 대표 글이 아닌 '{slug}'가 다시 실렸다 — 같은 마감이 두 번 보인다"
+            )
+    seen = {}
+    for date, label in re.findall(
+        r'<li data-deadline-item="([\d-]+)"[^>]*>.*?<span class="deadline-label">(.*?)</span>', board, re.S
+    ):
+        key = (date, re.sub(r"\s+", "", label))
+        if key in seen:
+            errors.append(f"dist/index.html: 홈 마감판에 같은 마감이 두 번 — {date} '{label}'")
+        seen[key] = True
+    # 홈 판에서 뺐어도 /posts/ 목록의 마감 정렬 값(data-deadline)은 그대로 남아 있어야 한다.
+    list_page = DIST / "posts" / "index.html"
+    list_html = list_page.read_text(encoding="utf-8") if list_page.exists() else ""
+    listed = {
+        (m.group(2), m.group(1))
+        for m in re.finditer(
+            r'<li data-filter-item[^>]*data-deadline="([^"]*)"[^>]*>\s*<a href="/([^/"]+)/"', list_html
+        )
+    }
+    for slug, date in DEADLINE_BOARD_EXCLUDE_81.items():
+        if not (DIST / slug / "index.html").exists():
+            errors.append(f"/{slug}/ 없음 — deadline_board 제외 대상 글")
+        elif (slug, date) not in listed:
+            errors.append(
+                f"/posts/: '{slug}'의 data-deadline이 {date}에서 빠졌다 — deadline_board는 홈 판에서만 빼는 플래그다"
+            )
+
+
+def check_search_noindex_81():
+    """81차 신설 --- 통합 검색(/search/)은 noindex,follow이고 사이트맵에 없다.
+
+    /search/는 글 77편·질문 231개를 그대로 펼친 검색 도구 화면이다. /faq/ 허브·글과
+    내용이 겹쳐 검색에 실릴 고유 페이지가 아니므로 색인에서 뺀다(주소는 살아 있다).
+    noindex를 풀거나 사이트맵에 다시 넣으면 색인 보고서에 중복 페이지가 다시 들어온다.
+    """
+    sp = DIST / "search" / "index.html"
+    if not sp.exists():
+        return
+    if '<meta name="robots" content="noindex, follow">' not in sp.read_text(encoding="utf-8"):
+        errors.append("/search/: robots meta가 noindex, follow가 아니다")
+    sm = DIST / "sitemap.xml"
+    if sm.exists() and f"{SITE}/search/" in sm.read_text(encoding="utf-8"):
+        errors.append("sitemap.xml: noindex인 /search/가 다시 들어왔다")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -907,7 +978,7 @@ def main():
                 errors.append(f"{rel}: canonical '{cm.group(1)}' != '{want}'")
         elif rel.name != "404.html":
             warnings.append(f"{rel}: canonical 확인 대상 아님")
-        if 'name="robots"' in html and "noindex" in html and rel.name != "404.html":
+        if 'name="robots"' in html and "noindex" in html and rel.name != "404.html" and rel.as_posix() != "search/index.html":
             warnings.append(f"{rel}: noindex")
 
         # --- 캐시 버스팅 (CSS·JS)
@@ -1032,7 +1103,8 @@ def main():
             for image in u.findall("image:image", ns):
                 if not image.findtext("image:loc", default="", namespaces=ns):
                     errors.append(f"sitemap: image:loc 없음 {loc}")
-        expected = {SITE + p for p in (expected_path(pg) for pg in pages if pg.name == "index.html") if p}
+        # 81차: /search/는 noindex 검색 도구 화면이라 사이트맵 대상에서 뺀다(check_search_noindex_81이 따로 확인).
+        expected = {SITE + p for p in (expected_path(pg) for pg in pages if pg.name == "index.html") if p and p != "/search/"}
         for loc in sorted(expected - sitemap_locs):
             errors.append(f"sitemap에 빠진 페이지: {loc}")
         for loc in sorted(sitemap_locs - expected):
@@ -1916,6 +1988,8 @@ def main():
     check_ui_a11y_63()
     check_deadline_counts_64()
     check_deadline_board_65()
+    check_deadline_board_81()
+    check_search_noindex_81()
     check_touch44_66()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")

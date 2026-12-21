@@ -2,11 +2,12 @@
 title: "퇴직연금 수령, 일시금보다 연금이 유리한 이유"
 description: "퇴직연금 DB·DC·IRP의 차이와 퇴직금 IRP 이전 의무부터, 일시금과 연금수령의 퇴직소득세 차이, 30·40·50% 감면, 연금수령한도 계산, 연 1,500만원 분리과세까지 2026년 법령으로 정리했습니다. 퇴직금 1억원 계산 예시로 직접 확인합니다."
 date: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-22
 image: /assets/og/retirement-pension-withdrawal-tax-2027.png
 category: tax
 deadline: 2026-12-31
 deadline_label: "2026년 연금저축·IRP 납입 마감"
+deadline_board: false
 tags: [퇴직연금, IRP, 퇴직소득세, 연금수령한도, 연금소득세, DB형, DC형, 퇴직금]
 key_points:
   - "퇴직금을 IRP로 옮기면 퇴직소득세를 당장 내지 않고, 연금으로 받으면 1~10년차 30%, 11~20년차 40%, 21년차 이후 50%를 덜 냅니다."

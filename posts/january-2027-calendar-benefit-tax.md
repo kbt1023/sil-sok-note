@@ -7,6 +7,7 @@ image: /assets/og/january-2027-calendar-benefit-tax.png
 category: benefit
 deadline: 2027-01-25
 deadline_label: "부가세 확정신고·납부"
+deadline_board: false
 tags: [2027년1월, 부가가치세, 원천세, 연말정산, 자동차세연납, 최저임금, 기준중위소득, 4대보험]
 key_points:
   - "2027년 1월 마감은 11일 원천세, 19일 연말정산 일괄제공 동의, 25일 부가가치세 확정신고입니다. 자동차세 연납은 2월 1일까지입니다."

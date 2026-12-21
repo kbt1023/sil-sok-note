@@ -2,11 +2,12 @@
 title: "투잡·프리랜서 3.3% 환급과 건보료"
 description: "3.3%를 뗀 부업 소득은 5월에 근로소득과 합산돼 15~24% 세율로 다시 계산되고, 연 2,000만원을 넘으면 건강보험 보수 외 소득월액보험료가 매달 붙습니다. 환급과 추가 납부, 월 보험료를 사례로 계산했습니다."
 date: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-22
 image: /assets/og/side-job-freelancer-tax-health-2026.png
 category: tax
 deadline: 2027-05-31
 deadline_label: "2026년 귀속 종합소득세"
+deadline_board: false
 tags: [투잡, N잡러, 프리랜서, 3.3%, 원천징수, 종합소득세, 보수외소득, 건강보험료, 피부양자]
 key_points:
   - "3.3%는 미리 낸 소득세 3%와 지방소득세 0.3%입니다. 부업 소득은 5월에 근로소득과 합산돼 6~24%로 다시 계산됩니다."

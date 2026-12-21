@@ -3,7 +3,7 @@
  *
  * assets/app.js의 refreshDday()를 가짜 문서와 가짜 '오늘'(한국 날짜)로 돌려
  *  ① 빌드 때 구워진 D-day 배지가 방문 시점 날짜로 다시 계산되는지
- *  ② "마감 26건"·"12월 31일 마감 12건부터"·"다가오는 마감 26건" 건수 텍스트가
+ *  ② "마감 23건"·"12월 31일 마감 11건부터"·"다가오는 마감 23건" 건수 텍스트가
  *     #sn-deadlines의 날짜별 건수에서 지난 날짜를 빼고 다시 세어지는지
  *  ③ 홈 '지금 챙길 마감' 판(4건 노출 + 예비 항목 hidden)이 지난 항목을 빼고
  *     다음 마감으로 빈자리를 채우는지(65차), 남은 마감이 없으면 판을 숨기는지
@@ -28,11 +28,12 @@ if (!groupsMatch) {
 }
 const GROUPS = JSON.parse(groupsMatch[1]);
 const TOTAL = GROUPS.reduce((n, g) => n + g.n, 0);
-if (!GROUPS.length || GROUPS[0].date !== '2026-12-31' || GROUPS[0].n !== 12 || TOTAL !== 26) {
-  console.error(`시험 전제가 달라졌습니다: 첫 묶음 ${JSON.stringify(GROUPS[0])}, 합계 ${TOTAL}건 (2026-12-31·12건·26건 기준으로 작성)`);
+// 81차: 홈 마감판에서 같은 마감 중복 3건(1/25 부가세·5/31 종소세·12/31 연금저축·IRP)을 뺐다 — 26건→23건.
+if (!GROUPS.length || GROUPS[0].date !== '2026-12-31' || GROUPS[0].n !== 11 || TOTAL !== 23) {
+  console.error(`시험 전제가 달라졌습니다: 첫 묶음 ${JSON.stringify(GROUPS[0])}, 합계 ${TOTAL}건 (2026-12-31·11건·23건 기준으로 작성)`);
   process.exit(1);
 }
-// 홈 마감판은 빌드 HTML이 마감 항목 26개를 모두 싣고, 앞 4개만 보이며 나머지는 hidden이다(65차).
+// 홈 마감판은 빌드 HTML이 마감 항목 23개를 모두 싣고, 앞 4개만 보이며 나머지는 hidden이다(65차).
 const ITEM_DATES = GROUPS.reduce((acc, g) => acc.concat(Array(g.n).fill(g.date)), []);
 if (ITEM_DATES.length !== TOTAL) {
   console.error('마감 항목 날짜 배열이 합계와 다릅니다.');
@@ -75,10 +76,10 @@ function run(todayIso) {
   badge.textContent = 'D-12';
   const first = el();
   first.children = { '.dday': badge };
-  first.firstChild = textNode('12월 31일 마감 12건부터 · ');
+  first.firstChild = textNode('12월 31일 마감 11건부터 · ');
   const laterBadge = el({ 'data-deadline': GROUPS[1].date });
   laterBadge.textContent = 'D-31';
-  // 홈 마감판: 26개 항목, 앞 4개만 보이고 나머지는 hidden(빌드 HTML과 같은 상태)
+  // 홈 마감판: 23개 항목, 앞 4개만 보이고 나머지는 hidden(빌드 HTML과 같은 상태)
   const items = ITEM_DATES.map((d, i) => {
     const li = el({ 'data-deadline-item': d });
     li.hidden = i >= 4;
@@ -126,45 +127,45 @@ function ok(cond, msg) {
 // ① 12-30 — 하루 전: 모든 건수가 그대로이고 D-day만 하루 줄어든다. 마감판은 첫 4건 그대로.
 {
   const a = run('2026-12-30');
-  ok(a.kicker.textContent === '마감 26건', `12-30 kicker: ${a.kicker.textContent}`);
-  ok(a.button.textContent === '마감 26건 보기', `12-30 button: ${a.button.textContent}`);
-  ok(a.more.textContent === '다가오는 마감 26건, 임박한 순서로 보기 →', `12-30 more: ${a.more.textContent}`);
+  ok(a.kicker.textContent === '마감 23건', `12-30 kicker: ${a.kicker.textContent}`);
+  ok(a.button.textContent === '마감 23건 보기', `12-30 button: ${a.button.textContent}`);
+  ok(a.more.textContent === '다가오는 마감 23건, 임박한 순서로 보기 →', `12-30 more: ${a.more.textContent}`);
   ok(a.badge.textContent === 'D-1', `12-30 첫 배지: ${a.badge.textContent}`);
-  ok(a.first.firstChild.nodeValue === '12월 31일 마감 12건부터 · ', '12-30 첫 묶음 문구 유지');
+  ok(a.first.firstChild.nodeValue === '12월 31일 마감 11건부터 · ', '12-30 첫 묶음 문구 유지');
   ok(a.item.hidden === false, '12-30 지금 챙길 마감 항목 숨김 없음');
   ok(exp(visibleDates(a)) === exp(['2026-12-31', '2026-12-31', '2026-12-31', '2026-12-31']), `12-30 마감판 노출 4건 유지: ${exp(visibleDates(a))}`);
   ok(a.items[4].hidden === true, '12-30 예비 항목 5번째는 hidden');
   ok(a.section.hidden === false, '12-30 마감판 영역 보임');
 }
 
-// ② 1-1 — 12-31 마감 12건이 지나면 총 26→14건, 첫 묶음이 1월 19일 1건으로 바뀐다.
-//    마감판은 지난 12건을 빼고 다음 4건(1/19 1건·1/25 2건·1/31 1건)으로 빈자리를 채운다.
+// ② 1-1 — 12-31 마감 11건이 지나면 총 23→12건, 첫 묶음이 1월 19일 1건으로 바뀐다.
+//    마감판은 지난 11건을 빼고 다음 4건(1/19 1건·1/25 1건·1/31 1건·2/1 1건)으로 빈자리를 채운다.
 {
   const b = run('2027-01-01');
-  ok(b.kicker.textContent === '마감 14건', `1-1 kicker: ${b.kicker.textContent}`);
-  ok(b.button.textContent === '마감 14건 보기', `1-1 button: ${b.button.textContent}`);
-  ok(b.more.textContent === '다가오는 마감 14건, 임박한 순서로 보기 →', `1-1 more: ${b.more.textContent}`);
+  ok(b.kicker.textContent === '마감 12건', `1-1 kicker: ${b.kicker.textContent}`);
+  ok(b.button.textContent === '마감 12건 보기', `1-1 button: ${b.button.textContent}`);
+  ok(b.more.textContent === '다가오는 마감 12건, 임박한 순서로 보기 →', `1-1 more: ${b.more.textContent}`);
   ok(b.first.firstChild.nodeValue === '1월 19일 마감 1건부터 · ', `1-1 첫 묶음 문구: ${b.first.firstChild.nodeValue}`);
   ok(b.badge.getAttribute('data-deadline') === '2027-01-19', `1-1 첫 배지 날짜: ${b.badge.getAttribute('data-deadline')}`);
   ok(b.badge.textContent === 'D-18', `1-1 첫 배지: ${b.badge.textContent}`);
   ok(b.laterBadge.textContent === 'D-18', `1-1 다음 배지: ${b.laterBadge.textContent}`);
   ok(b.item.hidden === true, '1-1 지난 마감판 항목 숨김');
-  ok(exp(visibleDates(b)) === exp(['2027-01-19', '2027-01-25', '2027-01-25', '2027-01-31']), `1-1 마감판 실제 노출: ${exp(visibleDates(b))}`);
+  ok(exp(visibleDates(b)) === exp(['2027-01-19', '2027-01-25', '2027-01-31', '2027-02-01']), `1-1 마감판 실제 노출: ${exp(visibleDates(b))}`);
   ok(b.section.hidden === false, '1-1 마감판 영역 보임');
   ok(b.filt.getAttribute('data-deadline') === '', '1-1 지난 목록 항목 마감 정렬값 비움');
 }
 
-// ②b 1-20 — 1월 19일 1건이 지나면 다음 4건(1/25 2건·1/31 1건·2/1 1건)으로 다시 채운다
+// 02b 1-20 — 1월 19일 1건이 지나면 다음 4건(1/25 1건·1/31 1건·2/1 2건)으로 다시 채운다
 {
   const d = run('2027-01-20');
-  ok(d.kicker.textContent === '마감 13건', `1-20 kicker: ${d.kicker.textContent}`);
-  ok(exp(visibleDates(d)) === exp(['2027-01-25', '2027-01-25', '2027-01-31', '2027-02-01']), `1-20 마감판 실제 노출: ${exp(visibleDates(d))}`);
+  ok(d.kicker.textContent === '마감 11건', `1-20 kicker: ${d.kicker.textContent}`);
+  ok(exp(visibleDates(d)) === exp(['2027-01-25', '2027-01-31', '2027-02-01', '2027-02-01']), `1-20 마감판 실제 노출: ${exp(visibleDates(d))}`);
 }
 
-// ②c 2-2 — 2월 1일까지 18건이 지나면 8건이 남고, 마감판은 3/15 2건·4/12 1건·5/31 1건
+// 02c 2-2 — 2월 1일까지 16건이 지나면 7건이 남고, 마감판은 3/15 2건·4/12 1건·5/31 1건
 {
   const e = run('2027-02-02');
-  ok(e.kicker.textContent === '마감 8건', `2-2 kicker: ${e.kicker.textContent}`);
+  ok(e.kicker.textContent === '마감 7건', `2-2 kicker: ${e.kicker.textContent}`);
   ok(exp(visibleDates(e)) === exp(['2027-03-15', '2027-03-15', '2027-04-12', '2027-05-31']), `2-2 마감판 실제 노출: ${exp(visibleDates(e))}`);
 }
 
