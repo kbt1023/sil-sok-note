@@ -2,7 +2,7 @@
 title: "연금저축·IRP 900만원, 12월 31일까지 넣으면"
 description: "연금저축 600만원과 IRP 300만원을 합친 900만원 한도, 총급여 5,500만원 기준 16.5%와 13.2%의 차이, 계좌 배분에 따라 갈리는 49만 5,000원, 실제 환급액 계산과 납입연도 전환 특례까지 2026년 12월 기준으로 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-19
+updated: 2026-12-21
 image: /assets/og/pension-savings-irp-tax-credit-2026.png
 category: tax
 category_label: "연말정산·절세"
@@ -136,6 +136,7 @@ faq:
 - [노란우산공제 vs 연금저축·IRP — 소득공제·세액공제 조합 절세 한도](/yellow-umbrella-vs-irp-tax-2026/)
 - [퇴직연금 수령 — 일시금보다 연금이 유리한 이유와 연금수령한도](/retirement-pension-withdrawal-tax-2027/)
 - [2026년 귀속 연말정산, 1월 19일 일괄제공 동의와 3월 10일 지급명세서](/year-end-tax-2026-bulk-service-guide/)
+- [2009년생 국민연금 첫 보험료 4만 1,000원 — 2027년 1월 1일 시행](/national-pension-first-premium-2027/)
 
 ## 확인한 자료
 
