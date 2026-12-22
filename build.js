@@ -1648,6 +1648,11 @@ ${homeCompareHtml}
     <h1>${posts.length}편의 생활경제 정리</h1>
     <p class="lead">최근에 확인한 순서대로 정리했습니다. 정렬을 '마감 임박순'으로 바꾸면 마감이 가까운 글부터, '짧은 글 먼저'로 바꾸면 짧게 읽을 글부터 볼 수 있습니다. 검색어와 겹치는 부분은 결과에서 표시됩니다. 각 글에는 확인한 날짜와 공식 출처가 들어 있습니다.</p>
   </header>
+  ${compareHubSection({
+    id: 'posts-compare-title',
+    note: '목록 아래로 내려가기 전에, 이름이 비슷해 헷갈리는 제도를 같은 조건에서 비교한 표 8종을 먼저 볼 수 있습니다. 표를 본 뒤 계산기로 내 경우를 확인합니다.',
+    className: 'hub-compare compare-hub'
+  })}
   <form class="post-filter" role="search" aria-label="글 찾기">
     <div class="filter-row">
       <label class="filter-label" for="post-q">찾는 내용</label>
@@ -1695,13 +1700,7 @@ ${homeCompareHtml}
     </li>`
       )
       .join('\n    ')}
-  </ul>
-  ${compareHubSection({
-    id: 'posts-compare-title',
-    note: '목록을 내려가기 전에, 이름이 비슷해 헷갈리는 제도를 같은 조건에서 비교한 표 8종을 먼저 볼 수 있습니다. 표를 본 뒤 계산기로 내 경우를 확인합니다.',
-    className: 'hub-compare compare-hub'
-  })}
-</div>
+  </ul></div>
 <script type="application/json" id="sn-synonyms">${JSON.stringify(SYNONYM_GROUPS)}</script>`;
   writeFile(
     'posts/index.html',
