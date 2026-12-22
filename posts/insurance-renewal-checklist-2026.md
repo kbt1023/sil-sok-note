@@ -2,7 +2,7 @@
 title: "자동차보험 갱신, 만기 30일 전 3곳 비교부터 — 실손보험 전환 체크리스트"
 description: "자동차보험은 만기 30일 전부터 같은 조건으로 3곳을 비교해야 차이가 보입니다. 2026년 마일리지 특약 할인율, 보험다모아 조회와 참고의 차이, 실손 1~5세대 자기부담률과 전환 판단을 실제 견적 계산 예시와 함께 정리했습니다."
 date: 2026-12-13
-updated: 2026-12-21
+updated: 2026-12-22
 image: /assets/og/insurance-renewal-checklist-2026.png
 category: spend
 category_label: "고정지출 줄이기"
