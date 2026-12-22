@@ -6,6 +6,7 @@ updated: 2026-12-22
 image: /assets/og/regional-voucher-onnuri-voucher-2027.png
 category: benefit
 tags: [지역사랑상품권, 온누리상품권, 지역사랑상품권할인, 온누리상품권환급, 설상품권, 지역화폐]
+summary_label: "할인율보다 먼저 세 가지"
 key_points:
   - "2027년 지역사랑상품권 할인은 지자체에 따라 상시 최대 14%, 설·추석에는 5%p 더해 최대 19%입니다."
   - "디지털 온누리상품권은 구매 5% 할인에 사용처별 환급이 붙어 전통시장 10%, 지방 골목 8%, 수도권 골목 7%입니다."

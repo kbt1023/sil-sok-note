@@ -7,6 +7,7 @@ image: /assets/og/dependent-deduction-card-mistakes-2026.png
 category: tax
 category_label: "연말정산·절세"
 tags: [부양가족, 인적공제, 기본공제, 신용카드 소득공제, 맞벌이, 연말정산]
+summary_label: "공제가 깎이는 이유 세 가지"
 key_points:
   - "기본공제는 1명당 150만원이지만, 그 가족의 연간 소득금액이 100만원(근로소득만 있으면 총급여 500만원) 이하여야 합니다."
   - "같은 부모·자녀를 맞벌이 부부나 형제가 함께 올리면 한 사람만 인정됩니다. 2027년 초 정산(2026년 귀속)까지 소득요건은 그대로입니다."

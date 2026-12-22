@@ -6,6 +6,7 @@ updated: 2026-12-22
 image: /assets/og/national-pension-first-premium-2027.png
 category: benefit
 tags: [국민연금, 청년생애첫연금보험료, 2009년생, 국민연금크레딧, 4대보험, 2027년]
+summary_label: "2009년생이면 세 가지"
 key_points:
   - "2027년 1월 1일부터 18세가 되는 2009년생은 국가가 국민연금 보험료 1개월분(4만 1,000원)을 냅니다."
   - "18세 생일 3개월 전부터 27세 생일 전까지 본인이나 부모가 누리집·앱으로 신청하고, 낸 적이 있으면 1개월 추가."

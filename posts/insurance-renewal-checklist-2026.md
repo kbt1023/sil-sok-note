@@ -7,6 +7,7 @@ image: /assets/og/insurance-renewal-checklist-2026.png
 category: spend
 category_label: "고정지출 줄이기"
 tags: [자동차보험, 실손보험, 보험다모아, 마일리지 특약, 보험료 절감, 계약전환]
+summary_label: "갱신 전에 비교할 세 가지"
 key_points:
   - "자동차보험 견적은 만기 30일 전부터 열립니다. 보험사는 75~30일 전·30~10일 전에 두 번 만기를 알려야 하고, 첫 안내가 비교 시작점입니다."
   - "2026년 공시 기준 마일리지 특약 할인율은 연 2,000km 이하 34~37%, 5,000km 이하 23~29%, 1만km 이하 12~20%입니다."

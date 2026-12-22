@@ -6,6 +6,7 @@ updated: 2026-12-22
 image: /assets/og/jeonse-loan-vs-rent-credit-2026.png
 category: tax
 tags: [전세대출, 월세세액공제, 전세월세비교, 주택임차차입금, 무주택]
+summary_label: "2년 비교, 먼저 세 가지"
 deadline: 2026-12-31
 deadline_label: "2026년 귀속 월세·전세대출 공제 대상 확정"
 key_points:

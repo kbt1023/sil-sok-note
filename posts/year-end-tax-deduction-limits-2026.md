@@ -6,6 +6,7 @@ updated: 2026-12-22
 image: /assets/og/year-end-tax-deduction-limits-2026.png
 category: tax
 tags: [연말정산, 소득공제, 세액공제, 공제한도, 인적공제, 연금계좌, 월세세액공제, 신용카드소득공제]
+summary_label: "한도부터 확인할 세 가지"
 key_points:
   - "2026년 귀속 연말정산 공제는 소득공제 8가지와 세액공제 9가지로 대부분 정리됩니다."
   - "카드 300만·350만·400만원, 월세 1,000만원, 연금계좌 900만원이 한도입니다."

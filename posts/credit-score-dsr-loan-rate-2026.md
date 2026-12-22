@@ -6,6 +6,7 @@ updated: 2026-12-22
 image: /assets/og/credit-score-dsr-loan-rate-2026.png
 category: spend
 tags: [신용점수, 스트레스DSR, 주담대한도, 전세대출, 금리우대, KCB, NICE]
+summary_label: "한도 계산 전 세 가지"
 key_points:
   - "신용점수는 금리의 재료일 뿐입니다. 2026년 10월 신규 취급에서 17개 은행 인접 구간 133곳 중 31곳은 점수가 높은데 금리가 더 높았습니다."
   - "900점 이상은 NICE 평가 대상의 47.9%, KCB의 45.1%입니다. 서민금융 지원 대상은 NICE 749점·KCB 700점 이하입니다."
