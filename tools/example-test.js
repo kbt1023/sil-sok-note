@@ -275,6 +275,34 @@ const MINI = [
       { fn: 'calcDsrLimit', fields: { income: '6000', existing: '0', rate: '4.30', term: '30', kind: 'variable', region: 'cap', method: 'equal' }, selects: { term: 1, kind: 1, region: 1, method: 1 }, tokens: ['2억 9,172만 7,656원', '7.30%', '4.30%', '3.00%p', '200만원'] }
     ],
     htmlTokens: ['2억 9,172만 7,656원', '7.30%', '4.30%', '3.00%p', '200만원', '2,327만 2,344원']
+  },
+  {
+    post: 'national-pension-premium-10-percent-2027',
+    heading: '10초 미니 계산 — 총급여 5,000만원 직장인이면 2027년 월 실수령이 얼마나 줄어드나',
+    href: '/tools/take_home/',
+    runs: [
+      { fn: 'calcTakeHome', fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['348만 3,911원', '485만 8,692원'] },
+      { fn: 'calcTakeHome', fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['347만 4,075원', '499만 7,353원', '9,836원'] }
+    ],
+    htmlTokens: ['348만 3,911원', '485만 8,692원', '347만 4,075원', '499만 7,353원', '9,836원']
+  },
+  {
+    post: 'minimum-wage-2027-hourly-monthly',
+    heading: '10초 미니 계산 — 최저임금 월급(2,236,300원)을 받다가 그만두면 실업급여는 하루 얼마',
+    href: '/tools/unemployment/',
+    runs: [
+      { fn: 'calcUnemployment', fields: { wage: '223.63', hours: '8', age: 'under50', period: 'y5to10', when: '2027' }, selects: { age: 1, period: 1, when: 1 }, tokens: ['74,543원', '68,480원', '68,100원', '380원', '210일', '1,438만 800원'] }
+    ],
+    htmlTokens: ['74,543원', '68,480원', '68,100원', '380원', '210일', '1,438만 800원']
+  },
+  {
+    post: 'year-end-tax-2026-december-checklist',
+    heading: '10초 미니 계산 — 고향사랑기부 20만원이면 돌려받는 돈',
+    href: '/tools/hometown/',
+    runs: [
+      { fn: 'calcHometown', fields: { gift: '20', disaster: 'no' }, selects: { disaster: 1 }, tokens: ['14만 4,000원', '4만 4,000원', '6만원', '20만 4,000원', '4,000원'] }
+    ],
+    htmlTokens: ['14만 4,000원', '4만 4,000원', '6만원', '20만 4,000원', '4,000원']
   }
 ];
 for (const c of MINI) {

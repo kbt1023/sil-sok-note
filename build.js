@@ -1083,7 +1083,9 @@ const CALC_PROMOS = {
   'year-end-tax-schedule-2027': ['calc-card', 'calc-pension'],
   'child-tax-credit-childcare-allowance-2026': ['calc-take_home', 'calc-card'],
   // 87차: 노출 상위 잔여 글(earned-child·wage-total) 계산기 동선 보강
-  'earned-child-tax-credit-2026': ['calc-take_home']
+  'earned-child-tax-credit-2026': ['calc-take_home'],
+  // 91차: 교육비·의료비 세액공제 글에 카드·연금계좌 계산기 동선 연결
+  'education-medical-tax-credit-2026': ['calc-card', 'calc-pension']
 };
 
 function calcPromo(post) {
