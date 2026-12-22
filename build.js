@@ -1116,7 +1116,7 @@ function categoryQuickHtml(cat, list) {
   return `<section class="cat-quick" aria-label="이 주제의 계산기와 비교표" data-cat-quick>
     ${
       ids.length
-        ? `<p class="cat-quick-row"><span class="cat-quick-label">이 주제 계산기</span>\n    ${calcLinks}</p>`
+        ? `<p class="cat-quick-row"><span class="cat-quick-label">계산기</span>\n    ${calcLinks}</p>`
         : ''
     }
     ${

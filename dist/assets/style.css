@@ -5831,11 +5831,13 @@ html:not(.js) .faq-filter {
 }
 
 .cat-quick-label {
+  flex: 0 0 auto;
   margin-right: 2px;
   font-size: 13px;
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .cat-quick a {
