@@ -457,6 +457,38 @@ const MINI = [
       { fn: 'calcCard', fields: { salary: '3000', kids: '0', credit: '1000', check: '0', market: '0', transit: '0' }, selects: {}, tokens: ['37만 5,000원', '750만원', '112만 5,000원'] }
     ],
     htmlTokens: ['75만원', '187만 5,000원', '37만 5,000원', '1,500만원', '750만원', '500만원', '150만원']
+  },
+  {
+    post: 'buy-vs-jeonse-vs-rent-2026',
+    heading: '10초 미니 계산 — 매매 6억·전세 3억 6,000만·월세 90만원이면 2년 뒤 어디가 유리한가',
+    href: '/tools/buy_vs_rent/',
+    runs: [
+      { fn: 'calcBuyVsRent', fields: { price: '60000', deposit: '36000', rent_deposit: '3000', rent: '90', cash: '20000', mortgage: '4.3', jeonse_rate: '4.6', save: '3.6', grow: '2', fee: '0.13', salary: '5500', years: '2', first: 'no', payoff: 'amort', ded: '2000', broker: 'yes' }, selects: { years: 1, first: 1, payoff: 1, ded: 1, broker: 1 }, tokens: ['2,867만 2,741원', '2,742만 6,880원', '2,038만 7,360원', '828만 5,381원', '2.1%', '2.7%'] },
+      { fn: 'calcBuyVsRent', fields: { price: '60000', deposit: '36000', rent_deposit: '3000', rent: '90', cash: '20000', mortgage: '4.3', jeonse_rate: '4.6', save: '3.6', grow: '2', fee: '0.13', salary: '5500', years: '5', first: 'no', payoff: 'amort', ded: '2000', broker: 'yes' }, selects: { years: 1, first: 1, payoff: 1, ded: 1, broker: 1 }, tokens: ['5,079만 5,059원', '5,042만 8,400원', '6,694만 7,200원'] },
+      { fn: 'calcBuyVsRent', fields: { price: '60000', deposit: '36000', rent_deposit: '3000', rent: '90', cash: '20000', mortgage: '4.3', jeonse_rate: '4.6', save: '3.6', grow: '4', fee: '0.13', salary: '5500', years: '2', first: 'no', payoff: 'amort', ded: '2000', broker: 'yes' }, selects: { years: 1, first: 1, payoff: 1, ded: 1, broker: 1 }, tokens: ['405만 1,621원', '2,337만 5,259원'] },
+      { fn: 'calcBuyVsRent', fields: { price: '60000', deposit: '36000', rent_deposit: '3000', rent: '90', cash: '20000', mortgage: '4.3', jeonse_rate: '4.6', save: '3.6', grow: '-2', fee: '0.13', salary: '5500', years: '2', first: 'no', payoff: 'amort', ded: '2000', broker: 'yes' }, selects: { years: 1, first: 1, payoff: 1, ded: 1, broker: 1 }, tokens: ['7,648만 741원', '5,609만 3,381원'] }
+    ],
+    htmlTokens: ['2,867만 2,741원', '2,742만 6,880원', '2,038만 7,360원', '828만 5,381원', '2.1%', '2.7%', '5,079만 5,059원', '5,042만 8,400원', '405만 1,621원', '7,648만 741원']
+  },
+  {
+    post: 'yellow-umbrella-vs-irp-tax-2026',
+    heading: '10초 미니 계산 — 사업소득 3,500만원이면 노란우산 600만원 + 연금저축 600만·IRP 300만으로 247만 5,000원',
+    href: '/tools/pension/',
+    runs: [
+      { fn: 'calcPension', fields: { salary: '3500', saving: '900', irp: '0' }, selects: {}, tokens: ['99만원', '16.5%', '600만원', '900만원', '49만 5,000원'] },
+      { fn: 'calcPension', fields: { salary: '3500', saving: '600', irp: '300' }, selects: {}, tokens: ['148만 5,000원', '900만원', '300만원'] },
+      { fn: 'calcPension', fields: { salary: '8000', saving: '600', irp: '300' }, selects: {}, tokens: ['118만 8,000원', '13.2%'] }
+    ],
+    htmlTokens: ['99만원', '148만 5,000원', '49만 5,000원', '118만 8,000원', '247만 5,000원', '16.5%', '13.2%']
+  },
+  {
+    post: 'temporary-two-home-capital-gains-2026',
+    heading: '10초 미니 계산 — 양도가액 15억원, 취득가액 11억원이면 과세되는 8,000만원의 세금은',
+    href: '/tools/capital_gains/',
+    runs: [
+      { fn: 'calcCapitalGains', fields: { cost: '110000', amount: '150000', expense: '0', hold: '10', reside: '10', mode: 'single' }, selects: { mode: 1 }, tokens: ['4억원', '20.00%', '8,000만원', '80%', '보유 40% + 거주 40%', '6,400만원', '1,600만원', '250만원', '1,350만원', '81만원', '8만 1,000원', '89만 1,000원'] }
+    ],
+    htmlTokens: ['4억원', '20.00%', '8,000만원', '6,400만원', '1,600만원', '1,350만원', '81만원', '8만 1,000원', '89만 1,000원']
   }
 ]
 for (const c of MINI) {
