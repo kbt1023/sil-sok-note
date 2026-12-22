@@ -519,6 +519,36 @@ const MINI = [
       { fn: 'calcSeveranceTax', fields: { pay: '3000', years: '5', rate: '0', period: '10' }, selects: { period: 1 }, tokens: ['500만원', '6,000만원', '3,920만원', '2,080만원', '186만원', '77만 5,000원', '7만 7,500원', '85만 2,500원', '2,914만 7,500원', '59만 6,750원', '25만 5,750원', '2,940만 3,250원'] }
     ],
     htmlTokens: ['500만원', '6,000만원', '3,920만원', '2,080만원', '186만원', '77만 5,000원', '7만 7,500원', '85만 2,500원', '2,914만 7,500원', '59만 6,750원', '25만 5,750원', '2,940만 3,250원']
+  },
+  {
+    post: 'parental-leave-benefit-2026-2027',
+    heading: '10초 미니 계산 — 통상임금 400만원이면 혼자 1년 2,310만원, 배우자 6개월 함께 쓰면 3,660만원',
+    href: '/tools/parental_leave/',
+    runs: [
+      { fn: 'calcParentalLeave', fields: { wage: '400', spouse_wage: '400', months: '12', spouse_months: '6', type: 'general' }, selects: { type: 1 }, tokens: ['2,310만원', '1,350만원', '3,660만원', '192만 5,000원', '225만원'] },
+      { fn: 'calcParentalLeave', fields: { wage: '450', spouse_wage: '450', months: '6', spouse_months: '6', type: 'six' }, selects: { type: 1 }, tokens: ['4,000만원', '2,000만원', '333만 3,333원'] }
+    ],
+    htmlTokens: ['2,310만원', '1,350만원', '3,660만원', '4,000만원', '2,000만원', '192만 5,000원', '225만원', '333만 3,333원']
+  },
+  {
+    post: 'wage-total-report-2027-four-insurances',
+    heading: '10초 미니 계산 — 연봉 3,900만원이면 2026년 월 실수령 278만 4,574원, 2027년 277만 6,901원',
+    href: '/tools/take_home/',
+    runs: [
+      { fn: 'calcTakeHome', fields: { salary: '3900', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['278만 4,574원', '31만 5,815원', '378만 9,779원', '140만 2,050원', '185만 2,500원'] },
+      { fn: 'calcTakeHome', fields: { salary: '3900', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['277만 6,901원', '32만 4,828원', '389만 7,935원', '7,672원', '195만원', '19만 4,885원'] }
+    ],
+    htmlTokens: ['278만 4,574원', '31만 5,815원', '378만 9,779원', '277만 6,901원', '32만 4,828원', '389만 7,935원', '7,672원', '195만원', '19만 4,885원']
+  },
+  {
+    post: 'jeonse-loan-vs-rent-credit-2026',
+    heading: '10초 미니 계산 — 전세 2억·대출 40%·4.6%면 2년 1,439만 1,680원, 월세 70만원은 1,516만 2,240원',
+    href: '/tools/jeonse_vs_rent/',
+    runs: [
+      { fn: 'calcJeonse', fields: { deposit: '20000', loan_share: '40', loan_rate: '4.6', guarantee_fee: '0.13', rent: '70', rent_deposit: '2000', save_rate: '3.6', salary: '5500', homes: 'none' }, selects: { homes: 1 }, tokens: ['736만원', '20만 8,000원', '730만 9,440원', '48만 5,760원', '1,439만 1,680원', '1,680만원', '121만 8,240원', '285만 6,000원', '1,516만 2,240원', '77만 560원'] },
+      { fn: 'calcJeonse', fields: { deposit: '30000', loan_share: '70', loan_rate: '4.6', guarantee_fee: '0.13', rent: '80', rent_deposit: '3000', save_rate: '3.6', salary: '5500', homes: 'none' }, selects: { homes: 1 }, tokens: ['2,407만 2,960원', '1,776만 3,360원', '630만 9,600원'] }
+    ],
+    htmlTokens: ['736만원', '20만 8,000원', '730만 9,440원', '48만 5,760원', '1,439만 1,680원', '1,680만원', '121만 8,240원', '285만 6,000원', '1,516만 2,240원', '2,407만 2,960원', '1,776만 3,360원', '630만 9,600원', '77만 560원']
   }
 ]
 for (const c of MINI) {
