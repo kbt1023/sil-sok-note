@@ -393,6 +393,39 @@ const MINI = [
       { fn: 'calcGiftTax', fields: { amount: '30000', relation: 'adult_child', prior: '0', marriage: 'no', rate: '0' }, selects: { relation: 1, marriage: 1 }, tokens: ['3,880만원', '0원', '1,380만원', '2억 1,739만 1,304원'] }
     ],
     htmlTokens: ['133만 8,600원', '4,850만원', '4,716만 1,400원', '3,880만원', '2억 1,739만 1,304원']
+  },
+  {
+    post: 'jeonse-loan-bultimmok-vs-bank-2026',
+    heading: '10초 미니 계산 — 같은 1억 2,000만원을 2년 빌리면 버팀목이 얼마나 싼가',
+    href: '/tools/jeonse_loan/',
+    runs: [
+      { fn: 'calcJeonseLoan', fields: { type: 'normal', region: 'cap', deposit: '20000', income: '4500', own_income: '4500', asset: '3', kids: '1', bank_rate: '4.63', term: '2' }, selects: { type: 1, region: 1, kids: 1, term: 1 }, tokens: ['2.90%', '1억 2,000만원', '696만원', '1,111만 2,000원', '415만 2,000원', '29만원', '46만 3,000원', '17만 3,000원'] },
+      { fn: 'calcJeonseLoan', fields: { type: 'youth', region: 'local', deposit: '20000', income: '3000', own_income: '3000', asset: '3', kids: '0', bank_rate: '4.63', term: '2' }, selects: { type: 1, region: 1, kids: 1, term: 1 }, tokens: ['2.30%', '1억 5,000만원', '690만원', '1,389만원', '699만원'] }
+    ],
+    htmlTokens: ['2.90%', '696만원', '1,111만 2,000원', '415만 2,000원', '29만원', '46만 3,000원', '17만 3,000원', '2.30%', '690만원', '1,389만원', '699만원']
+  },
+  {
+    post: 'mortgage-refinance-prepayment-fee-2027',
+    heading: '10초 미니 계산 — 3억원을 0.5%포인트 낮춰 1년 뒤 갈아타면',
+    href: '/tools/refinance/',
+    runs: [
+      { fn: 'calcRefinance', fields: { balance: '30000', rate_old: '5.1', rate_new: '4.6', fee_rate: '0.75', remain: '24', elapsed: '12', extra: '40' }, selects: {}, tokens: ['150만원', '40만원', '190만원', '12만 5,000원', '15.2개월', '110만원'] },
+      { fn: 'calcRefinance', fields: { balance: '30000', rate_old: '5.1', rate_new: '4.6', fee_rate: '0.75', remain: '12', elapsed: '24', extra: '40' }, selects: {}, tokens: ['75만원', '115만원', '9.2개월', '35만원'] },
+      { fn: 'calcRefinance', fields: { balance: '30000', rate_old: '5.1', rate_new: '4.6', fee_rate: '0.75', remain: '24', elapsed: '12', extra: '120' }, selects: {}, tokens: ['270만원', '21.6개월', '30만원'] }
+    ],
+    htmlTokens: ['150만원', '190만원', '12만 5,000원', '15.2개월', '110만원', '75만원', '115만원', '9.2개월', '35만원', '270만원', '21.6개월', '30만원']
+  },
+  {
+    post: 'car-tax-prepayment-january-2027',
+    heading: '10초 미니 계산 — 연세액 52만원, 1월과 9월 연납 공제가 얼마나 갈리나',
+    href: '/tools/cartax/',
+    runs: [
+      { fn: 'calcCartax', fields: { annual: '52', when: 'jan' }, selects: { when: 1 }, tokens: ['4.58%', '334일치', '2만 3,790원', '49만 6,210원'] },
+      { fn: 'calcCartax', fields: { annual: '52', when: 'mar' }, selects: { when: 1 }, tokens: ['3.77%', '275일치', '1만 9,580원', '50만 420원'] },
+      { fn: 'calcCartax', fields: { annual: '52', when: 'jun' }, selects: { when: 1 }, tokens: ['2.50%', '1만 3,000원', '50만 7,000원'] },
+      { fn: 'calcCartax', fields: { annual: '52', when: 'sep' }, selects: { when: 1 }, tokens: ['1.25%', '92일치', '6,500원', '51만 3,500원'] }
+    ],
+    htmlTokens: ['4.58%', '2만 3,790원', '49만 6,210원', '3.77%', '1만 9,580원', '50만 420원', '2.50%', '1만 3,000원', '50만 7,000원', '1.25%', '6,500원', '51만 3,500원']
   }
 ];
 for (const c of MINI) {
