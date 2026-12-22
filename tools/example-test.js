@@ -333,6 +333,35 @@ const MINI = [
       { fn: 'calcHealthInsurance', fields: { retire_pay: '400', income: '2400', pension: '1200', biz_income: '0', property: '30000', housing_debt: '0', business: 'no', rent: 'no', housing_kind: 'none', family: 'yes', months: '36', year: '2026' }, selects: { business: 1, rent: 1, housing_kind: 1, family: 1, months: 1, year: 1 }, tokens: ['26만 2,230원', '23만 1,780원', '3만 450원', '944만 280원', '18만 3,020원', '14만 3,800원', '1만 7,975원', '2만 1,250원', '658만 8,720원', '285만 1,560원', '3.595%'] }
     ],
     htmlTokens: ['26만 2,230원', '23만 1,780원', '3만 450원', '944만 280원', '18만 3,020원', '14만 3,800원', '1만 7,975원', '2만 1,250원', '658만 8,720원', '285만 1,560원', '3.595%']
+  },
+  {
+    post: 'monthly-rent-tax-credit-vs-cash-receipt',
+    heading: '10초 미니 계산 — 월세 960만원을 현금영수증으로 올리면 세금이 얼마나 줄어드나',
+    href: '/tools/card/',
+    runs: [
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '0', check: '960', market: '0', transit: '0' }, selects: {}, tokens: ['290만원', '1,250만원', '960만원', '0원'] },
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '1250', check: '960', market: '0', transit: '0' }, selects: {}, tokens: ['288만원', '43만 2,000원', '47만 5,200원', '1,250만원', '475만 5,000원'] }
+    ],
+    htmlTokens: ['290만원', '1,250만원', '960만원', '0원', '288만원', '43만 2,000원', '47만 5,200원', '163만 2,000원']
+  },
+  {
+    post: 'retirement-pension-withdrawal-tax-2027',
+    heading: '10초 미니 계산 — 퇴직금 1억원·근속 20년, 일시금과 연금 10년 수령',
+    href: '/tools/severance_tax/',
+    runs: [
+      { fn: 'calcSeveranceTax', fields: { pay: '10000', years: '20', rate: '0', period: '10' }, selects: { period: 1 }, tokens: ['112만원', '11만 2,000원', '123만 2,000원', '9,876만 8,000원', '86만 2,400원', '36만 9,600원', '9,913만 7,600원', '1,200만원', '1,000만원'] }
+    ],
+    htmlTokens: ['112만원', '11만 2,000원', '123만 2,000원', '9,876만 8,000원', '86만 2,400원', '36만 9,600원', '9,913만 7,600원', '1,200만원', '1,000만원']
+  },
+  {
+    post: 'youth-support-2026-2027-comparison',
+    heading: '10초 미니 계산 — 월세 70만원을 내던 청년이 청년월세 월 20만원을 받으면',
+    href: '/tools/jeonse_vs_rent/',
+    runs: [
+      { fn: 'calcJeonse', fields: { deposit: '20000', loan_share: '40', loan_rate: '4.6', guarantee_fee: '0.13', rent: '70', rent_deposit: '2000', save_rate: '3.6', salary: '5500', homes: 'none' }, selects: { homes: 1 }, tokens: ['1,516만 2,240원', '285만 6,000원'] },
+      { fn: 'calcJeonse', fields: { deposit: '20000', loan_share: '40', loan_rate: '4.6', guarantee_fee: '0.13', rent: '50', rent_deposit: '2000', save_rate: '3.6', salary: '5500', homes: 'none' }, selects: { homes: 1 }, tokens: ['1,117만 8,240원', '204만원'] }
+    ],
+    htmlTokens: ['1,516만 2,240원', '1,117만 8,240원', '285만 6,000원', '204만원', '398만 4,000원', '480만원', '81만 6,000원', '2,000만원', '5,500만원']
   }
 ];
 for (const c of MINI) {
