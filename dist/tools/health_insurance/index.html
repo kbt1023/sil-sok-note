@@ -33,7 +33,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=a8c0c85479">
+<link rel="stylesheet" href="/assets/style.css?v=40fe055994">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -99,6 +99,7 @@
     <p class="kicker">일·급여·연금</p>
     <h1 id="calc-health_insurance-title">건강보험 피부양자 탈락 · 지역가입자 vs 임의계속가입 비교 시뮬레이터</h1>
     <p>퇴직 전 월급과 퇴직 후 세대 소득·재산을 넣으면 피부양자로 남을 수 있는지 세 가지 기준(소득 2,000만원·사업소득·재산 과표 5.4억원)으로 먼저 판정하고, 탈락했을 때 지역가입자 보험료와 임의계속가입 보험료를 월 합계와 36개월 누적액으로 나란히 계산합니다. 주택금융부채 공제를 신청했다면 재산분에서 그만큼 빼고 계산합니다. 슬라이더를 끌면 막대와 누적 그래프가 바로 바뀝니다.</p>
+    <p class="tool-intro">퇴직하거나 소득이 생기면 건강보험 피부양자 자격이 유지되는지부터 판정해야 합니다. 이 계산기는 소득·재산 요건을 대조해 탈락 여부를 가르고, 지역가입자와 임의계속가입(최대 36개월)의 월 보험료를 같은 조건에서 비교합니다.</p>
   </header>
   <form class="calc-form" data-calc="health_insurance" novalidate>
     <div class="calc-fields">
@@ -219,6 +220,43 @@
       <p class="calc-src">근거 글: <a href="/health-insurance-dependent-voluntary-2026/">건강보험 피부양자 탈락 — 지역 vs 임의계속가입</a> · <a href="/side-job-freelancer-tax-health-2026/">투잡·프리랜서 3.3% 환급과 건보료 2,000만원</a> · 국민건강보험법 제69조·제71조·제110조, 시행령 제41조·제42조·별표 4, 시행규칙 별표 1의2, 보건복지부고시 제2025-221호(보험료 경감)·제2025-222호(상한·하한), 2026년 제15차 건정심 결과</p>
     </div>
   </details>
+</section>
+
+  <section class="calc-example" aria-labelledby="calc-health_insurance-example">
+  <h2 id="calc-health_insurance-example">계산 예시 — 소득 2,400만원·재산 과표 3억원, 피부양자 탈락 여부</h2>
+  <p class="calc-example-lead">계산기에 처음 들어 있는 예시 값 그대로입니다. 자바스크립트가 실행되지 않는 환경에서도 이 표의 입력값과 결과를 그대로 읽을 수 있고, 계산기를 열면 같은 숫자가 자동으로 계산됩니다.</p>
+  <div class="calc-example-tables">
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>입력값</caption>
+      <tbody>
+        <tr><th scope="row">퇴직 전 보수월액</th><td>400만원</td></tr>
+        <tr><th scope="row">퇴직 후 연간 합산소득(세대)</th><td>2,400만원</td></tr>
+        <tr><th scope="row">그중 연금·근로소득</th><td>1,200만원</td></tr>
+        <tr><th scope="row">사업자등록</th><td>없음</td></tr>
+        <tr><th scope="row">사업소득(연)</th><td>0만원</td></tr>
+        <tr><th scope="row">주택임대소득</th><td>없음</td></tr>
+        <tr><th scope="row">재산세 과세표준 합계(세대)</th><td>30,000만원(3억원)</td></tr>
+        <tr><th scope="row">주택금융부채</th><td>0만원</td></tr>
+        <tr><th scope="row">주택금융부채 공제 대상</th><td>해당 없음</td></tr>
+        <tr><th scope="row">가족 중 직장가입자</th><td>있음(피부양자 등재 가능)</td></tr>
+        <tr><th scope="row">비교 기간</th><td>36개월(임의계속가입 최대)</td></tr>
+        <tr><th scope="row">적용 연도</th><td>2026년</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>계산 결과</caption>
+      <tbody>
+        <tr><th scope="row">피부양자 판정</th><td><strong>탈락 — 지역가입자로 전환 (소득 2,400만원, 기준 2,000만원 초과)</strong></td></tr>
+        <tr><th scope="row">지역가입자 월 합계(건강보험+장기요양)</th><td><strong>26만 2,230원</strong></td></tr>
+        <tr><th scope="row">임의계속가입 월 합계</th><td><strong>18만 3,020원</strong></td></tr>
+        <tr><th scope="row">36개월 누적 — 지역가입자</th><td><strong>944만 280원</strong></td></tr>
+        <tr><th scope="row">36개월 누적 — 임의계속가입</th><td><strong>658만 8,720원</strong></td></tr>
+        <tr><th scope="row">36개월 차이</th><td><strong>임의계속가입이 285만 1,560원 적음</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="calc-example-note">지역가입자는 소득분 10만 7,850원과 재산분 586점×211.5원=12만 3,939원을 합친 23만 1,780원에 장기요양보험료 3만 450원을 더합니다. 임의계속가입은 퇴직 전 보수월액 400만원의 3.595%(50% 경감)로 16만 1,770원에 장기요양 2만 1,250원이 붙습니다. 재산·소득은 세대 합산 금액이며 실제 고지서와 다를 수 있습니다.</p>
+  <p class="calc-example-more">위 <a href="#calc-health_insurance">건강보험 피부양자 입력 칸</a>에 본인 숫자를 넣어 바꿔 보거나, <a href="/tools/">계산기 17종 전체</a>에서 다른 계산기를 고릅니다.</p>
 </section>
 
   <section class="faq" aria-labelledby="calc-health_insurance-faq">

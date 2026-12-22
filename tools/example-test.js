@@ -1,0 +1,173 @@
+#!/usr/bin/env node
+/* 계산기 정적 '계산 예시' 검증 (86차 신설)
+ *
+ * 계산기 10종의 정적 계산 예시 블록(lib/tools-page.js의 example)에 적은 숫자가
+ * assets/tools.js의 실제 계산 함수 출력과 1원·소수점 단위까지 같은지 대조한다.
+ * 예시 입력값은 각 계산기 폼의 기본값과 같아야 하며, 계산 함수에 그 기본값을 넣어
+ * 결과 문자열에서 예시 표의 숫자(토큰)가 모두 나타나는지 확인한다.
+ * 실행: node tools/example-test.js   (실패하면 종료코드 1)
+ */
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const code = fs.readFileSync(path.join(ROOT, 'assets/tools.js'), 'utf8');
+const stubDoc = {
+  querySelectorAll: () => [],
+  querySelector: () => null,
+  getElementById: () => null,
+  addEventListener() {},
+  createElement: () => ({}),
+  documentElement: { style: {}, setAttribute() {}, getAttribute: () => null },
+  body: { appendChild() {}, removeChild() {} }
+};
+const mod = { exports: {} };
+const ctx = {
+  document: stubDoc,
+  window: { setTimeout, clearTimeout },
+  location: { search: '' },
+  navigator: {},
+  URLSearchParams,
+  console,
+  setTimeout,
+  clearTimeout,
+  module: mod
+};
+vm.createContext(ctx);
+vm.runInContext(code, ctx);
+const T = mod.exports;
+const TP = require(path.join(ROOT, 'lib', 'tools-page.js'));
+
+const strip = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+function form(fields, selects) {
+  const els = {};
+  for (const [name, val] of Object.entries(fields)) {
+    els[name] = { value: String(val), tagName: selects && selects[name] ? 'SELECT' : 'INPUT' };
+  }
+  return { elements: els };
+}
+
+/* 각 계산기 폼 기본값(계산 예시의 입력값과 같아야 한다)과 결과에서 확인할 숫자 토큰 */
+const CASES = {
+  take_home: {
+    fn: 'calcTakeHome',
+    fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' },
+    selects: { deps: 1, kids: 1, year: 1 },
+    tokens: ['348만 3,911원', '347만 4,075원', '9,836원', '3,387만 5,000원', '303만 1,250원', '333만 4,375원', '485만 8,692원', '83.6%', '416만 6,667원', '40만 4,891원', '25만 2,604원', '2만 5,260원']
+  },
+  cartax: {
+    fn: 'calcCartax',
+    fields: { annual: '52', when: 'jan' },
+    selects: { when: 1 },
+    tokens: ['4.58%', '334일치', '2만 3,790원', '49만 6,210원'],
+    variants: [
+      { fields: { annual: '52', when: 'mar' }, tokens: ['3.77%', '50만 420원'] },
+      { fields: { annual: '52', when: 'jun' }, tokens: ['2.50%', '50만 7,000원'] },
+      { fields: { annual: '52', when: 'sep' }, tokens: ['1.25%', '51만 3,500원'] }
+    ]
+  },
+  irp: {
+    fn: 'calcIrp',
+    fields: { balance: '12000', year: '1', retire_tax: '123.2' },
+    selects: {},
+    tokens: ['1,440만원', '12%', '30%', '36만 9,600원', '86만 2,400원']
+  },
+  capital_gains: {
+    fn: 'calcCapitalGains',
+    fields: { cost: '80000', amount: '160000', expense: '0', hold: '10', reside: '10', mode: 'single' },
+    selects: { mode: 1 },
+    tokens: ['8억원', '25.00%', '80%', '보유 40% + 거주 40%', '1억 6,000만원', '4,000만원', '3,750만원', '436만 5,000원', '43만 6,500원', '480만 1,500원', '보유 연 2%', '거주 연 6%', '거주 연 8%']
+  },
+  health_insurance: {
+    fn: 'calcHealthInsurance',
+    fields: { retire_pay: '400', income: '2400', pension: '1200', biz_income: '0', property: '30000', housing_debt: '0', business: 'no', rent: 'no', housing_kind: 'none', family: 'yes', months: '36', year: '2026' },
+    selects: { business: 1, rent: 1, housing_kind: 1, family: 1, months: 1, year: 1 },
+    tokens: ['2,400만원', '2,000만원 초과', '10만 7,850원', '586점', '211.5원', '12만 3,939원', '23만 1,780원', '16만 1,770원', '3만 450원', '2만 1,250원', '26만 2,230원', '18만 3,020원', '944만 280원', '658만 8,720원', '285만 1,560원']
+  },
+  jeonse_vs_rent: {
+    fn: 'calcJeonse',
+    fields: { deposit: '20000', loan_share: '40', loan_rate: '4.6', guarantee_fee: '0.13', rent: '70', rent_deposit: '2000', save_rate: '3.6', salary: '5500', homes: 'none' },
+    selects: { homes: 1 },
+    tokens: ['1,439만 1,680원', '1,516만 2,240원', '77만 560원', '3만 2,107원', '66만 1,317원', '3만 8,683원', '736만원', '20만 8,000원', '730만 9,440원', '48만 5,760원', '1,680만원', '121만 8,240원', '285만 6,000원']
+  },
+  dsr_limit: {
+    fn: 'calcDsrLimit',
+    fields: { income: '5000', existing: '600', rate: '4.30', term: '30', kind: 'variable', region: 'cap', method: 'equal' },
+    selects: { term: 1, kind: 1, region: 1, method: 1 },
+    tokens: ['7.30%', '4.30%', '3.00%p', '116만 6,667원', '1억 7,017만 4,466원', '2억 3,095만 1,061원', '2억 4,310만 6,380원', '84만 2,145원', '2.40%p', '1.20%p']
+  },
+  unemployment: {
+    fn: 'calcUnemployment',
+    fields: { wage: '300', hours: '8', age: 'under50', period: 'y5to10', when: '2027' },
+    selects: { age: 1, period: 1, when: 1 },
+    tokens: ['100,000원', '60,000원', '68,480원', '68,100원', '210일', '1,438만 800원', '380원', '70,568원']
+  },
+  severance_tax: {
+    fn: 'calcSeveranceTax',
+    fields: { pay: '10000', years: '20', rate: '0', period: '10' },
+    selects: { period: 1 },
+    tokens: ['4,000만원', '3,600만원', '2,480만원', '1,120만원', '123만 2,000원', '9,876만 8,000원', '86만 2,400원', '36만 9,600원', '9,913만 7,600원', '1,200만원', '30.0%']
+  },
+  parental_leave: {
+    fn: 'calcParentalLeave',
+    fields: { wage: '400', spouse_wage: '400', months: '12', spouse_months: '6', type: 'general' },
+    selects: { type: 1 },
+    tokens: ['2,310만원', '192만 5,000원', '1,350만원', '225만원', '3,660만원', '500만원', '160만원']
+  }
+};
+
+let pass = 0;
+let fail = 0;
+const failures = [];
+function ok(cond, msg) {
+  if (cond) pass++;
+  else {
+    fail++;
+    failures.push(msg);
+  }
+}
+
+for (const [slug, c] of Object.entries(CASES)) {
+  const meta = TP.CALCS.find((x) => x.slug === slug);
+  ok(meta && meta.example, `${slug}: lib/tools-page.js에 example 없음`);
+  if (!meta || !meta.example) continue;
+
+  const out = strip(T[c.fn](form(c.fields, c.selects)));
+  for (const tok of c.tokens) {
+    ok(out.includes(tok), `${slug}: 계산 함수 출력에 '${tok}' 없음`);
+  }
+  for (const v of (c.variants || [])) {
+    const vo = strip(T[c.fn](form(v.fields, c.selects)));
+    for (const tok of v.tokens) ok(vo.includes(tok), `${slug}: 변형 출력에 '${tok}' 없음`);
+  }
+
+  /* 배포된 정적 HTML에 예시 블록과 같은 숫자가 들어 있는지 */
+  const htmlPath = path.join(ROOT, 'dist', 'tools', slug, 'index.html');
+  ok(fs.existsSync(htmlPath), `${slug}: dist/tools/${slug}/index.html 없음`);
+  if (!fs.existsSync(htmlPath)) continue;
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  ok(html.includes('class="calc-example"'), `${slug}: 정적 계산 예시 블록 없음`);
+  ok(html.includes(meta.example.title), `${slug}: 예시 제목이 HTML에 없음`);
+  ok(html.includes('class="tool-intro"'), `${slug}: 고유 도입부 없음`);
+  for (const [k, v] of meta.example.inputs) {
+    ok(html.includes(`<th scope="row">${k}</th><td>${v}</td>`), `${slug}: 입력값 행 없음 — ${k}`);
+  }
+  for (const [k, v] of meta.example.results) {
+    ok(html.includes(`<th scope="row">${k}</th><td><strong>${v}</strong></td>`), `${slug}: 결과 행 없음 — ${k}`);
+  }
+}
+
+/* 계산기 허브(/tools/)의 문맥 링크에 예시 10종이 모두 걸렸는지 */
+const hub = fs.readFileSync(path.join(ROOT, 'dist', 'tools', 'index.html'), 'utf8');
+ok(hub.includes('tools-example-links'), '허브: 계산 예시 문맥 링크 목록 없음');
+for (const slug of Object.keys(CASES)) {
+  const meta = TP.CALCS.find((x) => x.slug === slug);
+  ok(hub.includes(`href="/tools/${slug}/">${meta.name} — `), `허브: ${slug} 문맥 링크 없음`);
+}
+
+console.log(`계산기 정적 예시 검증: ${pass} 통과 · ${fail} 실패`);
+if (fail) {
+  for (const f of failures.slice(0, 40)) console.log('  ✗ ' + f);
+  process.exit(1);
+}

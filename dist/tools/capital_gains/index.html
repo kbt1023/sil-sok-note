@@ -33,7 +33,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=a8c0c85479">
+<link rel="stylesheet" href="/assets/style.css?v=40fe055994">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -99,6 +99,7 @@
     <p class="kicker">연말정산·세금</p>
     <h1 id="calc-capital_gains-title">1세대 1주택 양도소득세 · 장기보유특별공제 시뮬레이터</h1>
     <p>취득가액·양도가액·필요경비와 보유·거주 기간을 넣으면 양도차익에서 장기보유특별공제를 빼고 기본세율(6~45%)로 양도소득세를 계산합니다. 1세대 1주택은 양도가액 12억원을 넘는 비율만큼만 과세되고, 보유 연 4%와 거주 연 4%를 더해 최대 80%까지 공제합니다. 같은 집을 2027년·2028년·2029년에 팔 때의 세금을 나란히 보여 주며, 2028년 1월 1일 이후 양도분부터 보유 연 2%·거주 연 6%, 2029년부터 거주 연 8%만 인정하는 개정(2026년 12월 2일 국회 의결)을 반영합니다.</p>
+    <p class="tool-intro">집을 팔 때 세금은 양도차익 전체가 아니라 12억원을 넘는 부분에만 붙습니다. 이 계산기는 1세대 1주택의 보유·거주 연수별 장기보유특별공제율(최대 80%)을 적용해 양도소득세와 지방소득세를 계산하고, 2028년·2029년 개편 이후의 공제율과도 비교합니다.</p>
   </header>
   <form class="calc-form" data-calc="capital_gains" novalidate>
     <div class="calc-fields">
@@ -169,6 +170,40 @@
       <p class="calc-src">근거 글: <a href="/capital-gains-deduction-2028/">장기보유특별공제 80%와 2028년 개편 — 거주 중심으로</a> · <a href="/one-house-capital-gains-first-home-2026/">1세대 1주택 양도세 비과세 12억·2년</a> · 소득세법 제55조·제89조·제95조·제103조, 시행령 제159조의4·제160조, 소득세법 일부개정(대안 의안 2223414, 2026.12.2 국회 의결·12.22 공포, 법률 제22151호)</p>
     </div>
   </details>
+</section>
+
+  <section class="calc-example" aria-labelledby="calc-capital_gains-example">
+  <h2 id="calc-capital_gains-example">계산 예시 — 양도가액 16억원·취득가액 8억원, 10년 보유·거주</h2>
+  <p class="calc-example-lead">계산기에 처음 들어 있는 예시 값 그대로입니다. 자바스크립트가 실행되지 않는 환경에서도 이 표의 입력값과 결과를 그대로 읽을 수 있고, 계산기를 열면 같은 숫자가 자동으로 계산됩니다.</p>
+  <div class="calc-example-tables">
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>입력값</caption>
+      <tbody>
+        <tr><th scope="row">주택 유형</th><td>1세대 1주택 (비과세 요건 충족)</td></tr>
+        <tr><th scope="row">취득가액</th><td>80,000만원(8억원)</td></tr>
+        <tr><th scope="row">양도가액</th><td>160,000만원(16억원)</td></tr>
+        <tr><th scope="row">필요경비(취득세·중개수수료 등)</th><td>0만원</td></tr>
+        <tr><th scope="row">보유기간</th><td>10년</td></tr>
+        <tr><th scope="row">거주기간</th><td>10년</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>계산 결과</caption>
+      <tbody>
+        <tr><th scope="row">양도차익</th><td><strong>8억원</strong></td></tr>
+        <tr><th scope="row">12억원 초과 과세비율</th><td><strong>25.00% (과세 양도차익 2억원)</strong></td></tr>
+        <tr><th scope="row">장기보유특별공제율</th><td><strong>80% (보유 40% + 거주 40%)</strong></td></tr>
+        <tr><th scope="row">장기보유특별공제액</th><td><strong>1억 6,000만원</strong></td></tr>
+        <tr><th scope="row">양도소득금액</th><td><strong>4,000만원</strong></td></tr>
+        <tr><th scope="row">과세표준</th><td><strong>3,750만원</strong></td></tr>
+        <tr><th scope="row">양도소득세</th><td><strong>436만 5,000원</strong></td></tr>
+        <tr><th scope="row">지방소득세</th><td><strong>43만 6,500원</strong></td></tr>
+        <tr><th scope="row">총 납부세액</th><td><strong>480만 1,500원</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="calc-example-note">2028년·2029년 개편 뒤에도 공제율은 80%로 같지만 조건이 거주 중심으로 바뀝니다. 2028년 양도분부터 보유 연 2% + 거주 연 6%, 2029년부터는 거주 연 8%만 인정합니다(2026년 12월 22일 공포, 소득세법 제22151호). 조정대상지역 2주택 이상 중과는 이 계산에 넣지 않았습니다.</p>
+  <p class="calc-example-more">위 <a href="#calc-capital_gains">양도세·장특공 입력 칸</a>에 본인 숫자를 넣어 바꿔 보거나, <a href="/tools/">계산기 17종 전체</a>에서 다른 계산기를 고릅니다.</p>
 </section>
 
   <section class="faq" aria-labelledby="calc-capital_gains-faq">

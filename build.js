@@ -1074,6 +1074,8 @@ const CALC_PROMOS = {
   'june-july-2027-calendar-tax-benefit': ['calc-cartax'],
   'one-home-jeonse-loan-2027': ['calc-jeonse_loan', 'calc-buy_vs_rent'],
   'tax-payment-card-fee-2026': ['calc-card'],
+  // 86차: 노출 상위 글(expiring-points)에 카드 계산기 동선 연결
+  'expiring-points-miles-december-2026': ['calc-card'],
   'sme-employment-income-tax-credit-2026': ['calc-take_home'],
   'year-end-tax-2026-bulk-service-guide': ['calc-card', 'calc-pension'],
   'year-end-tax-refund-timing-2027': ['calc-take_home'],

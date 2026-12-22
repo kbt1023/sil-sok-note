@@ -2231,12 +2231,14 @@ a.fchip {
   }
 
   /* 좁은 화면에서는 메뉴 항목이 한 개라도 더 들어가게 간격을 줄인다. */
+  /* 86차 390px 실측: 5개 항목(연말정산·지원금·카드·포인트·고정지출·계산기)이
+     오른쪽 끝 2px까지 차서 '계산기'가 화면 끝에 붙어 보였다 → 좌우 여백을 8px로 줄여 22px 여유. */
   .nav {
     gap: 2px;
   }
 
   .nav a {
-    padding: 7px 10px;
+    padding: 7px 8px;
   }
 
   /* 검색 버튼: 예시 문구와 '/' 키 안내는 데스크톱 이야기라 좁은 화면에서는 덜어 낸다. */
@@ -4201,6 +4203,85 @@ html.js .calc-nojs {
 
 .calc-how-body li::marker {
   color: var(--accent);
+}
+
+/* 계산기 정적 계산 예시(86차): 자바스크립트 없이도 입력값→결과를 읽는 표 */
+.calc-example {
+  margin: 26px 0 0;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.calc-example h2 {
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.calc-example-lead,
+.calc-example-note,
+.calc-example-more {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.calc-example-tables {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.calc-example .table-wrap {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.calc-example-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.calc-example-table caption {
+  padding-bottom: 6px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.calc-example-table th,
+.calc-example-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.calc-example-table th {
+  width: 56%;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.calc-example-table td {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.calc-example-table td strong {
+  font-weight: 700;
+}
+
+.tools-example-links a {
+  font-weight: 600;
 }
 
 .tools-note {

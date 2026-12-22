@@ -33,7 +33,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=a8c0c85479">
+<link rel="stylesheet" href="/assets/style.css?v=40fe055994">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -99,6 +99,7 @@
     <p class="kicker">일·급여·연금</p>
     <h1 id="calc-unemployment-title">실업급여(구직급여) 예상 수급액</h1>
     <p>2027년 1월 1일 이후 이직하면 하한액이 하루 68,480원으로 오르고 상한 68,100원보다 높아집니다. 이직 전 임금과 나이·가입기간을 넣으면 하루 지급액과 소정급여일수(120~270일)를 곱한 예상 총액을 계산합니다.</p>
+    <p class="tool-intro">2027년 1월 1일 이후 이직분은 실업급여 하한 68,480원이 상한 68,100원보다 높아, 8시간 근로자는 임금과 관계없이 하한을 받습니다. 이 계산기는 월 임금과 나이·고용보험 가입기간을 넣어 1일 구직급여일액과 소정급여일수(120~270일), 예상 총액을 계산합니다.</p>
   </header>
   <form class="calc-form" data-calc="unemployment" novalidate>
     <div class="calc-fields">
@@ -167,6 +168,36 @@
       <p class="calc-src">근거 글: <a href="/unemployment-benefit-2027-limits-guide/">실업급여 2027년 — 하한 68,480원이 상한보다 높아진 이유</a> · 고용보험법 제45조·제46조·제50조·별표 1, 시행령 제68조 · 고용노동부 고시 제2026-60호</p>
     </div>
   </details>
+</section>
+
+  <section class="calc-example" aria-labelledby="calc-unemployment-example">
+  <h2 id="calc-unemployment-example">계산 예시 — 월 임금 300만원·5~10년 가입, 2027년 이직</h2>
+  <p class="calc-example-lead">계산기에 처음 들어 있는 예시 값 그대로입니다. 자바스크립트가 실행되지 않는 환경에서도 이 표의 입력값과 결과를 그대로 읽을 수 있고, 계산기를 열면 같은 숫자가 자동으로 계산됩니다.</p>
+  <div class="calc-example-tables">
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>입력값</caption>
+      <tbody>
+        <tr><th scope="row">이직 전 3개월 월평균 임금</th><td>300만원</td></tr>
+        <tr><th scope="row">1일 소정근로시간</th><td>8시간</td></tr>
+        <tr><th scope="row">이직일 현재 나이</th><td>50세 미만</td></tr>
+        <tr><th scope="row">고용보험 피보험기간</th><td>5~10년</td></tr>
+        <tr><th scope="row">이직 시기</th><td>2027년 1월 1일 이후</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>계산 결과</caption>
+      <tbody>
+        <tr><th scope="row">1일 평균임금(월 임금 ÷ 30)</th><td><strong>100,000원</strong></td></tr>
+        <tr><th scope="row">60% 금액</th><td><strong>60,000원</strong></td></tr>
+        <tr><th scope="row">2027년 하한·상한</th><td><strong>68,480원 / 68,100원</strong></td></tr>
+        <tr><th scope="row">1일 구직급여일액</th><td><strong>68,480원 (하한 적용)</strong></td></tr>
+        <tr><th scope="row">소정급여일수</th><td><strong>210일</strong></td></tr>
+        <tr><th scope="row">예상 구직급여 총액</th><td><strong>1,438만 800원</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="calc-example-note">하한 68,480원이 상한 68,100원보다 380원 높아 8시간 근로자는 임금 수준과 관계없이 하루 68,480원을 받습니다. 실제 수급은 7일 대기와 실업인정일 수만큼 줄어들고, 이직일 다음 날부터 12개월 안에 받아야 합니다. 상한을 하한의 103%(약 70,568원)로 올리는 시행령 개정안은 2026년 12월 13일 기준 공포 전입니다.</p>
+  <p class="calc-example-more">위 <a href="#calc-unemployment">실업급여 예상액 입력 칸</a>에 본인 숫자를 넣어 바꿔 보거나, <a href="/tools/">계산기 17종 전체</a>에서 다른 계산기를 고릅니다.</p>
 </section>
 
   <section class="faq" aria-labelledby="calc-unemployment-faq">

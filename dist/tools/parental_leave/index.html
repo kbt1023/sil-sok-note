@@ -33,7 +33,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=a8c0c85479">
+<link rel="stylesheet" href="/assets/style.css?v=40fe055994">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -99,6 +99,7 @@
     <p class="kicker">일·급여·연금</p>
     <h1 id="calc-parental_leave-title">육아휴직 급여 · 6+6 부모육아휴직제 실수령액 시뮬레이터</h1>
     <p>본인과 배우자의 월 통상임금, 각자의 휴직 개월 수를 넣으면 구간별 상한(1~3개월 250만원·4~6개월 200만원·7개월부터 160만원)과 6+6 부모육아휴직제 상한(250·250·300·350·400·450만원), 한부모 특례(첫 3개월 300만원)를 적용해 부부 합산 수령액과 월별 수령액을 계산합니다. 6+6은 두 사람이 공통으로 쓴 기간에만 상한이 올라가는 것까지 반영했습니다.</p>
+    <p class="tool-intro">육아휴직 급여는 휴직 개월 수에 따라 상한이 250만·200만·160만원으로 내려갑니다. 이 계산기는 본인과 배우자의 월 통상임금·휴직 개월 수를 넣어 월별 수령액과 부부 합산액을 계산하고, 6+6 부모육아휴직제와 한부모 특례도 함께 반영합니다.</p>
   </header>
   <form class="calc-form" data-calc="parental_leave" novalidate>
     <div class="calc-fields">
@@ -165,6 +166,35 @@
       <p class="calc-src">근거 글: <a href="/parental-leave-benefit-2026-2027/">2026~2027 육아휴직 급여 — 첫 3개월 250만원·사후지급금 폐지·6+6</a> · <a href="/childbirth-parental-allowance-2026-2027/">부모급여·아동수당·첫만남이용권 총정리</a> · 고용보험법 제70조, 같은 법 시행령 제95조·제95조의3(2026.9.18 시행), 소득세법 제12조 제3호 마목</p>
     </div>
   </details>
+</section>
+
+  <section class="calc-example" aria-labelledby="calc-parental_leave-example">
+  <h2 id="calc-parental_leave-example">계산 예시 — 부부 통상임금 400만원, 본인 12개월·배우자 6개월</h2>
+  <p class="calc-example-lead">계산기에 처음 들어 있는 예시 값 그대로입니다. 자바스크립트가 실행되지 않는 환경에서도 이 표의 입력값과 결과를 그대로 읽을 수 있고, 계산기를 열면 같은 숫자가 자동으로 계산됩니다.</p>
+  <div class="calc-example-tables">
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>입력값</caption>
+      <tbody>
+        <tr><th scope="row">본인 월 통상임금</th><td>400만원</td></tr>
+        <tr><th scope="row">배우자 월 통상임금</th><td>400만원</td></tr>
+        <tr><th scope="row">본인 휴직 개월 수</th><td>12개월</td></tr>
+        <tr><th scope="row">배우자 휴직 개월 수</th><td>6개월</td></tr>
+        <tr><th scope="row">적용 유형</th><td>일반 (250·200·160만원)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>계산 결과</caption>
+      <tbody>
+        <tr><th scope="row">본인 12개월 수령액</th><td><strong>2,310만원 (월평균 192만 5,000원)</strong></td></tr>
+        <tr><th scope="row">배우자 6개월 수령액</th><td><strong>1,350만원 (월평균 225만원)</strong></td></tr>
+        <tr><th scope="row">부부 합산 육아휴직 급여</th><td><strong>3,660만원</strong></td></tr>
+        <tr><th scope="row">1개월차 수령액(본인+배우자)</th><td><strong>500만원 (250만원 + 250만원)</strong></td></tr>
+        <tr><th scope="row">7개월차 이후 본인 월 수령액</th><td><strong>160만원</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="calc-example-note">1~3개월은 통상임금 100%·상한 250만원, 4~6개월은 100%·상한 200만원, 7개월부터는 통상임금 80%·상한 160만원이고 월 70만원 아래로는 내려가지 않습니다. 2025년 1월 1일 이후 육아휴직분부터 사후지급금이 폐지되어 매달 전액이 지급되며, 이 급여는 소득세법상 비과세 소득입니다.</p>
+  <p class="calc-example-more">위 <a href="#calc-parental_leave">육아휴직 급여·6+6 입력 칸</a>에 본인 숫자를 넣어 바꿔 보거나, <a href="/tools/">계산기 17종 전체</a>에서 다른 계산기를 고릅니다.</p>
 </section>
 
   <section class="faq" aria-labelledby="calc-parental_leave-faq">

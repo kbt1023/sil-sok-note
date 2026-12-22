@@ -33,7 +33,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=a8c0c85479">
+<link rel="stylesheet" href="/assets/style.css?v=40fe055994">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -99,6 +99,7 @@
     <p class="kicker">집·전세·대출</p>
     <h1 id="calc-jeonse_vs_rent-title">전세 vs 월세 2년 총비용·절세 시뮬레이터</h1>
     <p>전세 이자·보증료·자기자본 기회비용에서 전세대출 소득공제 절세를 빼고, 월세 24개월과 보증금 기회비용에서 월세 세액공제를 뺀 뒤 두 값을 나란히 놓습니다. 슬라이더를 끌면 숫자·막대·24개월 누적 그래프가 바로 바뀝니다.</p>
+    <p class="tool-intro">전세와 월세는 매달 나가는 월세만 비교하면 답을 놓칩니다. 전세는 묶인 보증금의 기회비용과 대출 이자·보증료가, 월세는 월세 세액공제가 2년 총비용을 바꿉니다. 이 계산기는 두 조건을 같은 2년 저울에 올려 어느 쪽이 얼마나 유리한지와 같아지는 월세를 계산합니다.</p>
   </header>
   <form class="calc-form" data-calc="jeonse_vs_rent" novalidate>
     <div class="calc-fields">
@@ -187,6 +188,39 @@
       <p class="calc-src">근거 글: <a href="/jeonse-loan-vs-rent-credit-2026/">전세대출 이자 vs 월세 세액공제 2년 손익</a> · <a href="/mortgage-refinance-prepayment-fee-2027/">주담대 갈아타기 vs 중도상환수수료 손익분기</a> · <a href="/housing-deduction-2026-comparison/">주택 공제 3종 비교</a> · <a href="/jeonse-guarantee-hug-hf-sgi-2026/">전세보증금 반환보증 보증료</a></p>
     </div>
   </details>
+</section>
+
+  <section class="calc-example" aria-labelledby="calc-jeonse_vs_rent-example">
+  <h2 id="calc-jeonse_vs_rent-example">계산 예시 — 전세 보증금 2억·월세 70만원, 2년 총비용</h2>
+  <p class="calc-example-lead">계산기에 처음 들어 있는 예시 값 그대로입니다. 자바스크립트가 실행되지 않는 환경에서도 이 표의 입력값과 결과를 그대로 읽을 수 있고, 계산기를 열면 같은 숫자가 자동으로 계산됩니다.</p>
+  <div class="calc-example-tables">
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>입력값</caption>
+      <tbody>
+        <tr><th scope="row">전세보증금</th><td>20,000만원</td></tr>
+        <tr><th scope="row">전세대출 비중</th><td>40%</td></tr>
+        <tr><th scope="row">전세대출 금리(연)</th><td>4.6%</td></tr>
+        <tr><th scope="row">보증료율(연)</th><td>0.13%</td></tr>
+        <tr><th scope="row">월세액</th><td>70만원</td></tr>
+        <tr><th scope="row">월세보증금</th><td>2,000만원</td></tr>
+        <tr><th scope="row">여유자금 예금금리(연)</th><td>3.6%</td></tr>
+        <tr><th scope="row">총급여</th><td>5,500만원</td></tr>
+        <tr><th scope="row">12월 31일 기준 주택 보유</th><td>무주택 세대</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>계산 결과</caption>
+      <tbody>
+        <tr><th scope="row">전세 2년 실질 총비용</th><td><strong>1,439만 1,680원</strong></td></tr>
+        <tr><th scope="row">월세 2년 실질 총비용</th><td><strong>1,516만 2,240원</strong></td></tr>
+        <tr><th scope="row">유리한 쪽</th><td><strong>전세가 77만 560원 유리 (월 3만 2,107원 차이)</strong></td></tr>
+        <tr><th scope="row">같아지는 월세</th><td><strong>월 66만 1,317원</strong></td></tr>
+        <tr><th scope="row">지금 월세와 비교</th><td><strong>3만 8,683원 높음</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="calc-example-note">전세 쪽은 대출 이자 736만원, 보증료 20만 8,000원, 자기자본 12,000만원의 예금 기회비용 730만 9,440원을 더하고 전세대출 소득공제 절세 48만 5,760원을 뺐습니다. 월세 쪽은 24개월 월세 1,680만원과 보증금 기회비용 121만 8,240원에서 월세 세액공제 285만 6,000원을 뺐습니다. 관리비·이사비·보증금 반환 위험은 넣지 않았습니다.</p>
+  <p class="calc-example-more">위 <a href="#calc-jeonse_vs_rent">전세 vs 월세 입력 칸</a>에 본인 숫자를 넣어 바꿔 보거나, <a href="/tools/">계산기 17종 전체</a>에서 다른 계산기를 고릅니다.</p>
 </section>
 
   <section class="faq" aria-labelledby="calc-jeonse_vs_rent-faq">
