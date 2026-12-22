@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* 계산기 정적 '계산 예시' 검증 (86차 신설)
+/* 계산기 정적 '계산 예시' 검증 (86차 신설, 87차 17종 확대)
  *
- * 계산기 10종의 정적 계산 예시 블록(lib/tools-page.js의 example)에 적은 숫자가
+ * 계산기 17종의 정적 계산 예시 블록(lib/tools-page.js의 example)에 적은 숫자가
  * assets/tools.js의 실제 계산 함수 출력과 1원·소수점 단위까지 같은지 대조한다.
  * 예시 입력값은 각 계산기 폼의 기본값과 같아야 하며, 계산 함수에 그 기본값을 넣어
  * 결과 문자열에서 예시 표의 숫자(토큰)가 모두 나타나는지 확인한다.
@@ -114,6 +114,54 @@ const CASES = {
     fields: { wage: '400', spouse_wage: '400', months: '12', spouse_months: '6', type: 'general' },
     selects: { type: 1 },
     tokens: ['2,310만원', '192만 5,000원', '1,350만원', '225만원', '3,660만원', '500만원', '160만원']
+  },
+  card: {
+    fn: 'calcCard',
+    fields: { salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120' },
+    selects: {},
+    tokens: ['250만 5,000원', '1,250만원', '438만원', '187만 5,000원', '202만 5,000원', '48만원', '41만 3,325원']
+  },
+  pension: {
+    fn: 'calcPension',
+    fields: { salary: '5000', saving: '600', irp: '300' },
+    selects: {},
+    tokens: ['16.5%', '600만원', '300만원', '900만원', '148만 5,000원'],
+    variants: [
+      { fields: { salary: '6000', saving: '600', irp: '300' }, tokens: ['13.2%', '118만 8,000원'] }
+    ]
+  },
+  hometown: {
+    fn: 'calcHometown',
+    fields: { gift: '20', disaster: 'no' },
+    selects: { disaster: 1 },
+    tokens: ['10만원', '4만 4,000원', '14만 4,000원', '6만원', '20만 4,000원', '0원'],
+    variants: [
+      { fields: { gift: '30', disaster: 'no' }, tokens: ['16만 500원', '9만원', '25만 500원', '4만 9,500원'] }
+    ]
+  },
+  gift_tax: {
+    fn: 'calcGiftTax',
+    fields: { amount: '30000', relation: 'adult_child', prior: '0', marriage: 'no', rate: '0' },
+    selects: { relation: 1, marriage: 1 },
+    tokens: ['3,880만원', '2억 5,000만원', '4,000만원', '120만원', '1,380만원', '2억 1,739만 1,304원', '0원']
+  },
+  buy_vs_rent: {
+    fn: 'calcBuyVsRent',
+    fields: { price: '60000', deposit: '36000', rent_deposit: '3000', rent: '90', cash: '20000', mortgage: '4.3', jeonse_rate: '4.6', save: '3.6', grow: '2', fee: '0.13', salary: '5500', years: '2', first: 'no', payoff: 'amort', ded: '2000', broker: 'yes' },
+    selects: { years: 1, first: 1, payoff: 1, ded: 1, broker: 1 },
+    tokens: ['2,867만 2,741원', '2,742만 6,880원', '2,038만 7,360원', '828만 5,381원', '2.1%', '2.7%', '660만원', '3,384만 5,391원', '97만 2,480원', '558만 4,489원', '1,472만원', '340만원']
+  },
+  refinance: {
+    fn: 'calcRefinance',
+    fields: { balance: '30000', rate_old: '5.1', rate_new: '4.6', fee_rate: '0.75', remain: '24', elapsed: '12', extra: '40' },
+    selects: {},
+    tokens: ['12만 5,000원', '150만원', '40만원', '190만원', '15.2개월', '300만원', '110만원']
+  },
+  jeonse_loan: {
+    fn: 'calcJeonseLoan',
+    fields: { type: 'normal', region: 'cap', deposit: '20000', income: '4500', own_income: '4500', asset: '3', kids: '0', bank_rate: '4.63', term: '2' },
+    selects: { type: 1, region: 1, kids: 1, term: 1 },
+    tokens: ['3.20%', '1억 2,000만원', '32만원', '46만 3,000원', '768만원', '1,111만 2,000원', '343만 2,000원', '18만원~26만 4,000원']
   }
 };
 
@@ -158,7 +206,7 @@ for (const [slug, c] of Object.entries(CASES)) {
   }
 }
 
-/* 계산기 허브(/tools/)의 문맥 링크에 예시 10종이 모두 걸렸는지 */
+/* 계산기 허브(/tools/)의 문맥 링크에 예시 17종이 모두 걸렸는지 */
 const hub = fs.readFileSync(path.join(ROOT, 'dist', 'tools', 'index.html'), 'utf8');
 ok(hub.includes('tools-example-links'), '허브: 계산 예시 문맥 링크 목록 없음');
 for (const slug of Object.keys(CASES)) {

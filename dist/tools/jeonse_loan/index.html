@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=d92f131135" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=c79ad500b8" as="font" type="font/woff2" crossorigin>
 <title>버팀목 vs 시중은행 계산기 | 실속노트</title>
 <meta name="description" content="버팀목(일반·청년·신혼) 전세대출과 시중은행 전세대출의 자격·금리·한도를 비교합니다. 같은 금액을 빌렸을 때 이자 차이를 계산합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <link rel="canonical" href="https://silsok-note.com/tools/jeonse_loan/">
@@ -33,7 +33,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=c4a2185a84">
+<link rel="stylesheet" href="/assets/style.css?v=250cd81a97">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -99,6 +99,7 @@
     <p class="kicker">집·전세·대출</p>
     <h1 id="calc-jeonse_loan-title">버팀목(일반·청년·신혼) vs 시중은행 전세대출 비교 시뮬레이터</h1>
     <p>임차보증금과 소득·순자산을 넣으면 버팀목 자격을 먼저 판정하고(소득·순자산·보증금 상한), 정책대출의 예상 금리와 최대 한도를 계산해 시중은행 전세대출과 이자를 나란히 놓습니다. 대상 유형·지역·자녀 수를 바꾸면 금리와 한도가 바로 바뀌고, 막대와 월별 누적 이자 차이 그래프가 같이 움직입니다.</p>
+    <p class="tool-intro">전세대출은 정책대출(버팀목)과 시중은행 상품의 자격·금리·한도가 서로 다릅니다. 이 계산기는 보증금과 소득·순자산으로 버팀목 자격을 먼저 판정하고, 같은 금액을 빌렸을 때 정책대출과 시중은행의 월 이자와 기간 이자 차이를 비교합니다.</p>
   </header>
   <form class="calc-form" data-calc="jeonse_loan" novalidate>
     <div class="calc-fields">
@@ -200,7 +201,40 @@
   </details>
 </section>
 
-  
+  <section class="calc-example" aria-labelledby="calc-jeonse_loan-example">
+  <h2 id="calc-jeonse_loan-example">계산 예시 — 보증금 2억원·부부합산 소득 4,500만원, 일반 버팀목 vs 시중은행</h2>
+  <p class="calc-example-lead">계산기에 처음 들어 있는 예시 값 그대로입니다. 자바스크립트가 실행되지 않는 환경에서도 이 표의 입력값과 결과를 그대로 읽을 수 있고, 계산기를 열면 같은 숫자가 자동으로 계산됩니다.</p>
+  <div class="calc-example-tables">
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>입력값</caption>
+      <tbody>
+        <tr><th scope="row">대상 유형</th><td>일반 버팀목</td></tr>
+        <tr><th scope="row">대상 주택 지역</th><td>수도권</td></tr>
+        <tr><th scope="row">임차보증금</th><td>20,000만원(2억원)</td></tr>
+        <tr><th scope="row">부부합산 연소득</th><td>4,500만원</td></tr>
+        <tr><th scope="row">신청인 본인 연소득</th><td>4,500만원</td></tr>
+        <tr><th scope="row">부부합산 순자산</th><td>3억원</td></tr>
+        <tr><th scope="row">미성년 자녀 수</th><td>0명</td></tr>
+        <tr><th scope="row">시중은행 전세대출 금리(연)</th><td>4.63%</td></tr>
+        <tr><th scope="row">대출 기간</th><td>2년</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>계산 결과</caption>
+      <tbody>
+        <tr><th scope="row">버팀목 자격 판정</th><td><strong>신청 가능 (일반 버팀목)</strong></td></tr>
+        <tr><th scope="row">버팀목 적용 금리(연)</th><td><strong>3.20%</strong></td></tr>
+        <tr><th scope="row">버팀목 최대 한도</th><td><strong>1억 2,000만원</strong></td></tr>
+        <tr><th scope="row">월 이자 — 버팀목 / 시중은행</th><td><strong>32만원 / 46만 3,000원</strong></td></tr>
+        <tr><th scope="row">2년 총이자 — 버팀목 / 시중은행</th><td><strong>768만원 / 1,111만 2,000원</strong></td></tr>
+        <tr><th scope="row">2년 이자 차이</th><td><strong>버팀목이 343만 2,000원 적음</strong></td></tr>
+        <tr><th scope="row">보증료(연, 참고)</th><td><strong>18만원~26만 4,000원</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="calc-example-note">소득 4,500만원·순자산 3억원·보증금 2억원이면 일반 버팀목 자격이 됩니다. 한도는 보증금의 70%(1억 4,000만원)와 호당 한도 1억 2,000만원 중 작은 1억 2,000만원이고, 적용 금리는 3.20%입니다. 같은 1억 2,000만원을 2년 만기일시상환으로 빌리면 시중은행 4.63%보다 343만 2,000원을 덜 냅니다. 보증료는 이자와 별도이고 실제 금리·한도는 공단 심사로 정해집니다.</p>
+  <p class="calc-example-more">위 <a href="#calc-jeonse_loan">버팀목 vs 시중은행 입력 칸</a>에 본인 숫자를 넣어 바꿔 보거나, <a href="/tools/">계산기 17종 전체</a>에서 다른 계산기를 고릅니다.</p>
+</section>
 
   <section class="faq" aria-labelledby="calc-jeonse_loan-faq">
     <h2 id="calc-jeonse_loan-faq">자주 묻는 질문</h2>

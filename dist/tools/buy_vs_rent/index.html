@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=d92f131135" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=c79ad500b8" as="font" type="font/woff2" crossorigin>
 <title>매매 vs 전세 vs 월세 계산기 | 실속노트</title>
 <meta name="description" content="매매·전세·월세 세 가지를 2년과 5년 총비용으로 비교합니다. 취득세·보유세·주담대 이자·중개보수와 집값 상승률 시나리오를 함께 넣습니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <link rel="canonical" href="https://silsok-note.com/tools/buy_vs_rent/">
@@ -33,7 +33,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=c4a2185a84">
+<link rel="stylesheet" href="/assets/style.css?v=250cd81a97">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -99,6 +99,7 @@
     <p class="kicker">집·전세·대출</p>
     <h1 id="calc-buy_vs_rent-title">내 집 마련(매매) vs 전세 vs 월세 3-way 총비용 시뮬레이터</h1>
     <p>매매(취득세·주담대 이자·보유세·기회비용−집값 변동), 전세(대출 이자·보증료·기회비용−소득공제), 월세(월세·보증금 기회비용−세액공제)를 같은 조건에서 2년 또는 5년으로 나란히 놓습니다. 슬라이더를 끌면 막대·누적 선 그래프·집값 시나리오 표가 바로 바뀌고, 집값이 연 몇 % 이상 올라야 매매가 유리해지는지도 함께 계산합니다.</p>
+    <p class="tool-intro">매매·전세·월세는 매달 나가는 돈만으로 우열을 가릴 수 없습니다. 이 계산기는 취득세·보유세·대출 이자·중개보수·세제혜택·기회비용과 집값 상승률 시나리오를 같은 기간에 놓고, 2년 또는 5년 뒤 어느 쪽에 가장 적게 나가는지와 매매가 유리해지는 손익분기 상승률을 계산합니다.</p>
   </header>
   <form class="calc-form" data-calc="buy_vs_rent" novalidate>
     <div class="calc-fields">
@@ -244,7 +245,51 @@
   </details>
 </section>
 
-  
+  <section class="calc-example" aria-labelledby="calc-buy_vs_rent-example">
+  <h2 id="calc-buy_vs_rent-example">계산 예시 — 매매가 6억·전세 3억 6,000만·월세 90만원, 2년 비교</h2>
+  <p class="calc-example-lead">계산기에 처음 들어 있는 예시 값 그대로입니다. 자바스크립트가 실행되지 않는 환경에서도 이 표의 입력값과 결과를 그대로 읽을 수 있고, 계산기를 열면 같은 숫자가 자동으로 계산됩니다.</p>
+  <div class="calc-example-tables">
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>입력값</caption>
+      <tbody>
+        <tr><th scope="row">매매가</th><td>60,000만원(6억원)</td></tr>
+        <tr><th scope="row">전세보증금</th><td>36,000만원</td></tr>
+        <tr><th scope="row">월세보증금</th><td>3,000만원</td></tr>
+        <tr><th scope="row">월세액</th><td>90만원</td></tr>
+        <tr><th scope="row">보유 현금(자기자본)</th><td>20,000만원</td></tr>
+        <tr><th scope="row">주담대 금리(연)</th><td>4.3%</td></tr>
+        <tr><th scope="row">전세대출 금리(연)</th><td>4.6%</td></tr>
+        <tr><th scope="row">예금금리(연)</th><td>3.6%</td></tr>
+        <tr><th scope="row">집값 연 상승률 가정</th><td>2%</td></tr>
+        <tr><th scope="row">전세 보증료율(연)</th><td>0.13%</td></tr>
+        <tr><th scope="row">총급여</th><td>5,500만원</td></tr>
+        <tr><th scope="row">비교 기간</th><td>2년</td></tr>
+        <tr><th scope="row">생애최초 취득세 감면</th><td>받지 않음</td></tr>
+        <tr><th scope="row">주담대 상환 방식</th><td>원리금균등(30년)</td></tr>
+        <tr><th scope="row">주담대 이자 소득공제 한도</th><td>2,000만원</td></tr>
+        <tr><th scope="row">중개보수 포함</th><td>포함(법정 상한요율)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>계산 결과</caption>
+      <tbody>
+        <tr><th scope="row">매매 2년 순비용</th><td><strong>2,867만 2,741원</strong></td></tr>
+        <tr><th scope="row">전세 2년 순비용</th><td><strong>2,742만 6,880원</strong></td></tr>
+        <tr><th scope="row">월세 2년 순비용</th><td><strong>2,038만 7,360원</strong></td></tr>
+        <tr><th scope="row">가장 유리한 쪽</th><td><strong>월세 (가장 비싼 쪽보다 828만 5,381원 적음)</strong></td></tr>
+        <tr><th scope="row">손익분기 상승률</th><td><strong>전세 대비 연 2.1%, 월세 대비 연 2.7%</strong></td></tr>
+        <tr><th scope="row">매매 취득세·지방교육세</th><td><strong>660만원</strong></td></tr>
+        <tr><th scope="row">매매 주담대 이자(원리금균등 30년)</th><td><strong>3,384만 5,391원</strong></td></tr>
+        <tr><th scope="row">매매 보유세</th><td><strong>97만 2,480원</strong></td></tr>
+        <tr><th scope="row">매매 주담대 이자 소득공제 절세</th><td><strong>558만 4,489원</strong></td></tr>
+        <tr><th scope="row">전세대출 이자</th><td><strong>1,472만원</strong></td></tr>
+        <tr><th scope="row">월세 세액공제</th><td><strong>340만원</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="calc-example-note">매매는 취득세·지방교육세 660만원, 주담대 이자 3,384만 5,391원, 보유세 97만 2,480원, 기회비용 1,218만 2,400원, 중개보수 489만 6,960원을 더하고 이자 소득공제 절세 558만 4,489원과 집값 상승분 2,424만원을 뺐습니다. 전세는 대출 이자 1,472만원·보증료 41만 6,000원·기회비용, 월세는 24개월 월세 2,160만원에서 세액공제 340만원을 뺀 값입니다. 집값이 연 2% 오르면 월세가 가장 유리하고, 매매가 전세보다 유리해지려면 연 2.1%, 월세보다 유리해지려면 연 2.7% 이상 올라야 합니다.</p>
+  <p class="calc-example-more">위 <a href="#calc-buy_vs_rent">매매 vs 전세 vs 월세 입력 칸</a>에 본인 숫자를 넣어 바꿔 보거나, <a href="/tools/">계산기 17종 전체</a>에서 다른 계산기를 고릅니다.</p>
+</section>
 
   <section class="faq" aria-labelledby="calc-buy_vs_rent-faq">
     <h2 id="calc-buy_vs_rent-faq">자주 묻는 질문</h2>

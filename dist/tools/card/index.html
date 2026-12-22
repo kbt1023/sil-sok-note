@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=d92f131135" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=c79ad500b8" as="font" type="font/woff2" crossorigin>
 <title>카드 소득공제 계산기 — 총급여 25% 문턱·자녀 1명 350만·2명 400만원 한도 | 실속노트</title>
 <meta name="description" content="총급여 5,000만원·신용 1,400만·체크 600만·대중교통 120만이면 소득공제는 250만 5,000원입니다. 25% 문턱, 신용 15%·체크 30%·전통시장·대중교통 40%와 2026년 한도(자녀 1명 350만·2명 이상 400만원)를 반영합니다.">
 <link rel="canonical" href="https://silsok-note.com/tools/card/">
@@ -33,7 +33,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=c4a2185a84">
+<link rel="stylesheet" href="/assets/style.css?v=250cd81a97">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -99,6 +99,7 @@
     <p class="kicker">연말정산·세금</p>
     <h1 id="calc-card-title">신용·체크카드 소득공제</h1>
     <p>총급여의 25%를 넘긴 사용액에 결제 수단별 공제율(신용 15%, 체크·현금영수증 30%, 전통시장·대중교통 40%)을 적용하고, 2026년 기본한도(자녀 1명 350만·2명 이상 400만원)와 전통시장·대중교통 추가한도까지 반영합니다.</p>
+    <p class="tool-intro">카드 소득공제는 쓴 금액 전부가 아니라 총급여의 25%를 넘긴 부분에만 붙습니다. 이 계산기는 결제 수단별 사용액을 넣으면 공제율이 낮은 신용카드부터 문턱을 채우는 순서와 자녀 수에 따른 기본한도, 전통시장·대중교통 추가한도까지 반영해 소득공제액과 세율 구간별 절세액을 계산합니다.</p>
   </header>
   <form class="calc-form" data-calc="card" novalidate>
     <div class="calc-fields">
@@ -162,7 +163,37 @@
   </details>
 </section>
 
-  
+  <section class="calc-example" aria-labelledby="calc-card-example">
+  <h2 id="calc-card-example">계산 예시 — 총급여 5,000만원, 신용 1,400만·체크 600만·대중교통 120만원</h2>
+  <p class="calc-example-lead">계산기에 처음 들어 있는 예시 값 그대로입니다. 자바스크립트가 실행되지 않는 환경에서도 이 표의 입력값과 결과를 그대로 읽을 수 있고, 계산기를 열면 같은 숫자가 자동으로 계산됩니다.</p>
+  <div class="calc-example-tables">
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>입력값</caption>
+      <tbody>
+        <tr><th scope="row">총급여</th><td>5,000만원</td></tr>
+        <tr><th scope="row">기본공제 대상 자녀 수</th><td>0명</td></tr>
+        <tr><th scope="row">신용카드</th><td>1,400만원</td></tr>
+        <tr><th scope="row">체크카드·현금영수증</th><td>600만원</td></tr>
+        <tr><th scope="row">전통시장</th><td>0만원</td></tr>
+        <tr><th scope="row">대중교통</th><td>120만원</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>계산 결과</caption>
+      <tbody>
+        <tr><th scope="row">최저사용금액(총급여 25%)</th><td><strong>1,250만원</strong></td></tr>
+        <tr><th scope="row">공제율 적용 전 계산</th><td><strong>438만원</strong></td></tr>
+        <tr><th scope="row">문턱 차감액</th><td><strong>187만 5,000원</strong></td></tr>
+        <tr><th scope="row">기본한도 적용(300만원 이내)</th><td><strong>202만 5,000원</strong></td></tr>
+        <tr><th scope="row">전통시장·대중교통 추가한도(200만원 이내)</th><td><strong>48만원</strong></td></tr>
+        <tr><th scope="row">예상 소득공제액</th><td><strong>250만 5,000원</strong></td></tr>
+        <tr><th scope="row">세율 15% 구간 절세액(지방소득세 포함)</th><td><strong>41만 3,325원</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="calc-example-note">신용카드 1,400만×15%=210만, 체크 600만×30%=180만, 대중교통 120만×40%=48만 합이 438만원이지만, 총급여 25% 문턱 1,250만원을 신용카드 사용분으로 먼저 채우면 187만 5,000원이 빠집니다. 남은 기본분 202만 5,000원에 추가한도 48만원을 더한 250만 5,000원이 소득공제액입니다. 자녀가 1명이면 기본한도가 350만원으로 늘어납니다. 소득공제는 과세표준을 줄이는 제도라 실제 절세액은 본인 세율 구간에 따라 달라집니다.</p>
+  <p class="calc-example-more">위 <a href="#calc-card">카드 소득공제 입력 칸</a>에 본인 숫자를 넣어 바꿔 보거나, <a href="/tools/">계산기 17종 전체</a>에서 다른 계산기를 고릅니다.</p>
+</section>
 
   <section class="faq" aria-labelledby="calc-card-faq">
     <h2 id="calc-card-faq">자주 묻는 질문</h2>

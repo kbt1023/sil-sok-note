@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=d92f131135" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=c79ad500b8" as="font" type="font/woff2" crossorigin>
 <title>주담대 갈아타기 계산기 | 실속노트</title>
 <meta name="description" content="주담대를 더 낮은 금리로 갈아탈 때 중도상환수수료와 부대비용을 회수하는 데 걸리는 개월을 계산합니다. 은행별 수수료율 프리셋과 3년 룰을 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <link rel="canonical" href="https://silsok-note.com/tools/refinance/">
@@ -33,7 +33,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=c4a2185a84">
+<link rel="stylesheet" href="/assets/style.css?v=250cd81a97">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -99,6 +99,7 @@
     <p class="kicker">집·전세·대출</p>
     <h1 id="calc-refinance-title">주담대 갈아타기 vs 중도상환수수료 손익분기 시뮬레이터</h1>
     <p>기존 대출을 갚을 때 내는 중도상환수수료와 새 대출 부대비용이, 매달 아끼는 이자로 언제 회수되는지 계산합니다. 잔액·두 금리·수수료율·남은 기간을 넣으면 손익분기 개월, 총 순이익, 비용선과 누적 절감선이 만나는 그래프, 금리차별 시나리오가 바로 바뀝니다. 은행 프리셋 버튼으로 2026년 공시 수수료율을 넣을 수 있습니다.</p>
+    <p class="tool-intro">주담대를 더 낮은 금리로 갈아탈 때는 중도상환수수료와 부대비용을 먼저 내고, 매달 아끼는 이자로 그 돈을 되찾는 기간이 생깁니다. 이 계산기는 잔액·두 금리·수수료율·남은 기간을 넣으면 손익분기 개월과 남은 기간 순이익, 금리차별 시나리오를 계산합니다.</p>
   </header>
   <form class="calc-form" data-calc="refinance" novalidate>
     <div class="calc-fields">
@@ -198,7 +199,38 @@
   </details>
 </section>
 
-  
+  <section class="calc-example" aria-labelledby="calc-refinance-example">
+  <h2 id="calc-refinance-example">계산 예시 — 잔액 3억원, 5.1% → 4.6%로 갈아탈 때</h2>
+  <p class="calc-example-lead">계산기에 처음 들어 있는 예시 값 그대로입니다. 자바스크립트가 실행되지 않는 환경에서도 이 표의 입력값과 결과를 그대로 읽을 수 있고, 계산기를 열면 같은 숫자가 자동으로 계산됩니다.</p>
+  <div class="calc-example-tables">
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>입력값</caption>
+      <tbody>
+        <tr><th scope="row">대출 잔액</th><td>30,000만원(3억원)</td></tr>
+        <tr><th scope="row">기존 금리(연)</th><td>5.1%</td></tr>
+        <tr><th scope="row">갈아탈 금리(연)</th><td>4.6%</td></tr>
+        <tr><th scope="row">중도상환수수료율</th><td>0.75%</td></tr>
+        <tr><th scope="row">남은 기간</th><td>24개월</td></tr>
+        <tr><th scope="row">대출 받은 뒤 지난 기간</th><td>12개월</td></tr>
+        <tr><th scope="row">부대비용</th><td>40만원</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>계산 결과</caption>
+      <tbody>
+        <tr><th scope="row">월 이자 절감액</th><td><strong>12만 5,000원</strong></td></tr>
+        <tr><th scope="row">중도상환수수료</th><td><strong>150만원</strong></td></tr>
+        <tr><th scope="row">부대비용</th><td><strong>40만원</strong></td></tr>
+        <tr><th scope="row">한 번에 내는 돈</th><td><strong>190만원</strong></td></tr>
+        <tr><th scope="row">손익분기</th><td><strong>15.2개월</strong></td></tr>
+        <tr><th scope="row">남은 기간 이자 절감 합계</th><td><strong>300만원</strong></td></tr>
+        <tr><th scope="row">남은 24개월 기준 순이익</th><td><strong>110만원</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="calc-example-note">금리차 0.5%포인트면 3억원 기준 월 12만 5,000원을 아낍니다. 중도상환수수료는 3억원×0.75%×(남은 24개월÷36개월)=150만원이고 부대비용 40만원을 더한 190만원을 15.2개월에 회수합니다. 남은 24개월 동안 300만원을 아껴 110만원이 남지만, 금리차가 0.3%포인트면 24개월 안에 회수하지 못해 10만원 손해가 됩니다.</p>
+  <p class="calc-example-more">위 <a href="#calc-refinance">주담대 갈아타기 입력 칸</a>에 본인 숫자를 넣어 바꿔 보거나, <a href="/tools/">계산기 17종 전체</a>에서 다른 계산기를 고릅니다.</p>
+</section>
 
   <section class="faq" aria-labelledby="calc-refinance-faq">
     <h2 id="calc-refinance-faq">자주 묻는 질문</h2>

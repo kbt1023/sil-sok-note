@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=d92f131135" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/silsok-sans.woff2?v=c79ad500b8" as="font" type="font/woff2" crossorigin>
 <title>연금저축·IRP 세액공제 계산기 | 실속노트</title>
 <meta name="description" content="연금저축 600만원, IRP와 합쳐 900만원까지 넣었을 때 돌려받는 세액공제액을 계산합니다. 총급여 5,500만원 기준 16.5%·13.2%를 지방소득세까지 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다. 확인일 2026년 12월 14일.">
 <link rel="canonical" href="https://silsok-note.com/tools/pension/">
@@ -33,7 +33,7 @@
 <script>
 (function(){try{var s=localStorage.getItem('sn-theme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('sn-read')==='large')document.documentElement.setAttribute('data-read','large');}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=c4a2185a84">
+<link rel="stylesheet" href="/assets/style.css?v=250cd81a97">
 <meta name="google-site-verification" content="AeYw6KyDXkEG9TDzdvyw4D8BSB3k7hG3YXOVgzF5kvA">
 <meta name="naver-site-verification" content="8642771de0f506c7048d12cb54c2c306ffaad46b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7862877645070914" crossorigin="anonymous"></script>
@@ -99,6 +99,7 @@
     <p class="kicker">연말정산·세금</p>
     <h1 id="calc-pension-title">연금저축·IRP 세액공제</h1>
     <p>총급여 5,500만원 이하 16.5%, 초과 13.2%(지방소득세 포함)를 낸 돈에 곱해 산출세액에서 바로 빼 줍니다. 연금저축은 600만원, IRP와 합치면 900만원까지 인정됩니다.</p>
+    <p class="tool-intro">연금저축과 IRP에 넣은 돈은 낸 해의 세금에서 바로 빼 주는 세액공제 대상입니다. 이 계산기는 납입액을 계좌별로 나눠 넣으면 연금저축 600만원·합산 900만원 한도와 총급여 5,500만원을 기준으로 갈리는 공제율(16.5%·13.2%)을 적용해 돌려받을 금액을 계산합니다.</p>
   </header>
   <form class="calc-form" data-calc="pension" novalidate>
     <div class="calc-fields">
@@ -146,7 +147,32 @@
   </details>
 </section>
 
-  
+  <section class="calc-example" aria-labelledby="calc-pension-example">
+  <h2 id="calc-pension-example">계산 예시 — 총급여 5,000만원, 연금저축 600만·IRP 300만원</h2>
+  <p class="calc-example-lead">계산기에 처음 들어 있는 예시 값 그대로입니다. 자바스크립트가 실행되지 않는 환경에서도 이 표의 입력값과 결과를 그대로 읽을 수 있고, 계산기를 열면 같은 숫자가 자동으로 계산됩니다.</p>
+  <div class="calc-example-tables">
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table">
+      <caption>입력값</caption>
+      <tbody>
+        <tr><th scope="row">총급여</th><td>5,000만원</td></tr>
+        <tr><th scope="row">연금저축 납입액</th><td>600만원</td></tr>
+        <tr><th scope="row">IRP·DC 추가납입</th><td>300만원</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" role="region" aria-label="본문 표" tabindex="0"><table class="calc-example-table" data-sortable>
+      <caption>계산 결과</caption>
+      <tbody>
+        <tr><th scope="row">적용 공제율</th><td><strong>16.5% (지방소득세 포함)</strong></td></tr>
+        <tr><th scope="row">연금저축 인정액</th><td><strong>600만원</strong></td></tr>
+        <tr><th scope="row">IRP 인정액</th><td><strong>300만원</strong></td></tr>
+        <tr><th scope="row">공제 대상 납입액</th><td><strong>900만원</strong></td></tr>
+        <tr><th scope="row">예상 세액공제액</th><td><strong>148만 5,000원</strong></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="calc-example-note">총급여 5,500만원 이하면 낸 돈의 16.5%(지방소득세 포함)를 돌려받습니다. 같은 900만원을 총급여 6,000만원인 해에 넣으면 공제율이 13.2%로 내려가 118만 8,000원이 됩니다. 연금저축에 900만원을 몰아 넣으면 600만원만 인정되어 49만 5,000원을 덜 돌려받으니, 남은 300만원은 IRP에 나눠 넣습니다.</p>
+  <p class="calc-example-more">위 <a href="#calc-pension">연금저축·IRP 세액공제 입력 칸</a>에 본인 숫자를 넣어 바꿔 보거나, <a href="/tools/">계산기 17종 전체</a>에서 다른 계산기를 고릅니다.</p>
+</section>
 
   <section class="faq" aria-labelledby="calc-pension-faq">
     <h2 id="calc-pension-faq">자주 묻는 질문</h2>

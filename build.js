@@ -1041,7 +1041,7 @@ const CALC_PROMOS = {
   'jeonse-guarantee-hug-hf-sgi-2026': ['calc-jeonse_vs_rent'],
   'salary-take-home-2026-2027': ['calc-take_home', 'calc-pension'],
   'severance-vs-retirement-pension-irp-2026': ['calc-severance_tax', 'calc-irp', 'calc-health_insurance', 'calc-pension'],
-  'wage-total-report-2027-four-insurances': ['calc-unemployment', 'calc-health_insurance'],
+  'wage-total-report-2027-four-insurances': ['calc-take_home', 'calc-unemployment', 'calc-health_insurance'],
   'dual-income-couple-deduction-allocation-2026': ['calc-take_home', 'calc-card'],
   'buy-vs-jeonse-vs-rent-2026': ['calc-buy_vs_rent'],
   'housing-subscription-dream-2026-2027': ['calc-buy_vs_rent'],
@@ -1080,7 +1080,9 @@ const CALC_PROMOS = {
   'year-end-tax-2026-bulk-service-guide': ['calc-card', 'calc-pension'],
   'year-end-tax-refund-timing-2027': ['calc-take_home'],
   'year-end-tax-schedule-2027': ['calc-card', 'calc-pension'],
-  'child-tax-credit-childcare-allowance-2026': ['calc-take_home']
+  'child-tax-credit-childcare-allowance-2026': ['calc-take_home', 'calc-card'],
+  // 87차: 노출 상위 잔여 글(earned-child·wage-total) 계산기 동선 보강
+  'earned-child-tax-credit-2026': ['calc-take_home']
 };
 
 function calcPromo(post) {
