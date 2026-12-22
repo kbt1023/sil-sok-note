@@ -489,6 +489,36 @@ const MINI = [
       { fn: 'calcCapitalGains', fields: { cost: '110000', amount: '150000', expense: '0', hold: '10', reside: '10', mode: 'single' }, selects: { mode: 1 }, tokens: ['4억원', '20.00%', '8,000만원', '80%', '보유 40% + 거주 40%', '6,400만원', '1,600만원', '250만원', '1,350만원', '81만원', '8만 1,000원', '89만 1,000원'] }
     ],
     htmlTokens: ['4억원', '20.00%', '8,000만원', '6,400만원', '1,600만원', '1,350만원', '81만원', '8만 1,000원', '89만 1,000원']
+  },
+  {
+    post: 'donation-tax-credit-2026',
+    heading: '10초 미니 계산 — 고향사랑기부 30만원이면 세액공제 16만 500원, 답례품까지 25만 500원',
+    href: '/tools/hometown/',
+    runs: [
+      { fn: 'calcHometown', fields: { gift: '30', disaster: 'no' }, selects: { disaster: 1 }, tokens: ['10만원', '4만 4,000원', '1만 6,500원', '16만 500원', '9만원', '25만 500원', '4만 9,500원'] },
+      { fn: 'calcHometown', fields: { gift: '20', disaster: 'no' }, selects: { disaster: 1 }, tokens: ['14만 4,000원', '6만원', '20만 4,000원'] }
+    ],
+    htmlTokens: ['16만 500원', '4만 4,000원', '1만 6,500원', '9만원', '25만 500원', '4만 9,500원', '14만 4,000원', '20만 4,000원']
+  },
+  {
+    post: 'card-discount-vs-spending-requirement-2026',
+    heading: '10초 미니 계산 — 총급여 5,000만원·신용카드 1,500만원이면 소득공제 37만 5,000원',
+    href: '/tools/card/',
+    runs: [
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '1500', check: '0', market: '0', transit: '0' }, selects: {}, tokens: ['37만 5,000원', '1,250만원', '5만 6,250원', '6만 1,875원'] },
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '2000', check: '0', market: '0', transit: '0' }, selects: {}, tokens: ['112만 5,000원', '16만 8,750원', '18만 5,625원'] },
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '1000', check: '1000', market: '0', transit: '0' }, selects: {}, tokens: ['225만원', '78만 7,500원', '86만 6,250원'] }
+    ],
+    htmlTokens: ['37만 5,000원', '1,250만원', '5만 6,250원', '6만 1,875원', '112만 5,000원', '16만 8,750원', '18만 5,625원', '225만원', '78만 7,500원', '86만 6,250원']
+  },
+  {
+    post: 'mid-year-resignation-tax-refund-2026',
+    heading: '10초 미니 계산 — 퇴직금 3,000만원·근속 5년이면 일시금 퇴직소득세 85만 2,500원',
+    href: '/tools/severance_tax/',
+    runs: [
+      { fn: 'calcSeveranceTax', fields: { pay: '3000', years: '5', rate: '0', period: '10' }, selects: { period: 1 }, tokens: ['500만원', '6,000만원', '3,920만원', '2,080만원', '186만원', '77만 5,000원', '7만 7,500원', '85만 2,500원', '2,914만 7,500원', '59만 6,750원', '25만 5,750원', '2,940만 3,250원'] }
+    ],
+    htmlTokens: ['500만원', '6,000만원', '3,920만원', '2,080만원', '186만원', '77만 5,000원', '7만 7,500원', '85만 2,500원', '2,914만 7,500원', '59만 6,750원', '25만 5,750원', '2,940만 3,250원']
   }
 ]
 for (const c of MINI) {

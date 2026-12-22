@@ -1322,6 +1322,55 @@ def check_cycle97_blocks():
             errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
 
 
+def check_cycle98_blocks():
+    """98차 신설 --- '내 경우 이렇게 갈립니다' 판단 표 4편과 '10초 미니 계산' 3편을 본다.
+
+    B-2738: jeonse-loan-bultimmok-vs-bank-2026·mortgage-refinance-prepayment-fee-2027·
+    donation-tax-credit-2026·car-tax-prepayment-january-2027의 판단 표 절(H2)과 그 안의 표·링크.
+    '10초 미니 계산' 확대: donation-tax-credit-2026·card-discount-vs-spending-requirement-2026·
+    mid-year-resignation-tax-refund-2026의 미니 계산 H3와 계산기 직결 링크.
+    """
+    judgment = [
+        ("jeonse-loan-bultimmok-vs-bank-2026", ("/tools/jeonse_loan/", "/tools/jeonse_vs_rent/")),
+        ("mortgage-refinance-prepayment-fee-2027", ("/tools/refinance/", "/tools/jeonse_vs_rent/")),
+        ("donation-tax-credit-2026", ("/tools/hometown/", "/hometown-donation-2026-2027-tax-credit/")),
+        ("car-tax-prepayment-january-2027", ("/tools/cartax/",)),
+    ]
+    for slug, tools in judgment:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            continue
+        block = m.group(0)
+        if "<table" not in block:
+            errors.append(f"/{slug}/: 판단 표 절에 표가 없다")
+        for tool in tools:
+            if f'href="{tool}"' not in block:
+                errors.append(f"/{slug}/: 판단 표 절에 {tool} 링크 없음")
+    mini = [
+        ("donation-tax-credit-2026", "/tools/hometown/"),
+        ("card-discount-vs-spending-requirement-2026", "/tools/card/"),
+        ("mid-year-resignation-tax-refund-2026", "/tools/severance_tax/"),
+    ]
+    for slug, tool in mini:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h3[^>]*>10초 미니 계산([\s\S]*?)(?=<h2|<h3|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '10초 미니 계산' 블록 없음")
+            continue
+        if f'href="{tool}"' not in m.group(0):
+            errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -2527,6 +2576,7 @@ def main():
     check_cycle95_blocks()
     check_cycle96_blocks()
     check_cycle97_blocks()
+    check_cycle98_blocks()
     check_touch44_66()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
