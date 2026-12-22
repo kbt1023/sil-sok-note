@@ -426,8 +426,39 @@ const MINI = [
       { fn: 'calcCartax', fields: { annual: '52', when: 'sep' }, selects: { when: 1 }, tokens: ['1.25%', '92일치', '6,500원', '51만 3,500원'] }
     ],
     htmlTokens: ['4.58%', '2만 3,790원', '49만 6,210원', '3.77%', '1만 9,580원', '50만 420원', '2.50%', '1만 3,000원', '50만 7,000원', '1.25%', '6,500원', '51만 3,500원']
+  },
+  {
+    post: 'year-end-tax-deduction-limits-2026',
+    heading: '10초 미니 계산 — 총급여 5,000만원, 신용 1,400만·체크 600만·대중교통 120만원이면',
+    href: '/tools/card/',
+    runs: [
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['250만 5,000원', '1,250만원', '438만원', '187만 5,000원', '202만 5,000원', '48만원', '300만원', '200만원', '37만 5,750원', '41만 3,325원'] }
+    ],
+    htmlTokens: ['250만 5,000원', '1,250만원', '438만원', '187만 5,000원', '202만 5,000원', '48만원', '37만 5,750원', '41만 3,325원']
+  },
+  {
+    post: 'dual-income-couple-deduction-allocation-2026',
+    heading: '10초 미니 계산 — 같은 카드 2,500만원, 남편 8,000만원 카드면 75만원·아내 3,500만원 카드면 243만 7,500원',
+    href: '/tools/card/',
+    runs: [
+      { fn: 'calcCard', fields: { salary: '8000', kids: '0', credit: '2500', check: '0', market: '0', transit: '0' }, selects: {}, tokens: ['75만원', '2,000만원', '375만원', '300만원', '250만원'] },
+      { fn: 'calcCard', fields: { salary: '3500', kids: '0', credit: '2500', check: '0', market: '0', transit: '0' }, selects: {}, tokens: ['243만 7,500원', '875만원', '131만 2,500원', '375만원', '300만원'] }
+    ],
+    htmlTokens: ['75만원', '243만 7,500원', '168만 7,500원', '36만 5,625원', '18만원', '2,000만원', '875만원']
+  },
+  {
+    post: 'dependent-deduction-card-mistakes-2026',
+    heading: '10초 미니 계산 — 같은 2,000만원, 남편 카드 75만원 vs 아내 카드 187만 5,000원',
+    href: '/tools/card/',
+    runs: [
+      { fn: 'calcCard', fields: { salary: '6000', kids: '0', credit: '2000', check: '0', market: '0', transit: '0' }, selects: {}, tokens: ['75만원', '1,500만원', '300만원', '225만원'] },
+      { fn: 'calcCard', fields: { salary: '3000', kids: '0', credit: '2000', check: '0', market: '0', transit: '0' }, selects: {}, tokens: ['187만 5,000원', '750만원', '112만 5,000원'] },
+      { fn: 'calcCard', fields: { salary: '6000', kids: '0', credit: '1000', check: '0', market: '0', transit: '0' }, selects: {}, tokens: ['0원', '500만원', '1,500만원', '1,000만원'] },
+      { fn: 'calcCard', fields: { salary: '3000', kids: '0', credit: '1000', check: '0', market: '0', transit: '0' }, selects: {}, tokens: ['37만 5,000원', '750만원', '112만 5,000원'] }
+    ],
+    htmlTokens: ['75만원', '187만 5,000원', '37만 5,000원', '1,500만원', '750만원', '500만원', '150만원']
   }
-];
+]
 for (const c of MINI) {
   for (const run of c.runs) {
     const out = strip(T[run.fn](form(run.fields, run.selects)));
