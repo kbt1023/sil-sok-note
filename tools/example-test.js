@@ -362,6 +362,37 @@ const MINI = [
       { fn: 'calcJeonse', fields: { deposit: '20000', loan_share: '40', loan_rate: '4.6', guarantee_fee: '0.13', rent: '50', rent_deposit: '2000', save_rate: '3.6', salary: '5500', homes: 'none' }, selects: { homes: 1 }, tokens: ['1,117만 8,240원', '204만원'] }
     ],
     htmlTokens: ['1,516만 2,240원', '1,117만 8,240원', '285만 6,000원', '204만원', '398만 4,000원', '480만원', '81만 6,000원', '2,000만원', '5,500만원']
+  },
+  {
+    post: 'child-tax-credit-childcare-allowance-2026',
+    heading: '10초 미니 계산 — 총급여 5,000만원·신용카드 2,200만원이면 자녀 1명이 한도를 얼마나 늘려 주나',
+    href: '/tools/card/',
+    runs: [
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '2200', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['348만원', '기본한도 적용(300만원 이내)', '48만원'] },
+      { fn: 'calcCard', fields: { salary: '5000', kids: '1', credit: '2200', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['370만 5,000원', '350만원', '48만원'] },
+      { fn: 'calcCard', fields: { salary: '5000', kids: '1', credit: '2500', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['398만원', '350만원'] }
+    ],
+    htmlTokens: ['348만원', '370만 5,000원', '22만 5,000원', '398만원', '50만원', '2,200만원', '2,500만원']
+  },
+  {
+    post: 'hometown-donation-2026-2027-tax-credit',
+    heading: '10초 미니 계산 — 같은 50만원, 특별재난지역이면 세액공제가 얼마나 커지나',
+    href: '/tools/hometown/',
+    runs: [
+      { fn: 'calcHometown', fields: { gift: '50', disaster: 'no' }, selects: { disaster: 1 }, tokens: ['19만 3,500원', '15만원', '34만 3,500원'] },
+      { fn: 'calcHometown', fields: { gift: '50', disaster: 'yes' }, selects: { disaster: 1 }, tokens: ['24만 3,000원', '15만원', '39만 3,000원', '33%'] }
+    ],
+    htmlTokens: ['19만 3,500원', '34만 3,500원', '24만 3,000원', '39만 3,000원', '4만 9,500원']
+  },
+  {
+    post: 'gift-tax-family-loan-2026-2027',
+    heading: '10초 미니 계산 — 3억원을 무이자로 빌리면 바로 증여와 차용증이 얼마나 갈리나',
+    href: '/tools/gift_tax/',
+    runs: [
+      { fn: 'calcGiftTax', fields: { amount: '30000', relation: 'adult_child', prior: '5000', marriage: 'no', rate: '0' }, selects: { relation: 1, marriage: 1 }, tokens: ['133만 8,600원', '4,850만원', '4,716만 1,400원', '1,380만원'] },
+      { fn: 'calcGiftTax', fields: { amount: '30000', relation: 'adult_child', prior: '0', marriage: 'no', rate: '0' }, selects: { relation: 1, marriage: 1 }, tokens: ['3,880만원', '0원', '1,380만원', '2억 1,739만 1,304원'] }
+    ],
+    htmlTokens: ['133만 8,600원', '4,850만원', '4,716만 1,400원', '3,880만원', '2억 1,739만 1,304원']
   }
 ];
 for (const c of MINI) {
