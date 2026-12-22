@@ -1061,7 +1061,14 @@ const CALC_PROMOS = {
   'capital-gains-deduction-2028': ['calc-capital_gains', 'calc-buy_vs_rent'],
   'inheritance-tax-deduction-2026-2027': ['calc-gift_tax', 'calc-capital_gains'],
   'temporary-two-home-capital-gains-2026': ['calc-capital_gains', 'calc-gift_tax', 'calc-buy_vs_rent'],
-  'newborn-jeonse-loan-vs-guarantee-2026': ['calc-jeonse_loan']
+  'newborn-jeonse-loan-vs-guarantee-2026': ['calc-jeonse_loan'],
+  // 82차: 주제가 맞는 미연결 글(한도 총정리·기부금·4대보험·국민연금·최저임금·2027 허브)에 계산기 동선 연결
+  '2027-changes-summary': ['calc-take_home', 'calc-card', 'calc-pension'],
+  'year-end-tax-deduction-limits-2026': ['calc-card', 'calc-pension'],
+  'donation-tax-credit-2026': ['calc-hometown'],
+  'four-insurances-rates-2027': ['calc-take_home'],
+  'national-pension-premium-10-percent-2027': ['calc-take_home'],
+  'minimum-wage-2027-hourly-monthly': ['calc-take_home']
 };
 
 function calcPromo(post) {

@@ -431,6 +431,10 @@ OFFICIAL_HOSTS = {
     # 신청 자격·방법·보도자료와 국민연금법 공포 안내의 원문이다
     # (65차 2026-12-20 추가 — national-pension-first-premium-2027 글).
     "nps.or.kr",
+    # onnuri.gift: 소상공인시장진흥공단이 운영하는 온누리상품권 공식 누리집.
+    # 지류 온누리상품권 카드결제 제한 시행안내(2026.12.22.) 공지 원문이다
+    # (82차 2026-12-22 추가 — regional-voucher-onnuri-voucher-2027 글).
+    "onnuri.gift",
 }
 
 
