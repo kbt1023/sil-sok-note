@@ -247,6 +247,34 @@ const MINI = [
       { fn: 'calcPension', fields: { salary: '5000', saving: '600', irp: '300' }, selects: {}, tokens: ['148만 5,000원'] }
     ],
     htmlTokens: ['99만원', '148만 5,000원', '49만 5,000원']
+  },
+  {
+    post: 'four-insurances-rates-2027',
+    heading: '10초 미니 계산 — 연봉 3,600만원(월 300만원)이면 4대보험이 얼마나 오르나',
+    href: '/tools/take_home/',
+    runs: [
+      { fn: 'calcTakeHome', fields: { salary: '3600', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['349만 8,258원', '29만 1,521원', '259만 1,970원'] },
+      { fn: 'calcTakeHome', fields: { salary: '3600', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['359만 8,094원', '29만 9,841원', '258만 4,888원', '7,082원'] }
+    ],
+    htmlTokens: ['29만 1,521원', '29만 9,841원', '349만 8,258원', '359만 8,094원', '259만 1,970원', '258만 4,888원', '7,082원']
+  },
+  {
+    post: 'severance-vs-retirement-pension-irp-2026',
+    heading: '10초 미니 계산 — 퇴직금 5,000만원·근속 10년, 일시금과 연금',
+    href: '/tools/severance_tax/',
+    runs: [
+      { fn: 'calcSeveranceTax', fields: { pay: '5000', years: '10', rate: '0', period: '10' }, selects: { period: 1 }, tokens: ['74만 8,000원', '52만 3,600원', '4,925만 2,000원', '4,947만 6,400원', '22만 4,400원'] }
+    ],
+    htmlTokens: ['74만 8,000원', '52만 3,600원', '4,925만 2,000원', '4,947만 6,400원', '22만 4,400원']
+  },
+  {
+    post: 'didimdol-vs-newborn-special-loan-2026',
+    heading: '10초 미니 계산 — 같은 소득 6,000만원, 시중은행 주담대는 얼마까지',
+    href: '/tools/dsr_limit/',
+    runs: [
+      { fn: 'calcDsrLimit', fields: { income: '6000', existing: '0', rate: '4.30', term: '30', kind: 'variable', region: 'cap', method: 'equal' }, selects: { term: 1, kind: 1, region: 1, method: 1 }, tokens: ['2억 9,172만 7,656원', '7.30%', '4.30%', '3.00%p', '200만원'] }
+    ],
+    htmlTokens: ['2억 9,172만 7,656원', '7.30%', '4.30%', '3.00%p', '200만원', '2,327만 2,344원']
   }
 ];
 for (const c of MINI) {

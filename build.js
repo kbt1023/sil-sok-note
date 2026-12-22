@@ -1019,7 +1019,7 @@ const CALC_LABELS = {
   'calc-capital_gains': '양도소득세·장기보유특별공제'
 };
 const CALC_PROMOS = {
-  'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension'],
+  'year-end-tax-2026-december-checklist': ['calc-card', 'calc-pension', 'calc-hometown'],
   'dependent-deduction-card-mistakes-2026': ['calc-card'],
   'card-discount-vs-spending-requirement-2026': ['calc-card'],
   'pension-savings-irp-tax-credit-2026': ['calc-pension', 'calc-irp'],
@@ -1067,9 +1067,9 @@ const CALC_PROMOS = {
   '2027-changes-summary': ['calc-take_home', 'calc-card', 'calc-pension'],
   'year-end-tax-deduction-limits-2026': ['calc-card', 'calc-pension'],
   'donation-tax-credit-2026': ['calc-hometown'],
-  'four-insurances-rates-2027': ['calc-take_home'],
-  'national-pension-premium-10-percent-2027': ['calc-take_home'],
-  'minimum-wage-2027-hourly-monthly': ['calc-take_home'],
+  'four-insurances-rates-2027': ['calc-take_home', 'calc-health_insurance'],
+  'national-pension-premium-10-percent-2027': ['calc-take_home', 'calc-health_insurance'],
+  'minimum-wage-2027-hourly-monthly': ['calc-take_home', 'calc-unemployment'],
   // 85차: 주제가 맞는데 계산기 동선이 없던 글 9편 연결(48→57편)
   'april-may-2027-calendar-tax-benefit': ['calc-health_insurance'],
   'june-july-2027-calendar-tax-benefit': ['calc-cartax'],
