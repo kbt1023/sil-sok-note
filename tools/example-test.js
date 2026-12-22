@@ -303,6 +303,36 @@ const MINI = [
       { fn: 'calcHometown', fields: { gift: '20', disaster: 'no' }, selects: { disaster: 1 }, tokens: ['14만 4,000원', '4만 4,000원', '6만원', '20만 4,000원', '4,000원'] }
     ],
     htmlTokens: ['14만 4,000원', '4만 4,000원', '6만원', '20만 4,000원', '4,000원']
+  },
+  {
+    post: 'unemployment-benefit-2027-limits-guide',
+    heading: '10초 미니 계산 — 월 300만원·8시간·피보험기간 6년이면 2027년 하루 얼마, 총 얼마',
+    href: '/tools/unemployment/',
+    runs: [
+      { fn: 'calcUnemployment', fields: { wage: '300', hours: '8', age: 'under50', period: 'y5to10', when: '2027' }, selects: { age: 1, period: 1, when: 1 }, tokens: ['100,000원', '60,000원', '68,480원', '68,100원', '380원', '210일', '1,438만 800원', '70,568원'] },
+      { fn: 'calcUnemployment', fields: { wage: '300', hours: '8', age: 'under50', period: 'y5to10', when: '2026' }, selects: { age: 1, period: 1, when: 1 }, tokens: ['66,048원', '1,387만 80원'] }
+    ],
+    htmlTokens: ['100,000원', '60,000원', '68,480원', '68,100원', '380원', '210일', '1,438만 800원', '1,387만 80원', '51만 720원', '66,048원', '70,568원']
+  },
+  {
+    post: 'pension-savings-irp-tax-credit-2026',
+    heading: '10초 미니 계산 — 총급여 5,000만원이면 900만원을 어떻게 나눠 넣어야 하나',
+    href: '/tools/pension/',
+    runs: [
+      { fn: 'calcPension', fields: { salary: '5000', saving: '900', irp: '0' }, selects: {}, tokens: ['99만원', '16.5%', '600만원', '900만원'] },
+      { fn: 'calcPension', fields: { salary: '5000', saving: '600', irp: '300' }, selects: {}, tokens: ['148만 5,000원', '900만원'] },
+      { fn: 'calcPension', fields: { salary: '6000', saving: '600', irp: '300' }, selects: {}, tokens: ['118만 8,000원', '13.2%'] }
+    ],
+    htmlTokens: ['99만원', '148만 5,000원', '49만 5,000원', '118만 8,000원', '29만 7,000원', '16.5%', '13.2%']
+  },
+  {
+    post: 'health-insurance-premium-cut-2026',
+    heading: '10초 미니 계산 — 퇴직 후 보수월액 400만원이면 지역가입자와 임의계속가입, 36개월에 얼마가 갈리나',
+    href: '/tools/health_insurance/',
+    runs: [
+      { fn: 'calcHealthInsurance', fields: { retire_pay: '400', income: '2400', pension: '1200', biz_income: '0', property: '30000', housing_debt: '0', business: 'no', rent: 'no', housing_kind: 'none', family: 'yes', months: '36', year: '2026' }, selects: { business: 1, rent: 1, housing_kind: 1, family: 1, months: 1, year: 1 }, tokens: ['26만 2,230원', '23만 1,780원', '3만 450원', '944만 280원', '18만 3,020원', '14만 3,800원', '1만 7,975원', '2만 1,250원', '658만 8,720원', '285만 1,560원', '3.595%'] }
+    ],
+    htmlTokens: ['26만 2,230원', '23만 1,780원', '3만 450원', '944만 280원', '18만 3,020원', '14만 3,800원', '1만 7,975원', '2만 1,250원', '658만 8,720원', '285만 1,560원', '3.595%']
   }
 ];
 for (const c of MINI) {
