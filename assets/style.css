@@ -5779,3 +5779,24 @@ html:not(.js) .faq-filter {
     height: 44px;
   }
 }
+
+/* 88차: /posts/·/tools/ 허브에 고정한 A vs B 비교표 묶음 */
+.hub-compare {
+  margin-top: 34px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.hub-compare .section-head {
+  margin-bottom: 14px;
+}
+
+.hub-compare .section-note {
+  margin: 0 0 14px;
+}
+
+.hub-compare .calc-hub-card {
+  background: var(--surface-2);
+}

@@ -799,6 +799,51 @@ def check_search_noindex_81():
         errors.append("sitemap.xml: noindex인 /search/가 다시 들어왔다")
 
 
+def check_compare_hub_88():
+    """88차 신설 --- 'A vs B 비교표' 8종이 홈·/posts/·/tools/ 허브에 모두 고정돼 있는지 본다.
+
+    비교 글은 검색으로 들어온 방문자와 심사관이 보는 대표 자산이므로, 어느 허브로
+    들어와도 같은 8종을 볼 수 있어야 하고, 각 비교 글 첫머리(요약 아래)에 계산기
+    링크(calc-inline)가 있어야 한다.
+    """
+    compare = [
+        ("buy-vs-jeonse-vs-rent-2026", "/tools/buy_vs_rent/"),
+        ("jeonse-loan-bultimmok-vs-bank-2026", "/tools/jeonse_loan/"),
+        ("didimdol-vs-newborn-special-loan-2026", "/tools/dsr_limit/"),
+        ("jeonse-loan-vs-rent-credit-2026", "/tools/jeonse_vs_rent/"),
+        ("mortgage-refinance-prepayment-fee-2027", "/tools/refinance/"),
+        ("severance-vs-retirement-pension-irp-2026", "/tools/severance_tax/"),
+        ("yellow-umbrella-vs-irp-tax-2026", "/tools/pension/"),
+        ("monthly-rent-tax-credit-vs-cash-receipt", "/tools/card/"),
+    ]
+    for rel in ("index.html", "posts/index.html", "tools/index.html"):
+        page = DIST / rel
+        if not page.exists():
+            errors.append(f"/{rel.replace('index.html', '')}: 비교표 허브 확인 불가(파일 없음)")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r'<section[^>]*data-compare-hub[\s\S]*?</section>', html)
+        if not m:
+            errors.append(f"/{rel.replace('index.html', '')}: A vs B 비교표 묶음(data-compare-hub) 없음")
+            continue
+        block = m.group(0)
+        for slug, _tool in compare:
+            if f'href="/{slug}/"' not in block:
+                errors.append(f"/{rel.replace('index.html', '')}: 비교표 묶음에 /{slug}/ 없음")
+    for slug, tool in compare:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r'<p class="calc-inline">([\s\S]*?)</p>', html)
+        if not m:
+            errors.append(f"/{slug}/: 첫머리 계산기 링크(calc-inline) 없음")
+            continue
+        if f'href="{tool}"' not in m.group(1):
+            errors.append(f"/{slug}/: 첫머리 계산기 링크에 {tool} 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -1994,6 +2039,7 @@ def main():
     check_deadline_board_65()
     check_deadline_board_81()
     check_search_noindex_81()
+    check_compare_hub_88()
     check_touch44_66()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
