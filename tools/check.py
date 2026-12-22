@@ -844,6 +844,79 @@ def check_compare_hub_88():
             errors.append(f"/{slug}/: 첫머리 계산기 링크에 {tool} 없음")
 
 
+def check_cycle89_blocks():
+    """89차 신설 --- '내 경우 이렇게 갈립니다' 판단 표 5편과 '10초 미니 계산' 3편을 본다.
+
+    B-2712: 2027-changes-summary·basic-pension-2027-january-amount·
+    severance-vs-retirement-pension-irp-2026·retirement-pension-withdrawal-tax-2027·
+    tax-changes-2027-household의 판단 표 절(H2)과 그 안의 표·계산기 링크.
+    B-2728: 노출 상위 3편(tax-payment-card-fee·salary-take-home·isa) 본문 중간
+    '10초 미니 계산' H3와 해당 계산기 직결 링크. 표·링크가 사라지면 다시 잡는다.
+    """
+    judgment = [
+        ("2027-changes-summary", ("/tools/take_home/", "/tools/card/", "/tools/pension/")),
+        ("basic-pension-2027-january-amount", ()),
+        ("severance-vs-retirement-pension-irp-2026", ("/tools/severance_tax/", "/tools/irp/", "/tools/health_insurance/")),
+        ("retirement-pension-withdrawal-tax-2027", ("/tools/severance_tax/", "/tools/irp/", "/tools/pension/")),
+        ("tax-changes-2027-household", ("/tools/card/", "/tools/pension/", "/tools/hometown/")),
+    ]
+    for slug, tools in judgment:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            continue
+        block = m.group(0)
+        if "<table" not in block:
+            errors.append(f"/{slug}/: 판단 표 절에 표가 없다")
+        for tool in tools:
+            if f'href="{tool}"' not in block:
+                errors.append(f"/{slug}/: 판단 표 절에 {tool} 링크 없음")
+    mini = [
+        ("salary-take-home-2026-2027", "/tools/take_home/"),
+        ("tax-payment-card-fee-2026", "/tools/card/"),
+        ("isa-tax-free-2026-2027", "/tools/pension/"),
+    ]
+    for slug, tool in mini:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h3[^>]*>10초 미니 계산([\s\S]*?)(?=<h2|<h3|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '10초 미니 계산' 블록 없음")
+            continue
+        if f'href="{tool}"' not in m.group(0):
+            errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
+
+    # 주제 허브 4곳 상단의 대표 계산기·비교표 바로가기
+    cats = [
+        ("tax", ("/tools/pension/", "/tools/card/", "/buy-vs-jeonse-vs-rent-2026/")),
+        ("benefit", ("/tools/take_home/", "/tools/health_insurance/", "/tools/unemployment/")),
+        ("card", ("/tools/card/",)),
+        ("spend", ("/tools/dsr_limit/", "/didimdol-vs-newborn-special-loan-2026/")),
+    ]
+    for slug, links in cats:
+        page = DIST / "category" / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/category/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r'<section class="cat-quick"[^>]*data-cat-quick[\s\S]*?</section>', html)
+        if not m:
+            errors.append(f"/category/{slug}/: 상단 계산기·비교표 바로가기(cat-quick) 없음")
+            continue
+        block = m.group(0)
+        for href in links:
+            if f'href="{href}"' not in block:
+                errors.append(f"/category/{slug}/: cat-quick에 {href} 링크 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -2040,6 +2113,7 @@ def main():
     check_deadline_board_81()
     check_search_noindex_81()
     check_compare_hub_88()
+    check_cycle89_blocks()
     check_touch44_66()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")

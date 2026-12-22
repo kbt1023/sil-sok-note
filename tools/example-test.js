@@ -214,6 +214,56 @@ for (const slug of Object.keys(CASES)) {
   ok(hub.includes(`href="/tools/${slug}/">${meta.name} — `), `허브: ${slug} 문맥 링크 없음`);
 }
 
+/* 89차 신설 --- 노출 상위 글 본문 중간 '10초 미니 계산' 숫자가 계산기 함수 출력과 같은지.
+ * 글을 읽다 말고 계산기로 넘어가는 전환점이라, 글에 적은 숫자가 계산기와 1원이라도
+ * 어긋나면 독자가 이탈한다. 같은 입력값을 calc 함수에 넣어 출력 토큰을 대조한다. */
+const MINI = [
+  {
+    post: 'salary-take-home-2026-2027',
+    heading: '10초 미니 계산 — 총급여 5,000만원에 식대 20만원을 비과세로 받으면',
+    href: '/tools/take_home/',
+    runs: [
+      { fn: 'calcTakeHome', fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['348만 3,911원', '347만 4,075원'] },
+      { fn: 'calcTakeHome', fields: { salary: '5000', meal: '20', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['353만 3,128원', '352만 3,764원'] }
+    ],
+    htmlTokens: ['348만 3,911원', '347만 4,075원', '353만 3,128원', '352만 3,764원', '4만 9,689원']
+  },
+  {
+    post: 'tax-payment-card-fee-2026',
+    heading: '10초 미니 계산 — 세금 300만원을 신용카드 사용액에 넣으면',
+    href: '/tools/card/',
+    runs: [
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['250만 5,000원'] },
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '1700', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['295만 5,000원'] }
+    ],
+    htmlTokens: ['250만 5,000원', '295만 5,000원', '45만원']
+  },
+  {
+    post: 'isa-tax-free-2026-2027',
+    heading: '10초 미니 계산 — ISA 만기 3,000만원과 연금계좌 900만원',
+    href: '/tools/pension/',
+    runs: [
+      { fn: 'calcPension', fields: { salary: '5000', saving: '900', irp: '0' }, selects: {}, tokens: ['99만원'] },
+      { fn: 'calcPension', fields: { salary: '5000', saving: '600', irp: '300' }, selects: {}, tokens: ['148만 5,000원'] }
+    ],
+    htmlTokens: ['99만원', '148만 5,000원', '49만 5,000원']
+  }
+];
+for (const c of MINI) {
+  for (const run of c.runs) {
+    const out = strip(T[run.fn](form(run.fields, run.selects)));
+    for (const tok of run.tokens) ok(out.includes(tok), `${c.post}: 미니 계산 계산기 출력에 '${tok}' 없음`);
+  }
+  const p = path.join(ROOT, 'dist', c.post, 'index.html');
+  ok(fs.existsSync(p), `${c.post}: dist HTML 없음`);
+  if (!fs.existsSync(p)) continue;
+  const htmlRaw = fs.readFileSync(p, 'utf8');
+  const html = htmlRaw.replace(/\u00a0/g, ' '); // 금액 단위는 NBSP로 묶인다(build bindNumberUnits)
+  ok(html.includes(c.heading), `${c.post}: '${c.heading}' 제목 없음`);
+  ok(html.includes(`href="${c.href}"`), `${c.post}: 미니 계산 계산기 링크 ${c.href} 없음`);
+  for (const tok of c.htmlTokens) ok(html.includes(tok), `${c.post}: 미니 계산 숫자 '${tok}' 없음`);
+}
+
 console.log(`계산기 정적 예시 검증: ${pass} 통과 · ${fail} 실패`);
 if (fail) {
   for (const f of failures.slice(0, 40)) console.log('  ✗ ' + f);

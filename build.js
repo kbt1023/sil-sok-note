@@ -11,7 +11,7 @@ const path = require('path');
 const crypto = require('crypto');
 const config = require('./site.config.js');
 const toolsPage = require('./lib/tools-page.js');
-const { compareHubSection } = require('./lib/compare-hub.js');
+const { compareHubSection, COMPARE_HUB } = require('./lib/compare-hub.js');
 
 const ROOT = __dirname;
 const DIST = path.join(ROOT, 'dist');
@@ -1096,6 +1096,37 @@ function calcPromo(post) {
 
 /* 글을 절반 넘게 읽었을 때 그 글의 계산기로 바로 가는 슬림 바.
    JS가 스크롤 위치를 보고 띄우며, 닫으면 그 세션에서는 다시 뜨지 않는다. */
+/* 89차: 주제 허브(page-head 아래)에 그 주제의 대표 계산기·비교표 바로가기를 둔다.
+   어느 진입 페이지로 들어와도 도구 자산이 첫 화면에서 보이게 한다. 계산기는 이 주제 글의
+   CALC_PROMOS에서 많이 쓰인 순서로 고르고, 비교표는 이 주제에 속한 비교 글(COMPARE_HUB)만 단다. */
+function categoryQuickHtml(cat, list) {
+  const counts = {};
+  for (const p of list) {
+    for (const id of CALC_PROMOS[p.slug] || []) counts[id] = (counts[id] || 0) + 1;
+  }
+  const ids = Object.keys(counts)
+    .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b))
+    .slice(0, 6);
+  const compares = COMPARE_HUB.filter((c) => list.some((p) => `/${p.slug}/` === c.href)).slice(0, 3);
+  if (!ids.length && !compares.length) return '';
+  const calcLinks = ids
+    .map((id) => `<a href="/tools/${id.replace(/^calc-/, '')}/">${esc(CALC_LABELS[id] || id)}</a>`)
+    .join('\n    ');
+  const cmpLinks = compares.map((c) => `<a href="${c.href}">${esc(c.title)}</a>`).join('\n    ');
+  return `<section class="cat-quick" aria-label="이 주제의 계산기와 비교표" data-cat-quick>
+    ${
+      ids.length
+        ? `<p class="cat-quick-row"><span class="cat-quick-label">이 주제 계산기</span>\n    ${calcLinks}</p>`
+        : ''
+    }
+    ${
+      cmpLinks
+        ? `<p class="cat-quick-row"><span class="cat-quick-label">비교표</span>\n    ${cmpLinks}</p>`
+        : ''
+    }
+  </section>`;
+}
+
 function calcBarHtml(post) {
   const ids = CALC_PROMOS[post.slug];
   if (!ids || !ids.length) return '';
@@ -1771,6 +1802,7 @@ ${homeCompareHtml}
     <h1>${esc(cat.name)}</h1>
     <p class="lead">${esc(cat.desc)}</p>
   </header>
+  ${categoryQuickHtml(cat, list)}
   ${categoryFilter}
   ${
     list.length
