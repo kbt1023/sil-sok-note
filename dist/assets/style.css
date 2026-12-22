@@ -5813,10 +5813,17 @@ html:not(.js) .faq-filter {
 
 .cat-quick-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 6px 8px;
   margin: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cat-quick-row::-webkit-scrollbar {
+  height: 4px;
 }
 
 .cat-quick-row + .cat-quick-row {
@@ -5833,6 +5840,7 @@ html:not(.js) .faq-filter {
 
 .cat-quick a {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   min-height: 44px;
   padding: 6px 12px;
