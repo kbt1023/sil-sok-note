@@ -549,6 +549,36 @@ const MINI = [
       { fn: 'calcJeonse', fields: { deposit: '30000', loan_share: '70', loan_rate: '4.6', guarantee_fee: '0.13', rent: '80', rent_deposit: '3000', save_rate: '3.6', salary: '5500', homes: 'none' }, selects: { homes: 1 }, tokens: ['2,407만 2,960원', '1,776만 3,360원', '630만 9,600원'] }
     ],
     htmlTokens: ['736만원', '20만 8,000원', '730만 9,440원', '48만 5,760원', '1,439만 1,680원', '1,680만원', '121만 8,240원', '285만 6,000원', '1,516만 2,240원', '2,407만 2,960원', '1,776만 3,360원', '630만 9,600원', '77만 560원']
+  },
+  {
+    post: 'capital-gains-deduction-2028',
+    heading: '10초 미니 계산 — 8억에 사 16억에 팔고 10년 보유·2년 거주면 2027년 2,209만 3,500원, 2028년 3,441만 3,500원',
+    href: '/tools/capital_gains/',
+    runs: [
+      { fn: 'calcCapitalGains', fields: { cost: '80000', amount: '160000', expense: '0', hold: '10', reside: '2', mode: 'single' }, selects: { mode: 1 }, tokens: ['2,209만 3,500원', '1억 150만원', '9,600만원', '1억 3,350만원', '1억 6,550만원', '2,008만 5,000원', '3,128만 5,000원', '4,295만원', '3,441만 3,500원', '4,724만 5,000원', '48%', '32%', '16%', '25.00%'] },
+      { fn: 'calcCapitalGains', fields: { cost: '80000', amount: '160000', expense: '0', hold: '10', reside: '10', mode: 'single' }, selects: { mode: 1 }, tokens: ['480만 1,500원', '1억 6,000만원', '3,750만원', '436만 5,000원', '80%'] }
+    ],
+    htmlTokens: ['2,209만 3,500원', '3,441만 3,500원', '4,724만 5,000원', '480만 1,500원', '1억 150만원', '9,600만원', '6,400만원', '3,200만원', '1억 6,000만원', '32%', '16%', '80%']
+  },
+  {
+    post: 'credit-score-dsr-loan-rate-2026',
+    heading: '10초 미니 계산 — 연소득 5,000만원·4.3%·30년이면 순수 고정형 3억 3,678만 7,805원, 수도권 변동형은 2억 4,310만 6,380원',
+    href: '/tools/dsr_limit/',
+    runs: [
+      { fn: 'calcDsrLimit', fields: { income: '5000', existing: '0', rate: '4.30', term: '30', kind: 'fixed', region: 'cap', method: 'equal' }, selects: { term: 1, kind: 1, region: 1, method: 1 }, tokens: ['3억 3,678만 7,805원', '4.30%', '0.00%p', '2,000만원', '166만 6,667원', '4억 2,098만 4,756원'] },
+      { fn: 'calcDsrLimit', fields: { income: '5000', existing: '0', rate: '4.30', term: '30', kind: 'variable', region: 'cap', method: 'equal' }, selects: { term: 1, kind: 1, region: 1, method: 1 }, tokens: ['2억 4,310만 6,380원', '7.30%', '3.00%p', '120만 3,064원', '3억 388만 2,975원'] }
+    ],
+    htmlTokens: ['3억 3,678만 7,805원', '2억 4,310만 6,380원', '9,368만 1,425원', '166만 6,667원', '2,000만원', '7.30%', '4.30%', '3.00%p', '3억 388만 2,975원']
+  },
+  {
+    post: 'year-end-tax-schedule-2027',
+    heading: '10초 미니 계산 — 연금저축 600만원+IRP 300만원이면 총급여 5,000만원은 148만 5,000원, 6,000만원은 118만 8,000원',
+    href: '/tools/pension/',
+    runs: [
+      { fn: 'calcPension', fields: { salary: '5000', saving: '600', irp: '300' }, selects: {}, tokens: ['148만 5,000원', '16.5%', '600만원', '300만원', '900만원'] },
+      { fn: 'calcPension', fields: { salary: '6000', saving: '600', irp: '300' }, selects: {}, tokens: ['118만 8,000원', '13.2%', '900만원'] }
+    ],
+    htmlTokens: ['148만 5,000원', '118만 8,000원', '16.5%', '13.2%', '29만 7,000원', '600만원', '300만원', '900만원']
   }
 ]
 for (const c of MINI) {

@@ -1420,6 +1420,70 @@ def check_cycle99_blocks():
             errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
 
 
+def check_cycle100_blocks():
+    """100차 신설 --- '내 경우 이렇게 갈립니다' 판단 표 4편과 '10초 미니 계산' 3편, 1세대 1주택 양도세 정정을 본다.
+
+    B-2740: national-pension-first-premium-2027·newborn-jeonse-loan-vs-guarantee-2026·
+    year-end-tax-2026-bulk-service-guide·year-end-tax-schedule-2027의 판단 표 절(H2)과 그 안의 표·링크.
+    '10초 미니 계산' 확대: capital-gains-deduction-2028·credit-score-dsr-loan-rate-2026·
+    year-end-tax-schedule-2027의 미니 계산 H3와 계산기 직결 링크.
+    one-house-capital-gains-first-home-2026의 거주 2년 미만 예시를 계산기 출력(4,390만 1,000원)으로 정정.
+    """
+    judgment = [
+        ("national-pension-first-premium-2027", ("/national-pension-premium-10-percent-2027/", "/tools/take_home/")),
+        ("newborn-jeonse-loan-vs-guarantee-2026", ("/tools/jeonse_loan/", "/jeonse-guarantee-hug-hf-sgi-2026/")),
+        ("year-end-tax-2026-bulk-service-guide", ("/year-end-tax-schedule-2027/", "/missing-receipts-year-end-tax-2026/")),
+        ("year-end-tax-schedule-2027", ("/tools/pension/", "/tools/card/")),
+    ]
+    for slug, tools in judgment:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            continue
+        block = m.group(0)
+        if "<table" not in block:
+            errors.append(f"/{slug}/: 판단 표 절에 표가 없다")
+        for tool in tools:
+            if f'href="{tool}"' not in block:
+                errors.append(f"/{slug}/: 판단 표 절에 {tool} 링크 없음")
+    mini = [
+        ("capital-gains-deduction-2028", "/tools/capital_gains/"),
+        ("credit-score-dsr-loan-rate-2026", "/tools/dsr_limit/"),
+        ("year-end-tax-schedule-2027", "/tools/pension/"),
+    ]
+    for slug, tool in mini:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h3[^>]*>10초 미니 계산([\s\S]*?)(?=<h2|<h3|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '10초 미니 계산' 블록 없음")
+            continue
+        if f'href="{tool}"' not in m.group(0):
+            errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
+    # 1세대 1주택 양도세: 거주 2년 미만 예시의 세금을 계산기 출력으로 정정
+    p = DIST / "one-house-capital-gains-first-home-2026" / "index.html"
+    if p.exists():
+        html = p.read_text(encoding="utf-8").replace("\u00a0", " ")
+        if "4,390만 1,000원" not in html:
+            errors.append("/one-house-capital-gains-first-home-2026/: 정정한 4,390만 1,000원 없음")
+        if "4,365만 3,500원" in html or "3,885만" in html:
+            errors.append("/one-house-capital-gains-first-home-2026/: 옛 오류 숫자(4,365만 3,500원·3,885만)가 남아 있다")
+    # /about/ 정정 표에 이번 정정 기록과 자동 테스트 건수
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
+        if "4,390만 1,000원" not in ahtml:
+            errors.append("/about/: 정정 표에 4,390만 1,000원 정정 기록 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -2627,6 +2691,7 @@ def main():
     check_cycle97_blocks()
     check_cycle98_blocks()
     check_cycle99_blocks()
+    check_cycle100_blocks()
     check_touch44_66()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
