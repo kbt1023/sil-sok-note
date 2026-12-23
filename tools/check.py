@@ -1799,11 +1799,12 @@ def check_cycle110_blocks():
 def check_cycle111_blocks():
     """111차 신설 --- eitc 390px 표 토큰 쪼개짐 재배치 + 계산기 서류 가이드 4종 확대.
 
-    B-2750:
-    - eitc-2027-application-half-year-vs-regular의 소득·재산 기준 표를 '(만원)' 단위 머리글로,
+    B-2750/B-2751:
+    - eitc-2027-application-half-year-vs-regular의 소득·재산 기준 표를 3열로 재배치하고('총소득 기준 (만원 미만)' 단위 머리글),
       판단 표의 재산 행을 '1.7억~2.4억'·'2.4억'으로 재배치(390px 숫자 토큰 쪼개짐 0).
     - /tools/capital_gains/·/tools/dsr_limit/·/tools/irp/·/tools/parental_leave/에
       '어느 서류에서 보고 넣나'(calc-doc-guide) 가이드, /tools/ 허브 doc-guide에 IRP 항목 추가(7종).
+    - national-scholarship-2027-first-semester에 신청서 6단계·가구원 동의 화면 경로·서류 상태값·흔한 실수 5가지 절.
     """
     page = DIST / "eitc-2027-application-half-year-vs-regular" / "index.html"
     if page.exists():
@@ -1836,6 +1837,17 @@ def check_cycle111_blocks():
             for link in ('/tools/irp/', '/tools/capital_gains/', '/tools/dsr_limit/', '/tools/parental_leave/'):
                 if f'href="{link}"' not in hm.group(0):
                     errors.append(f"/tools/ 허브 doc-guide에 {link} 링크 없음")
+    # 3) 국가장학금 E-E-A-T 보강(B-2751): 신청서 6단계·가구원 동의·서류 상태값·흔한 실수
+    sch = DIST / "national-scholarship-2027-first-semester" / "index.html"
+    if sch.exists():
+        h = sch.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("신청서에서 누르는 순서 — 여섯 단계", "가구원 동의는 부모 두 분 각각",
+                       "심사에서 걸리는 흔한 실수 다섯 가지", "01 신청동의 및 서약",
+                       "행정정보 확인중", "필수서류완료(가구원동의 미완료)"):
+            if marker not in h:
+                errors.append(f"national-scholarship: '{marker}' 없음")
+    else:
+        errors.append("/national-scholarship-2027-first-semester/ 없음")
 
 
 def check_touch44_66():
