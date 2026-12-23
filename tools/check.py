@@ -1654,7 +1654,7 @@ def check_cycle104_blocks():
 
     B-2744: january-2027-calendar-benefit-tax·february-march-2027-calendar-tax-benefit·
     april-may-2027-calendar-tax-benefit·june-july-2027-calendar-tax-benefit·
-    august-december-2027-calendar-tax-benefit의 판단 표 절(H2)과 그 안의 표·링크, updated 2026-12-23.
+    august-december-2027-calendar-tax-benefit의 판단 표 절(H2)과 그 안의 표·링크, updated 2026-12-23(117차 표 재배치 3편은 12-24).
     장기요양 시행령: 6편(2027-changes-summary·january-2027-calendar-benefit-tax·
     health-insurance-premium-cut-2026·salary-take-home-2026-2027·
     wage-total-report-2027-four-insurances·health-insurance-dependent-voluntary-2026)에
@@ -1688,8 +1688,8 @@ def check_cycle104_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists():
             head = src.read_text(encoding="utf-8").split("---")[1] if "---" in src.read_text(encoding="utf-8")[:200] else ""
-            if "updated: 2026-12-23" not in head:
-                errors.append(f"/{slug}/: updated 2026-12-23 아님")
+            if "updated: 2026-12-23" not in head and "updated: 2026-12-24" not in head:
+                errors.append(f"/{slug}/: updated 2026-12-23~24 아님")
     longterm = {
         "2027-changes-summary": "12월 22일 국무회의에서 의결",
         "january-2027-calendar-benefit-tax": "국무회의 12.22 의결",
