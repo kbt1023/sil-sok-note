@@ -1850,6 +1850,66 @@ def check_cycle111_blocks():
         errors.append("/national-scholarship-2027-first-semester/ 없음")
 
 
+def check_cycle112_blocks():
+    """112차 신설 --- B-2752: food-voucher-2027-application E-E-A-T 보강 + 계산기 서류 가이드 5종 확대.
+
+    - food-voucher-2027-application: 신청 화면 다섯 단계·방문 일곱 단계, 별지 제1호서식 신청서 칸,
+      가구원 확인·준비서류, 온라인·전화로 끝나지 않는 경우, 카드 수령·활성화·재발급, 흔한 실수 다섯 가지.
+    - /tools/pension/·/tools/hometown/·/tools/gift_tax/·/tools/unemployment/·/tools/severance_tax/에
+      '어느 서류에서 보고 넣나'(calc-doc-guide) 가이드, /tools/ 허브 doc-guide 목록에 4종 추가(11종).
+    """
+    fv = DIST / "food-voucher-2027-application" / "index.html"
+    if fv.exists():
+        h = fv.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("신청 화면에서 누르는 순서 — 온라인 다섯 단계, 방문 일곱 단계",
+                       "약관동의 → 본인인증 → 바우처신청 → 정보입력 → 완료",
+                       "신청서에는 어떤 칸이 있나 — 별지 제1호서식",
+                       "농식품이용권 지급 신청서", "가구원 확인과 준비서류",
+                       "온라인·전화로 끝나지 않는 경우 — 방문으로 가야 하는 다섯 가지",
+                       "카드는 어떻게 오고, 언제부터 쓰나", "다음 날 자동으로 활성화",
+                       "반려·지연을 부르는 흔한 실수 다섯 가지", "별지 제2호서식"):
+            if marker not in h:
+                errors.append(f"food-voucher: '{marker}' 없음")
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", h)
+        if not m:
+            errors.append("food-voucher: 판단 표 절(data-judge) 없음")
+        elif m.group(0).count("<tr") < 20:
+            errors.append(f"food-voucher: 판단 표 행이 20개 미만({m.group(0).count('<tr')})")
+        src = ROOT / "posts" / "food-voucher-2027-application.md"
+        if src.exists() and "updated: 2026-12-23" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append("food-voucher: updated 2026-12-23 아님")
+    else:
+        errors.append("/food-voucher-2027-application/ 없음")
+    for slug, markers in (
+        ("pension", ("calc-doc-guide", "어느 서류에서 보고 넣나", "연말정산 간소화", "DC형 부담금")),
+        ("hometown", ("calc-doc-guide", "어느 서류에서 보고 넣나", "고향사랑e음", "기부금 영수증")),
+        ("gift_tax", ("calc-doc-guide", "어느 서류에서 보고 넣나", "증여세 과세표준 신고서", "적정이자율 4.6%")),
+        ("unemployment", ("calc-doc-guide", "어느 서류에서 보고 넣나", "이직확인서", "토탈서비스")),
+        ("severance_tax", ("calc-doc-guide", "어느 서류에서 보고 넣나", "퇴직금 계산서", "원천징수영수증")),
+    ):
+        p = DIST / "tools" / slug / "index.html"
+        if not p.exists():
+            errors.append(f"/tools/{slug}/ 없음")
+            continue
+        t = p.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in t:
+                errors.append(f"/tools/{slug}/: '{marker}' 없음")
+    hub = DIST / "tools" / "index.html"
+    if hub.exists():
+        hh = hub.read_text(encoding="utf-8")
+        hm = re.search(r'<section class="tools-note tools-doc-guide"[\s\S]*?</section>', hh)
+        if not hm:
+            errors.append("/tools/ 허브: tools-doc-guide 절 없음")
+        else:
+            for link in ('/tools/pension/', '/tools/hometown/', '/tools/gift_tax/',
+                         '/tools/unemployment/', '/tools/severance_tax/'):
+                if f'href="{link}"' not in hm.group(0):
+                    errors.append(f"/tools/ 허브 doc-guide에 {link} 링크 없음")
+    else:
+        errors.append("/tools/index.html 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -3142,6 +3202,7 @@ def main():
     check_cycle104_blocks()
     check_cycle110_blocks()
     check_cycle111_blocks()
+    check_cycle112_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
