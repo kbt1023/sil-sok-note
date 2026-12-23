@@ -1747,8 +1747,9 @@ def check_cycle110_blocks():
         elif m.group(0).count("<tr") < 20:
             errors.append(f"eitc-2027: 판단 표 행이 20개 미만({m.group(0).count('<tr')})")
         src = ROOT / "posts" / "eitc-2027-application-half-year-vs-regular.md"
-        if src.exists() and "updated: 2026-12-23" not in src.read_text(encoding="utf-8")[:600]:
-            errors.append("eitc-2027: updated 2026-12-23 아님")
+        if src.exists() and "updated: 2026-12-23" not in src.read_text(encoding="utf-8")[:600] \
+                and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:600]:
+            errors.append("eitc-2027: updated 2026-12-23~24 아님")
 
     # 2) 계산기 문서 가이드
     for slug, markers in (
@@ -1810,7 +1811,7 @@ def check_cycle111_blocks():
     if page.exists():
         h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in ("총소득 기준 (만원 미만)", "최대 지급액 (만원)", ">2,200<", ">165<",
-                       "단독 — 배우자, 18세 미만 부양자녀", "재산 1.7억~2.4억", "2.4억을 넘는다"):
+                       "단독 — 배우자, 18세 미만 부양자녀", "재산 1.7억 ~ 2.4억", "2.4억을 넘는다"):
             if marker not in h:
                 errors.append(f"eitc-2027: 재배치 표식 '{marker}' 없음")
     for slug, markers in (
@@ -2223,6 +2224,82 @@ def check_cycle119_blocks():
         for marker in markers:
             if marker not in h:
                 errors.append(f"{slug} 390px 119차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-24 아님")
+
+
+def check_cycle120_blocks():
+    """120차 신설 --- B-2760: 390px 표 잔여 상위 6편을 모두 0·0·0으로 정리.
+
+    - year-end-tax-deduction-limits-2026: 소득공제·세액공제 표 3→2열(한도와 공제 방식·공제율),
+      '·' 나열을 comma·공백으로, 판단 표 괄호 앞 공백.
+    - youth-support-2026-2027-comparison: 제도 표·상황별 표(제도 — 이유)·판단 표(이렇게 갑니다 — 숫자로 보는 근거)를 2열로 병합,
+      '(확정 예산)' 앞 공백·% 뒤 괄호 앞 공백·'·' comma.
+    - health-insurance-premium-cut-2026: 보험료 정산 표 3→2열(월 보험료 — 근로자 몫 (12개월)),
+      '보수월액 (연 보수총액 ÷ 근무월수)', 판단 표 괄호·연산자 공백.
+    - insurance-renewal-checklist-2026: 보험다모아 메뉴 표 2열(메뉴 — 용도), 실손 세대 표 4→3열(세대와 가입 시기),
+      '~' 좌우 공백·· comma.
+    - mid-year-resignation-tax-refund-2026: 세금 확정 시점 표 4→3열(상황 — 세금이 확정되는 곳), 계산 표·판단 표 토큰 정리.
+    - eitc-2027-application-half-year-vs-regular: 가구 유형 표 4→3열(가구 유형 — 총소득 기준), 판단 표 토큰 정리.
+    - 6편 모두 updated 2026-12-24.
+    """
+    blocks = {
+        "year-end-tax-deduction-limits-2026": (
+            "한도와 공제 방식",
+            "한도와 공제율",
+            "경로 100만원, 장애인 200만원, 부녀자 50만원, 한부모 100만원",
+            "600만원 ~ 2,000만원 (조건별)",
+            "카드 기본한도 (총급여 7,000만원 이하)",
+            "정치자금, 고향사랑, 우리사주 기부금",
+        ),
+        "youth-support-2026-2027-comparison": (
+            "2026년 상태 · 다음 신청",
+            "제도 — 이유",
+            "이렇게 갑니다 — 숫자로 보는 근거",
+            "2027년 3차 (확정 예산)",
+            "2027년 (확정 예산)",
+            "기준중위소득 60% (1인 월 154만원)",
+        ),
+        "health-insurance-premium-cut-2026": (
+            "월 보험료 — 근로자 몫 (12개월)",
+            "이미 낸 것 (300만원 × 7.19%)",
+            "보수월액 (연 보수총액 ÷ 근무월수)",
+            "급여대장, 원천징수영수증, 회사 인사팀",
+            "장기요양 13.14% → 13.90% (국무회의 의결, 공포 전)",
+        ),
+        "insurance-renewal-checklist-2026": (
+            "메뉴 — 용도",
+            "개인용자동차보험(조회) — 내 차의 실제 갱신 보험료",
+            "세대와 가입 시기",
+            "2009년 10월 ~ 2017년 3월",
+            "100만 ~ 150만원 100%, 150만 ~ 300만원 200% 할증",
+        ),
+        "mid-year-resignation-tax-refund-2026": (
+            "상황 — 세금이 확정되는 곳",
+            "근로소득금액 (총급여 − 근로소득공제 1,215만원)",
+            "264만원 (기본공제 150 + 국민연금 114)",
+            "79만원 (근로소득 세액공제 66 + 표준 13)",
+            "ARS 1544-9944 신고",
+        ),
+        "eitc-2027-application-half-year-vs-regular": (
+            "가구 유형 — 총소득 기준",
+            "홑벌이 — 3,200만원 → 3,700만원",
+            "재산 1.7억 ~ 2.4억",
+            "자녀장려금 (부부합산 7,000만원 미만)",
+            "하반기분까지 신청한 것으로 본다. 조세특례제한법 제100조의6",
+            "법정 9월 말까지 (최근엔 8월 하순 조기 지급)",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 390px 120차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-24 아님")
@@ -3525,6 +3602,7 @@ def main():
     check_cycle114_blocks()
     check_cycle115_blocks()
     check_cycle119_blocks()
+    check_cycle120_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
