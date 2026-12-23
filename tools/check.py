@@ -1591,6 +1591,63 @@ def check_cycle102_blocks():
             errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
 
 
+def check_cycle103_blocks():
+    """103차 신설 --- '내 경우 이렇게 갈립니다' 판단 표 4편과 '10초 미니 계산' 2편, 투잡 건보료 정합을 본다.
+
+    B-2743: energy-cashback-2026-winter·hidden-money-official-channels·
+    missing-receipts-year-end-tax-2026·december-2026-benefit-deadlines의 판단 표 절(H2)과 그 안의 표·링크.
+    '10초 미니 계산' 확대: side-job-freelancer-tax-health-2026·jeonse-guarantee-hug-hf-sgi-2026의 미니 계산 H3와 링크.
+    투잡 글의 지역가입자 장기요양보험료 2만 3,610원·월 20만 3,360원 정합(노인장기요양보험법 제9조 제1항 13.14% 반올림·10원 미만 절사).
+    """
+    judgment = [
+        ("energy-cashback-2026-winter", ("/telecom-subscription-cost-checklist/", "/december-2026-benefit-deadlines/")),
+        ("hidden-money-official-channels", ("/expiring-points-miles-december-2026/", "/tax-payment-card-fee-2026/")),
+        ("missing-receipts-year-end-tax-2026", ("/education-medical-tax-credit-2026/", "/year-end-tax-2026-december-checklist/")),
+        ("december-2026-benefit-deadlines", ("/tools/hometown/", "/january-2027-calendar-benefit-tax/")),
+    ]
+    for slug, tools in judgment:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            continue
+        block = m.group(0)
+        if "<table" not in block:
+            errors.append(f"/{slug}/: 판단 표 절에 표가 없다")
+        for tool in tools:
+            if f'href="{tool}"' not in block:
+                errors.append(f"/{slug}/: 판단 표 절에 {tool} 링크 없음")
+    mini = [
+        ("side-job-freelancer-tax-health-2026", "/tools/health_insurance/"),
+        ("jeonse-guarantee-hug-hf-sgi-2026", "/tools/jeonse_loan/"),
+    ]
+    for slug, tool in mini:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h3[^>]*>10초 미니 계산([\s\S]*?)(?=<h2|<h3|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '10초 미니 계산' 블록 없음")
+            continue
+        if f'href="{tool}"' not in m.group(0):
+            errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
+    side = DIST / "side-job-freelancer-tax-health-2026" / "index.html"
+    if side.exists():
+        html = side.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("2만 3,610원", "20만 3,360원", "13.14%"):
+            if marker not in html:
+                errors.append(f"side-job: '{marker}' 없음")
+        for stale in ("2만 3,620원", "20만 3,370원"):
+            if stale in html:
+                errors.append(f"side-job: 고치기 전 '{stale}'가 남아 있다")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -2801,6 +2858,7 @@ def main():
     check_cycle100_blocks()
     check_cycle101_blocks()
     check_cycle102_blocks()
+    check_cycle103_blocks()
     check_touch44_66()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")

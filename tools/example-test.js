@@ -639,6 +639,24 @@ const MINI = [
       { fn: 'calcPension', fields: { salary: '6000', saving: '400', irp: '300' }, selects: {}, tokens: ['92만 4,000원', '13.2%', '26만 4,000원'] }
     ],
     htmlTokens: ['115만 5,000원', '92만 4,000원', '33만원', '26만 4,000원', '16.5%', '13.2%']
+  },
+  {
+    post: 'side-job-freelancer-tax-health-2026',
+    heading: '10초 미니 계산 — 소득금액 3,000만원·재산 과표 1억원 이하면 지역가입자 월 20만 3,360원',
+    href: '/tools/health_insurance/',
+    runs: [
+      { fn: 'calcHealthInsurance', fields: { retire_pay: '300', income: '3000', pension: '0', biz_income: '0', property: '0', housing_debt: '0', business: 'no', rent: 'no', housing_kind: 'none', family: 'yes', months: '36', year: '2026' }, selects: { business: 1, rent: 1, housing_kind: 1, family: 1, months: 1, year: 1 }, tokens: ['20만 3,360원', '17만 9,750원', '2만 3,610원', '18만 9,800원', '1만 3,560원'] }
+    ],
+    htmlTokens: ['20만 3,360원', '17만 9,750원', '2만 3,610원', '18만 9,800원', '1만 3,560원']
+  },
+  {
+    post: 'jeonse-guarantee-hug-hf-sgi-2026',
+    heading: '10초 미니 계산 — 전세보증금 2억원이면 버팀목과 시중은행의 2년 이자 차이 415만 2,000원',
+    href: '/tools/jeonse_loan/',
+    runs: [
+      { fn: 'calcJeonseLoan', fields: { type: 'normal', region: 'cap', deposit: '20000', income: '4500', own_income: '4500', asset: '3', kids: '1', bank_rate: '4.63', term: '2' }, selects: { type: 1, region: 1, kids: 1, term: 1 }, tokens: ['2.90%', '1억 2,000만원', '696만원', '1,111만 2,000원', '415만 2,000원', '29만원', '46만 3,000원', '17만 3,000원', '18만원~26만 4,000원'] }
+    ],
+    htmlTokens: ['2.90%', '696만원', '1,111만 2,000원', '415만 2,000원', '29만원', '46만 3,000원', '17만 3,000원']
   }
 ]
 for (const c of MINI) {

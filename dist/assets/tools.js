@@ -2508,7 +2508,9 @@
     var housingDebt = man(form, 'housing_debt');
     var housingKind = pick(form, 'housing_kind', 'none');
     if (housingKind !== 'own' && housingKind !== 'rent') housingKind = 'none';
-    var careRate = (year === '2027' ? 0.9994 : 0.9448) / 7.19;
+    // 노인장기요양보험법 제9조 제1항(2026-11-27 시행): 건강보험료율 대비 장기요양보험료율 비율을 소수점 이하 다섯째자리에서 반올림한다.
+    // 2026년 0.9448÷7.19=0.1314047…→0.1314(13.14%), 2027년 0.9994÷7.19=0.1389986…→0.1390(13.90%). 나누기의 부동소수점 오차로 10원이 어긋나지 않게 반올림 값을 그대로 쓴다.
+    var careRate = year === '2027' ? 0.139 : 0.1314;
 
     if (!retirePay) {
       return '<p class="calc-placeholder">퇴직 전 보수월액과 퇴직 후 소득·재산을 넣으면 피부양자 유지 여부와 지역가입자·임의계속가입 보험료를 함께 계산합니다.</p>';
