@@ -1993,6 +1993,81 @@ def check_cycle113_blocks():
         errors.append("/tools/index.html 없음")
 
 
+def check_cycle114_blocks():
+    """114차 신설 --- B-2754: livelihood-benefit-2027-criteria E-E-A-T 심화 + 부양의무자 기준 정정.
+
+    - livelihood-benefit-2027-criteria: 소득평가액·재산의 소득환산액(기본재산액·소득환산율·생활준비금·부채·공제 순서),
+      전세 6,000만·예금 800만 1인 가구 계산 사고(229,400원 → 646,140원), 계산 함정 다섯 가지,
+      2021년 10월 폐지된 생계급여 부양의무자 기준(연 소득 1.3억·일반재산 12억 초과 예외),
+      복지로 온라인 신청 다섯 단계, 주민센터 방문 일곱 단계, 사회보장급여 신청(변경)서 4쪽 칸 표,
+      흔한 탈락·지연 실수 다섯 가지, 판단 표 24행 이상, updated 2026-12-23, FAQ 8개.
+    - /about/: 공개 정정 기록 20건·공식 출처 링크 540개, 부양의무자 기준 정정 행.
+    """
+    page = DIST / "livelihood-benefit-2027-criteria" / "index.html"
+    if not page.exists():
+        errors.append("/livelihood-benefit-2027-criteria/ 없음")
+    else:
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "소득평가액 — 실제소득에서 지출비용과 근로소득공제를 뺍니다",
+            "재산의 소득환산액 — 기본재산액·소득환산율·부채",
+            "주거용재산(사는 집, 전·월세 보증금)",
+            "일반재산(그 밖의 부동산·임차보증금)",
+            "금융재산(예금·적금·보험 등)",
+            "1억 7,200만원",
+            "9,900만원",
+            "5,300만원",
+            "적용률 0.95",
+            "41,600원",
+            "187,800원",
+            "229,400원",
+            "646,140원",
+            "생활준비금 가구당 500만원",
+            "소득인정액 계산에서 걸려 넘어지는 다섯 가지",
+            "부양의무자 기준 — 2021년 10월 폐지, 고소득·고재산만 봅니다",
+            "연 소득이 1억 3,000만원(월 1,084만원)을 넘거나 일반재산이 12억원을 넘으면",
+            "복지로에서 실제로 누르는 순서 — 온라인 신청 다섯 단계",
+            "간편인증",
+            "주민센터에서 실제로 받는 순서 — 방문 신청 일곱 단계",
+            "사회보장급여 신청(변경)서 — 4쪽에서 무엇을 적나",
+            "별지 제1호서식",
+            "별지 제1호의2서식",
+            "별지 제1호의3서식",
+            "2027년 1월 21일부터 개정 서식",
+            "흔한 탈락·지연 실수 다섯 가지",
+            "사회보장급여법 제5조 제1항 단서",
+            "2027년 하반기부터 중증장애인이 포함된 가구",
+        ):
+            if marker not in h:
+                errors.append(f"livelihood-2027: '{marker}' 없음")
+        for banned in ("부양능력 판정을 받게 됩니다", "부양의무자도 봅니다"):
+            if banned in h:
+                errors.append(f"livelihood-2027: 옛 문구 '{banned}' 남아 있다")
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", h)
+        if not m:
+            errors.append("livelihood-2027: 판단 표 절(data-judge) 없음")
+        elif m.group(0).count("<tr") < 24:
+            errors.append(f"livelihood-2027: 판단 표 행이 24개 미만({m.group(0).count('<tr')})")
+        src = ROOT / "posts" / "livelihood-benefit-2027-criteria.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-23" not in st[:700]:
+                errors.append("livelihood-2027: updated 2026-12-23 아님")
+            if "확인일: 2026년 12월 23일" not in st:
+                errors.append("livelihood-2027: 확인일 2026년 12월 23일 아님")
+            if st.count("\n  - q:") < 8:
+                errors.append(f"livelihood-2027: FAQ가 8개 미만({st.count(chr(10) + '  - q:')})")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "부양의무자 기준은 2021년 10월 1일부터 폐지돼" not in ahtml:
+            errors.append("/about/: 부양의무자 기준 정정 기록 없음")
+        if "20건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 20건 아님")
+        if "540개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 540개 아님")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -3287,6 +3362,7 @@ def main():
     check_cycle111_blocks()
     check_cycle112_blocks()
     check_cycle113_blocks()
+    check_cycle114_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
