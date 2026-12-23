@@ -136,7 +136,7 @@ faq:
 - [12월 31일 전에 신청·사용해야 하는 생활 지원금 6개](/december-2026-benefit-deadlines/)
 - [소상공인 경영안정 바우처 25만원 — 12월 31일 오후 6시까지](/small-business-stability-voucher-2026/)
 
-## 내 경우 이렇게 갈립니다 — 전기·도시가스 절감률과 검침일에 따라 갈립니다
+## 전기 400kWh→340kWh, 절감률 15%면 6,000원 {#judge}
 
 전기 400kWh에서 340kWh로 15% 줄인 경우와 기준 300kWh에서 30%·20% 줄인 경우의 캐시백을 나란히 놓았습니다. 통신비·구독료를 함께 줄이는 점검표는 [12월 통신비·구독료 점검표](/telecom-subscription-cost-checklist/)에, 함께 챙길 연말 마감은 [12월 31일 마감 생활 지원금 6가지](/december-2026-benefit-deadlines/)에 정리했습니다.
 

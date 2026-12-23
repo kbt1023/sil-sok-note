@@ -866,9 +866,9 @@ def check_cycle89_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -938,9 +938,9 @@ def check_cycle90_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -988,9 +988,9 @@ def check_cycle91_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1039,9 +1039,9 @@ def check_cycle92_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1090,9 +1090,9 @@ def check_cycle93_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1141,9 +1141,9 @@ def check_cycle94_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1192,9 +1192,9 @@ def check_cycle95_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1243,9 +1243,9 @@ def check_cycle96_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1293,9 +1293,9 @@ def check_cycle97_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1342,9 +1342,9 @@ def check_cycle98_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1391,9 +1391,9 @@ def check_cycle99_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1441,9 +1441,9 @@ def check_cycle100_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1505,9 +1505,9 @@ def check_cycle101_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1562,9 +1562,9 @@ def check_cycle102_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1611,9 +1611,9 @@ def check_cycle103_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1673,9 +1673,9 @@ def check_cycle104_blocks():
             errors.append(f"/{slug}/ 없음")
             continue
         html = page.read_text(encoding="utf-8")
-        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
         if not m:
-            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            errors.append(f"/{slug}/: 판단 표 절(data-judge) 없음")
             continue
         block = m.group(0)
         if "<table" not in block:
@@ -1811,6 +1811,84 @@ def check_ui_a11y_63():
         if total > 1_200_000:
             warnings.append(f"공식 이미지 합계 {total // 1024}KB — 1.2MB 초과(전송량 점검)")
         stats["official_bytes_kb"] = total // 1024
+
+
+REPEAT_SENTENCE_MIN_LEN = 20      # 이보다 짧은 연결 문장(\"조건은 세 가지입니다.\" 등)은 맥락 예외
+REPEAT_SENTENCE_MIN_POSTS = 3     # 3편 이상에서 똑같은 본문 문장 -> 오류
+JUDGE_FIRST_MIN_POSTS = 2         # 판단 표 첫 문장이 2편 이상 그대로 -> 오류
+REPEAT_SENTENCE_ALLOW = {"조건은 세 가지입니다."}
+JUDGE_MARK = re.compile(r"^## .*\{#judge\}\s*$")
+
+
+def _sentences_of(text):
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"[*_`]", "", text)
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if len(s.strip()) >= 2]
+
+
+def check_repeat_sentences_106():
+    """106차 신설 --- 판단 표 도입 문장·본문 문장 반복 재발 방지.
+
+    105차에서 '아래 표는 이 글 ...' 판단 표 도입 문장이 69편에 반복되던 것을
+    글별 고유 문장으로 바꿨다(최다 27편 -> 3편). AdSense '가치가 별로 없는
+    콘텐츠'가 지적한 77편 동일 골격의 마지막 흔적이 되돌아오지 않게 막는다.
+      - 20자 이상 본문 문장이 3편 이상에서 그대로 반복 -> 오류
+      - 판단 표 절(## ... {#judge}) 바로 아래 첫 문장이 2편 이상에서 반복 -> 오류
+      - 옛 도입 문장 '아래 표는 이 글' -> 오류
+    '조건은 세 가지입니다.'처럼 서로 다른 문맥의 짧은 연결 문장(20자 미만)은 건넌다.
+    """
+    sent_posts = defaultdict(set)
+    judge_first = defaultdict(set)
+    legacy = []
+    judged = set()
+    for path in sorted((ROOT / "posts").glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        body = text.split("---", 2)[2] if text.startswith("---") else text
+        chunks = []
+        for line in body.split("\n"):
+            s = line.strip()
+            if not s or s.startswith(("|", "#", "!", "<", ">", "-", "*", "[", "`", "\u2022")):
+                continue
+            if re.match(r"^\d+[.)]\s", s):
+                continue
+            chunks.append(s)
+        for s in _sentences_of(" ".join(chunks)):
+            if s in REPEAT_SENTENCE_ALLOW:
+                continue
+            sent_posts[s].add(path.stem)
+        if "아래 표는 이 글" in body:
+            legacy.append(path.name)
+        lines = body.split("\n")
+        for i, line in enumerate(lines):
+            if JUDGE_MARK.match(line.strip()):
+                judged.add(path.stem)
+                j = i + 1
+                while j < len(lines) and not lines[j].strip():
+                    j += 1
+                if j < len(lines):
+                    nxt = lines[j].strip()
+                    # 바로 표가 오는 판단 표(도입 문장 없음)는 건넌다 — 7편.
+                    if nxt.startswith(("|", "-", "*", "#", "!", "<", ">", "`", "[")):
+                        continue
+                    first = _sentences_of(nxt)
+                    if first:
+                        judge_first[first[0]].add(path.stem)
+
+    long_dups = [(s, ps) for s, ps in sent_posts.items()
+                 if len(ps) >= REPEAT_SENTENCE_MIN_POSTS and len(s) >= REPEAT_SENTENCE_MIN_LEN]
+    for s, ps in sorted(long_dups, key=lambda x: (-len(x[1]), x[0])):
+        errors.append(f"반복 문장({len(ps)}편): '{s[:70]}' - {', '.join(sorted(ps)[:5])}")
+    jd = [(s, ps) for s, ps in judge_first.items() if len(ps) >= JUDGE_FIRST_MIN_POSTS]
+    for s, ps in jd:
+        errors.append(f"판단 표 첫 문장 반복({len(ps)}편): '{s[:70]}' - {', '.join(sorted(ps)[:5])}")
+    for name in legacy:
+        errors.append(f"{name}: 옛 판단 표 도입 문장 '아래 표는 이 글' 재발")
+
+    stats["repeat_sent_ge2"] = sum(1 for ps in sent_posts.values() if len(ps) >= 2)
+    stats["repeat_sent_ge3"] = len(long_dups)
+    stats["repeat_sent_max"] = max((len(ps) for ps in sent_posts.values()), default=0)
+    stats["judge_first_dup"] = len(jd)
+    stats["judge_posts"] = len(judged)
 
 
 def main():
@@ -2923,6 +3001,7 @@ def main():
     check_cycle103_blocks()
     check_cycle104_blocks()
     check_touch44_66()
+    check_repeat_sentences_106()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
     print(f"  내부 링크: 대상 {stats.get('link_targets', 0)}개(글·계산기) · 본문 인바운드 최소 {stats.get('link_min_prose', 0)}건 — {stats.get('link_weakest', '')}")
@@ -2932,6 +3011,7 @@ def main():
     print(f"  목록 기호 중복: {stats.get('list_marker_dup', 0)}곳")
     print(f"  확인한 자료 링크: 공식 링크 있는 글 {stats.get('source_link_posts', 0)}편 · 링크 {stats.get('source_links', 0)}개")
     print(f"  공식 이미지 전송량: {stats.get('official_bytes_kb', 0)}KB · 검색 입력 aria-label·대비·D-day data-deadline·터치 44px 규칙 {stats.get('touch44_rules', 0)}개 검사 포함")
+    print(f"  반복 문장: 20자 이상 3편 이상 중복 {stats.get('repeat_sent_ge3', 0)}개 · 판단 표 첫 문장 중복 {stats.get('judge_first_dup', 0)}쌍 · 2편 이상 중복 {stats.get('repeat_sent_ge2', 0)}개(정보) · 판단 표 표식 {stats.get('judge_posts', 0)}편")
     shown = 0
     for w in warnings:
         if shown >= 12:

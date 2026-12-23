@@ -504,10 +504,12 @@ function renderMarkdown(md, opts = {}) {
     const h = line.match(/^(#{2,4})\s+(.*)$/);
     if (h) {
       const level = h[1].length;
-      const text = h[2].trim();
+      // 106차: 제목 끝 `{#judge}`는 화면에 내보내지 않고 판단 표 절 표식(data-judge)으로만 쓴다.
+      const judge = /\s*\{#judge\}\s*$/.test(h[2]);
+      const text = judge ? h[2].replace(/\s*\{#judge\}\s*$/, '').trim() : h[2].trim();
       const id = `h-${++hid}`;
       headings.push({ id, text, level });
-      out.push(`<h${level} id="${id}">${inline(text)}</h${level}>`);
+      out.push(`<h${level} id="${id}"${judge ? ' data-judge="1"' : ''}>${inline(text)}</h${level}>`);
       if (level === 2) checklistKey = /체크리스트|점검표/.test(text) ? `chk-${slug}-${id}` : null;
       i++;
       continue;
