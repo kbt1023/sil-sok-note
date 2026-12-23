@@ -2064,8 +2064,97 @@ def check_cycle114_blocks():
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
         if "20건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건 아님")
-        if "540개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 540개 아님")
+        if "542개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 542개 아님")
+
+
+def check_cycle115_blocks():
+    """115차 신설 --- B-2755: basic-pension-2027-january-amount E-E-A-T 심화(신청 순서·대리 신청·받는 계좌·
+    부부·국민연금 연계 감액 함정 5·흔한 실수 5·1차 근거 조문) + 390px 표 숫자 토큰 정리(3편).
+
+    - basic-pension-2027-january-amount: 복지로 온라인 여섯 단계, 주민센터·공단 지사 방문 순서,
+      찾아뵙는 서비스·공무원 대리 신청, 위임장 별지 제1호서식, 대리수령 별지 제2호서식·네 가지 사유,
+      매월 25일·16일 기준 주소 변경, 감액 계산(52만 4,550원·87만 4,250원·32만 4,550원·26만 2,275원·
+      25만 9,640원·3만 4,970원·6만 9,940원), 흔한 실수 다섯 가지, 1차 근거 조문, 12월 23일 자동 산회·29일 본회의,
+      판단 표 20행 이상, updated 2026-12-24, FAQ 8개, 확인일 2026년 12월 24일.
+    - 390px 토큰 정리: earned-child·tax-payment-card-fee·isa-tax-free 표 재배치 문구.
+    - /about/: 공식 출처 링크 542개.
+    """
+    page = DIST / "basic-pension-2027-january-amount" / "index.html"
+    if not page.exists():
+        errors.append("/basic-pension-2027-january-amount/ 없음")
+    else:
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "부부 감액·국민연금 연계 감액 — 숫자가 어긋나는 다섯 가지 함정",
+            "52만 4,550원",
+            "87만 4,250원",
+            "32만 4,550원",
+            "17만 4,850원",
+            "26만 2,275원",
+            "25만 9,640원",
+            "3만 4,970원",
+            "6만 9,940원",
+            "복지로에서 실제로 누르는 순서 — 온라인 신청 여섯 단계",
+            "주민센터·국민연금공단 지사에서 받는 순서",
+            "거동이 불편하면 — 찾아뵙는 서비스와 공무원 대리 신청",
+            "대리 신청 — 누가 할 수 있고, 위임장에 무엇을 적나",
+            "기초연금관련 위임장",
+            "별지 제1호서식",
+            "별지 제2호서식",
+            "받는 계좌와 지급일 — 매월 25일, 원칙은 본인 명의",
+            "16일 이후",
+            "흔한 탈락·지연 실수 다섯 가지",
+            "1차 근거 조문 — 어느 조항을 보고 적었나",
+            "12월 23일 본회의는 여야 합의 없이 자정에 자동 산회",
+            "12월 29일",
+            "시행규칙 제6조",
+            "시행규칙 제9조",
+            "시행령 제11조",
+            "2027년 고시는 12월 24일 현재",
+        ):
+            if marker not in h:
+                errors.append(f"basic-pension-2027: '{marker}' 없음")
+        for banned in ("본회의 의결만 남았습니다", "온라인 신청은 2026년 10월 30일부터 절차가 가벼워졌습니다"):
+            if banned in h:
+                errors.append(f"basic-pension-2027: 옛 문구 '{banned}' 남아 있다")
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", h)
+        if not m:
+            errors.append("basic-pension-2027: 판단 표 절(data-judge) 없음")
+        elif m.group(0).count("<tr") < 21:
+            errors.append(f"basic-pension-2027: 판단 표 행이 20개 미만({m.group(0).count('<tr')})")
+        src = ROOT / "posts" / "basic-pension-2027-january-amount.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-24" not in st[:700]:
+                errors.append("basic-pension-2027: updated 2026-12-24 아님")
+            if "확인일: 2026년 12월 24일" not in st:
+                errors.append("basic-pension-2027: 확인일 2026년 12월 24일 아님")
+            if st.count("\n  - q:") < 8:
+                errors.append(f"basic-pension-2027: FAQ가 8개 미만({st.count(chr(10) + '  - q:')})")
+    ec = DIST / "earned-child-tax-credit-2026" / "index.html"
+    if ec.exists():
+        eh = ec.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("총소득 기준·최대 지급액(만원)", "총급여액 등(구간)", "배우자도 자녀도 없다", "재산이 1.7억원 넘는다"):
+            if marker not in eh:
+                errors.append(f"earned-child 390px: '{marker}' 없음")
+    tp = DIST / "tax-payment-card-fee-2026" / "index.html"
+    if tp.exists():
+        th = tp.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("체크·영세 신용 0.4%", "표의 영세 0.4%는 영세 사업자의 신용카드 요율입니다"):
+            if marker not in th:
+                errors.append(f"tax-payment 390px: '{marker}' 없음")
+    isa = DIST / "isa-tax-free-2026-2027" / "index.html"
+    if isa.exists():
+        ih = isa.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("순이익 200만원, 서민형 400만원", "서민형·농어민형", "총급여 5,500만원 넘으면", "300만원 × 16.5%"):
+            if marker not in ih:
+                errors.append(f"isa 390px: '{marker}' 없음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "542개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 542개 아님")
 
 
 def check_touch44_66():
@@ -3363,6 +3452,7 @@ def main():
     check_cycle112_blocks()
     check_cycle113_blocks()
     check_cycle114_blocks()
+    check_cycle115_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
