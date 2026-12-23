@@ -1784,14 +1784,14 @@ def check_cycle110_blocks():
     chk = DIST / "year-end-tax-2026-december-checklist" / "index.html"
     if chk.exists():
         h = chk.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("2026년 10월 28일~12월 18일", ">자녀 수<", "44,000원", "2,505,000원",
-                       "110분의 100", "250만, 275만, 300만원"):
+        for marker in ("2026년 10월 28일부터 12월 18일까지", ">자녀 수<", "44,000원", "2,505,000원",
+                       "110분의 100", "250만, 275만, 300만원", "300만원 납입"):
             if marker not in h:
                 errors.append(f"checklist: 재배치 표식 '{marker}' 없음")
     cb = DIST / "childbirth-parental-allowance-2026-2027" / "index.html"
     if cb.exists():
         h = cb.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("개편·기본", "4,992,000원", "13,188,000원", "110만원 → 50만원", "10만 5,000원, 11만~12만원"):
+        for marker in ("개편·기본", "4,992,000원", "13,188,000원", "0세 (만원)", "110 → 50", "10만~12만원 (지역별)", "10만 5,000원, 11만~12만원"):
             if marker not in h:
                 errors.append(f"childbirth: 재배치 표식 '{marker}' 없음")
 
