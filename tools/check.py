@@ -1910,6 +1910,89 @@ def check_cycle112_blocks():
         errors.append("/tools/index.html 없음")
 
 
+def check_cycle113_blocks():
+    """113차 신설 --- B-2753: car-tax-prepayment-january-2027 E-E-A-T 보강 + 계산기 서류 가이드 6종 완결(17/17).
+
+    - car-tax-prepayment-january-2027: 위택스 실제 화면 일곱 단계(로그인·신청·연세액 납부·선택납부),
+      서울 이택스·STAX 경로, 신청·납부 가능 시간(00:30~23:30·ARS 1422-11 07:00~23:30),
+      전년도 연납자 납부서(시행령 제125조 제2항), 별지 제72호서식 일할계산·승계 동의,
+      환급 신청 경로, 자주 틀리는 실수 다섯 가지, 판단 표 24행 이상, updated 2026-12-23, FAQ 8개.
+    - /tools/cartax/·jeonse_vs_rent/·buy_vs_rent/·refinance/·jeonse_loan/·health_insurance/에
+      '어느 서류에서 보고 넣나'(calc-doc-guide) 가이드, /tools/ 허브 doc-guide에 17개 계산기 링크 전부(17/17).
+    """
+    page = DIST / "car-tax-prepayment-january-2027" / "index.html"
+    if not page.exists():
+        errors.append("/car-tax-prepayment-january-2027/ 없음")
+    else:
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "위택스에서 실제로 누르는 순서 — 로그인부터 선택납부까지",
+            "신청 → 연세액 납부 → 자동차세 → 연세액납부 신청",
+            "서울 등록 차량은 이택스·STAX — 경로가 다릅니다",
+            "신고납부 → 자동차세 연납",
+            "세금납부 → 자동차세 연납 신고납부",
+            "언제 열리고 몇 시까지 되나 — 신청과 납부 가능 시간",
+            "00:30~23:30",
+            "1422-11",
+            "작년에 연납했다면 — 납부서가 먼저 오는 경우와 다시 신청해야 하는 경우",
+            "연세액 납부서를 송달할 수 있다",
+            "114만 건",
+            "일할계산 신청서·연세액 납부승계 동의서 — 별지 제72호서식",
+            "기납부세액 환급신청",
+            "환급은 어디서 신청하나 — 위택스·이택스·환급계좌",
+            "1월 연납에서 자주 틀리는 실수 다섯 가지",
+            "선택납부",
+        ):
+            if marker not in h:
+                errors.append(f"car-tax-2027: '{marker}' 없음")
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", h)
+        if not m:
+            errors.append("car-tax-2027: 판단 표 절(data-judge) 없음")
+        elif m.group(0).count("<tr") < 24:
+            errors.append(f"car-tax-2027: 판단 표 행이 24개 미만({m.group(0).count('<tr')})")
+        src = ROOT / "posts" / "car-tax-prepayment-january-2027.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-23" not in st[:700]:
+                errors.append("car-tax-2027: updated 2026-12-23 아님")
+            if "확인일: 2026년 12월 23일" not in st:
+                errors.append("car-tax-2027: 확인일 2026년 12월 23일 아님")
+            if st.count("\n  - q:") < 8:
+                errors.append(f"car-tax-2027: FAQ가 8개 미만({st.count(chr(10) + '  - q:')})")
+
+    for slug, markers in (
+        ("cartax", ("calc-doc-guide", "어느 서류에서 보고 넣나", "자동차세 납세고지서", "자동차등록증")),
+        ("jeonse_vs_rent", ("calc-doc-guide", "어느 서류에서 보고 넣나", "임대차계약서", "보증보험증권")),
+        ("buy_vs_rent", ("calc-doc-guide", "어느 서류에서 보고 넣나", "매매계약서", "재산세 과세통지서")),
+        ("refinance", ("calc-doc-guide", "어느 서류에서 보고 넣나", "대출 약정서", "중도상환수수료")),
+        ("jeonse_loan", ("calc-doc-guide", "어느 서류에서 보고 넣나", "임대차계약서", "소득금액증명원")),
+        ("health_insurance", ("calc-doc-guide", "어느 서류에서 보고 넣나", "소득금액증명원", "자격득실확인서")),
+    ):
+        p = DIST / "tools" / slug / "index.html"
+        if not p.exists():
+            errors.append(f"/tools/{slug}/ 없음")
+            continue
+        t = p.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in t:
+                errors.append(f"/tools/{slug}/: '{marker}' 없음")
+    hub = DIST / "tools" / "index.html"
+    if hub.exists():
+        hh = hub.read_text(encoding="utf-8")
+        hm = re.search(r'<section class="tools-note tools-doc-guide"[\s\S]*?</section>', hh)
+        if not hm:
+            errors.append("/tools/ 허브: tools-doc-guide 절 없음")
+        else:
+            for slug in ('card', 'pension', 'hometown', 'cartax', 'gift_tax', 'capital_gains',
+                         'jeonse_vs_rent', 'buy_vs_rent', 'refinance', 'jeonse_loan', 'dsr_limit',
+                         'take_home', 'unemployment', 'health_insurance', 'severance_tax', 'irp',
+                         'parental_leave'):
+                if f'href="/tools/{slug}/"' not in hm.group(0):
+                    errors.append(f"/tools/ 허브 doc-guide에 /tools/{slug}/ 링크 없음(17/17 미완결)")
+    else:
+        errors.append("/tools/index.html 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -3203,6 +3286,7 @@ def main():
     check_cycle110_blocks()
     check_cycle111_blocks()
     check_cycle112_blocks()
+    check_cycle113_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
