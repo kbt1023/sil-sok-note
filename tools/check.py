@@ -1796,6 +1796,48 @@ def check_cycle110_blocks():
                 errors.append(f"childbirth: 재배치 표식 '{marker}' 없음")
 
 
+def check_cycle111_blocks():
+    """111차 신설 --- eitc 390px 표 토큰 쪼개짐 재배치 + 계산기 서류 가이드 4종 확대.
+
+    B-2750:
+    - eitc-2027-application-half-year-vs-regular의 소득·재산 기준 표를 '(만원)' 단위 머리글로,
+      판단 표의 재산 행을 '1.7억~2.4억'·'2.4억'으로 재배치(390px 숫자 토큰 쪼개짐 0).
+    - /tools/capital_gains/·/tools/dsr_limit/·/tools/irp/·/tools/parental_leave/에
+      '어느 서류에서 보고 넣나'(calc-doc-guide) 가이드, /tools/ 허브 doc-guide에 IRP 항목 추가(7종).
+    """
+    page = DIST / "eitc-2027-application-half-year-vs-regular" / "index.html"
+    if page.exists():
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("총소득 기준(만원)", "최대 지급액(만원)", ">2,200<", ">165<",
+                       "아래 표의 총소득 기준은 모두 그 금액 미만", "재산 1.7억~2.4억", "2.4억을 넘는다"):
+            if marker not in h:
+                errors.append(f"eitc-2027: 재배치 표식 '{marker}' 없음")
+    for slug, markers in (
+        ("capital_gains", ("calc-doc-guide", "어느 서류에서 보고 넣나", "매매계약서", "등기부등본")),
+        ("dsr_limit", ("calc-doc-guide", "어느 서류에서 보고 넣나", "소득금액증명원", "내 신용정보")),
+        ("irp", ("calc-doc-guide", "어느 서류에서 보고 넣나", "연금수령연차", "원천징수영수증")),
+        ("parental_leave", ("calc-doc-guide", "어느 서류에서 보고 넣나", "급여명세서", "인사팀")),
+    ):
+        p = DIST / "tools" / slug / "index.html"
+        if not p.exists():
+            errors.append(f"/tools/{slug}/ 없음")
+            continue
+        t = p.read_text(encoding="utf-8")
+        for marker in markers:
+            if marker not in t:
+                errors.append(f"/tools/{slug}/: '{marker}' 없음")
+    hub = DIST / "tools" / "index.html"
+    if hub.exists():
+        hh = hub.read_text(encoding="utf-8")
+        hm = re.search(r'<section class="tools-note tools-doc-guide"[\s\S]*?</section>', hh)
+        if not hm:
+            errors.append("/tools/ 허브: tools-doc-guide 절 없음")
+        else:
+            for link in ('/tools/irp/', '/tools/capital_gains/', '/tools/dsr_limit/', '/tools/parental_leave/'):
+                if f'href="{link}"' not in hm.group(0):
+                    errors.append(f"/tools/ 허브 doc-guide에 {link} 링크 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -3087,6 +3129,7 @@ def main():
     check_cycle103_blocks()
     check_cycle104_blocks()
     check_cycle110_blocks()
+    check_cycle111_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
