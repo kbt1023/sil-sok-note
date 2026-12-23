@@ -1667,6 +1667,13 @@ p.scroll-hint {
   padding: 9px 10px;
 }
 
+/* 101차: /about/ '정정과 업데이트' 표 — 첫 열의 머리글 '바뀐 날'과 날짜 '2026-12-23'이
+   390px·1440px에서 '바뀐/날', '2026-12-/23'으로 쪼개지지 않게 첫 열을 한 줄로 둔다. */
+.prose table.fixes-table thead th:first-child,
+.prose table.fixes-table tbody td:first-child {
+  white-space: nowrap;
+}
+
 .prose tbody td {
   padding: 11px 14px;
   border-bottom: 1px solid var(--line);
@@ -3432,13 +3439,6 @@ html.js .calc-actions {
   .prose th,
   .prose td {
     word-break: keep-all;
-  }
-
-  /* 101차: /about/ '정정과 업데이트' 표 — 첫 열의 머리글 '바뀐 날'과 날짜 '2026-12-23'이
-     390px에서 '바뀐/날', '2026-12-/23'으로 쪼개지지 않게 첫 열을 한 줄로 둔다. */
-  .prose table.fixes-table thead th:first-child,
-  .prose table.fixes-table tbody td:first-child {
-    white-space: nowrap;
   }
 
   .table-wrap.is-sticky-col thead th:first-child,
