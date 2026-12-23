@@ -1648,6 +1648,68 @@ def check_cycle103_blocks():
                 errors.append(f"side-job: 고치기 전 '{stale}'가 남아 있다")
 
 
+def check_cycle104_blocks():
+    """104차 신설 --- 월별 달력 5편의 '내 경우 이렇게 갈립니다' 판단 표(77/77편 완결)와
+    장기요양보험법 시행령 국무회의 의결(12-22) 정합을 본다.
+
+    B-2744: january-2027-calendar-benefit-tax·february-march-2027-calendar-tax-benefit·
+    april-may-2027-calendar-tax-benefit·june-july-2027-calendar-tax-benefit·
+    august-december-2027-calendar-tax-benefit의 판단 표 절(H2)과 그 안의 표·링크, updated 2026-12-23.
+    장기요양 시행령: 6편(2027-changes-summary·january-2027-calendar-benefit-tax·
+    health-insurance-premium-cut-2026·salary-take-home-2026-2027·
+    wage-total-report-2027-four-insurances·health-insurance-dependent-voluntary-2026)에
+    국무회의 의결 표현이 있고 낡은 '시행령 공포 전' 표현이 없다.
+    """
+    judgment = [
+        ("january-2027-calendar-benefit-tax", ("/2027-changes-summary/", "/tools/cartax/")),
+        ("february-march-2027-calendar-tax-benefit", ("/year-end-tax-refund-timing-2027/", "/tools/cartax/")),
+        ("april-may-2027-calendar-tax-benefit", ("/eitc-2027-application-half-year-vs-regular/", "/tools/health_insurance/")),
+        ("june-july-2027-calendar-tax-benefit", ("/tools/cartax/", "/eitc-2027-application-half-year-vs-regular/")),
+        ("august-december-2027-calendar-tax-benefit", ("/tools/pension/", "/tools/hometown/")),
+    ]
+    for slug, tools in judgment:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            continue
+        block = m.group(0)
+        if "<table" not in block:
+            errors.append(f"/{slug}/: 판단 표 절에 표가 없다")
+        if block.count("<tr") < 12:
+            errors.append(f"/{slug}/: 판단 표 행이 12개 미만")
+        for tool in tools:
+            if f'href="{tool}"' not in block:
+                errors.append(f"/{slug}/: 판단 표 절에 {tool} 링크 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists():
+            head = src.read_text(encoding="utf-8").split("---")[1] if "---" in src.read_text(encoding="utf-8")[:200] else ""
+            if "updated: 2026-12-23" not in head:
+                errors.append(f"/{slug}/: updated 2026-12-23 아님")
+    longterm = {
+        "2027-changes-summary": "12월 22일 국무회의에서 의결",
+        "january-2027-calendar-benefit-tax": "국무회의 12.22 의결",
+        "health-insurance-premium-cut-2026": "국무회의에서 의결",
+        "salary-take-home-2026-2027": "국무회의에서 의결",
+        "wage-total-report-2027-four-insurances": "국무회의 의결(12-22)",
+        "health-insurance-dependent-voluntary-2026": "국무회의에서 의결",
+    }
+    for slug, marker in longterm.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        if marker not in html:
+            errors.append(f"/{slug}/: 장기요양 시행령 국무회의 의결 표현 '{marker}' 없음")
+        if "장기요양" not in html:
+            errors.append(f"/{slug}/: 장기요양 언급 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -2859,6 +2921,7 @@ def main():
     check_cycle101_blocks()
     check_cycle102_blocks()
     check_cycle103_blocks()
+    check_cycle104_blocks()
     check_touch44_66()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
