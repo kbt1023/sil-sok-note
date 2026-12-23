@@ -1710,6 +1710,92 @@ def check_cycle104_blocks():
             errors.append(f"/{slug}/: 장기요양 언급 없음")
 
 
+def check_cycle110_blocks():
+    """110차 신설 --- E-E-A-T 4차(근로장려금 3월 반기 신청 화면·서식 칸)와 계산기 문서 가이드,
+    390px 숫자 토큰 쪼개짐 재배치를 본다.
+
+    B-2749:
+    - eitc-2027-application-half-year-vs-regular에 '3월 달력 앞에서 누르는 순서'·
+      '서면 반기 신청서에는 어떤 칸이 있나'(별지 제64호의16서식)·'3월에 넘기거나 6월 정산에서 환수되는
+      흔한 실수 다섯 가지' 절과 판단 표 행(6개 추가 → 데이터 행 20개 이상), updated 2026-12-23.
+    - /tools/card/·/tools/take_home/에 '어느 서류에서 보고 넣나'(calc-doc-guide) 가이드·
+      /tools/ 허브에 tools-doc-guide 절.
+    - 390px 4열 표 재배치 표식(checklist: 자녀 수 축·44,000원·2,505,000원, childbirth: 개편·기본·
+      4,992,000원·110만원 → 50만원).
+    """
+    # 1) eitc 글
+    page = DIST / "eitc-2027-application-half-year-vs-regular" / "index.html"
+    if not page.exists():
+        errors.append("/eitc-2027-application-half-year-vs-regular/ 없음")
+    else:
+        html = page.read_text(encoding="utf-8")
+        for marker in (
+            "3월 달력 앞에서 누르는 순서",
+            "서면 반기 신청서에는 어떤 칸이 있나 — 별지 제64호의16서식",
+            "3월에 넘기거나 6월 정산에서 환수되는 흔한 실수 다섯 가지",
+            "별지 제64호의16서식",
+            "개별인증번호 8자리",
+            "직접입력신청",
+            "가족관계등록부상 배우자",
+            "요구불예금",
+        ):
+            if marker not in html.replace("\u00a0", " "):
+                errors.append(f"eitc-2027: '{marker}' 없음")
+        m = re.search(r"<h2[^>]*data-judge[^>]*>([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        if not m:
+            errors.append("eitc-2027: 판단 표 절(data-judge) 없음")
+        elif m.group(0).count("<tr") < 20:
+            errors.append(f"eitc-2027: 판단 표 행이 20개 미만({m.group(0).count('<tr')})")
+        src = ROOT / "posts" / "eitc-2027-application-half-year-vs-regular.md"
+        if src.exists() and "updated: 2026-12-23" not in src.read_text(encoding="utf-8")[:600]:
+            errors.append("eitc-2027: updated 2026-12-23 아님")
+
+    # 2) 계산기 문서 가이드
+    for slug, markers in (
+        ("card", ("calc-doc-guide", "어느 서류에서 보고 넣나", "원천징수영수증", "연말정산 간소화")),
+        ("take_home", ("calc-doc-guide", "어느 서류에서 보고 넣나", "근로계약서", "공제신고서")),
+    ):
+        page = DIST / "tools" / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/tools/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        for marker in markers:
+            if marker not in html:
+                errors.append(f"/tools/{slug}/: '{marker}' 없음")
+    hub = DIST / "tools" / "index.html"
+    if hub.exists():
+        hh = hub.read_text(encoding="utf-8")
+        for marker in ('class="tools-note tools-doc-guide"', 'id="tools-doc-guide-title"',
+                       '어느 서류에서 어떤 숫자를 보고 넣나'):
+            if marker not in hh:
+                errors.append(f"/tools/ 허브: '{marker}' 없음")
+        hm = re.search(r'<section class="tools-note tools-doc-guide"[\s\S]*?</section>', hh)
+        if not hm:
+            errors.append("/tools/ 허브: tools-doc-guide 절 없음")
+        else:
+            for link in ('/tools/card/', '/tools/take_home/', '/tools/pension/', '/tools/capital_gains/', '/tools/dsr_limit/', '/tools/parental_leave/'):
+                if f'href="{link}"' not in hm.group(0):
+                    errors.append(f"/tools/ 허브 doc-guide에 {link} 링크 없음")
+    else:
+        errors.append("/tools/index.html 없음")
+
+    # 3) 390px 표 재배치 표식
+    chk = DIST / "year-end-tax-2026-december-checklist" / "index.html"
+    if chk.exists():
+        h = chk.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("2026년 10월 28일~12월 18일", ">자녀 수<", "44,000원", "2,505,000원",
+                       "110분의 100", "250만, 275만, 300만원"):
+            if marker not in h:
+                errors.append(f"checklist: 재배치 표식 '{marker}' 없음")
+    cb = DIST / "childbirth-parental-allowance-2026-2027" / "index.html"
+    if cb.exists():
+        h = cb.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("개편·기본", "4,992,000원", "13,188,000원", "110만원 → 50만원", "10만 5,000원, 11만~12만원"):
+            if marker not in h:
+                errors.append(f"childbirth: 재배치 표식 '{marker}' 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -3000,6 +3086,7 @@ def main():
     check_cycle102_blocks()
     check_cycle103_blocks()
     check_cycle104_blocks()
+    check_cycle110_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 

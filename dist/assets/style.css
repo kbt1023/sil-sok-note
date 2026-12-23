@@ -4230,11 +4230,27 @@ html.js .calc-nojs {
 
 .calc-example-lead,
 .calc-example-note,
+.calc-doc-guide,
 .calc-example-more {
   margin-top: 8px;
   font-size: 14.5px;
   line-height: 1.7;
   color: var(--ink-soft);
+}
+
+.calc-doc-guide strong {
+  color: var(--ink);
+}
+
+.tools-doc-guide p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.tools-doc-guide a {
+  font-weight: 600;
 }
 
 .calc-example-tables {
