@@ -1808,8 +1808,8 @@ def check_cycle111_blocks():
     page = DIST / "eitc-2027-application-half-year-vs-regular" / "index.html"
     if page.exists():
         h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("총소득 기준(만원)", "최대 지급액(만원)", ">2,200<", ">165<",
-                       "아래 표의 총소득 기준은 모두 그 금액 미만", "재산 1.7억~2.4억", "2.4억을 넘는다"):
+        for marker in ("총소득 기준 (만원 미만)", "최대 지급액 (만원)", ">2,200<", ">165<",
+                       "단독 — 배우자, 18세 미만 부양자녀", "재산 1.7억~2.4억", "2.4억을 넘는다"):
             if marker not in h:
                 errors.append(f"eitc-2027: 재배치 표식 '{marker}' 없음")
     for slug, markers in (
