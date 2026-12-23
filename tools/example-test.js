@@ -609,6 +609,36 @@ const MINI = [
       { fn: 'calcTakeHome', fields: { salary: '3000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['220만 6,659원', '150만원', '14만 9,912원', '6,211원'] }
     ],
     htmlTokens: ['221만 2,871원', '220만 6,659원', '6,211원', '142만 5,000원', '150만원', '14만 1,715원', '14만 9,912원', '107만 8,500원', '27만원']
+  },
+  {
+    post: 'one-house-capital-gains-first-home-2026',
+    heading: '10초 미니 계산 — 5억에 사 15억에 팔아 10년 보유·10년 거주하면 480만 1,500원, 거주 2년 미만은 4,390만 1,000원',
+    href: '/tools/capital_gains/',
+    runs: [
+      { fn: 'calcCapitalGains', fields: { cost: '50000', amount: '150000', expense: '0', hold: '10', reside: '10', mode: 'single' }, selects: { mode: 1 }, tokens: ['20.00%', '2억원', '1억 6,000만원', '4,000만원', '3,750만원', '250만원', '436만 5,000원', '43만 6,500원', '480만 1,500원'] },
+      { fn: 'calcCapitalGains', fields: { cost: '50000', amount: '150000', expense: '0', hold: '10', reside: '1', mode: 'single' }, selects: { mode: 1 }, tokens: ['4,390만 1,000원', '4,000만원', '20%'] }
+    ],
+    htmlTokens: ['480만 1,500원', '4,390만 1,000원', '1억 6,000만원', '4,000만원', '3,750만원', '436만 5,000원', '43만 6,500원', '3,909만 9,500원', '20.00%', '2억원']
+  },
+  {
+    post: 'childbirth-parental-allowance-2026-2027',
+    heading: '10초 미니 계산 — 통상임금 300만원 부부가 6+6을 6개월씩 쓰면 각 1,700만원, 합산 3,400만원',
+    href: '/tools/parental_leave/',
+    runs: [
+      { fn: 'calcParentalLeave', fields: { wage: '300', spouse_wage: '300', months: '6', spouse_months: '6', type: 'six' }, selects: { type: 1 }, tokens: ['3,400만원', '1,700만원', '283만 3,333원', '250만원', '300만원'] },
+      { fn: 'calcParentalLeave', fields: { wage: '300', spouse_wage: '300', months: '12', spouse_months: '0', type: 'general' }, selects: { type: 1 }, tokens: ['2,310만원', '192만 5,000원', '250만원', '200만원', '160만원'] }
+    ],
+    htmlTokens: ['1,700만원', '283만 3,333원', '3,400만원', '2,310만원', '192만 5,000원', '250만원', '200만원', '160만원']
+  },
+  {
+    post: 'tax-changes-2027-household',
+    heading: '10초 미니 계산 — 연금저축 400만원·IRP 300만원이면 총급여 5,000만원은 115만 5,000원, 6,000만원은 92만 4,000원',
+    href: '/tools/pension/',
+    runs: [
+      { fn: 'calcPension', fields: { salary: '5000', saving: '400', irp: '300' }, selects: {}, tokens: ['115만 5,000원', '16.5%', '400만원', '300만원', '700만원', '200만원', '33만원'] },
+      { fn: 'calcPension', fields: { salary: '6000', saving: '400', irp: '300' }, selects: {}, tokens: ['92만 4,000원', '13.2%', '26만 4,000원'] }
+    ],
+    htmlTokens: ['115만 5,000원', '92만 4,000원', '33만원', '26만 4,000원', '16.5%', '13.2%']
   }
 ]
 for (const c of MINI) {
