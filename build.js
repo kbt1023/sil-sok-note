@@ -606,7 +606,12 @@ function renderMarkdown(md, opts = {}) {
       // 열이 다섯 개를 넘는 표(와이드)는 560px 이하에서 카드형으로 펼친다. 칸마다 머리글을
       // data-label로 붙여 두면 좁은 화면에서 '라벨: 값' 꼴로 읽힌다. 빈 칸(—)은 그 줄을 감춘다.
       const isWide = head.length >= 5;
-      const wide = isWide ? ' class="is-wide"' : '';
+      // 101차: /about/ '정정과 업데이트' 표처럼 첫 열이 날짜('바뀐 날')인 표는 390px에서
+      // 첫 열 머리글과 2026-12-23 같은 날짜가 두 줄로 쪼개지지 않게 한 줄로 둔다(style.css .fixes-table).
+      const tableClasses = [];
+      if (isWide) tableClasses.push('is-wide');
+      if (plainCell(head[0] || '') === '바뀐 날') tableClasses.push('fixes-table');
+      const wide = tableClasses.length ? ` class="${tableClasses.join(' ')}"` : '';
       const cellAttrs = (col, text) => {
         const names = [];
         if (numericCol[col]) names.push('num');

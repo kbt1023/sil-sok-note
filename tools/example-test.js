@@ -579,6 +579,36 @@ const MINI = [
       { fn: 'calcPension', fields: { salary: '6000', saving: '600', irp: '300' }, selects: {}, tokens: ['118만 8,000원', '13.2%', '900만원'] }
     ],
     htmlTokens: ['148만 5,000원', '118만 8,000원', '16.5%', '13.2%', '29만 7,000원', '600만원', '300만원', '900만원']
+  },
+  {
+    post: 'one-home-jeonse-loan-2027',
+    heading: '10초 미니 계산 — 연소득 5,000만원·4.6%·30년이면 DSR 40% 상환 여력 2,000만원, 50%는 2,500만원',
+    href: '/tools/dsr_limit/',
+    runs: [
+      { fn: 'calcDsrLimit', fields: { income: '5000', existing: '0', rate: '4.60', term: '30', kind: 'fixed', region: 'cap', method: 'equal' }, selects: { term: 1, kind: 1, region: 1, method: 1 }, tokens: ['3억 2,511만 1,670원', '4억 638만 9,588원', '2,000만원', '2,500만원', '166만 6,667원', '208만 3,333원', '4.60%', '0.00%p'] }
+    ],
+    htmlTokens: ['2,000만원', '166만 6,667원', '2,500만원', '208만 3,333원', '3억 2,511만 1,670원', '4억 638만 9,588원']
+  },
+  {
+    post: 'health-insurance-dependent-voluntary-2026',
+    heading: '10초 미니 계산 — 소득 1,200만원·재산 과표 3억원이면 보수월액 500만원에서 지역 20만 1,230원, 임의계속 20만 3,360원',
+    href: '/tools/health_insurance/',
+    runs: [
+      { fn: 'calcHealthInsurance', fields: { retire_pay: '300', income: '1200', pension: '600', biz_income: '0', property: '30000', housing_debt: '0', business: 'no', rent: 'no', housing_kind: 'none', family: 'yes', months: '36', year: '2026' }, selects: { business: 1, rent: 1, housing_kind: 1, family: 1, months: 1, year: 1 }, tokens: ['20만 1,230원', '12만 2,020원', '7만 9,210원'] },
+      { fn: 'calcHealthInsurance', fields: { retire_pay: '500', income: '1200', pension: '600', biz_income: '0', property: '30000', housing_debt: '0', business: 'no', rent: 'no', housing_kind: 'none', family: 'yes', months: '36', year: '2026' }, selects: { business: 1, rent: 1, housing_kind: 1, family: 1, months: 1, year: 1 }, tokens: ['20만 1,230원', '20만 3,360원', '2,130원'] },
+      { fn: 'calcHealthInsurance', fields: { retire_pay: '600', income: '1200', pension: '600', biz_income: '0', property: '30000', housing_debt: '0', business: 'no', rent: 'no', housing_kind: 'none', family: 'yes', months: '36', year: '2026' }, selects: { business: 1, rent: 1, housing_kind: 1, family: 1, months: 1, year: 1 }, tokens: ['20만 1,230원', '24만 4,040원', '4만 2,810원'] }
+    ],
+    htmlTokens: ['12만 2,020원', '7만 9,210원', '20만 1,230원', '20만 3,360원', '2,130원', '24만 4,040원', '4만 2,810원']
+  },
+  {
+    post: '2027-changes-summary',
+    heading: '10초 미니 계산 — 연봉 3,000만원이면 2027년 월 실수령 220만 6,659원, 2026년보다 6,211원 줄어든다',
+    href: '/tools/take_home/',
+    runs: [
+      { fn: 'calcTakeHome', fields: { salary: '3000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['221만 2,871원', '142만 5,000원', '107만 8,500원', '14만 1,715원', '27만원'] },
+      { fn: 'calcTakeHome', fields: { salary: '3000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['220만 6,659원', '150만원', '14만 9,912원', '6,211원'] }
+    ],
+    htmlTokens: ['221만 2,871원', '220만 6,659원', '6,211원', '142만 5,000원', '150만원', '14만 1,715원', '14만 9,912원', '107만 8,500원', '27만원']
   }
 ]
 for (const c of MINI) {

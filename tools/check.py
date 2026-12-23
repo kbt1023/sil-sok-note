@@ -1484,6 +1484,64 @@ def check_cycle100_blocks():
             errors.append("/about/: 정정 표에 4,390만 1,000원 정정 기록 없음")
 
 
+def check_cycle101_blocks():
+    """101차 신설 --- '내 경우 이렇게 갈립니다' 판단 표 4편과 '10초 미니 계산' 3편, /about/ 정정 표 390px 한 줄 처리를 본다.
+
+    B-2741: eitc-2027-application-half-year-vs-regular·food-voucher-2027-application·
+    livelihood-benefit-2027-criteria·national-scholarship-2027-first-semester의 판단 표 절(H2)과 그 안의 표·링크.
+    '10초 미니 계산' 확대: one-home-jeonse-loan-2027·health-insurance-dependent-voluntary-2026·
+    2027-changes-summary의 미니 계산 H3와 계산기 직결 링크.
+    /about/ 정정 기록 표: 첫 열(날짜)이 390px에서 두 줄로 쪼개지지 않게 fixes-table 클래스·CSS nowrap.
+    """
+    judgment = [
+        ("eitc-2027-application-half-year-vs-regular", ("/earned-child-tax-credit-2026/", "/tools/take_home/")),
+        ("food-voucher-2027-application", ("/livelihood-benefit-2027-criteria/", "/december-2026-benefit-deadlines/")),
+        ("livelihood-benefit-2027-criteria", ("/food-voucher-2027-application/", "/basic-pension-2027-january-amount/")),
+        ("national-scholarship-2027-first-semester", ("/january-2027-calendar-benefit-tax/", "/youth-support-2026-2027-comparison/")),
+    ]
+    for slug, tools in judgment:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h2[^>]*>내 경우 이렇게 갈립니다([^<]*)</h2>([\s\S]*?)(?=<h2|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '내 경우 이렇게 갈립니다' 판단 표 없음")
+            continue
+        block = m.group(0)
+        if "<table" not in block:
+            errors.append(f"/{slug}/: 판단 표 절에 표가 없다")
+        for tool in tools:
+            if f'href="{tool}"' not in block:
+                errors.append(f"/{slug}/: 판단 표 절에 {tool} 링크 없음")
+    mini = [
+        ("one-home-jeonse-loan-2027", "/tools/dsr_limit/"),
+        ("health-insurance-dependent-voluntary-2026", "/tools/health_insurance/"),
+        ("2027-changes-summary", "/tools/take_home/"),
+    ]
+    for slug, tool in mini:
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r"<h3[^>]*>10초 미니 계산([\s\S]*?)(?=<h2|<h3|</article>)", html)
+        if not m:
+            errors.append(f"/{slug}/: '10초 미니 계산' 블록 없음")
+            continue
+        if f'href="{tool}"' not in m.group(0):
+            errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if 'class="fixes-table"' not in ahtml:
+            errors.append("/about/: 정정 기록 표에 fixes-table 클래스 없음")
+    css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+    if "table.fixes-table" not in css or "white-space: nowrap" not in css:
+        errors.append("style.css: .fixes-table 첫 열 white-space: nowrap 규칙 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -2692,6 +2750,7 @@ def main():
     check_cycle98_blocks()
     check_cycle99_blocks()
     check_cycle100_blocks()
+    check_cycle101_blocks()
     check_touch44_66()
 
     print(f"페이지 {stats['pages']}개 (글 {stats['posts']}편) · JSON-LD {stats['jsonld']}블록 · 표 {stats['tables']}개 · 이미지 {stats['images']}개 · 공식 이미지 {stats.get('official_images', 0)}개 · 인라인 차트 {stats.get('inline_charts', 0)}개 검사")
