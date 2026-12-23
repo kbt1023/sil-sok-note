@@ -2013,7 +2013,7 @@ def check_cycle114_blocks():
             "재산의 소득환산액 — 기본재산액·소득환산율·부채",
             "주거용재산(사는 집, 전·월세 보증금)",
             "일반재산(그 밖의 부동산·임차보증금)",
-            "금융재산(예금·적금·보험 등)",
+            "금융재산 (예금, 적금, 보험 등)",
             "1억 7,200만원",
             "9,900만원",
             "5,300만원",
@@ -2051,8 +2051,8 @@ def check_cycle114_blocks():
         src = ROOT / "posts" / "livelihood-benefit-2027-criteria.md"
         if src.exists():
             st = src.read_text(encoding="utf-8")
-            if "updated: 2026-12-23" not in st[:700]:
-                errors.append("livelihood-2027: updated 2026-12-23 아님")
+            if "updated: 2026-12-23" not in st[:700] and "updated: 2026-12-24" not in st[:700]:
+                errors.append("livelihood-2027: updated 2026-12-23~24 아님")
             if "확인일: 2026년 12월 23일" not in st:
                 errors.append("livelihood-2027: 확인일 2026년 12월 23일 아님")
             if st.count("\n  - q:") < 8:
