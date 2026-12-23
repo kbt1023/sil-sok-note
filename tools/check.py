@@ -2157,6 +2157,77 @@ def check_cycle115_blocks():
             errors.append("/about/: 공식 출처 링크 542개 아님")
 
 
+def check_cycle119_blocks():
+    """119차 신설 --- B-2759: 390px 표 잔여 상위 6편을 모두 0·0·0으로 정리.
+
+    - credit-score-dsr-loan-rate-2026: 옛 등급 기준 표 3→2열(NICE · KCB), 금리 표 3열(0.14%p 높음),
+      스트레스 금리 표 4→3열(주담대 한도 (줄어든 금액)), 시행일 '2027년 6월 30일까지', 판단 표 토큰 정리.
+    - yellow-umbrella-vs-irp-tax-2026: 비교 표 머리글 '연금저축, IRP', 절세액 '원 ~ 원', 납입 조합 표 4→2열,
+      소득금액 표 머리글·본문 보충, 판단 표 토큰 정리.
+    - didimdol-vs-newborn-special-loan-2026: 상품 비교 표 4→3열(디딤돌 (일반, 신혼부부전용) | 신생아 특례),
+      판단 표 머리글 '판단 기준'·토큰 정리.
+    - capital-gains-deduction-2028: 시점별 4열 표 3개를 2열로 병합(연도 라벨을 값에 병기), 판단 표 괄호 앞 공백.
+    - education-medical-tax-credit-2026: 표 머리글 '최대 공제액 (15%)', '초중고 학생', 토큰 정리.
+    - retirement-pension-withdrawal-tax-2027: 퇴직연금 3종 표·받는 방식 표를 2열로 병합, 판단 표 토큰 정리.
+    - 6편 모두 updated 2026-12-24.
+    """
+    blocks = {
+        "credit-score-dsr-loan-rate-2026": (
+            "NICE · KCB (2026. 4. 1.~)",
+            "NICE 889점 이하, KCB 875점 이하",
+            "0.14%p 높음",
+            "주담대 한도 (줄어든 금액)",
+            "2027년 6월 30일까지",
+            "이자 차이 415만원 (1억 2,000만원 기준)",
+        ),
+        "yellow-umbrella-vs-irp-tax-2026": (
+            "연금저축, IRP",
+            "39만 6,000원 ~ 99만원",
+            "세액공제 대상 → 환급액 (16.5% / 13.2%)",
+            "구간 한도까지만 (최대 600만원)",
+            "노란우산, 주택자금, 청약, 카드 합산",
+        ),
+        "didimdol-vs-newborn-special-loan-2026": (
+            "디딤돌 (일반, 신혼부부전용)",
+            "판단 기준",
+            "3.40% 적용 시",
+            "접수분, 상환분까지",
+            "LTV 80%는 수도권, 규제지역 밖만",
+        ),
+        "capital-gains-deduction-2028": (
+            "2027년까지 → 2028년 양도분 → 2029년 이후",
+            "2027년 2,209만 3,500원, 2028년 3,441만 3,500원, 2029년 4,724만 5,000원",
+            "2027년 2억 4,020만 7,000원, 2028년 4억 4,102만 8,500원, 2029년 9억 3,602만 8,500원",
+            "공제율 48% (9,600만원)",
+        ),
+        "education-medical-tax-credit-2026": (
+            "최대 공제액 (15%)",
+            "취학 전 아동, 초중고 학생",
+            "대학생 (배우자, 자녀, 형제자매)",
+            "급식을 하는 학교, 유치원, 어린이집 (취학 전 아동은 학원, 체육시설 급식비 포함)",
+            "미숙아, 선천성이상아",
+        ),
+        "retirement-pension-withdrawal-tax-2027": (
+            "DB형 (확정급여형) · DC형 (확정기여형) · IRP (개인형퇴직연금)",
+            "퇴직소득세 → 지방소득세 포함 (일시금보다)",
+            "1억 2,000만원 (계좌 잔액까지)",
+            "연금 첫해 (2027년 1월 1일 평가액 기준)",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 390px 119차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-24 아님")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -3453,6 +3524,7 @@ def main():
     check_cycle113_blocks()
     check_cycle114_blocks()
     check_cycle115_blocks()
+    check_cycle119_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
