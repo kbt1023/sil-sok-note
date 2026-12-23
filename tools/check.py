@@ -1954,7 +1954,7 @@ def check_cycle113_blocks():
         src = ROOT / "posts" / "car-tax-prepayment-january-2027.md"
         if src.exists():
             st = src.read_text(encoding="utf-8")
-            if "updated: 2026-12-23" not in st[:700]:
+            if "updated: 2026-12-23" not in st[:700] and "updated: 2026-12-24" not in st[:700]:
                 errors.append("car-tax-2027: updated 2026-12-23 아님")
             if "확인일: 2026년 12월 23일" not in st:
                 errors.append("car-tax-2027: 확인일 2026년 12월 23일 아님")
@@ -2300,6 +2300,93 @@ def check_cycle120_blocks():
         for marker in markers:
             if marker not in h:
                 errors.append(f"{slug} 390px 120차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-24 아님")
+
+
+def check_cycle121_blocks():
+    """121차 신설 --- B-2761: 390px 표 잔여 상위 6편을 모두 0·0·0으로 정리.
+
+    - monthly-rent-tax-credit-vs-cash-receipt: 소득공제·세액공제 비교표 라벨 축약, '~' 좌우 공백,
+      청년 공제율 괄호 앞 공백, 주택 유형 코드 '·'→comma, 판단 표 토큰 정리.
+    - hometown-donation-2026-2027-tax-credit: 기부액별 표 4→2열(세액공제 + 답례품 = 돌려받는 합계),
+      '2027년 이후 (4권역, 12월 22일 공포)', '16.5%만'→'16.5% 적용', '2,000만원 기부 (한도)'.
+    - tax-changes-2027-household: 시점 표·제도 표 '·'→comma 및 괄호 앞 공백, 판단 표 토큰 정리.
+    - car-tax-prepayment-january-2027: 연세액 머리글 괄호·연산자 공백, 서류 칸 '·'→comma, 판단 표 '52만원·1월'→comma.
+    - national-pension-first-premium-2027: 계산 예시 표 4→2열(하한액과 받는 금액 (10%)), 출산 크레딧·복무기간 괄호 공백.
+    - national-scholarship-2027-first-semester: 구간 표 4→2열(2027년 구간 (기존 구간, 기준 중위소득 비율)),
+      금액 표 4→2열(Ⅰ유형, 다자녀, 셋째 이상 한 칸), 판단 표 '·'→comma 및 괄호·'~' 공백.
+    - 6편 모두 updated 2026-12-24.
+    """
+    blocks = {
+        "monthly-rent-tax-credit-vs-cash-receipt": (
+            "5,500만원 초과 ~ 8,000만원 15%",
+            "세액공제 (17% / 15%)",
+            "현금영수증 (30% × 16.5%)",
+            "청년 공제율 (15~34세)",
+            "단독주택 1, 다가구 2, 다세대 3, 연립 4, 아파트 5",
+            "최대 170만원 (17%), 150만원 (15%)",
+            "현금영수증 공제로 이미 올렸다",
+            "지금 1,000만원 규정으로 계산",
+        ),
+        "hometown-donation-2026-2027-tax-credit": (
+            "세액공제 + 답례품 = 돌려받는 합계",
+            "14만 4,000원 + 6만원 = 20만 4,000원",
+            "2027년 이후 (4권역, 12월 22일 공포)",
+            "2026년 귀속 (2027년 1 ~ 2월)",
+            "20만원을 넘는 10만원에 16.5% 적용",
+            "2,000만원 기부 (한도)",
+        ),
+        "tax-changes-2027-household": (
+            "월세 세액공제 한도, 청년 17%",
+            "청년 IRP 15% (지방세 포함 16.5%)",
+            "고향사랑 기부금",
+            "소득세 3% → 2% (지방소득세 포함 3.3% → 2.2%)",
+            "소득요건 100만 → 300만원 (총급여 500만 → 750만원)",
+            "한도 1,400만원, 17% 적용",
+            "2026년에 아이를 출산하거나 입양했다",
+            "첫째 30만원, 둘째 50만원, 셋째 이상 70만원",
+            "10만원 초과분 3권역 55%, 4권역 27.5% (지방소득세 포함)",
+        ),
+        "car-tax-prepayment-january-2027": (
+            "서울은 이택스와 STAX",
+            "연세액 (자동차세 + 지방교육세)",
+            "연세액 (자동차세 + 교육세)",
+            "배기량 (적재정량, 승차인원, 총중량)",
+            "연세액 52만원, 1월 연납",
+            "자동차세 + 지방교육세",
+            "예금 3%에 두고 6월, 12월에 나눠 냄",
+            "1월 31일(일) 다음 날, 2월 1일(월) 납부",
+        ),
+        "national-pension-first-premium-2027": (
+            "하한액과 받는 금액 (10%)",
+            "410,000원 × 10% → 4만 1,000원",
+            "420,000원 × 10% → 4만 2,000원",
+            "출산 크레딧 (둘째)",
+            "복무기간 전체 (18개월) 인정",
+        ),
+        "national-scholarship-2027-first-semester": (
+            "2027년 구간 (기존 구간, 기준 중위소득 비율)",
+            "2026년 기준 경곗값 (월 소득인정액)",
+            "Ⅰ유형 600만원, 다자녀 610만원, 셋째 이상 등록금 전액",
+            "Ⅰ유형 100만원, 다자녀 135만원, 셋째 이상 200만원",
+            "다자녀 첫째, 둘째는 135만원",
+            "신입, 편입, 재입학생",
+            "자립준비청년, 가정밖청소년",
+            "서류 제출 대상이 아닐 때 (필수서류완료)",
+            "신청하고 1 ~ 3일 (휴일 제외) 뒤",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 390px 121차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-24 아님")
@@ -3603,6 +3690,7 @@ def main():
     check_cycle115_blocks()
     check_cycle119_blocks()
     check_cycle120_blocks()
+    check_cycle121_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
