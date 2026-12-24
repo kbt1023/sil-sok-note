@@ -2137,7 +2137,7 @@ def check_cycle115_blocks():
     ec = DIST / "earned-child-tax-credit-2026" / "index.html"
     if ec.exists():
         eh = ec.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("총소득 기준·최대 지급액(만원)", "총급여액 등(구간)", "배우자도 자녀도 없다", "재산이 1.7억원 넘는다"):
+        for marker in ("총소득 기준, 최대 지급액 (만원)", "총급여액 등 (구간)", "배우자도 자녀도 없다", "재산이 1.7억원 넘는다"):
             if marker not in eh:
                 errors.append(f"earned-child 390px: '{marker}' 없음")
     tp = DIST / "tax-payment-card-fee-2026" / "index.html"
@@ -2803,6 +2803,99 @@ def check_cycle125_blocks():
         for marker in markers:
             if marker not in h:
                 errors.append(f"{slug} 390px 125차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-25 아님")
+
+
+def check_cycle126_blocks():
+    """126차 신설 --- B-2766: 390px 표 잔여 상위 6편을 모두 0·0·0으로 정리.
+
+    - pension-savings-irp-tax-credit-2026: 납입액 표 머리글 '납입액'(2026년 제거, 364→356px 넘침 해소),
+      '공제율 (지방소득세 포함)'·'세액공제액 (5,500만원 이하)'·'148만 5,000원 (차이 49만 5,000원)'·
+      '16만 5,000원 (13.2% 구간 13만 2,000원)'·'82만 5,000원 (13.2% 구간 66만원)'.
+    - dependent-deduction-card-mistakes-2026: '소득금액 100만원 이하 (근로소득만 총급여 500만원 이하)',
+      '전통시장, 대중교통 사용분'·'추가한도 300만원 (7,000만원 초과 200만원)'·
+      '4인 가구 (배우자, 72세 어머니, 초등학생 자녀)'·'소득요건 300만원, 총급여 750만원'·
+      '2026년 귀속은 100만원, 500만원'.
+    - card-discount-vs-spending-requirement-2026: 실효 할인율 표 4→3열('혜택, 실효 할인율' — 42px 좁은 열 해소),
+      '1만원, 3.0%'·'0원, 0%'·'1만원, 1.7% (총 60만원 기준)'·'4대보험료, 관리비'·'국세, 지방세'·
+      '통신 8만, 관리비 15만, 보험 7만, 구독 3만원, 세 항목 모두 실적 인정'·
+      '총급여 25% 문턱부터, 국세, 지방세는 공제에서도 빠짐'.
+    - side-job-freelancer-tax-health-2026: '최종 세율 (부업 소득분)'·'신고 대상 (근로소득과 합산)'·
+      '국민연금 등 공적연금 (연금소득공제 전 금액)'·'사업소득 (평가율 100%) 외 소득 없음'·
+      '프리랜서 단독, 수입 3,000만원 (단순경비율 60%)'·'소득금액 3,000만원, 재산 과표 1억원 이하면 월 20만 3,360원'·
+      '장기요양 2만 3,610원 (건보료의 13.14%)'.
+    - earned-child-tax-credit-2026: '총소득 기준, 최대 지급액 (만원)'·'총급여액 등 (구간)'·
+      '예시 (맞벌이 3,000만원, 자녀 1명, 합계 2,657,000원)'·'자녀 세액공제를 받은 경우'·
+      '산정액 절반만 받는다'·'연말정산에서 자녀 세액공제를 받았다'.
+    - year-end-tax-schedule-2027: '카드, 연금저축, IRP, 기부, 월세 요건 확인'·'원천징수 영수증의 차감징수세액 확인'·
+      '12월 31일 목요일까지 입금, 결제해야 2026년 귀속'·'1월 19일 화요일까지 홈택스에서 동의'·
+      '2027년 3월 10일 수요일'·'3월 2일 화요일로 밀림'.
+    - 6편 모두 updated 2026-12-25.
+    """
+    blocks = {
+        "pension-savings-irp-tax-credit-2026": (
+            "공제율 (지방소득세 포함)",
+            "세액공제액 (5,500만원 이하)",
+            "148만 5,000원 (차이 49만 5,000원)",
+            "16만 5,000원 (13.2% 구간 13만 2,000원)",
+            "82만 5,000원 (13.2% 구간 66만원)",
+            "<th scope=\"col\">납입액</th>",
+        ),
+        "dependent-deduction-card-mistakes-2026": (
+            "소득금액 100만원 이하 (근로소득만 총급여 500만원 이하)",
+            "전통시장, 대중교통 사용분",
+            "추가한도 300만원 (7,000만원 초과 200만원)",
+            "4인 가구 (배우자, 72세 어머니, 초등학생 자녀)",
+            "소득요건 300만원, 총급여 750만원",
+            "2026년 귀속은 100만원, 500만원",
+        ),
+        "card-discount-vs-spending-requirement-2026": (
+            "혜택, 실효 할인율",
+            "1만원, 3.0%",
+            "0원, 0%",
+            "1만원, 1.7% (총 60만원 기준)",
+            "4대보험료, 관리비",
+            "국세, 지방세",
+            "통신 8만, 관리비 15만, 보험 7만, 구독 3만원, 세 항목 모두 실적 인정",
+            "총급여 25% 문턱부터, 국세, 지방세는 공제에서도 빠짐",
+        ),
+        "side-job-freelancer-tax-health-2026": (
+            "최종 세율 (부업 소득분)",
+            "신고 대상 (근로소득과 합산)",
+            "국민연금 등 공적연금 (연금소득공제 전 금액)",
+            "사업소득 (평가율 100%) 외 소득 없음",
+            "프리랜서 단독, 수입 3,000만원 (단순경비율 60%)",
+            "소득금액 3,000만원, 재산 과표 1억원 이하면 월 20만 3,360원",
+            "장기요양 2만 3,610원 (건보료의 13.14%)",
+        ),
+        "earned-child-tax-credit-2026": (
+            "총소득 기준, 최대 지급액 (만원)",
+            "총급여액 등 (구간)",
+            "예시 (맞벌이 3,000만원, 자녀 1명, 합계 2,657,000원)",
+            "자녀 세액공제를 받은 경우",
+            "산정액 절반만 받는다",
+            "연말정산에서 자녀 세액공제를 받았다",
+        ),
+        "year-end-tax-schedule-2027": (
+            "카드, 연금저축, IRP, 기부, 월세 요건 확인",
+            "원천징수 영수증의 차감징수세액 확인",
+            "12월 31일 목요일까지 입금, 결제해야 2026년 귀속",
+            "1월 19일 화요일까지 홈택스에서 동의",
+            "2027년 3월 10일 수요일",
+            "3월 2일 화요일로 밀림",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 390px 126차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-25 아님")
@@ -4111,6 +4204,7 @@ def main():
     check_cycle123_blocks()
     check_cycle124_blocks()
     check_cycle125_blocks()
+    check_cycle126_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
