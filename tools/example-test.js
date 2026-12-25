@@ -685,6 +685,36 @@ const MINI = [
       { fn: 'calcTakeHome', fields: { salary: '1500', meal: '0', pension: '0', deps: '2', kids: '1', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['112만 8,533원'] }
     ],
     htmlTokens: ['469만 2,000원', '265만 7,000원', '132만 8,500원', '112만 8,533원', '269만 2,000원', '200만원', '171만 2,000원', '94만 5,000원']
+  },
+  {
+    post: 'inheritance-tax-deduction-2026-2027',
+    heading: '10초 미니 계산 — 성인 자녀에게 1억원 증여하면 485만원, 혼인·출산 공제를 더하면 1억 5,000만원까지 0원',
+    href: '/tools/gift_tax/',
+    runs: [
+      { fn: 'calcGiftTax', fields: { amount: '10000', relation: 'adult_child', prior: '0', marriage: 'no', rate: '0' }, selects: { relation: 1, marriage: 1 }, tokens: ['5,000만원', '500만원', '15만원', '485만원'] },
+      { fn: 'calcGiftTax', fields: { amount: '15000', relation: 'adult_child', prior: '0', marriage: 'yes', rate: '0' }, selects: { relation: 1, marriage: 1 }, tokens: ['1억 5,000만원', '0원'] },
+      { fn: 'calcGiftTax', fields: { amount: '20000', relation: 'adult_child', prior: '0', marriage: 'no', rate: '0' }, selects: { relation: 1, marriage: 1 }, tokens: ['1억 5,000만원', '2,000만원', '60만원', '1,940만원'] }
+    ],
+    htmlTokens: ['500만원', '15만원', '485만원', '1억 5,000만원', '1,940만원']
+  },
+  {
+    post: 'newborn-jeonse-loan-vs-guarantee-2026',
+    heading: '10초 미니 계산 — 소득 5,000만원·보증금 3억원·자녀 1명이면 신혼부부전용 버팀목 연 2.60%·2억 4,000만원, 시중은행보다 2년 이자 974만 4,000원 적음',
+    href: '/tools/jeonse_loan/',
+    runs: [
+      { fn: 'calcJeonseLoan', fields: { type: 'newlywed', region: 'cap', deposit: '30000', income: '5000', own_income: '5000', asset: '3', kids: '1', bank_rate: '4.63', term: '2' }, selects: { type: 1, region: 1, kids: 1, term: 1 }, tokens: ['2.60%', '2억 4,000만원', '52만원', '92만 6,000원', '1,248만원', '2,222만 4,000원', '974만 4,000원'] }
+    ],
+    htmlTokens: ['2.60%', '2억 4,000만원', '2,222만 4,000원', '1,248만원', '974만 4,000원', '2.20%', '0.40%포인트']
+  },
+  {
+    post: 'year-end-tax-2026-bulk-service-guide',
+    heading: '10초 미니 계산 — 총급여 4,000만원·신용카드 1,500만원이면 소득공제 75만원, 15% 구간이면 12만 3,750원',
+    href: '/tools/card/',
+    runs: [
+      { fn: 'calcCard', fields: { salary: '4000', kids: '0', credit: '1500', check: '0', market: '0', transit: '0' }, selects: {}, tokens: ['75만원', '1,000만원', '11만 2,500원', '12만 3,750원'] },
+      { fn: 'calcCard', fields: { salary: '4000', kids: '0', credit: '1400', check: '600', market: '0', transit: '0' }, selects: {}, tokens: ['240만원'] }
+    ],
+    htmlTokens: ['75만원', '1,000만원', '11만 2,500원', '12만 3,750원', '240만원', '30%']
   }
 ]
 for (const c of MINI) {

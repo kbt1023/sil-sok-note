@@ -3114,6 +3114,76 @@ def check_cycle129_blocks():
             errors.append(f"{slug}: updated 2026-12-25 아님")
 
 
+def check_cycle130_blocks():
+    """130차 신설 --- B-2770: '10초 미니 계산' 잔여 계산기 직결 후보 3편에 미니 계산 추가.
+
+    - inheritance-tax-deduction-2026-2027: 성인 자녀 1억원 증여 → 과세표준 5,000만원·
+      산출세액 500만원·신고세액공제 15만원 → 증여세 485만원, 혼인·출산 공제를 더하면
+      1억 5,000만원까지 0원, 2억원이면 1,940만원(/tools/gift_tax/).
+    - newborn-jeonse-loan-vs-guarantee-2026: 소득 5,000만원·보증금 3억원·자녀 1명
+      신혼부부전용 버팀목 연 2.60%·2억 4,000만원, 2년 이자 1,248만원 vs 시중은행
+      2,222만 4,000원 → 974만 4,000원 차이, 특례 2.20%는 0.40%포인트 낮음
+      (/tools/jeonse_loan/).
+    - year-end-tax-2026-bulk-service-guide: 총급여 4,000만원·신용카드 1,500만원 → 최저사용
+      1,000만원·소득공제 75만원 → 15% 구간 11만 2,500원·12만 3,750원, 체크카드 섞으면
+      240만원(/tools/card/).
+    - 3편 모두 updated 2026-12-25.
+    """
+    blocks = {
+        "inheritance-tax-deduction-2026-2027": (
+            "/tools/gift_tax/",
+            (
+                "10초 미니 계산 — 성인 자녀에게 1억원 증여하면 485만원, 혼인·출산 공제를 더하면 1억 5,000만원까지 0원",
+                "485만원",
+                "500만원",
+                "15만원",
+                "1,940만원",
+            ),
+        ),
+        "newborn-jeonse-loan-vs-guarantee-2026": (
+            "/tools/jeonse_loan/",
+            (
+                "10초 미니 계산 — 소득 5,000만원·보증금 3억원·자녀 1명이면 신혼부부전용 버팀목 연 2.60%·2억 4,000만원, 시중은행보다 2년 이자 974만 4,000원 적음",
+                "2.60%",
+                "2억 4,000만원",
+                "2,222만 4,000원",
+                "1,248만원",
+                "974만 4,000원",
+                "2.20%",
+                "0.40%포인트",
+            ),
+        ),
+        "year-end-tax-2026-bulk-service-guide": (
+            "/tools/card/",
+            (
+                "10초 미니 계산 — 총급여 4,000만원·신용카드 1,500만원이면 소득공제 75만원, 15% 구간이면 12만 3,750원",
+                "75만원",
+                "1,000만원",
+                "11만 2,500원",
+                "12만 3,750원",
+                "240만원",
+            ),
+        ),
+    }
+    for slug, (tool, markers) in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 10초 미니 계산 130차: '{marker}' 없음")
+        m = re.search(r"<h3[^>]*>10초 미니 계산([\s\S]*?)(?=<h2|<h3|</article>)", h)
+        if not m:
+            errors.append(f"/{slug}/: '10초 미니 계산' 블록 없음")
+        elif f'href="{tool}"' not in m.group(0):
+            errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-25 아님")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -4421,6 +4491,7 @@ def main():
     check_cycle127_blocks()
     check_cycle128_blocks()
     check_cycle129_blocks()
+    check_cycle130_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
