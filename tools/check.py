@@ -435,6 +435,10 @@ OFFICIAL_HOSTS = {
     # 지류 온누리상품권 카드결제 제한 시행안내(2026.12.22.) 공지 원문이다
     # (82차 2026-12-22 추가 — regional-voucher-onnuri-voucher-2027 글).
     "onnuri.gift",
+    # korea-pass.kr: 국토교통부·한국교통안전공단이 운영하는 모두의카드(K-패스) 공식 누리집.
+    # 카드 발급 → 회원가입 → 대중교통 이용 → 익월 환급금 지급 이용 방법과 카드 발급 안내 원문이다
+    # (131차 2026-12-26 추가 — kpass-climate-pass-comparison-2026 글).
+    "korea-pass.kr",
 }
 
 
@@ -2066,8 +2070,8 @@ def check_cycle114_blocks():
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
         if "20건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건 아님")
-        if "542개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 542개 아님")
+        if "542개" not in ahtml and "544개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 544개 아님")
 
 
 def check_cycle115_blocks():
@@ -2155,8 +2159,8 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 542개 아님")
+        if "542개" not in ahtml and "544개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 544개 아님")
 
 
 def check_cycle119_blocks():
@@ -2302,7 +2306,12 @@ def check_cycle120_blocks():
             if marker not in h:
                 errors.append(f"{slug} 390px 120차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
-        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
+        head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
+        if slug == "insurance-renewal-checklist-2026":
+            # 131차 E-E-A-T 심화(보험다모아 화면 순서·5세대 전환·흔한 실수)로 updated 12-26 — 12-24 또는 12-26 허용
+            if "updated: 2026-12-24" not in head and "updated: 2026-12-26" not in head:
+                errors.append(f"{slug}: updated 2026-12-24·12-26 아님")
+        elif head and "updated: 2026-12-24" not in head:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -3182,6 +3191,70 @@ def check_cycle130_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-25 아님")
+
+
+def check_cycle131_blocks():
+    """131차 신설 --- B-2771: 색인 유지 20 안에서 깊이가 얕은 2편 E-E-A-T 심화.
+
+    - kpass-climate-pass-comparison-2026: 모두의카드 가입 순서(카드 발급 → 앱·누리집 →
+      회원가입 유효성체크·약관동의·본인인증·주소지·저소득·다자녀 검증 → 카드 등록 → 이용),
+      환급 기준(카드 발급·회원가입 및 카드 등록·월 15회 이상), 플러스형 기준금액 표
+      (수도권 일반 100,000원 … 특별 지원지역 일반 85,000원), 흔한 실수 다섯 가지,
+      FAQ '모두의카드 회원가입은 어디서 하고', 공식 출처 molit.go.kr「모두의카드 안내문」·korea-pass.kr.
+    - insurance-renewal-checklist-2026: 보험다모아 화면 순서('개인용 자동차보험료 비교'·
+      '실손의료보험(5세대) 비교'·고객센터 1833-5775), 5세대 실손 전환(별도 심사 없이·6개월 안
+      철회·3개월 뒤는 보험사고가 없을 때만·재가입 제한)·무사고 할인 10%·선택형 할인 특약·
+      계약전환 할인 3년간 50% 예시, 흔한 실수 다섯 가지, FAQ '5세대 실손으로 전환했다가'.
+    - 2편 모두 updated 2026-12-26, FAQ 6개 이상.
+    """
+    blocks = {
+        "kpass-climate-pass-comparison-2026": (
+            "모두의카드, 카드 발급부터 환급까지 실제로 거치는 순서",
+            "카드 발급, 앱·누리집 접속, 회원가입, 카드 등록 뒤 이용 네 단계입니다",
+            "모두의카드 유효성체크 → 약관동의 → 본인인증 → 주소지·저소득·다자녀 검증 → 회원정보 입력",
+            "031-427-4415",
+            "054-459-7441",
+            "정액형 플러스형 기준금액은 이렇게 다릅니다",
+            "수도권, 일반 100,000원",
+            "특별 지원지역, 일반 85,000원",
+            "환급이 0원이 되거나 줄어드는 흔한 실수 다섯 가지",
+            "모두의카드 발급, 회원가입 및 카드 등록, 월 15회 이상 이용 세 가지",
+            "모두의카드 회원가입은 어디서 하고",
+            "molit.go.kr/mtc/USR/WPGE0201/m_37187/DTL.jsp",
+            "korea-pass.kr",
+        ),
+        "insurance-renewal-checklist-2026": (
+            "보험다모아 자동차보험 조회, 화면에서 누르는 순서",
+            "개인용 자동차보험료 비교",
+            "실손의료보험(5세대) 비교",
+            "1833-5775",
+            "5세대 실손 전환, 별도 심사 없이 6개월 안에 되돌릴 수 있습니다",
+            "전환은 별도 심사 없이 이뤄집니다",
+            "전환 후 3개월 안에는 조건 없이 철회할 수 있지만",
+            "상급·종합병원 입원 연간 자기부담 상한 500만원",
+            "직전 2년간 특약2 보험금을 받지 않으면 다음 해 보험료 10% 할인",
+            "선택형 할인 특약",
+            "3년간 50% 할인",
+            "갱신에서 돈을 더 내게 되는 흔한 실수 다섯 가지",
+            "5세대 실손으로 전환했다가 마음이 바뀌면",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} E-E-A-T 131차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-26" not in st[:700]:
+                errors.append(f"{slug}: updated 2026-12-26 아님")
+            if st.count("\n  - q:") < 6:
+                errors.append(f"{slug}: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
 
 
 def check_touch44_66():
@@ -4492,6 +4565,7 @@ def main():
     check_cycle128_blocks()
     check_cycle129_blocks()
     check_cycle130_blocks()
+    check_cycle131_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
