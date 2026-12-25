@@ -1692,8 +1692,8 @@ def check_cycle104_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists():
             head = src.read_text(encoding="utf-8").split("---")[1] if "---" in src.read_text(encoding="utf-8")[:200] else ""
-            if "updated: 2026-12-23" not in head and "updated: 2026-12-24" not in head:
-                errors.append(f"/{slug}/: updated 2026-12-23~24 아님")
+            if "updated: 2026-12-23" not in head and "updated: 2026-12-24" not in head and "updated: 2026-12-26" not in head:
+                errors.append(f"/{slug}/: updated 2026-12-23~26 아님")
     longterm = {
         "2027-changes-summary": "12월 22일 국무회의에서 의결",
         "january-2027-calendar-benefit-tax": "국무회의 12.22 의결",
@@ -2070,8 +2070,8 @@ def check_cycle114_blocks():
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
         if "20건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 544개 아님")
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 550개 아님")
 
 
 def check_cycle115_blocks():
@@ -2159,8 +2159,8 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 544개 아님")
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 550개 아님")
 
 
 def check_cycle119_blocks():
@@ -2230,7 +2230,7 @@ def check_cycle119_blocks():
             if marker not in h:
                 errors.append(f"{slug} 390px 119차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
-        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
+        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-26" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -3255,6 +3255,83 @@ def check_cycle131_blocks():
                 errors.append(f"{slug}: updated 2026-12-26 아님")
             if st.count("\n  - q:") < 6:
                 errors.append(f"{slug}: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
+
+
+def check_cycle132_blocks():
+    """132차 신설 --- B-2772: 색인 유지 20 안에서 깊이가 얕은 2편 E-E-A-T 심화.
+
+    - education-medical-tax-credit-2026: 홈택스 연말정산 간소화 조회·회사 제출 순서
+      (열람 전 확인사항 동의, 장려금·연말정산·기부금 → 연말정산간소화 → 소득·세액공제 자료 조회,
+      부양가족 자료제공동의 신청/조회/취소, 미성년자녀 신청, 팩스 1544-7020),
+      조회되지 않는 의료비 신고센터, 흔한 실수 다섯 가지('소득초과 Y' 표시),
+      FAQ '가족의 교육비·의료비가 간소화 화면에 안 보이는데',
+      공식 출처 nts.go.kr 보도참고자료(2026. 1. 14.)·call.nts.go.kr Q&A.
+    - april-may-2027-calendar-tax-benefit: 부가세 예정고지·예정신고 화면 순서
+      (예정고지(부과) 세액 조회, 나의 홈택스 → 납부체납 → 고지내역, 5번 부가세 예정고지 조회,
+      부가가치세 과세신고(일반·간이·대리납부), 이대로 신고하기(무실적 신고 포함),
+      부가가치세 간편신고, 전자신고세액공제 5,000원), 5월 종합소득세 모두채움·'소득세 신고하기'·
+      ARS 1544-9944 06:00~24:00·조기환급 6월 5일, 흔한 실수 다섯 가지,
+      FAQ '부가세 예정고지서를 못 받았는데',
+      공식 출처 nts.go.kr 보도참고자료(2026. 4. 2.)·부가가치세 신고안내 매뉴얼·보도자료(2026. 4. 29.)·
+      call.nts.go.kr 모두채움 신고 안내.
+    - 2편 모두 updated 2026-12-26, FAQ 6개 이상, /about/ 공식 출처 링크 550개.
+    """
+    blocks = {
+        "education-medical-tax-credit-2026": (
+            "홈택스 연말정산 간소화, 교육비·의료비 자료를 확인해 회사에 내는 순서",
+            "연말정산 간소화 자료 열람 전 확인사항",
+            "장려금·연말정산·기부금 → 연말정산간소화 → 소득·세액공제 자료 조회",
+            "부양가족 자료제공동의 신청/조회/취소",
+            "미성년자녀 신청",
+            "1544-7020",
+            "조회되지 않는 의료비 신고센터",
+            "간소화 자료를 그대로 옮겼다가 공제가 줄어드는 흔한 실수 다섯 가지",
+            "소득초과 Y",
+            "가족의 교육비·의료비가 간소화 화면에 안 보이는데",
+            "nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201",
+            "call.nts.go.kr/call/qna/selectHomeQnaInfo.do?ctgId=CTG11609",
+        ),
+        "april-may-2027-calendar-tax-benefit": (
+            "부가세 예정신고·예정고지, 홈택스에서 실제로 누르는 순서",
+            "예정고지(부과) 세액 조회",
+            "나의 홈택스 → 납부체납 → 고지내역",
+            "5번 부가세 예정고지 조회",
+            "부가가치세 과세신고(일반·간이·대리납부)",
+            "이대로 신고하기(무실적 신고 포함)",
+            "부가가치세 간편신고 → 무실적신고",
+            "5,000원의 전자신고세액공제",
+            "5월 종합소득세, 모두채움 안내문을 받았다면 화면에서 이렇게",
+            "소득세 신고하기",
+            "ARS 1544-9944는 06:00~24:00",
+            "6월 5일부터 환급금이 들어옵니다",
+            "4~5월에 날짜를 놓치기 쉬운 흔한 실수 다섯 가지",
+            "부가세 예정고지서를 못 받았는데 4월에 낼 세금이 없나요?",
+            "nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2163",
+            "nts.go.kr/comm/nttFileDownload.do?fileKey=46d636c4ff6b4f035a82ab518eabc553",
+            "call.nts.go.kr/call/cm/cntnts/cntntsView.do?cntntsId=7053",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} E-E-A-T 132차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-26" not in st[:700]:
+                errors.append(f"{slug}: updated 2026-12-26 아님")
+            if st.count("\n  - q:") < 6:
+                errors.append(f"{slug}: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "550개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 550개 아님")
 
 
 def check_touch44_66():
@@ -4566,6 +4643,7 @@ def main():
     check_cycle129_blocks()
     check_cycle130_blocks()
     check_cycle131_blocks()
+    check_cycle132_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
