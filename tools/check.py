@@ -2128,7 +2128,7 @@ def check_cycle115_blocks():
         src = ROOT / "posts" / "basic-pension-2027-january-amount.md"
         if src.exists():
             st = src.read_text(encoding="utf-8")
-            if "updated: 2026-12-24" not in st[:700]:
+            if "updated: 2026-12-24" not in st[:700] and "updated: 2026-12-25" not in st[:700]:
                 errors.append("basic-pension-2027: updated 2026-12-24 아님")
             if "확인일: 2026년 12월 24일" not in st:
                 errors.append("basic-pension-2027: 확인일 2026년 12월 24일 아님")
@@ -2993,6 +2993,48 @@ def check_cycle127_blocks():
         for marker in markers:
             if marker not in h:
                 errors.append(f"{slug} 390px 127차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-25 아님")
+
+
+def check_cycle128_blocks():
+    """128차 신설 --- B-2768: 390px 표 잔여 마지막 3편을 0·0·0으로 정리(77/77 완결).
+
+    - gift-tax-family-loan-2026-2027: '2억 2,000만원 차용'(첫 열 '2,000만원을' 쪼개짐 해소),
+      '2억 1,739만원'(119px 열에서 '1,304원' 쪼개짐 — 만원 단위로 정리, 정확한 값은 본문·목록에 유지),
+      '기본 5,000만원과 합쳐 1억 5,000만원'(123px 열 '5,000만원까지' 쪼개짐 해소).
+    - insurance-premium-tax-credit-2026: '저축성보험, 연금보험'·'건강보험료, 고용보험료'('·'→comma),
+      '나이, 소득 요건을 모두 채운 기본공제 대상자여야 함'·'… 기본공제 대상자여야 한다'(공백 분리).
+    - basic-pension-2027-january-amount: '본인, 대리인 신분증'·'후견 심판, 압류, 치매, 거동 불가'('·'→comma).
+    - 3편 모두 updated 2026-12-25.
+    """
+    blocks = {
+        "gift-tax-family-loan-2026-2027": (
+            "2억 2,000만원 차용",
+            "2억 1,739만원",
+            "기본 5,000만원과 합쳐 1억 5,000만원",
+        ),
+        "insurance-premium-tax-credit-2026": (
+            "저축성보험, 연금보험",
+            "건강보험료, 고용보험료",
+            "나이, 소득 요건을 모두 채운 기본공제 대상자여야 함",
+            "나이, 소득 요건을 모두 채운 기본공제 대상자여야 한다",
+        ),
+        "basic-pension-2027-january-amount": (
+            "본인, 대리인 신분증",
+            "후견 심판, 압류, 치매, 거동 불가",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 390px 128차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-25 아님")
@@ -4303,6 +4345,7 @@ def main():
     check_cycle125_blocks()
     check_cycle126_blocks()
     check_cycle127_blocks()
+    check_cycle128_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
