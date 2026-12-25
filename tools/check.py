@@ -439,6 +439,10 @@ OFFICIAL_HOSTS = {
     # 카드 발급 → 회원가입 → 대중교통 이용 → 익월 환급금 지급 이용 방법과 카드 발급 안내 원문이다
     # (131차 2026-12-26 추가 — kpass-climate-pass-comparison-2026 글).
     "korea-pass.kr",
+    # nhis.or.kr: 국민건강보험공단 공식 누리집. 「소득 조정·정산 신청 및 조회」의
+    # 온라인 신청(소득이 감소한 경우만)·신청 취소 90일·조정 기간 예외·서류·처리 절차 원문이다
+    # (133차 2026-12-26 추가 — health-insurance-premium-cut-2026 글).
+    "nhis.or.kr",
 }
 
 
@@ -2070,8 +2074,8 @@ def check_cycle114_blocks():
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
         if "20건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 550개 아님")
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 552개 아님")
 
 
 def check_cycle115_blocks():
@@ -2159,8 +2163,8 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 550개 아님")
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 552개 아님")
 
 
 def check_cycle119_blocks():
@@ -2307,8 +2311,8 @@ def check_cycle120_blocks():
                 errors.append(f"{slug} 390px 120차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
         head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
-        if slug == "insurance-renewal-checklist-2026":
-            # 131차 E-E-A-T 심화(보험다모아 화면 순서·5세대 전환·흔한 실수)로 updated 12-26 — 12-24 또는 12-26 허용
+        if slug in ("insurance-renewal-checklist-2026", "health-insurance-premium-cut-2026"):
+            # 131차(보험다모아·5세대 전환)·133차(건강보험25시 소득 조정 신청) E-E-A-T 심화로 updated 12-26 — 12-24 또는 12-26 허용
             if "updated: 2026-12-24" not in head and "updated: 2026-12-26" not in head:
                 errors.append(f"{slug}: updated 2026-12-24·12-26 아님")
         elif head and "updated: 2026-12-24" not in head:
@@ -3330,8 +3334,89 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "550개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 550개 아님")
+        if "552개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 552개 아님")
+
+
+def check_cycle133_blocks():
+    """133차 신설 --- B-2773: 색인 유지 20 안에서 깊이가 얕은 2편 E-E-A-T 심화.
+
+    - didimdol-vs-newborn-special-loan-2026: 기금e든든 온라인 신청과 이용절차 5단계
+      (대출 조건 확인 → 대출 상담·금액 산정 → 자격·소득·자산·담보물 심사 → 대출 승인 → 대출금 수령),
+      이용 은행 7곳(부산은행·iM뱅크는 부산울산경남·대구경북), 신청시기(등기 전 원칙, 등기 뒤
+      3개월 이내, 1주택 대환대출 제한 없음), 준비서류 다섯 묶음(신분증, 주민등록등본,
+      건강보험자격득실 확인서, 소득금액증명원 등, 등기사항전부증명서·매매계약서·인감증명서),
+      콜센터 1566-9009·자산심사 상담 1551-3119, 되돌리기 어려운 실수 다섯 가지(등기 후 신청,
+      온라인 신청으로 끝났다는 착각, 실거주 의무 1개월·2년, 1주택 유지 의무 6개월 내 처분,
+      대출계약 철회 14일), FAQ '디딤돌대출은 언제까지, 어디서 신청하나요?',
+      공식 출처 주택도시기금 이용절차 및 제출서류(FP05030102.jsp).
+    - health-insurance-premium-cut-2026: 건강보험25시 앱·누리집에서 소득 조정 신청 순서
+      (민원서비스 → 서비스찾기, 통합검색창에 '소득 조정', '신청하기'·본인인증, 증빙서류 없이
+      접수·실시간 소득 RTI, 신청·접수·검토·처리), 12월 조정 신청에서 막히는 흔한 실수 다섯 가지
+      (12월 납부마감일, 소득이 늘어난 경우, 조정은 확정이 아님, 소득금액증명은 7~10월만,
+      취소 90일), FAQ '소득 조정을 온라인으로 신청하면 증빙서류를 안 내도 되나요?',
+      공식 출처 국민건강보험 「소득 조정·정산 신청 및 조회」·12월 26일 현재 공포 전.
+    - 2편 모두 updated 2026-12-26, FAQ 6개 이상, /about/ 공식 출처 링크 552개.
+    """
+    blocks = {
+        "didimdol-vs-newborn-special-loan-2026": (
+            "기금e든든으로 디딤돌·신생아 특례 신청, 실제로 거치는 순서",
+            "기금e든든 홈페이지(enhuf.molit.go.kr)에서 합니다",
+            "기금포털이나 은행 상담으로 소득·순자산·주택가격",
+            "부산은행과 iM뱅크는 주민등록상 주소지와 취급 지점이 부산울산경남, 대구경북에 있어야 합니다",
+            "자격심사, 소득심사, 자산심사, 담보물심사를 차례로 거칩니다",
+            "이전등기 접수일로부터 3개월 이내까지 신청할 수 있습니다",
+            "1566-9009",
+            "1551-3119",
+            "준비서류는 다섯 묶음입니다",
+            "건강보험자격득실 확인서",
+            "등기사항전부증명서, 매매계약서(또는 분양계약서), 인감증명서",
+            "심사 과정에서 서류를 더 요청받을 수 있습니다",
+            "디딤돌대출 신청에서 되돌리기 어려운 실수 다섯 가지",
+            "입주 시기와 실거주 의무를 놓친다",
+            "1주택 유지 의무가 있어 추가주택 취득이 확인되면 6개월 이내에 처분해야 합니다",
+            "대출계약을 되돌릴 기한 14일을 지난다",
+            "디딤돌대출은 언제까지, 어디서 신청하나요?",
+            "FP05030102.jsp",
+        ),
+        "health-insurance-premium-cut-2026": (
+            "건강보험25시 앱·누리집에서 소득 조정 신청, 실제로 누르는 순서",
+            "민원서비스 → 서비스찾기에서 '소득 조정·정산 신청 및 조회'를 엽니다",
+            "통합검색창에 '소득 조정'을 입력해",
+            "'신청하기'를 누르고 본인인증을 거쳐 조정 사유를 고릅니다",
+            "증빙서류 없이 신청할 수 있습니다",
+            "실시간 소득(RTI)",
+            "신청, 접수, 검토, 처리 순서로 진행되고",
+            "12월 조정 신청에서 막히는 흔한 실수 다섯 가지",
+            "12월 납부마감일을 넘겨 신청한다",
+            "소득금액증명으로 12월에 신청한다",
+            "90일이 지나 취소를 시도한다",
+            "소득 조정을 온라인으로 신청하면 증빙서류를 안 내도 되나요?",
+            "nhis.or.kr/nhis/minwon/minwonServiceBoard.do?articleNo=10945804",
+            "12월 26일 현재 공포 전입니다",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} E-E-A-T 133차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-26" not in st[:700]:
+                errors.append(f"{slug}: updated 2026-12-26 아님")
+            if st.count("\n  - q:") < 6:
+                errors.append(f"{slug}: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "552개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 552개 아님")
 
 
 def check_touch44_66():
@@ -4644,6 +4729,7 @@ def main():
     check_cycle130_blocks()
     check_cycle131_blocks()
     check_cycle132_blocks()
+    check_cycle133_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
