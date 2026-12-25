@@ -2703,7 +2703,12 @@ def check_cycle124_blocks():
             if marker not in h:
                 errors.append(f"{slug} 390px 124차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
-        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
+        head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
+        if slug == "sme-employment-income-tax-credit-2026":
+            # 129차 미니 계산 추가로 updated 12-25 — 124차 12-24 또는 12-25 허용
+            if "updated: 2026-12-24" not in head and "updated: 2026-12-25" not in head:
+                errors.append(f"{slug}: updated 2026-12-24·12-25 아님")
+        elif head and "updated: 2026-12-24" not in head:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -3035,6 +3040,75 @@ def check_cycle128_blocks():
         for marker in markers:
             if marker not in h:
                 errors.append(f"{slug} 390px 128차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-25 아님")
+
+
+def check_cycle129_blocks():
+    """129차 신설 --- B-2769: '10초 미니 계산' 미적용 계산기 직결 3편에 미니 계산 추가.
+
+    - sme-employment-income-tax-credit-2026: 총급여 3,000만원 청년 → 산출세액 133만 8,750원의
+      90%인 120만 4,875원 감면, 4,000만원 → 산출세액 254만 2,500원·한도 200만원,
+      월 실수령 221만 2,871원·284만 8,775원(/tools/take_home/).
+    - housing-deduction-2026-comparison: 보증금 2억원·소득 5,000만원·자녀 1명 버팀목 2.90%·
+      대출 1억 2,000만원·연 이자 348만원 → 전세대출 공제 139만 2,000원 → 청약과 합쳐
+      259만 2,000원 → 15% 구간 42만 7,680원(/tools/jeonse_loan/).
+    - earned-child-tax-credit-2026: 홑벌이 1,500만원·자녀 2명 469만 2,000원, 맞벌이 3,000만원·
+      자녀 1명 265만 7,000원·재산 1.7억 초과 132만 8,500원, 월 실수령 112만 8,533원
+      (/tools/take_home/).
+    - 3편 모두 updated 2026-12-25.
+    """
+    blocks = {
+        "sme-employment-income-tax-credit-2026": (
+            "/tools/take_home/",
+            (
+                "10초 미니 계산 — 연봉 3,000만원 청년이면 산출세액 133만 8,750원의 90%인 120만 4,875원, 4,000만원이면 200만원 한도",
+                "133만 8,750원",
+                "120만 4,875원",
+                "254만 2,500원",
+                "228만 8,250원",
+                "221만 2,871원",
+                "284만 8,775원",
+            ),
+        ),
+        "housing-deduction-2026-comparison": (
+            "/tools/jeonse_loan/",
+            (
+                "10초 미니 계산 — 전세대출 1억 2,000만원의 연 이자 348만원이면 전세 공제 139만 2,000원, 청약과 합쳐 259만 2,000원",
+                "348만원",
+                "139만 2,000원",
+                "259만 2,000원",
+                "42만 7,680원",
+                "버팀목 일반 2.90%",
+            ),
+        ),
+        "earned-child-tax-credit-2026": (
+            "/tools/take_home/",
+            (
+                "10초 미니 계산 — 홑벌이 총급여 1,500만원·자녀 2명이면 469만 2,000원, 맞벌이 3,000만원·자녀 1명이면 265만 7,000원",
+                "469만 2,000원",
+                "265만 7,000원",
+                "132만 8,500원",
+                "112만 8,533원",
+                "94만 5,000원",
+            ),
+        ),
+    }
+    for slug, (tool, markers) in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 10초 미니 계산 129차: '{marker}' 없음")
+        m = re.search(r"<h3[^>]*>10초 미니 계산([\s\S]*?)(?=<h2|<h3|</article>)", h)
+        if not m:
+            errors.append(f"/{slug}/: '10초 미니 계산' 블록 없음")
+        elif f'href="{tool}"' not in m.group(0):
+            errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-25 아님")
@@ -4346,6 +4420,7 @@ def main():
     check_cycle126_blocks()
     check_cycle127_blocks()
     check_cycle128_blocks()
+    check_cycle129_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 

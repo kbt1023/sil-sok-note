@@ -657,6 +657,34 @@ const MINI = [
       { fn: 'calcJeonseLoan', fields: { type: 'normal', region: 'cap', deposit: '20000', income: '4500', own_income: '4500', asset: '3', kids: '1', bank_rate: '4.63', term: '2' }, selects: { type: 1, region: 1, kids: 1, term: 1 }, tokens: ['2.90%', '1억 2,000만원', '696만원', '1,111만 2,000원', '415만 2,000원', '29만원', '46만 3,000원', '17만 3,000원', '18만원~26만 4,000원'] }
     ],
     htmlTokens: ['2.90%', '696만원', '1,111만 2,000원', '415만 2,000원', '29만원', '46만 3,000원', '17만 3,000원']
+  },
+  {
+    post: 'sme-employment-income-tax-credit-2026',
+    heading: '10초 미니 계산 — 연봉 3,000만원 청년이면 산출세액 133만 8,750원의 90%인 120만 4,875원, 4,000만원이면 200만원 한도',
+    href: '/tools/take_home/',
+    runs: [
+      { fn: 'calcTakeHome', fields: { salary: '3000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['133만 8,750원', '221만 2,871원'] },
+      { fn: 'calcTakeHome', fields: { salary: '4000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['254만 2,500원', '284만 8,775원'] }
+    ],
+    htmlTokens: ['133만 8,750원', '120만 4,875원', '254만 2,500원', '228만 8,250원', '200만원', '221만 2,871원', '284만 8,775원']
+  },
+  {
+    post: 'housing-deduction-2026-comparison',
+    heading: '10초 미니 계산 — 전세대출 1억 2,000만원의 연 이자 348만원이면 전세 공제 139만 2,000원, 청약과 합쳐 259만 2,000원',
+    href: '/tools/jeonse_loan/',
+    runs: [
+      { fn: 'calcJeonseLoan', fields: { type: 'normal', region: 'cap', deposit: '20000', income: '5000', own_income: '5000', asset: '3', kids: '1', bank_rate: '4.63', term: '2' }, selects: { type: 1, region: 1, kids: 1, term: 1 }, tokens: ['2.90%', '1억 2,000만원', '348만원', '29만원'] }
+    ],
+    htmlTokens: ['1억 2,000만원', '348만원', '29만원', '139만 2,000원', '259만 2,000원', '42만 7,680원', '120만원', '400만원']
+  },
+  {
+    post: 'earned-child-tax-credit-2026',
+    heading: '10초 미니 계산 — 홑벌이 총급여 1,500만원·자녀 2명이면 469만 2,000원, 맞벌이 3,000만원·자녀 1명이면 265만 7,000원',
+    href: '/tools/take_home/',
+    runs: [
+      { fn: 'calcTakeHome', fields: { salary: '1500', meal: '0', pension: '0', deps: '2', kids: '1', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['112만 8,533원'] }
+    ],
+    htmlTokens: ['469만 2,000원', '265만 7,000원', '132만 8,500원', '112만 8,533원', '269만 2,000원', '200만원', '171만 2,000원', '94만 5,000원']
   }
 ]
 for (const c of MINI) {
