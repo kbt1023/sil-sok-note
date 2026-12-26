@@ -2072,9 +2072,9 @@ def check_cycle114_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "부양의무자 기준은 2021년 10월 1일부터 폐지돼" not in ahtml:
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
-        if "20건" not in ahtml and "22건" not in ahtml:
+        if "20건" not in ahtml and "22건" not in ahtml and "24건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2163,7 +2163,7 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -3193,8 +3193,10 @@ def check_cycle130_blocks():
         elif f'href="{tool}"' not in m.group(0):
             errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
         src = ROOT / "posts" / f"{slug}.md"
-        if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
-            errors.append(f"{slug}: updated 2026-12-25 아님")
+        if src.exists():
+            head = src.read_text(encoding="utf-8")[:700]
+            if "updated: 2026-12-25" not in head and "updated: 2026-12-26" not in head:
+                errors.append(f"{slug}: updated 2026-12-25·2026-12-26 아님")
 
 
 def check_cycle131_blocks():
@@ -3334,7 +3336,7 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3415,7 +3417,7 @@ def check_cycle133_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3488,14 +3490,102 @@ def check_cycle134_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "557개" not in ahtml:
+        if "557개" not in ahtml and "568개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
-        if "22건" not in ahtml:
+        if "22건" not in ahtml and "24건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
         if "소득세법 시행령 제20조의2" not in ahtml:
             errors.append("/about/: 정정 기록(퇴직연금 IRP 중도인출·연금수령 구분) 없음")
         if "시행령 제18조)일 뿐 세법상 연금수령으로 인정되는" not in ahtml:
             errors.append("/about/: 정정 기록(IRP 중도인출 문구) 없음")
+
+
+def check_cycle135_blocks():
+    """135차 신설 --- B-2775: 색인 유지 20 안에서 깊이가 얕은 2편 E-E-A-T 심화 + 사실 정정 3건.
+
+    - inheritance-tax-deduction-2026-2027: 홈택스 상속세 전자신고 순서(세금신고→상속세 신고→
+      일반신고, 맞춤신고 찾기, 다섯 단계 입력, 필수 제출서류 부표1~4·부표3의2, 신고 관할),
+      분납(1천만원 초과·시행령 제66조 제2항: 2천만원 이하 1천만원 초과분·초과 50% 이하)·
+      연부연납(제71조: 2천만원 초과·담보, 일반 10년·가업 20년, 가산금)·물납(제73조: 3요건),
+      흔한 실수 5, FAQ '상속세를 한 번에 다 낼 돈이 없으면 어떻게 하나요?'.
+      정정: 분납 '2억원 초과~10억원 2개월·50% 6개월' → 1천만원 초과·기한 후 2개월.
+      정정: 배우자상속재산분할기한 6개월 → 9개월(제19조 제2항).
+    - june-july-2027-calendar-tax-benefit: 홈택스 성실신고 종합소득세 경로(세금신고→종합소득세
+      신고→신고서 선택, 정기신고 작성→신고서 작성 및 제출→지방소득세 신고하기), 해외금융계좌·
+      해외신탁 경로(증명·등록·신청·사업장현황→소득·법인세 관련 신청·신고→해외금융계좌 신고),
+      신고기준일(매월 말일 잔액 합계가 가장 큰 날), 별지 제45호·제51호의2, 흔한 실수 5,
+      FAQ '해외금융계좌 신고, 작년에 했으면 올해는 안 해도 되나요?'.
+      정정: 해외신탁 '2026년 보유분부터' → 2025년 보유분부터 신고 대상.
+    - 2편 모두 updated 2026-12-26, FAQ 6개 이상, /about/ 공식 출처 링크 568개·공개 정정 24건.
+    """
+    blocks = {
+        "inheritance-tax-deduction-2026-2027": (
+            "상속세 신고, 홈택스에서 실제로 누르는 순서",
+            "세금신고 → 상속세 신고 → 일반신고",
+            "상속세 정기 신고하기",
+            "상속세 과세가액 계산명세서(부표1)",
+            "배우자 상속공제 명세서(부표3의2)",
+            "신고기한 만료 14일 전까지",
+            "상속세를 한 번에 내기 어려울 때 — 분납·연부연납·물납",
+            "납부기한이 지난 날부터 2개월 안에 일부를 나눠 낼 수 있습니다",
+            "허가일부터 20년",
+            "연부연납 가산금",
+            "금융재산 가액을 초과하는 세 요건",
+            "상속세 신고에서 되돌리기 어려운 실수 다섯 가지",
+            "배우자상속재산분할기한",
+            "상속세 및 증여세법 제19조 제2항",
+            "상속세를 한 번에 다 낼 돈이 없으면 어떻게 하나요?",
+            "selectNttInfo.do?nttSn=1346289",
+            "cntntsId=7722",
+        ),
+        "june-july-2027-calendar-tax-benefit": (
+            "6월에 홈택스에서 실제로 누르는 순서 — 성실신고 종소세와 해외금융계좌",
+            "세금신고 → 종합소득세 신고 → 신고서 선택, 정기신고 작성",
+            "신고도움 서비스에서 내 신고유형",
+            "해외금융계좌·해외신탁 신고 — 홈택스 경로와 신고기준일",
+            "증명·등록·신청·사업장현황",
+            "소득·법인세 관련 신청·신고",
+            "해외신탁명세서 → 신청하기",
+            "별지 제51호의2",
+            "6~7월에 되돌리기 어려운 실수 다섯 가지",
+            "매월 말일 잔액 합계가 가장 큰 날",
+            "2025년 보유분부터 해외금융계좌와 함께 신고 대상",
+            "제81조의2",
+            "해외금융계좌 신고, 작년에 했으면 올해는 안 해도 되나요?",
+            "selectNttInfo.do?nttSn=1352026",
+            "cntntsId=238910",
+            "cntntsId=7672",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} E-E-A-T 135차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-26" not in st[:700]:
+                errors.append(f"{slug}: updated 2026-12-26 아님")
+            if st.count("\n  - q:") < 6:
+                errors.append(f"{slug}: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "568개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 568개 아님")
+        if "24건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 24건 아님")
+        if "배우자상속재산분할기한은 신고기한 다음 날부터 9개월" not in ahtml:
+            errors.append("/about/: 정정 기록(배우자상속재산분할기한 9개월) 없음")
+        if "제70조 제2항과 시행령 제66조 제2항의 분납" not in ahtml:
+            errors.append("/about/: 정정 기록(상속세 분납 요건) 없음")
+        if "해외신탁 신고는 2025년 보유분부터 시작됐고" not in ahtml:
+            errors.append("/about/: 정정 기록(해외신탁 2025년 보유분부터) 없음")
 
 
 def check_touch44_66():
@@ -4810,6 +4900,7 @@ def main():
     check_cycle132_blocks()
     check_cycle133_blocks()
     check_cycle134_blocks()
+    check_cycle135_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
