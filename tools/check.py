@@ -2072,7 +2072,7 @@ def check_cycle114_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "부양의무자 기준은 2021년 10월 1일부터 폐지돼" not in ahtml:
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
-        if "20건" not in ahtml and "22건" not in ahtml and "24건" not in ahtml:
+        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
         if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
@@ -3492,7 +3492,7 @@ def check_cycle134_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "557개" not in ahtml and "568개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
-        if "22건" not in ahtml and "24건" not in ahtml:
+        if "22건" not in ahtml and "25건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
         if "소득세법 시행령 제20조의2" not in ahtml:
             errors.append("/about/: 정정 기록(퇴직연금 IRP 중도인출·연금수령 구분) 없음")
@@ -3516,7 +3516,7 @@ def check_cycle135_blocks():
       신고기준일(매월 말일 잔액 합계가 가장 큰 날), 별지 제45호·제51호의2, 흔한 실수 5,
       FAQ '해외금융계좌 신고, 작년에 했으면 올해는 안 해도 되나요?'.
       정정: 해외신탁 '2026년 보유분부터' → 2025년 보유분부터 신고 대상.
-    - 2편 모두 updated 2026-12-26, FAQ 6개 이상, /about/ 공식 출처 링크 568개·공개 정정 24건.
+    - 2편 모두 updated 2026-12-26, FAQ 6개 이상, /about/ 공식 출처 링크 568개·공개 정정 25건.
     """
     blocks = {
         "inheritance-tax-deduction-2026-2027": (
@@ -3578,8 +3578,8 @@ def check_cycle135_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "568개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 568개 아님")
-        if "24건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 24건 아님")
+        if "25건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 25건 아님")
         if "배우자상속재산분할기한은 신고기한 다음 날부터 9개월" not in ahtml:
             errors.append("/about/: 정정 기록(배우자상속재산분할기한 9개월) 없음")
         if "제70조 제2항과 시행령 제66조 제2항의 분납" not in ahtml:
