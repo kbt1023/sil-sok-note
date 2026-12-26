@@ -2072,10 +2072,10 @@ def check_cycle114_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "부양의무자 기준은 2021년 10월 1일부터 폐지돼" not in ahtml:
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
-        if "20건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 20건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 552개 아님")
+        if "20건" not in ahtml and "22건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 20건·22건 아님")
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
 def check_cycle115_blocks():
@@ -2163,8 +2163,8 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 552개 아님")
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
 def check_cycle119_blocks():
@@ -3334,8 +3334,8 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 552개 아님")
+        if "552개" not in ahtml and "557개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
 def check_cycle133_blocks():
@@ -3415,8 +3415,87 @@ def check_cycle133_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 552개 아님")
+        if "552개" not in ahtml and "557개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 552개·557개 아님")
+
+
+def check_cycle134_blocks():
+    """134차 신설 --- B-2774: 색인 유지 20 안에서 깊이가 얕은 2편 E-E-A-T 심화 + 사실 정정 2건.
+
+    - retirement-pension-withdrawal-tax-2027: IRP 중도인출(근로자퇴직급여 보장법 시행령 제18조
+      제2항, 7가지)과 세법상 '연금수령' 인정(소득세법 시행령 제20조의2, 3개월 이상 요양·
+      15일 이상 입원·천재지변·사망·해외이주·파산·개인회생)을 나눠 적음. 주택 구입·전세보증금
+      인출은 연금외수령(퇴직소득세 100%·기타소득세 16.5%)으로 정정. 요양 인출 한도(시행규칙
+      제11조의2: 150만원×휴직월수+200만원), 국세청 연금계좌 인출순서(과세제외 금액 →
+      이연퇴직소득 → 과세금액), 계좌 이체 예외, 배우자 승계(사망일이 속한 달의 말일부터 6개월),
+      흔한 실수 5, FAQ 'IRP에서 주택 구입이나 전세보증금으로 중도인출하면 세금이 어떻게 붙나요?',
+      공식 출처 소득세법 시행령·근로자퇴직급여 보장법 시행령·금융감독원 통합연금포털.
+    - isa-tax-free-2026-2027: 3년 전 중도해지 추징의 예외(사망·해외이주, 해지일 전 6개월 이내
+      천재지변·퇴직·사업장 폐업·3개월 이상 입원치료나 요양·금융회사 영업정지), 특별해지사유신고서
+      (시행규칙 별지 제58호의3서식)와 증빙, 납입금 합계 초과 인출의 중도해지 간주, 만기 전환
+      60일·연 1,800만원 납입한도·3년 경과 후 만기 간주, 흔한 실수 5,
+      FAQ 'ISA를 3년 안에 깨면 세금은 얼마나 추징되나요?', 시행령 조문 번호 제93조의4로 정정.
+    - 2편 모두 updated 2026-12-26, FAQ 6개 이상, /about/ 공식 출처 링크 557개·공개 정정 22건.
+    """
+    blocks = {
+        "retirement-pension-withdrawal-tax-2027": (
+            "IRP 중도인출과 세법상 '연금수령' 인정은 사유가 다릅니다",
+            "근로자퇴직급여 보장법 시행령 제18조 제2항",
+            "1,000분의 125",
+            "소득세법 시행령 제20조의2",
+            "15일 이상 입원 치료가 필요한 피해",
+            "의료비연금계좌로 지정할 수 있습니다",
+            "소득세법 시행규칙 제11조의2",
+            "연금외수령으로 봅니다",
+            "IRP에서 돈을 꺼낼 때 빠지는 순서와 계좌 이체",
+            "과세제외 금액",
+            "배우자가 연금계좌를 승계할 때 — 사망일이 속한 달의 말일부터 6개월",
+            "연금계좌에서 꺼낼 때 되돌리기 어려운 실수 다섯 가지",
+            "IRP에서 주택 구입이나 전세보증금으로 중도인출하면 세금이 어떻게 붙나요?",
+            "fss.or.kr/fss/main/contents.do?menuNo=201003",
+        ),
+        "isa-tax-free-2026-2027": (
+            "ISA를 3년 못 채우고 깨야 할 때 — 추징을 피하는 부득이한 사유",
+            "해지일 전 6개월 이내에 생긴 사유",
+            "특별해지사유신고서와 준비서류",
+            "별지 제58호의3서식",
+            "자연재해 피해사실확인서",
+            "3년 전이라도 깨지는 경우 — 이익을 꺼내면 그날이 해지일",
+            "투자원금부터 꺼낸 것으로 봅니다",
+            "만기 전환이 막히는 지점 — 60일과 1,800만원",
+            "제40조의2 제2항 제1호 나목",
+            "ISA에서 되돌리기 어려운 실수 다섯 가지",
+            "ISA를 3년 안에 깨면 세금은 얼마나 추징되나요?",
+            "제93조의4",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} E-E-A-T 134차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-26" not in st[:700]:
+                errors.append(f"{slug}: updated 2026-12-26 아님")
+            if st.count("\n  - q:") < 6:
+                errors.append(f"{slug}: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "557개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 557개 아님")
+        if "22건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 22건 아님")
+        if "소득세법 시행령 제20조의2" not in ahtml:
+            errors.append("/about/: 정정 기록(퇴직연금 IRP 중도인출·연금수령 구분) 없음")
+        if "시행령 제18조)일 뿐 세법상 연금수령으로 인정되는" not in ahtml:
+            errors.append("/about/: 정정 기록(IRP 중도인출 문구) 없음")
 
 
 def check_touch44_66():
@@ -4730,6 +4809,7 @@ def main():
     check_cycle131_blocks()
     check_cycle132_blocks()
     check_cycle133_blocks()
+    check_cycle134_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
