@@ -2074,7 +2074,7 @@ def check_cycle114_blocks():
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
         if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2163,7 +2163,7 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2915,7 +2915,12 @@ def check_cycle126_blocks():
             if marker not in h:
                 errors.append(f"{slug} 390px 126차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
-        if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
+        head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
+        if slug == "pension-savings-irp-tax-credit-2026":
+            # 137차 E-E-A-T 심화(2027년 개정 반영)로 updated 12-27 — 12-25 또는 12-27 허용
+            if head and "updated: 2026-12-25" not in head and "updated: 2026-12-27" not in head:
+                errors.append(f"{slug}: updated 2026-12-25·12-27 아님")
+        elif head and "updated: 2026-12-25" not in head:
             errors.append(f"{slug}: updated 2026-12-25 아님")
 
 
@@ -3336,7 +3341,7 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3417,7 +3422,7 @@ def check_cycle133_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3490,7 +3495,7 @@ def check_cycle134_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml:
+        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
         if "22건" not in ahtml and "25건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
@@ -3576,8 +3581,8 @@ def check_cycle135_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "568개" not in ahtml and "576개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 568개·576개 아님")
+        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 568개·576개·578개 아님")
         if "25건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
         if "배우자상속재산분할기한은 신고기한 다음 날부터 9개월" not in ahtml:
@@ -3654,8 +3659,68 @@ def check_cycle136_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "576개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 576개 아님")
+        if "576개" not in ahtml and "578개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 576개·578개 아님")
+        if "25건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 25건 아님")
+
+
+def check_cycle137_blocks():
+    """137차 신설 --- B-2778: E-E-A-T 심화 — 연금저축·IRP 세액공제 글에 2027년 1월 1일 시행
+    소득세법 개정(법률 제22151호, 2026-12-22 공포)을 공식 조문으로 반영.
+
+    - pension-savings-irp-tax-credit-2026: 새 H2 '2027년 1월 1일부터 — 청년 퇴직연금 15%,
+      ISA 전환 3년 합산 300만원'과 H3 '12월에 넣을까, 1월로 넘길까'.
+      '청년 퇴직연금계좌 15%'(부칙 제10조 제1항 — 시행 이후 퇴직연금계좌 납입분부터)·
+      '연금저축계좌 납입액은 그대로'·'청년 기준은 아직 시행령 전'·
+      '생산적금융 ISA도 연금계좌 전환 대상'(조특법 제91조의29)·
+      'ISA 전환 추가 한도는 직전 2개 과세기간 합산 300만원'(제59조의3 제4항)·
+      '2026년 한도가 남아 있다면 12월 31일 먼저'·'만기일부터 60일 이내(시행령 제118조의2 제3항)'.
+      FAQ '2027년부터 청년 퇴직연금계좌의 세액공제율이 16.5%'(5→6개),
+      공식 링크 3개(소득세법 제59조의3 조문, 시행령 제118조의2·제118조의3, 조세특례제한법 제91조의29),
+      확인일 2026년 12월 27일.
+    - updated 2026-12-27, FAQ 6개, /about/ 공식 출처 링크 578개·공개 정정 25건.
+    """
+    slug = "pension-savings-irp-tax-credit-2026"
+    markers = (
+        "2027년 1월 1일부터 — 청년 퇴직연금 15%, ISA 전환 3년 합산 300만원",
+        "청년 퇴직연금계좌 15%",
+        "부칙 제10조",
+        "연금저축계좌 납입액은 그대로",
+        "청년 기준은 아직 시행령 전",
+        "생산적금융 ISA도 연금계좌 전환 대상",
+        "ISA 전환 추가 한도는 직전 2개 과세기간 합산 300만원",
+        "12월에 넣을까, 1월로 넘길까",
+        "2026년 한도가 남아 있다면 12월 31일 먼저",
+        "만기일부터 60일 이내(시행령 제118조의2 제3항)",
+        "2027년부터 청년 퇴직연금계좌의 세액공제율이 16.5%",
+        "제91조의29",
+        "2026년 12월 27일",
+    )
+    page = DIST / slug / "index.html"
+    if not page.exists():
+        errors.append(f"/{slug}/ 없음")
+        return
+    h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+    for marker in markers:
+        if marker not in h:
+            errors.append(f"{slug} E-E-A-T 137차: '{marker}' 없음")
+    src = ROOT / "posts" / f"{slug}.md"
+    if src.exists():
+        st = src.read_text(encoding="utf-8")
+        if "updated: 2026-12-27" not in st[:700]:
+            errors.append(f"{slug}: updated 2026-12-27 아님")
+        if st.count("\n  - q:") < 6:
+            errors.append(f"{slug}: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
+        sources = st.split("## 확인한 자료", 1)[-1]
+        for link in ("law.go.kr/법령/소득세법/제59조의3", "law.go.kr/법령/소득세법시행령/제118조의2", "law.go.kr/법령/조세특례제한법/제91조의29"):
+            if link not in sources:
+                errors.append(f"{slug} E-E-A-T 137차: 공식 링크 '{link}' 없음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "578개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 578개 아님")
         if "25건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
@@ -4974,6 +5039,7 @@ def main():
     check_cycle134_blocks()
     check_cycle135_blocks()
     check_cycle136_blocks()
+    check_cycle137_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
