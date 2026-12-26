@@ -2074,7 +2074,7 @@ def check_cycle114_blocks():
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
         if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2163,7 +2163,7 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2311,8 +2311,8 @@ def check_cycle120_blocks():
                 errors.append(f"{slug} 390px 120차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
         head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
-        if slug in ("insurance-renewal-checklist-2026", "health-insurance-premium-cut-2026"):
-            # 131차(보험다모아·5세대 전환)·133차(건강보험25시 소득 조정 신청) E-E-A-T 심화로 updated 12-26 — 12-24 또는 12-26 허용
+        if slug in ("insurance-renewal-checklist-2026", "health-insurance-premium-cut-2026", "mid-year-resignation-tax-refund-2026"):
+            # 131차(보험다모아·5세대 전환)·133차(건강보험25시 소득 조정 신청)·136차(중도퇴사 홈택스 신고 순서) E-E-A-T 심화로 updated 12-26 — 12-24 또는 12-26 허용
             if "updated: 2026-12-24" not in head and "updated: 2026-12-26" not in head:
                 errors.append(f"{slug}: updated 2026-12-24·12-26 아님")
         elif head and "updated: 2026-12-24" not in head:
@@ -3336,7 +3336,7 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3417,7 +3417,7 @@ def check_cycle133_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3490,7 +3490,7 @@ def check_cycle134_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "557개" not in ahtml and "568개" not in ahtml:
+        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
         if "22건" not in ahtml and "25건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
@@ -3576,8 +3576,8 @@ def check_cycle135_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "568개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 568개 아님")
+        if "568개" not in ahtml and "576개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 568개·576개 아님")
         if "25건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
         if "배우자상속재산분할기한은 신고기한 다음 날부터 9개월" not in ahtml:
@@ -3586,6 +3586,78 @@ def check_cycle135_blocks():
             errors.append("/about/: 정정 기록(상속세 분납 요건) 없음")
         if "해외신탁 신고는 2025년 보유분부터 시작됐고" not in ahtml:
             errors.append("/about/: 정정 기록(해외신탁 2025년 보유분부터) 없음")
+
+
+def check_cycle136_blocks():
+    """136차 신설 --- B-2776: 색인 유지 20 안에서 깊이가 얕은 2편 E-E-A-T 심화(공식 원문 대조).
+
+    - credit-score-dsr-loan-rate-2026: 신용정보법 제38조 원문으로 열람·정정청구 절차(본인 확인 후
+      열람 청구, 사실과 다른 정보 정정 청구, 제공·이용 중단 후 조사·삭제·정정, 최근 6개월 이내
+      제공받은 자에 통지, 7일 이내 처리결과 통지, 이의 시 금융위 시정 요청, 제38조의2 신용조회사실
+      통지 요청·제38조의3 삭제 요구). 은행연합회 스트레스금리 공시(공시일 2026. 6. 30.)의 대출유형별
+      실제 적용값(변동형·혼합형 2.40~1.20%·주기형 1.20~0.60%, 신용대출 만기 5년 이상 고정 미적용·
+      3~5년 고정 0.90%, 오피스텔 주담대 준용)과 산출근거(5.64%−4.46%=1.18% → 하한 1.5%).
+      흔한 실수 5, FAQ '신용점수가 사실과 다른데 어디에 정정을 요청하나요?'.
+    - mid-year-resignation-tax-refund-2026: 국세청 「근로소득 신고」 전자신고 안내의 홈택스 경로·
+      버튼(세금신고 → 종합소득세 신고 → 근로소득 신고 → 정기신고, 연말정산 불러오기, 근무처별
+      소득명세자료, 문답형 인적공제, 계산하기·불러오기·적용하기, 위택스 통보 동의·지방소득세 신고
+      이동). 소득세법 제137조·제138조·제140조·제143조·제70조·제73조 조문 링크, 국세상담센터
+      중도퇴사자 안내. 흔한 실수 5(공제신고서 미제출, 전 직장 원천징수영수증 미제출, 제45조의2
+      제5항 기산점, 위택스 지방소득세 누락, 분할 원천징수는 다음 연도 2~4월 급여 있는 경우),
+      FAQ '전 직장 원천징수영수증을 잃어버렸는데 5월에 신고할 수 있나요?'.
+    - 2편 모두 updated 2026-12-26, FAQ 6개 이상, /about/ 공식 출처 링크 576개·공개 정정 25건.
+    """
+    blocks = {
+        "credit-score-dsr-loan-rate-2026": (
+            "신용점수가 사실과 다르면 — 열람·정정청구 절차와 7일 통지",
+            "신용정보의 이용 및 보호에 관한 법률 제38조",
+            "처리결과를 7일 이내에 알려야 하고",
+            "제38조의2",
+            "신용조회사실을 통지해 달라",
+            "스트레스 금리, 대출 유형별로 실제 적용되는 값 — 은행연합회 공시",
+            "고정금리기간이 대출만기의 30% 미만이면 수도권 2.40%",
+            "만기 3년 이상~5년 미만 고정금리는 산출 금리의 60%(0.90%)",
+            "5.64%(2022년 12월)",
+            "신용점수·DSR에서 되돌리기 어려운 실수 다섯 가지",
+            "신용점수가 사실과 다른데 어디에 정정을 요청하나요?",
+        ),
+        "mid-year-resignation-tax-refund-2026": (
+            "5월 종합소득세 신고, 홈택스에서 실제로 누르는 순서 — 중도퇴사자",
+            "종합소득세신고(모두채움·일반·근로·분리과세·종교인포함 및 중간예납·토지등매매차익)",
+            "귀속연도 아래 [연말정산 불러오기]",
+            "근무처별 소득명세자료",
+            "문답형 팝업",
+            "[개인정보 지방자치단체(위택스) 통보 제공동의]",
+            "중도퇴사 정산에서 되돌리기 어려운 실수 다섯 가지",
+            "다음 연도 2~4월분 급여가 있을 때 이야기",
+            "전 직장 원천징수영수증을 잃어버렸는데 5월에 신고할 수 있나요?",
+            "nttFileDownload.do?fileKey=05c9f95e8ba7a0317f6285d756964a4e",
+            "cntntsId=7054",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} E-E-A-T 136차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-26" not in st[:700]:
+                errors.append(f"{slug}: updated 2026-12-26 아님")
+            if st.count("\n  - q:") < 6:
+                errors.append(f"{slug}: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "576개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 576개 아님")
+        if "25건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
 def check_touch44_66():
@@ -4901,6 +4973,7 @@ def main():
     check_cycle133_blocks()
     check_cycle134_blocks()
     check_cycle135_blocks()
+    check_cycle136_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
