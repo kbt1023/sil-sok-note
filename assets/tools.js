@@ -335,9 +335,7 @@
       (isa > 0
         ? '<div><dt>ISA 전환 추가 인정액</dt><dd>' +
           won(isaExtra) +
-          ' <span class="calc-mark">전환액의 10% · 최대 300만원' +
-          (isaUsed > 0 ? ' − 이미 받은 금액 ' + won(isaUsed) : '') +
-          '</span></dd></div>'
+          ' <span class="calc-mark">전환액의 10%</span></dd></div>'
         : '') +
       '<div><dt>공제 대상 납입액</dt><dd>' +
       won(eligible + isaExtra) +
