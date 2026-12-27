@@ -40,8 +40,8 @@ const T = mod.exports;
 // 각 계산기의 입력 칸 이름·기본값·선택지 — dist/tools/*/index.html의 폼에서 뽑은 것과 같은 정의
 const SPEC = {
   card: { fn: 'calcCard', fields: { year: '2026', salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120', culture: '0' }, selects: { year: ['2026', '2027'] } },
-  pension: { fn: 'calcPension', fields: { salary: '5000', saving: '600', irp: '300' } },
-  hometown: { fn: 'calcHometown', fields: { gift: '20', disaster: 'no' }, selects: { disaster: ['no', 'yes'] } },
+  pension: { fn: 'calcPension', fields: { year: '2026', youth: 'no', salary: '5000', saving: '600', irp: '300', isa: '0', isa_used: '0' }, selects: { year: ['2026', '2027'], youth: ['no', 'yes'] } },
+  hometown: { fn: 'calcHometown', fields: { year: '2026', gift: '20', region: 'r12', disaster: 'no' }, selects: { year: ['2026', '2027'], region: ['r12', 'r3', 'r4'], disaster: ['no', 'yes'] } },
   cartax: { fn: 'calcCartax', fields: { annual: '52', when: 'jan' }, selects: { when: ['jan', 'mar', 'jun', 'sep'] } },
   irp: { fn: 'calcIrp', fields: { balance: '12000', year: '1', retire_tax: '123.2' } },
   unemployment: { fn: 'calcUnemployment', fields: { wage: '300', hours: '8', age: 'under50', period: 'y5to10', when: '2027' }, selects: { age: ['under50', 'over50'], period: ['lt1', 'y1to3', 'y3to5', 'y5to10', 'y10'], when: ['2027', '2026'] } },
@@ -154,6 +154,24 @@ for (const key of Object.keys(SPEC)) {
   ok(p({ salary: '5500', saving: '600', irp: '300' }).includes('16.5%'), 'pension 총급여 5,500만원은 16.5%');
   ok(p({ salary: '5501', saving: '600', irp: '300' }).includes('13.2%'), 'pension 총급여 5,501만원은 13.2%');
   ok(p({ salary: '5000', saving: '900', irp: '900' }).includes('900만원 한도 초과'), 'pension 합산 900만원 초과 안내');
+  /* 143차: 2027년 1월 1일 시행 소득세법 제59조의3(법률 제22151호) — 청년 퇴직연금계좌 15%(지방소득세 포함 16.5%),
+     ISA 전환 추가 인정(전환액의 10%·최대 300만원)은 2027년부터 직전 2개 과세기간에 받은 금액 합계를 차감. */
+  const py = (o) => strip(T.calcPension(form('pension', { year: '2027', youth: 'no', salary: '6000', saving: '600', irp: '300', isa: '0', isa_used: '0', ...o })));
+  ok(py({ youth: 'yes' }).includes('128만 7,000원'), 'pension 143차: 2027년 청년·총급여 6,000만원 → 연금저축 600만 13.2%(79만 2,000원) + IRP 300만 16.5%(49만 5,000원) = 128만 7,000원');
+  ok(py({ youth: 'yes' }).includes('연금저축 공제율(총급여 5,500만원 초과)') && py({ youth: 'yes' }).includes('퇴직연금·IRP 공제율(청년 15%)') && py({ youth: 'yes' }).includes('16.5%'), 'pension 143차: 청년은 계좌별 공제율을 나눠 표시(연금저축 13.2%·IRP 16.5%)');
+  ok(py({ youth: 'no' }).includes('118만 8,000원') && !py({ youth: 'no' }).includes('퇴직연금·IRP 공제율(청년 15%)'), 'pension 143차: 2027년 비청년·총급여 6,000만원은 종전 13.2% 118만 8,000원');
+  ok(py({ youth: 'no' }).includes('2027년 1월 1일 시행 소득세법 제59조의3(법률 제22151호)') && py({ youth: 'no' }).includes('직전 2개 과세기간에 받은 금액을 뺍니다'), 'pension 143차: 2027년 귀속 안내 문구(청년 15%·ISA 2년 합산)');
+  ok(py({ youth: 'yes', salary: '5000' }).includes('148만 5,000원'), 'pension 143차: 총급여 5,500만원 이하 청년은 148만 5,000원 그대로(16.5% 동일)');
+  ok(py({ youth: 'yes', salary: '5000' }).includes('ISA 만기 후 60일 안에 연금계좌로 옮기면 전환액의 10%(최대 300만원 · 직전 2개 과세기간에 받은 금액은 차감)'), 'pension 143차: 2027년 ISA 전환 안내에 2년 합산 차감 표시');
+  const p26y = strip(T.calcPension(form('pension', { year: '2026', youth: 'yes', salary: '6000', saving: '600', irp: '300' })));
+  ok(p26y.includes('118만 8,000원') && p26y.includes('2027년 1월 1일 이후 납입분부터 적용됩니다'), 'pension 143차: 2026년 귀속에 청년을 고르면 종전 공제율 + 2027년부터 적용 경고');
+  const pIsa = (o) => py({ youth: 'no', salary: '5000', ...o });
+  ok(pIsa({ isa: '3000', isa_used: '0' }).includes('예상 세액공제액 198만원') && pIsa({ isa: '3000', isa_used: '0' }).includes('공제 대상 납입액 1,200만원'), 'pension 143차: ISA 전환 3,000만원 → 추가 인정 300만원, 1,200만원 인정·198만원(148.5만 + 49.5만)');
+  ok(pIsa({ isa: '1000', isa_used: '0' }).includes('예상 세액공제액 165만원'), 'pension 143차: ISA 전환 1,000만원 → 전환액의 10% 100만원 추가(165만원)');
+  ok(pIsa({ isa: '3000', isa_used: '200' }).includes('예상 세액공제액 165만원') && pIsa({ isa: '3000', isa_used: '200' }).includes('100만원까지만 인정됩니다'), 'pension 143차: 이미 받은 200만원 차감 → 추가 인정 100만원(165만원)');
+  ok(pIsa({ isa: '3000', isa_used: '300' }).includes('예상 세액공제액 148만 5,000원') && pIsa({ isa: '3000', isa_used: '300' }).includes('0원까지만 인정됩니다'), 'pension 143차: 300만원을 이미 받았으면 추가 인정 0원(148만 5,000원)');
+  const p26isa = strip(T.calcPension(form('pension', { year: '2026', youth: 'no', salary: '5000', saving: '600', irp: '300', isa: '3000', isa_used: '0' })));
+  ok(p26isa.includes('예상 세액공제액 198만원'), 'pension 143차: 2026년 귀속도 ISA 전환 추가 인정 300만원을 계산한다');
   const c = (o) => strip(T.calcCard(form('card', { salary: '5000', credit: '0', check: '0', market: '0', transit: '0', ...o })));
   ok(c({ credit: '1250' }).includes('예상 소득공제액 0원'), 'card 총급여 25% 정확히 쓰면 공제 0원');
   ok(!c({ credit: '1251' }).includes('예상 소득공제액 0원'), 'card 25% 초과분부터 공제');
@@ -198,6 +216,21 @@ for (const key of Object.keys(SPEC)) {
   const hOver = h(3000);
   ok(hOver.includes('연간 2,000만원(지역 합산) 한도') && hOver.includes('3,000만원 가운데 한도인 2,000만원까지만'), 'hometown 2,000만원 초과 시 한도 경고 — 64차 회귀');
   ok(hOver.includes('세액공제 합계 341만 1,000원') && hOver.includes('600만원'), 'hometown 초과 입력도 2,000만원까지만 계산');
+  /* 143차: 조세특례제한법 제58조 [시행 2027.1.1.] 법률 제22152호 — 2027년 기부분부터 지방우대권역별 차등
+     1·2권역 40%·15%(지방세 포함 44%·16.5%), 3권역 10~20만 50%·20만 초과 15%(55%·16.5%), 4권역 50%·25%(55%·27.5%). */
+  const hy = (o) => strip(T.calcHometown(form('hometown', { year: '2027', gift: '30', region: 'r12', disaster: 'no', ...o })));
+  ok(hy({ gift: '30', region: 'r12' }).includes('16만 500원'), 'hometown 143차: 2027년 1·2권역 30만원 → 16만 500원(2026년과 같음)');
+  ok(hy({ gift: '30', region: 'r3' }).includes('17만 1,500원'), 'hometown 143차: 2027년 3권역 30만원 → 10만 + 55%(5.5만) + 16.5%(1.65만) = 17만 1,500원');
+  ok(hy({ gift: '30', region: 'r4' }).includes('18만 2,500원'), 'hometown 143차: 2027년 4권역 30만원 → 10만 + 55%(5.5만) + 27.5%(2.75만) = 18만 2,500원');
+  ok(hy({ gift: '50', region: 'r4' }).includes('23만 7,500원'), 'hometown 143차: 2027년 4권역 50만원 → 23만 7,500원(행정안전부 예시)');
+  ok(hy({ gift: '50', region: 'r3' }).includes('20만 4,500원'), 'hometown 143차: 2027년 3권역 50만원 → 10만 + 5.5만 + 4.95만 = 20만 4,500원');
+  ok(hy({ gift: '50', region: 'r12' }).includes('19만 3,500원'), 'hometown 143차: 2027년 1·2권역 50만원 → 19만 3,500원');
+  ok(hy({ gift: '20', region: 'r4' }).includes('세액공제 합계 15만 5,000원'), 'hometown 143차: 2027년 4권역 20만원 → 10만 + 55% 5.5만 = 15만 5,000원');
+  ok(hy({ gift: '2000', region: 'r4' }).includes('세액공제 합계 560만원'), 'hometown 143차: 2027년 4권역 2,000만원 → 최대 560만원');
+  ok(hy({ gift: '2000', region: 'r3' }).includes('세액공제 합계 342만 2,000원'), 'hometown 143차: 2027년 3권역 2,000만원 → 10만 + 5.5만 + 326.7만 = 342만 2,000원');
+  ok(hy({ gift: '50', region: 'r4', disaster: 'yes' }).includes('세액공제 합계 25만 4,000원'), 'hometown 143차: 2027년 특별재난지역은 권역과 관계없이 20만원 초과분 33%');
+  const h26r4 = strip(T.calcHometown(form('hometown', { year: '2026', gift: '50', region: 'r4', disaster: 'no' })));
+  ok(h26r4.includes('19만 3,500원') && h26r4.includes('2026년 기부분 기준입니다'), 'hometown 143차: 2026년 기부분은 권역 선택과 관계없이 전국 동일 19만 3,500원');
   const g = (o) => strip(T.calcGiftTax(form('gift_tax', o)));
   ok(g({ amount: '30000', rate: '0', relation: 'adult_child' }).includes('차용증으로 빌리면 증여세 0원'), 'gift_tax 성인자녀 3억 무이자(차액 1,380만)');
   ok(g({ amount: '1000', rate: '0', relation: 'spouse' }).includes('바로 증여하면 증여세 0원'), 'gift_tax 배우자 1,000만원 비과세');

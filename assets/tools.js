@@ -281,27 +281,49 @@
     var salary = man(form, 'salary');
     var saving = man(form, 'saving');
     var irp = man(form, 'irp');
+    var isa = man(form, 'isa');
+    var isaUsed = man(form, 'isa_used');
     if (!salary) {
       return '<p class="calc-placeholder">총급여와 납입액을 넣으면 세액공제액을 계산합니다.</p>';
     }
-    var rate = salary <= 55000000 ? 0.165 : 0.132;
+    // 143차: 2027년 1월 1일 시행 소득세법 제59조의3(법률 제22151호) —
+    // ① 종합소득이 있는 대통령령으로 정하는 청년의 퇴직연금계좌 납입액은 소득과 관계없이 15%(지방소득세 포함 16.5%),
+    //    연금저축계좌 납입액은 청년이어도 종전 공제율(16.5%·13.2%) 그대로다.
+    // ② ISA 전환금액 추가 인정(전환액의 10%·최대 300만원)은 직전 2개 과세기간에 이 호로 공제받은 금액 합계를 300만원에서 뺀다.
+    var year = pick(form, 'year', '2026') === '2027' ? '2027' : '2026';
+    var youth = year === '2027' && pick(form, 'youth', 'no') === 'yes';
+    var baseRate = salary <= 55000000 ? 0.165 : 0.132;
+    var savingRate = baseRate;
+    var irpRate = youth ? 0.165 : baseRate;
     var savingOk = Math.min(saving, PENSION_SAVING_LIMIT);
     var irpOk = Math.min(irp, Math.max(0, PENSION_LIMIT - savingOk));
     var eligible = savingOk + irpOk;
     var paid = saving + irp;
     var unused = Math.max(0, PENSION_LIMIT - eligible);
-    var refund = eligible * rate;
+    // ISA 전환 추가 인정: 전환액의 10%와 (300만원 − 이미 받은 금액) 중 작은 금액.
+    var isaCap = Math.max(0, 3000000 - isaUsed);
+    var isaExtra = isa > 0 ? Math.min(isa * 0.1, isaCap) : 0;
+    var refund = savingOk * savingRate + irpOk * irpRate + isaExtra * baseRate;
 
     var html =
       '<p class="calc-big"><span>예상 세액공제액</span><strong>' +
       won(refund) +
       '</strong></p>' +
       '<dl class="calc-rows">' +
-      '<div><dt>적용 공제율(' +
-      (salary <= 55000000 ? '총급여 5,500만원 이하' : '총급여 5,500만원 초과') +
-      ')</dt><dd>' +
-      pct(rate, 1) +
-      ' (지방소득세 포함)</dd></div>' +
+      (youth
+        ? '<div><dt>연금저축 공제율(' +
+          (salary <= 55000000 ? '총급여 5,500만원 이하' : '총급여 5,500만원 초과') +
+          ')</dt><dd>' +
+          pct(savingRate, 1) +
+          ' (지방소득세 포함)</dd></div>' +
+          '<div><dt>퇴직연금·IRP 공제율(청년 15%)</dt><dd>' +
+          pct(irpRate, 1) +
+          ' (지방소득세 포함)</dd></div>'
+        : '<div><dt>적용 공제율(' +
+          (salary <= 55000000 ? '총급여 5,500만원 이하' : '총급여 5,500만원 초과') +
+          ')</dt><dd>' +
+          pct(baseRate, 1) +
+          ' (지방소득세 포함)</dd></div>') +
       '<div><dt>연금저축 인정액</dt><dd>' +
       won(savingOk) +
       (saving > PENSION_SAVING_LIMIT ? ' <span class="calc-mark">연금저축 단독 한도 600만원</span>' : '') +
@@ -310,12 +332,35 @@
       won(irpOk) +
       (irp > irpOk ? ' <span class="calc-mark">합산 900만원 한도 초과</span>' : '') +
       '</dd></div>' +
+      (isa > 0
+        ? '<div><dt>ISA 전환 추가 인정액</dt><dd>' +
+          won(isaExtra) +
+          ' <span class="calc-mark">전환액의 10% · 최대 300만원' +
+          (isaUsed > 0 ? ' − 이미 받은 금액 ' + won(isaUsed) : '') +
+          '</span></dd></div>'
+        : '') +
       '<div><dt>공제 대상 납입액</dt><dd>' +
-      won(eligible) +
+      won(eligible + isaExtra) +
       ' / 낸 돈 ' +
-      won(paid) +
+      won(paid + isa) +
       '</dd></div></dl>';
 
+    if (isa > 0 && isaUsed > 0 && isa * 0.1 > isaCap) {
+      html +=
+        '<p class="calc-tip">ISA 전환 추가 인정은 300만원 한도라서 이미 받은 ' +
+        won(isaUsed) +
+        '을 빼면 ' +
+        won(isaCap) +
+        '까지만 인정됩니다. 전환액의 10%는 ' +
+        won(isa * 0.1) +
+        '입니다.</p>';
+    }
+    if (year === '2026' && pick(form, 'youth', 'no') === 'yes') {
+      html +=
+        '<p class="calc-warn">청년 퇴직연금계좌 15% 세액공제는 2027년 1월 1일 이후 납입분부터 적용됩니다. 2026년 귀속은 소득 구간 공제율(' +
+        pct(baseRate, 1) +
+        ')로 계산했습니다.</p>';
+    }
     if (saving > PENSION_SAVING_LIMIT && irp === 0) {
       html +=
         '<p class="calc-warn">연금저축에 ' +
@@ -323,21 +368,36 @@
         '을 넣어도 600만원까지만 인정됩니다. 초과분 ' +
         won(Math.min(saving - PENSION_SAVING_LIMIT, 3000000)) +
         '을 IRP로 옮기면 세액공제가 ' +
-        won(Math.min(saving - PENSION_SAVING_LIMIT, 3000000) * rate) +
+        won(Math.min(saving - PENSION_SAVING_LIMIT, 3000000) * irpRate) +
         ' 늘어납니다.</p>';
     }
     if (unused > 0) {
       html +=
         '<p class="calc-tip">900만원 한도까지 ' +
         won(unused) +
-        '이 남아 있습니다. 더 넣으면 ' +
-        won(unused * rate) +
-        '을 더 돌려받습니다. 연금저축 600만원을 먼저 채우고 IRP에 넣는 순서가 중도 인출에 유리합니다.</p>';
+        '이 남아 있습니다. ' +
+        (youth
+          ? '퇴직연금계좌(IRP)로 넣으면 최대 ' +
+            won(unused * irpRate) +
+            '을 더 돌려받습니다(청년 15%, 지방소득세 포함 ' +
+            pct(irpRate, 1) +
+            ').'
+          : '더 넣으면 ' +
+            won(unused * baseRate) +
+            '을 더 돌려받습니다. 연금저축 600만원을 먼저 채우고 IRP에 넣는 순서가 중도 인출에 유리합니다.') +
+        '</p>';
     } else {
-      html += '<p class="calc-tip">900만원 한도를 모두 채웠습니다. ISA 만기 후 60일 안에 연금계좌로 옮기면 전환액의 10%(최대 300만원)가 한 번 더 인정됩니다.</p>';
+      html +=
+        '<p class="calc-tip">900만원 한도를 모두 채웠습니다. ISA 만기 후 60일 안에 연금계좌로 옮기면 전환액의 10%(최대 300만원' +
+        (year === '2027' ? ' · 직전 2개 과세기간에 받은 금액은 차감' : '') +
+        ')가 한 번 더 인정됩니다.</p>';
     }
     html +=
-      '<p class="calc-note-inline">12월 31일까지 금융사 마감 전 입금분이 그해 귀속입니다. 납입 시점이 아니라 연간 합계로 계산합니다.</p>' +
+      '<p class="calc-note-inline">' +
+      (year === '2027'
+        ? '2027년 귀속(2028년 초 연말정산) 기준입니다. 2027년 1월 1일 시행 소득세법 제59조의3(법률 제22151호): 청년의 퇴직연금계좌 납입액은 소득과 관계없이 15%(지방소득세 포함 16.5%)이고, ISA 전환 추가 인정은 직전 2개 과세기간에 받은 금액을 뺍니다. 청년의 나이 등 기준은 대통령령에서 정할 사항으로 아직 공포 전입니다(정부안 만 15~34세).'
+        : '12월 31일까지 금융사 마감 전 입금분이 그해 귀속입니다. 납입 시점이 아니라 연간 합계로 계산합니다. 적용 연도를 2027년 귀속으로 바꾸면 청년 퇴직연금 15%와 ISA 전환 2년 합산을 반영합니다.') +
+      '</p>' +
       '<p class="calc-src">근거: <a href="/pension-savings-irp-tax-credit-2026/">연금저축·IRP 900만원 세액공제</a> · 소득세법 제59조의3</p>';
     return html;
   }
@@ -350,12 +410,20 @@
     if (!rawGift) {
       return '<p class="calc-placeholder">기부액을 넣으면 세액공제액과 답례품을 함께 계산합니다.</p>';
     }
+    // 143차: 조세특례제한법 제58조 [시행 2027.1.1.] (2026. 12. 22. 공포, 법률 제22152호) — 2027년 1월 1일 이후 기부분부터
+    // 10만원 초과분 공제율이 지방우대권역에 따라 갈린다. 1·2권역 40%·15%(지방소득세 포함 44%·16.5%),
+    // 3권역 10~20만원 50%·20만원 초과 15%(55%·16.5%), 4권역 50%·25%(55%·27.5%). 특별재난지역은 20만원 초과분 30%(33%).
+    var year = pick(form, 'year', '2026') === '2027' ? '2027' : '2026';
+    var region = pick(form, 'region', 'r12');
+    if (region !== 'r3' && region !== 'r4') region = 'r12';
     var overLimit = rawGift > 20000000;
     var gift = overLimit ? 20000000 : rawGift;
     var first = Math.min(gift, 100000);
     var second = Math.max(0, Math.min(gift, 200000) - 100000);
     var third = Math.max(0, gift - 200000);
-    var credit = first + second * 0.44 + third * (disaster ? 0.33 : 0.165);
+    var secondRate = year === '2027' && region !== 'r12' ? 0.55 : 0.44;
+    var thirdRate = disaster ? 0.33 : year === '2027' && region === 'r4' ? 0.275 : 0.165;
+    var credit = first + second * secondRate + third * thirdRate;
     var reward = gift * 0.3;
     var totalBack = credit + reward;
     var net = gift - totalBack;
@@ -373,13 +441,15 @@
       '<div><dt>10만원까지(전액)</dt><dd>' +
       won(first) +
       '</dd></div>' +
-      '<div><dt>10만원 초과 20만원까지(44%)</dt><dd>' +
-      won(second * 0.44) +
+      '<div><dt>10만원 초과 20만원까지(' +
+      pct(secondRate) +
+      ')</dt><dd>' +
+      won(second * secondRate) +
       '</dd></div>' +
       '<div><dt>20만원 초과분(' +
-      (disaster ? '특별재난지역 33%' : '16.5%') +
+      (disaster ? '특별재난지역 33%' : pct(thirdRate)) +
       ')</dt><dd>' +
-      won(third * (disaster ? 0.33 : 0.165)) +
+      won(third * thirdRate) +
       '</dd></div>' +
       '<div><dt>세액공제 합계</dt><dd>' +
       won(credit) +
@@ -391,9 +461,15 @@
       (net > 0
         ? '실제 부담은 ' + won(net) + '입니다. '
         : '돌아오는 금액이 낸 돈보다 ' + won(-net) + ' 많습니다. ') +
-      (gift > 200000 ? '20만원을 넘는 금액은 16.5%만 공제되어 효율이 떨어집니다.' : '20만원까지가 가장 효율이 높은 구간입니다.') +
+      (gift > 200000
+        ? '20만원을 넘는 금액은 ' + pct(thirdRate) + '만 공제되어 효율이 떨어집니다.'
+        : '20만원까지가 가장 효율이 높은 구간입니다.') +
       '</p>' +
-      '<p class="calc-note-inline">2026년 기부분 기준입니다. 2027년 1월 1일 이후 기부분은 기부 지역(지방우대지수 4권역 55%·27.5%)에 따라 10만원 초과분 공제율이 달라집니다.</p>' +
+      '<p class="calc-note-inline">' +
+      (year === '2027'
+        ? '2027년 기부분 기준입니다(2028년 초 연말정산). 조세특례제한법 제58조 [시행 2027.1.1.] 법률 제22152호: 지방우대권역별 10만원 초과 20만원까지·20만원 초과분 공제율(지방소득세 포함)은 1·2권역 44%·16.5%, 3권역 55%·16.5%, 4권역 55%·27.5%입니다. 지자체별 권역 지정 시행령은 아직 확인되지 않았습니다.'
+        : '2026년 기부분 기준입니다. 2027년 1월 1일 이후 기부분은 기부 지역의 지방우대권역에 따라 10만원 초과분 공제율이 달라집니다(1·2권역 44%·16.5%, 3권역 55%·16.5%, 4권역 55%·27.5%, 지방소득세 포함). 적용 연도를 2027년으로 바꾸면 지역별 공제율로 계산합니다.') +
+      '</p>' +
       '<p class="calc-src">근거: <a href="/hometown-donation-2026-2027-tax-credit/">고향사랑기부제 2026~2027</a> · 조세특례제한법 제58조</p>';
     return html;
   }

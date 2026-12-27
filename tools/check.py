@@ -2072,7 +2072,7 @@ def check_cycle114_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "부양의무자 기준은 2021년 10월 1일부터 폐지돼" not in ahtml:
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
-        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
+        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
         if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
@@ -2327,6 +2327,10 @@ def check_cycle120_blocks():
             # 142차 카드 소득공제 추가한도 문장 정정(300·200만원)으로 updated 12-27 — 12-24 또는 12-27 허용
             if "updated: 2026-12-24" not in head and "updated: 2026-12-27" not in head:
                 errors.append(f"{slug}: updated 2026-12-24·12-27 아님")
+        elif slug in ("hometown-donation-2026-2027-tax-credit", "tax-changes-2027-household"):
+            # 143차 고향사랑 2027년 권역별 공제율을 조세특례제한법 제58조 원문대로 고치고 계산기 반영 문장 갱신 — 12-24 또는 12-28 허용
+            if "updated: 2026-12-24" not in head and "updated: 2026-12-28" not in head:
+                errors.append(f"{slug}: updated 2026-12-24·12-28 아님")
         elif head and "updated: 2026-12-24" not in head:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
@@ -2373,7 +2377,7 @@ def check_cycle121_blocks():
             "한도 1,400만원, 17% 적용",
             "2026년에 아이를 출산하거나 입양했다",
             "첫째 30만원, 둘째 50만원, 셋째 이상 70만원",
-            "10만원 초과분 3권역 55%, 4권역 27.5% (지방소득세 포함)",
+            "10만원 초과 20만원까지 3·4권역 55%, 20만원 초과분 4권역 27.5% (지방소득세 포함)",
         ),
         "car-tax-prepayment-january-2027": (
             "서울은 이택스와 STAX",
@@ -2416,8 +2420,11 @@ def check_cycle121_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
             # 141차 E-E-A-T 심화(조세특례제한법 제95조의2·시행령 제95조 원문)로 monthly-rent만 updated 12-27 허용
+            # 143차 고향사랑 2027년 권역별 공제율 정정으로 hometown-donation·tax-changes updated 12-28 허용
             if not (slug == "monthly-rent-tax-credit-vs-cash-receipt"
-                    and "updated: 2026-12-27" in src.read_text(encoding="utf-8")[:700]):
+                    and "updated: 2026-12-27" in src.read_text(encoding="utf-8")[:700]) \
+                    and not (slug in ("hometown-donation-2026-2027-tax-credit", "tax-changes-2027-household")
+                             and "updated: 2026-12-28" in src.read_text(encoding="utf-8")[:700]):
                 errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -3507,8 +3514,9 @@ def check_cycle134_blocks():
             "자연재해 피해사실확인서",
             "3년 전이라도 깨지는 경우 — 이익을 꺼내면 그날이 해지일",
             "투자원금부터 꺼낸 것으로 봅니다",
-            "만기 전환이 막히는 지점 — 60일과 1,800만원",
+            "만기 전환이 막히는 지점 — 60일, 전환금액은 1,800만원 한도와 별도",
             "제40조의2 제2항 제1호 나목",
+            "전환금액은 1,800만원 한도와 별도로 더해집니다",
             "ISA에서 되돌리기 어려운 실수 다섯 가지",
             "ISA를 3년 안에 깨면 세금은 얼마나 추징되나요?",
             "제93조의4",
@@ -3526,7 +3534,7 @@ def check_cycle134_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists():
             st = src.read_text(encoding="utf-8")
-            if "updated: 2026-12-26" not in st[:700]:
+            if "updated: 2026-12-26" not in st[:700] and "updated: 2026-12-28" not in st[:700]:
                 errors.append(f"{slug}: updated 2026-12-26 아님")
             if st.count("\n  - q:") < 6:
                 errors.append(f"{slug}: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
@@ -3535,7 +3543,7 @@ def check_cycle134_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
-        if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
+        if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
         if "소득세법 시행령 제20조의2" not in ahtml:
             errors.append("/about/: 정정 기록(퇴직연금 IRP 중도인출·연금수령 구분) 없음")
@@ -3621,7 +3629,7 @@ def check_cycle135_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 568개·576개·578개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
         if "배우자상속재산분할기한은 신고기한 다음 날부터 9개월" not in ahtml:
             errors.append("/about/: 정정 기록(배우자상속재산분할기한 9개월) 없음")
@@ -3699,7 +3707,7 @@ def check_cycle136_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 576개·578개·584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3759,7 +3767,7 @@ def check_cycle137_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 578개·584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3848,7 +3856,7 @@ def check_cycle138_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3930,10 +3938,10 @@ def check_cycle139_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 598개 아님")
-        if "27건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 27건 아님")
-        if "1,803건" not in ahtml:
-            errors.append("/about/: 자동 테스트 1,803건 아님")
+        if "28건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 28건 아님")
+        if "1,849건" not in ahtml:
+            errors.append("/about/: 자동 테스트 1,849건 아님")
         if "7,032만원에 50만원" not in ahtml:
             errors.append("/about/: 12-27 정정 행 없음")
 
@@ -4031,10 +4039,10 @@ def check_cycle140_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 605개 아님")
-        if "27건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 27건 아님")
-        if "1,803건" not in ahtml:
-            errors.append("/about/: 자동 테스트 1,803건 아님")
+        if "28건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 28건 아님")
+        if "1,849건" not in ahtml:
+            errors.append("/about/: 자동 테스트 1,849건 아님")
 
 
 def check_cycle141_blocks():
@@ -4122,10 +4130,10 @@ def check_cycle141_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 611개 아님")
-        if "27건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 27건 아님")
-        if "1,803건" not in ahtml:
-            errors.append("/about/: 자동 테스트 1,803건 아님")
+        if "28건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 28건 아님")
+        if "1,849건" not in ahtml:
+            errors.append("/about/: 자동 테스트 1,849건 아님")
     # 141차 인용 정정: 보육수당 근거는 소득세법 제12조 제3호 머목 2) — 시행령 제17조의2를 보육수당 근거로 적은 옛 문장 부재
     ct = DIST / "child-tax-credit-childcare-allowance-2026" / "index.html"
     if ct.exists():
@@ -4185,8 +4193,8 @@ def check_cycle142_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "27건",
-            "1,803건",
+            "28건",
+            "1,849건",
             "611개",
             "카드 소득공제 계산기가 기본한도와 추가한도를 따로 적용해",
             "기본한도 300만원 + 추가공제 300만원 = 600만원",
@@ -4227,6 +4235,157 @@ def check_cycle142_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists() and "updated: 2026-12-27" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-27 아님")
+
+
+def check_cycle143_blocks():
+    """143차 신설 --- B-2783: 계산기 상수 대조 2종(연금저축·IRP, 고향사랑기부) — 2027년 1월 1일 시행 개정을 조문 원문대로 반영.
+
+    - 소득세법 제59조의3 [시행 2027.1.1.] 법률 제22151호: 종합소득이 있는 대통령령으로 정하는 청년의 퇴직연금계좌 납입액 15%(지방소득세 포함 16.5%),
+      연금저축계좌 납입액은 종전 공제율, ISA 전환 추가 인정(전환액의 10%·최대 300만원)은 직전 2개 과세기간에 받은 금액 합계를 300만원에서 차감.
+      /tools/pension/에 적용 연도(2026·2027년 귀속)·청년 여부·ISA 만기 전환금액·이미 받은 금액 칸을 넣었다.
+    - 조세특례제한법 제58조 [시행 2027.1.1.] 법률 제22152호: 2027년 기부분부터 지방우대권역별 10만원 초과분 공제율 —
+      1·2권역 40%·15%(지방소득세 포함 44%·16.5%), 3권역 10~20만원 50%·20만원 초과 15%(55%·16.5%), 4권역 50%·25%(55%·27.5%).
+      /tools/hometown/에 적용 연도·기부 지역(권역) 칸을 넣었다.
+    - 글 2편 정정: hometown-donation-2026-2027-tax-credit(권역별 공제율 문단·차트 설명·시점 표), tax-changes-2027-household
+      (제도 표·판단 표의 고향사랑 공제율, 계산기 반영 문장 2곳).
+    - /about/: 공개 정정 28건(12-28 고향사랑 2027년 공제율 행 추가)·자동 테스트 1,849건(계산 로직 332·마감 31·계산 예시 1,486)·공식 출처 링크 611개.
+    """
+    tp = DIST / "tools" / "pension" / "index.html"
+    if not tp.exists():
+        errors.append("/tools/pension/ 없음")
+    else:
+        h = tp.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "적용 연도 (납입한 해)",
+            "2026년 귀속",
+            "2027년 귀속",
+            'name="youth"',
+            "청년 여부 (2027년 귀속)",
+            'name="isa"',
+            'name="isa_used"',
+            "ISA 만기 전환금액",
+            "전환 추가 인정으로 이미 받은 금액",
+            "2027년 1월 1일 시행 개정",
+            "소득세법 제59조의3, 2026. 12. 22. 공포 법률 제22151호",
+            "퇴직연금계좌(IRP, DC형 본인 추가납입)에 납입한 금액은 소득 수준과 관계없이 15%(지방소득세 포함 16.5%)입니다",
+            "연금저축계좌 납입액은 청년이어도 종전 공제율(16.5%·13.2%) 그대로입니다",
+            "직전 2개 과세기간에 전환금액으로 공제받은 금액 합계를 300만원에서 뺍니다",
+            "'청년'의 나이·소득 기준은 대통령령에서 정할 사항으로 2026년 12월 28일 현재 공포 전입니다",
+            "2027년 귀속부터 청년의 IRP 세액공제는 어떻게 달라지나요",
+            "내가 청년인지는 계산기에 어떻게 넣나요",
+        ):
+            if marker not in h:
+                errors.append(f"/tools/pension/: 143차 마커 '{marker}' 없음")
+        if "ISA 만기 후 60일 안에 연금계좌로 옮긴 금액은 전환액의 10%, 최대 300만원이 한 번 더 인정됩니다." in h:
+            errors.append("/tools/pension/: 143차 옛 문구 'ISA 만기 후 60일…한 번 더 인정됩니다.' 남음")
+    th = DIST / "tools" / "hometown" / "index.html"
+    if not th.exists():
+        errors.append("/tools/hometown/ 없음")
+    else:
+        h = th.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "적용 연도 (기부한 해)",
+            "2026년 기부분",
+            "2027년 기부분",
+            'name="region"',
+            "기부 지역 (2027년 기부분)",
+            "1·2권역 (지방우대지수)",
+            "3권역",
+            "4권역",
+            "2027년 기부분 권역별 공제율",
+            "1·2권역은 지금과 같습니다 — 10만원 초과 20만원까지 44%, 20만원 초과분 16.5%",
+            "3권역은 10만원 초과 20만원까지 55%, 20만원 초과분 16.5%",
+            "4권역은 10만원 초과 20만원까지 55%, 20만원 초과분 27.5%",
+            "조세특례제한법 제58조 [시행 2027.1.1.](2026. 12. 22. 공포 법률 제22152호)",
+            "2027년 기부부터 권역별 공제율은 어떻게 다른가요",
+            "같은 해에 여러 지자체에 기부하면 합계액을 기준으로 계산합니다(제58조 제4항)",
+        ):
+            if marker not in h:
+                errors.append(f"/tools/hometown/: 143차 마커 '{marker}' 없음")
+        if "2027년 1월 1일 이후 기부분은 기부 지역(지방우대지수)에 따라 10만원 초과분 공제율이 55%·27.5%로 달라집니다" in h:
+            errors.append("/tools/hometown/: 143차 옛 문구 '55%·27.5%로 달라집니다' 남음")
+    articles = {
+        "hometown-donation-2026-2027-tax-credit": {
+            "need": (
+                "권역별 2027년 기부분 공제율(지방소득세 포함)은 1·2권역 44%·16.5%, 3권역 55%·16.5%, 4권역 55%·27.5%입니다",
+                "조세특례제한법 제58조 [시행 2027. 1. 1.] (2026년 12월 22일 공포 법률 제22152호)의 구간별 계산식에서 나온 값이고, 지자체별 권역 지정만 시행령으로 남아 있습니다",
+                "권역별 공제율은 2026년 12월 22일 공포된 조세특례제한법 제58조에 명시되고, 지자체별 권역 지정은 시행령으로 정해집니다",
+                "2027년 기부분 공제율은 법에 명시, 지자체별 권역은 시행령",
+                "4권역이면 최대 공제 341만 1,000원→560만원",
+                "12월 28일 국가법령정보센터 조세특례제한법 제58조 [시행 2027. 1. 1.] 원문으로 지방우대권역별 공제율을 다시 대조했습니다",
+            ),
+            "gone": (
+                "권역별 최종 공제율과 지자체 명단은 시행령으로 정해집니다",
+                "권역별. 최종 수치는 시행령 확인 필요",
+            ),
+        },
+        "tax-changes-2027-household": {
+            "need": (
+                "10만원 초과 20만원까지 3·4권역 55%(1·2권역 44%), 20만원 초과분 4권역 27.5%(3권역·1·2권역 16.5%), 지방소득세 포함",
+                "10만원 초과 20만원까지 3·4권역 55%, 20만원 초과분 4권역 27.5% (지방소득세 포함)",
+                "적용 연도를 2027년 기부분으로 바꾸고 지방우대권역(1·2권역·3권역·4권역)을 고르면 2027년 기부분의 공제율로도 계산합니다",
+                "각 계산기에서 적용 연도를 2027년으로 바꿔 계산합니다",
+                "12월 28일 조세특례제한법 제58조 [시행 2027. 1. 1.] 원문으로 고향사랑기부 권역별 공제율을 다시 대조했습니다",
+            ),
+            "gone": (
+                "2027년 기부분의 지방우대 공제율은 아직 계산기에 넣지 않았습니다",
+                "2027년 개정된 대중교통·청년 IRP·지방우대 공제율은 아직 계산기에 반영되지 않았으므로",
+                "차등(3권역 55%, 4권역 27.5%, 지방소득세 포함)",
+            ),
+        },
+    }
+    for slug, spec in articles.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for m in spec["need"]:
+            if m not in h:
+                errors.append(f"{slug} 143차: '{m[:44]}' 없음")
+        for m in spec["gone"]:
+            if m in h:
+                errors.append(f"{slug} 143차: 옛 문구 '{m[:44]}' 남음")
+    for slug in ("hometown-donation-2026-2027-tax-credit", "tax-changes-2027-household", "isa-tax-free-2026-2027"):
+        src = ROOT / "posts" / f"{slug}.md"
+        if not src.exists() or "updated: 2026-12-28" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-28 아님")
+    isa_page = DIST / "isa-tax-free-2026-2027" / "index.html"
+    if isa_page.exists():
+        ih = isa_page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "전환금액은 1,800만원 한도와 별도로 더해집니다",
+            "가. 연간 1,800만원, 나. 전환금액, 다. 주택차액, 라. 연금부동산 양도차액",
+            "2026년 12월 28일 시행령 원문 확인",
+        ):
+            if marker not in ih:
+                errors.append(f"isa-tax-free 143차: '{marker[:40]}' 없음")
+        for gone in (
+            "연금계좌의 연간 납입한도 1,800만원 안에서 셉니다",
+            "만기 전환이 막히는 지점 — 60일과 1,800만원",
+        ):
+            if gone in ih:
+                errors.append(f"isa-tax-free 143차: 옛 문구 '{gone[:40]}' 남음")
+    else:
+        errors.append("/isa-tax-free-2026-2027/ 없음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "28건",
+            "1,849건",
+            "계산 로직 332",
+            "1,486",
+            "611개",
+            "2027년 공제율을 '3권역 55%·4권역 27.5%'로만 적어",
+            "10만원 초과 20만원까지는 3·4권역 50%(지방소득세 포함 55%)·1·2권역 40%(44%)",
+            "20만원 초과분은 4권역 25%(27.5%)·3권역과 1·2권역 15%(16.5%)",
+            "2027년 귀속 청년 퇴직연금계좌 15%(지방소득세 포함 16.5%)와 ISA 전환 추가 인정(직전 2개 과세기간 합산)",
+            "소득세법 시행령 제40조의2 제2항 제1호는 납입한도를 '가. 연간 1,800만원, 나. 전환금액, 다. 주택차액, 라. 연금부동산 양도차액'을 합한 금액 이내로 정해 전환금액이 1,800만원 한도와 별도로 더해진다고 고쳤습니다",
+            "2026년 12월 28일 기준으로 사이트에 올라가 있는 것",
+        ):
+            if marker not in ahtml:
+                errors.append(f"/about/: 143차 마커 '{marker[:44]}' 없음")
 
 
 def check_touch44_66():
@@ -5549,6 +5708,7 @@ def main():
     check_cycle140_blocks()
     check_cycle141_blocks()
     check_cycle142_blocks()
+    check_cycle143_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 

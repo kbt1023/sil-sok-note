@@ -128,20 +128,27 @@ const CASES = {
   },
   pension: {
     fn: 'calcPension',
-    fields: { salary: '5000', saving: '600', irp: '300' },
-    selects: {},
+    fields: { year: '2026', youth: 'no', salary: '5000', saving: '600', irp: '300', isa: '0', isa_used: '0' },
+    selects: { year: 1, youth: 1 },
     tokens: ['16.5%', '600만원', '300만원', '900만원', '148만 5,000원'],
     variants: [
-      { fields: { salary: '6000', saving: '600', irp: '300' }, tokens: ['13.2%', '118만 8,000원'] }
+      { fields: { salary: '6000', saving: '600', irp: '300' }, tokens: ['13.2%', '118만 8,000원'] },
+      { fields: { year: '2027', youth: 'yes', salary: '6000', saving: '600', irp: '300' }, tokens: ['128만 7,000원', '퇴직연금·IRP 공제율(청년 15%)', '연금저축 공제율(총급여 5,500만원 초과)'] },
+      { fields: { year: '2027', youth: 'no', salary: '5000', saving: '600', irp: '300', isa: '3000', isa_used: '0' }, tokens: ['198만원', 'ISA 전환 추가 인정액', '1,200만원'] },
+      { fields: { year: '2027', youth: 'no', salary: '5000', saving: '600', irp: '300', isa: '3000', isa_used: '200' }, tokens: ['165만원', '100만원까지만 인정됩니다'] }
     ]
   },
   hometown: {
     fn: 'calcHometown',
-    fields: { gift: '20', disaster: 'no' },
-    selects: { disaster: 1 },
+    fields: { year: '2026', gift: '20', region: 'r12', disaster: 'no' },
+    selects: { year: 1, region: 1, disaster: 1 },
     tokens: ['10만원', '4만 4,000원', '14만 4,000원', '6만원', '20만 4,000원', '0원'],
     variants: [
-      { fields: { gift: '30', disaster: 'no' }, tokens: ['16만 500원', '9만원', '25만 500원', '4만 9,500원'] }
+      { fields: { gift: '30', disaster: 'no' }, tokens: ['16만 500원', '9만원', '25만 500원', '4만 9,500원'] },
+      { fields: { year: '2027', region: 'r3', gift: '30', disaster: 'no' }, tokens: ['17만 1,500원', '55%'] },
+      { fields: { year: '2027', region: 'r4', gift: '50', disaster: 'no' }, tokens: ['23만 7,500원', '27.5%', '38만 7,500원'] },
+      { fields: { year: '2027', region: 'r4', gift: '2000', disaster: 'no' }, tokens: ['560만원', '1,160만원'] },
+      { fields: { year: '2027', region: 'r12', gift: '50', disaster: 'no' }, tokens: ['19만 3,500원', '16.5%'] }
     ]
   },
   gift_tax: {
