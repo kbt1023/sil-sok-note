@@ -24,6 +24,6 @@
 <rect class="bar" x="320" y="388" width="304" height="30" rx="6"/>
 <text class="v" x="638" y="412" font-size="21" font-weight="700">69.2%</text>
 <line class="rule" x1="52" y1="504" x2="848" y2="504"/>
-<text class="s" x="52" y="534" font-size="16">총급여 7,000만원을 1원이라도 넘기면 근로소득세액공제 한도가 66만→50만원으로 줄어 실수령이 17만</text>
-<text class="s" x="52" y="556" font-size="16">6,000원 줄어듭니다.</text>
+<text class="s" x="52" y="534" font-size="16">총급여 7,000만원을 넘으면 근로소득세액공제 한도가 32만원에 걸쳐 66만→50만원으로 줄어, 그</text>
+<text class="s" x="52" y="556" font-size="16">구간에는 연봉이 올라도 실수령이 11.5%만 남습니다.</text>
 </svg>

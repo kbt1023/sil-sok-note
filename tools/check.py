@@ -2072,9 +2072,9 @@ def check_cycle114_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "부양의무자 기준은 2021년 10월 1일부터 폐지돼" not in ahtml:
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
-        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml:
+        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2163,7 +2163,7 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2722,9 +2722,9 @@ def check_cycle124_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
         if slug == "sme-employment-income-tax-credit-2026":
-            # 129차 미니 계산 추가로 updated 12-25 — 124차 12-24 또는 12-25 허용
-            if "updated: 2026-12-24" not in head and "updated: 2026-12-25" not in head:
-                errors.append(f"{slug}: updated 2026-12-24·12-25 아님")
+            # 129차 미니 계산 추가로 updated 12-25, 139차 계산기 정정으로 12-27 — 셋 다 허용
+            if "updated: 2026-12-24" not in head and "updated: 2026-12-25" not in head and "updated: 2026-12-27" not in head:
+                errors.append(f"{slug}: updated 2026-12-24·12-25·12-27 아님")
         elif head and "updated: 2026-12-24" not in head:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
@@ -3078,7 +3078,8 @@ def check_cycle129_blocks():
 
     - sme-employment-income-tax-credit-2026: 총급여 3,000만원 청년 → 산출세액 133만 8,750원의
       90%인 120만 4,875원 감면, 4,000만원 → 산출세액 254만 2,500원·한도 200만원,
-      월 실수령 221만 2,871원·284만 8,775원(/tools/take_home/).
+      월 실수령 221만 2,871원·285만 975원(/tools/take_home/). (139차: 근로소득세액공제 한도를
+      소득세법 제59조 제2항의 차등 축소식으로 고쳐 4,000만원 실수령을 285만 975원으로 정정)
     - housing-deduction-2026-comparison: 보증금 2억원·소득 5,000만원·자녀 1명 버팀목 2.90%·
       대출 1억 2,000만원·연 이자 348만원 → 전세대출 공제 139만 2,000원 → 청약과 합쳐
       259만 2,000원 → 15% 구간 42만 7,680원(/tools/jeonse_loan/).
@@ -3097,7 +3098,7 @@ def check_cycle129_blocks():
                 "254만 2,500원",
                 "228만 8,250원",
                 "221만 2,871원",
-                "284만 8,775원",
+                "285만 975원",
             ),
         ),
         "housing-deduction-2026-comparison": (
@@ -3138,8 +3139,14 @@ def check_cycle129_blocks():
         elif f'href="{tool}"' not in m.group(0):
             errors.append(f"/{slug}/: 미니 계산 블록에 {tool} 링크 없음")
         src = ROOT / "posts" / f"{slug}.md"
-        if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
-            errors.append(f"{slug}: updated 2026-12-25 아님")
+        if src.exists():
+            head_txt = src.read_text(encoding="utf-8")[:700]
+            if slug == "sme-employment-income-tax-credit-2026":
+                # 139차 연봉 실수령 계산기 근로소득세액공제 한도 정정 반영(2026-12-27)
+                if "updated: 2026-12-25" not in head_txt and "updated: 2026-12-27" not in head_txt:
+                    errors.append(f"{slug}: updated 2026-12-25·12-27 아님")
+            elif "updated: 2026-12-25" not in head_txt:
+                errors.append(f"{slug}: updated 2026-12-25 아님")
 
 
 def check_cycle130_blocks():
@@ -3351,7 +3358,7 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3432,7 +3439,7 @@ def check_cycle133_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3505,9 +3512,9 @@ def check_cycle134_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml:
+        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
-        if "22건" not in ahtml and "25건" not in ahtml:
+        if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
         if "소득세법 시행령 제20조의2" not in ahtml:
             errors.append("/about/: 정정 기록(퇴직연금 IRP 중도인출·연금수령 구분) 없음")
@@ -3591,9 +3598,9 @@ def check_cycle135_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml:
+        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 568개·576개·578개 아님")
-        if "25건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
         if "배우자상속재산분할기한은 신고기한 다음 날부터 9개월" not in ahtml:
             errors.append("/about/: 정정 기록(배우자상속재산분할기한 9개월) 없음")
@@ -3669,9 +3676,9 @@ def check_cycle136_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml:
+        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 576개·578개·584개 아님")
-        if "25건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3729,9 +3736,9 @@ def check_cycle137_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "578개" not in ahtml and "584개" not in ahtml:
+        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 578개·584개 아님")
-        if "25건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3818,10 +3825,96 @@ def check_cycle138_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "584개" not in ahtml:
+        if "584개" not in ahtml and "598개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 584개 아님")
-        if "25건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
+
+
+def check_cycle139_blocks():
+    """139차 신설 --- B-2779: 근로소득세액공제 한도 사실 정정(소득세법 제59조 제2항 차등 축소) + E-E-A-T 조문 절.
+
+    - 138차까지 연봉 실수령 글·계산기·차트가 '총급여 7,000만원을 1원이라도 넘기면 한도가 66만원에서
+      50만원으로 떨어진다(실수령 −17만 6,000원)'고 적었다. 소득세법 제59조 제2항(2022.12.31 개정)은
+      3,300만원 초과 7,000만원 이하 74만원 − (총급여 − 3,300만원)×0.008(최소 66만원),
+      7,000만원 초과 1억 2,000만원 이하 66만원 − (총급여 − 7,000만원)×0.5(최소 50만원),
+      1억 2,000만원 초과 50만원 − (총급여 − 1억 2,000만원)×0.5(최소 20만원)의 차등 축소다.
+      (계산기 wcLimit, 미니 계산 3편 — four-insurances 3,600만·wage-total 3,900만·sme 4,000만, 차트 2종,
+      /about/ 공개 정정 26건, 식대 비과세 근거를 시행령 제17조의2→소득세법 제12조 제3호 러목)
+    - salary-take-home-2026-2027: 새 H2 '숫자의 근거 — 소득세법 제47조·제59조와 4대보험료율 조문',
+      차트 alt 285만 1,000원, 표 4,000만원 285만 975원·284만 3,106원, updated 12-27.
+    - /about/: 공식 출처 링크 598개·공개 정정 26건·자동 테스트 1,779건.
+    """
+    pages = {
+        "salary-take-home-2026-2027": (
+            "숫자의 근거 — 소득세법 제47조·제59조와 4대보험료율 조문",
+            "근로소득세액공제 한도는 2023년부터 경계에서 단번에 떨어지지 않고 1원마다 0.5원씩 줄어드는 구조입니다",
+            "7,032만원에 50만원",
+            "1억 2,060만원에 20만원",
+            "4,000만원이면 한도가 68만 4,000원입니다",
+            "285만 975원",
+            "284만 3,106원",
+            "소득세법 제12조 제3호 러목",
+            "제47조 제1항",
+            "제59조 제2항 제3호·제4호",
+            "국민연금법 제88조 제3항",
+            "국민건강보험법 제73조 제1항·제76조 제1항",
+            "노인장기요양보험법 제9조",
+            "지방세법 제103조의15 제1항",
+            "2026년 12월 27일 재확인·정정",
+        ),
+        "four-insurances-rates-2027": ("259만 7,104원", "259만 21원", "월 7,082원 감소"),
+        "wage-total-report-2027-four-insurances": ("278만 7,507원", "277만 9,835원"),
+        "sme-employment-income-tax-credit-2026": ("285만 975원",),
+    }
+    for slug, markers in pages.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 139차 정정: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists() and "updated: 2026-12-27" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-27 아님")
+    chart = ROOT / "assets" / "charts" / "takehome-by-salary-2026.svg"
+    if chart.exists() and "285.1만원" not in chart.read_text(encoding="utf-8"):
+        errors.append("139차 차트 takehome-by-salary-2026.svg: 4,000만원 285.1만원 아님")
+    chart2 = ROOT / "assets" / "charts" / "salary-marginal-keep.svg"
+    if chart2.exists():
+        c2 = chart2.read_text(encoding="utf-8")
+        if "32만원에 걸쳐" not in c2:
+            errors.append("139차 차트 salary-marginal-keep.svg: '32만원에 걸쳐' 없음")
+        if "1원이라도 넘기면" in c2:
+            errors.append("139차 차트 salary-marginal-keep.svg: 옛 문구 '1원이라도 넘기면' 남음")
+    sal = DIST / "salary-take-home-2026-2027" / "index.html"
+    if sal.exists():
+        h = sal.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for gone in ("1원이라도 넘기면", "284만 8,775원", "284만 906원", "69,999,999원", "소득세법 시행령 제17조의2"):  # 옛 서술·옛 숫자
+            if gone in h:
+                errors.append(f"salary-take-home-2026-2027 139차 정정: 옛 문구 '{gone}' 남음")
+    tool = DIST / "tools" / "take_home" / "index.html"
+    if tool.exists():
+        h = tool.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("1원당 0.5원씩", "7,000만~7,032만원", "1억 2,000만~1억 2,060만원", "제12조 제3호 러목"):
+            if marker not in h:
+                errors.append(f"/tools/take_home/: 139차 정정 '{marker}' 없음")
+        for gone in ("1원이라도 넘기면", "시행령 제17조의2"):
+            if gone in h:
+                errors.append(f"/tools/take_home/: 139차 정정 옛 문구 '{gone}' 남음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "598개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 598개 아님")
+        if "26건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 26건 아님")
+        if "1,779건" not in ahtml:
+            errors.append("/about/: 자동 테스트 1,779건 아님")
+        if "7,032만원에 50만원" not in ahtml:
+            errors.append("/about/: 12-27 정정 행 없음")
 
 
 def check_touch44_66():
@@ -5140,6 +5233,7 @@ def main():
     check_cycle136_blocks()
     check_cycle137_blocks()
     check_cycle138_blocks()
+    check_cycle139_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 

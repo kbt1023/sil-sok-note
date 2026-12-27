@@ -25,7 +25,7 @@
 <rect class="track" x="18" y="303" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="303" width="264" height="8" rx="4"/>
 <line class="rule" x1="18" y1="328" x2="362" y2="328"/>
-<text class="s" x="18" y="345" font-size="13">총급여 7,000만원을 1원이라도 넘기면</text>
-<text class="s" x="18" y="362" font-size="13">근로소득세액공제 한도가 66만→50만원으로 줄어</text>
-<text class="s" x="18" y="379" font-size="13">실수령이 17만 6,000원 줄어듭니다.</text>
+<text class="s" x="18" y="345" font-size="13">총급여 7,000만원을 넘으면 근로소득세액공제 한도가</text>
+<text class="s" x="18" y="362" font-size="13">32만원에 걸쳐 66만→50만원으로 줄어, 그 구간에는</text>
+<text class="s" x="18" y="379" font-size="13">연봉이 올라도 실수령이 11.5%만 남습니다.</text>
 </svg>

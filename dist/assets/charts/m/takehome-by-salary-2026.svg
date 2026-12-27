@@ -25,7 +25,7 @@
 <rect class="track" x="18" y="296" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="296" width="150" height="8" rx="4"/>
 <text class="t" x="18" y="334" font-size="15">4,000만원</text>
-<text class="v" x="362" y="334" font-size="15" font-weight="700" text-anchor="end">284.9만원</text>
+<text class="v" x="362" y="334" font-size="15" font-weight="700" text-anchor="end">285.1만원</text>
 <rect class="track" x="18" y="342" width="344" height="8" rx="4"/>
 <rect class="bar" x="18" y="342" width="123" height="8" rx="4"/>
 <text class="t" x="18" y="380" font-size="15">3,000만원</text>

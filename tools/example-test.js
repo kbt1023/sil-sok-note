@@ -253,10 +253,10 @@ const MINI = [
     heading: '10초 미니 계산 — 연봉 3,600만원(월 300만원)이면 4대보험이 얼마나 오르나',
     href: '/tools/take_home/',
     runs: [
-      { fn: 'calcTakeHome', fields: { salary: '3600', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['349만 8,258원', '29만 1,521원', '259만 1,970원'] },
-      { fn: 'calcTakeHome', fields: { salary: '3600', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['359만 8,094원', '29만 9,841원', '258만 4,888원', '7,082원'] }
+      { fn: 'calcTakeHome', fields: { salary: '3600', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['349만 8,258원', '29만 1,521원', '259만 7,104원'] },
+      { fn: 'calcTakeHome', fields: { salary: '3600', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['359만 8,094원', '29만 9,841원', '259만 21원', '7,082원'] }
     ],
-    htmlTokens: ['29만 1,521원', '29만 9,841원', '349만 8,258원', '359만 8,094원', '259만 1,970원', '258만 4,888원', '7,082원']
+    htmlTokens: ['29만 1,521원', '29만 9,841원', '349만 8,258원', '359만 8,094원', '259만 7,104원', '259만 21원', '7,082원']
   },
   {
     post: 'severance-vs-retirement-pension-irp-2026',
@@ -532,13 +532,13 @@ const MINI = [
   },
   {
     post: 'wage-total-report-2027-four-insurances',
-    heading: '10초 미니 계산 — 연봉 3,900만원이면 2026년 월 실수령 278만 4,574원, 2027년 277만 6,901원',
+    heading: '10초 미니 계산 — 연봉 3,900만원이면 2026년 월 실수령 278만 7,507원, 2027년 277만 9,835원',
     href: '/tools/take_home/',
     runs: [
-      { fn: 'calcTakeHome', fields: { salary: '3900', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['278만 4,574원', '31만 5,815원', '378만 9,779원', '140만 2,050원', '185만 2,500원'] },
-      { fn: 'calcTakeHome', fields: { salary: '3900', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['277만 6,901원', '32만 4,828원', '389만 7,935원', '7,672원', '195만원', '19만 4,885원'] }
+      { fn: 'calcTakeHome', fields: { salary: '3900', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['278만 7,507원', '31만 5,815원', '378만 9,779원', '140만 2,050원', '185만 2,500원'] },
+      { fn: 'calcTakeHome', fields: { salary: '3900', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['277만 9,835원', '32만 4,828원', '389만 7,935원', '7,672원', '195만원', '19만 4,885원'] }
     ],
-    htmlTokens: ['278만 4,574원', '31만 5,815원', '378만 9,779원', '277만 6,901원', '32만 4,828원', '389만 7,935원', '7,672원', '195만원', '19만 4,885원']
+    htmlTokens: ['278만 7,507원', '31만 5,815원', '378만 9,779원', '277만 9,835원', '32만 4,828원', '389만 7,935원', '7,672원', '195만원', '19만 4,885원']
   },
   {
     post: 'jeonse-loan-vs-rent-credit-2026',
@@ -664,9 +664,9 @@ const MINI = [
     href: '/tools/take_home/',
     runs: [
       { fn: 'calcTakeHome', fields: { salary: '3000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['133만 8,750원', '221만 2,871원'] },
-      { fn: 'calcTakeHome', fields: { salary: '4000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['254만 2,500원', '284만 8,775원'] }
+      { fn: 'calcTakeHome', fields: { salary: '4000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['254만 2,500원', '285만 975원'] }
     ],
-    htmlTokens: ['133만 8,750원', '120만 4,875원', '254만 2,500원', '228만 8,250원', '200만원', '221만 2,871원', '284만 8,775원']
+    htmlTokens: ['133만 8,750원', '120만 4,875원', '254만 2,500원', '228만 8,250원', '200만원', '221만 2,871원', '285만 975원']
   },
   {
     post: 'housing-deduction-2026-comparison',

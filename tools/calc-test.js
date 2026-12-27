@@ -117,6 +117,37 @@ for (const key of Object.keys(SPEC)) {
   ok(m5 && m8 && m5[1] !== m8[1], 'take_home deps=8이 deps=5보다 실수령이 달라야 한다');
 }
 
+/* ②-2 회귀: 139차 — 근로소득세액공제 한도를 소득세법 제59조 제2항의 차등 축소식으로 고침
+ * 2023년부터 3,300만→7,000만원 구간 74만→66만원(×0.008), 7,000만→1억 2,000만원 66만→50만원(×0.5),
+ * 1억 2,000만원 초과 50만→20만원(×0.5)으로 1원마다 줄어든다. 예전에는 경계에서 단번에 떨어뜨렸다. */
+{
+  const capOf = (sal) => {
+    const row = strip(T.calcTakeHome(form('take_home', { salary: String(sal), deps: '1', kids: '0', year: '2026' })));
+    const m = row.match(/근로소득세액공제\(한도 ([^)]+)\)/);
+    return m ? m[1] : null;
+  };
+  ok(capOf(3300) === '74만원', 'take_home 139차 한도: 총급여 3,300만원 74만원');
+  ok(capOf(3400) === '73만 2,000원', 'take_home 139차 한도: 3,400만원 73만 2,000원(74만 − 100만×0.008)');
+  ok(capOf(4000) === '68만 4,000원', 'take_home 139차 한도: 4,000만원 68만 4,000원(74만 − 700만×0.008)');
+  ok(capOf(4300) === '66만원', 'take_home 139차 한도: 4,300만원 66만원(최소)');
+  ok(capOf(5000) === '66만원', 'take_home 139차 한도: 5,000만원 66만원');
+  ok(capOf(7000) === '66만원', 'take_home 139차 한도: 7,000만원 66만원');
+  ok(capOf(7001) === '65만 5,000원', 'take_home 139차 한도: 7,001만원 65만 5,000원(1원당 0.5원)');
+  ok(capOf(7032) === '50만원', 'take_home 139차 한도: 7,032만원 50만원(최소)');
+  ok(capOf(12001) === '49만 5,000원', 'take_home 139차 한도: 1억 2,001만원 49만 5,000원');
+  ok(capOf(12060) === '20만원', 'take_home 139차 한도: 1억 2,060만원 20만원(최소)');
+  ok(capOf(13000) === '20만원', 'take_home 139차 한도: 1억 3,000만원 20만원');
+  const w7000 = strip(T.calcTakeHome(form('take_home', { salary: '7010', deps: '1', kids: '0', year: '2026' })));
+  ok(w7000.includes('7,032만원에 50만원'), 'take_home 139차 경계 안내: 7,010만원은 7,032만원에 50만원 안내');
+  ok(!w7000.includes('17만 6,000원 줄어듭니다'), 'take_home 139차 경계 안내: 옛 1원 절벽 문구 없음');
+  const w12000 = strip(T.calcTakeHome(form('take_home', { salary: '12010', deps: '1', kids: '0', year: '2026' })));
+  ok(w12000.includes('1억 2,060만원에 20만원'), 'take_home 139차 경계 안내: 1억 2,010만원은 1억 2,060만원에 20만원 안내');
+  const r4000 = strip(T.calcTakeHome(form('take_home', { salary: '4000', deps: '1', kids: '0', year: '2026' })));
+  ok(r4000.includes('285만 975원'), 'take_home 139차 실수령: 4,000만원 2026년 월 285만 975원');
+  const r4000b = strip(T.calcTakeHome(form('take_home', { salary: '4000', deps: '1', kids: '0', year: '2027' })));
+  ok(r4000b.includes('284만 3,106원'), 'take_home 139차 실수령: 4,000만원 2027년 월 284만 3,106원');
+}
+
 /* ③ 공식 경계값 */
 {
   const p = (o) => strip(T.calcPension(form('pension', o)));
