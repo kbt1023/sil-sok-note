@@ -2072,7 +2072,7 @@ def check_cycle114_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "부양의무자 기준은 2021년 10월 1일부터 폐지돼" not in ahtml:
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
-        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
+        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
         if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
@@ -2854,7 +2854,12 @@ def check_cycle125_blocks():
             if marker not in h:
                 errors.append(f"{slug} 390px 125차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
-        if src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
+        if slug == "side-job-freelancer-tax-health-2026":
+            # 144차 2027년 1월 1일 지급분 2.2% 원천징수 단락 추가로 updated 12-28 — 12-25 또는 12-28 허용
+            head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
+            if head and "updated: 2026-12-25" not in head and "updated: 2026-12-28" not in head:
+                errors.append(f"{slug}: updated 2026-12-25·12-28 아님")
+        elif src.exists() and "updated: 2026-12-25" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-25 아님")
 
 
@@ -2949,9 +2954,14 @@ def check_cycle126_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
         if slug == "pension-savings-irp-tax-credit-2026":
-            # 137차 E-E-A-T 심화(2027년 개정 반영)로 updated 12-27 — 12-25 또는 12-27 허용
-            if head and "updated: 2026-12-25" not in head and "updated: 2026-12-27" not in head:
-                errors.append(f"{slug}: updated 2026-12-25·12-27 아님")
+            # 137차 E-E-A-T 심화(2027년 개정 반영)로 updated 12-27, 144차 납입한도 서술 보충으로 12-28 — 12-25·12-27·12-28 허용
+            if head and "updated: 2026-12-25" not in head and "updated: 2026-12-27" not in head \
+                    and "updated: 2026-12-28" not in head:
+                errors.append(f"{slug}: updated 2026-12-25·12-27·12-28 아님")
+        elif slug == "side-job-freelancer-tax-health-2026":
+            # 144차 2027년 1월 1일 지급분 2.2% 원천징수 단락 추가로 updated 12-28 — 12-25 또는 12-28 허용
+            if head and "updated: 2026-12-25" not in head and "updated: 2026-12-28" not in head:
+                errors.append(f"{slug}: updated 2026-12-25·12-28 아님")
         elif head and "updated: 2026-12-25" not in head:
             errors.append(f"{slug}: updated 2026-12-25 아님")
 
@@ -3543,7 +3553,7 @@ def check_cycle134_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
-        if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
+        if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
         if "소득세법 시행령 제20조의2" not in ahtml:
             errors.append("/about/: 정정 기록(퇴직연금 IRP 중도인출·연금수령 구분) 없음")
@@ -3629,7 +3639,7 @@ def check_cycle135_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 568개·576개·578개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
         if "배우자상속재산분할기한은 신고기한 다음 날부터 9개월" not in ahtml:
             errors.append("/about/: 정정 기록(배우자상속재산분할기한 9개월) 없음")
@@ -3707,7 +3717,7 @@ def check_cycle136_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 576개·578개·584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3754,8 +3764,8 @@ def check_cycle137_blocks():
     src = ROOT / "posts" / f"{slug}.md"
     if src.exists():
         st = src.read_text(encoding="utf-8")
-        if "updated: 2026-12-27" not in st[:700]:
-            errors.append(f"{slug}: updated 2026-12-27 아님")
+        if "updated: 2026-12-27" not in st[:700] and "updated: 2026-12-28" not in st[:700]:
+            errors.append(f"{slug}: updated 2026-12-27·12-28 아님")
         if st.count("\n  - q:") < 6:
             errors.append(f"{slug}: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
         sources = st.split("## 확인한 자료", 1)[-1]
@@ -3767,7 +3777,7 @@ def check_cycle137_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 578개·584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3856,7 +3866,7 @@ def check_cycle138_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3938,8 +3948,8 @@ def check_cycle139_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 598개 아님")
-        if "28건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 28건 아님")
+        if "28건" not in ahtml and "29건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 28건·29건 아님")
         if "1,849건" not in ahtml:
             errors.append("/about/: 자동 테스트 1,849건 아님")
         if "7,032만원에 50만원" not in ahtml:
@@ -4039,8 +4049,8 @@ def check_cycle140_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 605개 아님")
-        if "28건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 28건 아님")
+        if "28건" not in ahtml and "29건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 28건·29건 아님")
         if "1,849건" not in ahtml:
             errors.append("/about/: 자동 테스트 1,849건 아님")
 
@@ -4130,8 +4140,8 @@ def check_cycle141_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 611개 아님")
-        if "28건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 28건 아님")
+        if "29건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 29건 아님")
         if "1,849건" not in ahtml:
             errors.append("/about/: 자동 테스트 1,849건 아님")
     # 141차 인용 정정: 보육수당 근거는 소득세법 제12조 제3호 머목 2) — 시행령 제17조의2를 보육수당 근거로 적은 옛 문장 부재
@@ -4193,7 +4203,7 @@ def check_cycle142_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "28건",
+            "29건",
             "1,849건",
             "611개",
             "카드 소득공제 계산기가 기본한도와 추가한도를 따로 적용해",
@@ -4248,7 +4258,7 @@ def check_cycle143_blocks():
       /tools/hometown/에 적용 연도·기부 지역(권역) 칸을 넣었다.
     - 글 2편 정정: hometown-donation-2026-2027-tax-credit(권역별 공제율 문단·차트 설명·시점 표), tax-changes-2027-household
       (제도 표·판단 표의 고향사랑 공제율, 계산기 반영 문장 2곳).
-    - /about/: 공개 정정 28건(12-28 고향사랑 2027년 공제율 행 추가)·자동 테스트 1,849건(계산 로직 332·마감 31·계산 예시 1,486)·공식 출처 링크 611개.
+    - /about/: 공개 정정 29건(12-28 고향사랑 2027년 공제율 행 + 144차 연금저축·IRP 납입한도 행 추가)·자동 테스트 1,849건(계산 로직 332·마감 31·계산 예시 1,486)·공식 출처 링크 611개.
     """
     tp = DIST / "tools" / "pension" / "index.html"
     if not tp.exists():
@@ -4372,7 +4382,7 @@ def check_cycle143_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "28건",
+            "29건",
             "1,849건",
             "계산 로직 332",
             "1,486",
@@ -4386,6 +4396,81 @@ def check_cycle143_blocks():
         ):
             if marker not in ahtml:
                 errors.append(f"/about/: 143차 마커 '{marker[:44]}' 없음")
+
+
+def check_cycle144_blocks():
+    """144차 신설 --- B-2784: 잔여 대조 2건 + 스트레스 DSR 계산기 고시 전 안내.
+
+    - side-job-freelancer-tax-health-2026: 2027년 1월 1일 지급분부터 원천징수 3.3% → 2.2%
+      (소득세법 제129조 제1항 제3호 [시행 2027. 1. 1.] 법률 제22151호, 부칙 제16조 지급일 기준).
+      '2027년 1월 1일 지급분부터는 3.3%가 2.2%로 내려갑니다'·'97만 8,000원'·'부칙 제16조'·
+      '외국인 직업운동가는 20%'·FAQ '2027년에 받은 부업 대금은 원천징수가 2.2%로 내려간다는데, 3.3%인가요?'·
+      판단 표 '2027년 1월 1일 이후 지급받은 100만원'·확인일 '2026년 12월 28일', updated 2026-12-28, FAQ 7개.
+    - pension-savings-irp-tax-credit-2026: 납입한도 서술 보충 — 소득세법 시행령 제40조의2 제2항 제1호
+      '가. 연간 1,800만원, 나. 전환금액, 다. 주택차액, 라. 연금부동산 양도차액' 합산(전환금액은 1,800만원과 별도).
+      옛 문장 '연금저축과 IRP를 합친 연간 납입한도는 1,800만원입니다' 부재, updated 2026-12-28.
+    - tools/dsr_limit: '2027년 상반기(1월 1일~6월 30일) 스트레스 금리'·'고시 전까지 이 계산기는 2026년 하반기 값'.
+    - /about/: 공개 정정 29건·자동 테스트 1,849건·공식 출처 링크 611개·12-28 연금저축·IRP 납입한도 행.
+    """
+    side = DIST / "side-job-freelancer-tax-health-2026" / "index.html"
+    if not side.exists():
+        errors.append("/side-job-freelancer-tax-health-2026/ 없음")
+    else:
+        h = side.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "2027년 1월 1일 지급분부터는 3.3%가 2.2%로 내려갑니다",
+            "97만 8,000원",
+            "부칙 제16조",
+            "외국인 직업운동가는 20%",
+            "2027년에 받은 부업 대금은 원천징수가 2.2%로 내려간다는데, 3.3%인가요?",
+            "2027년 1월 1일 이후 지급받은 100만원",
+            "2026년 12월 28일",
+        ):
+            if marker not in h:
+                errors.append(f"side-job 144차: '{marker[:40]}' 없음")
+        src = ROOT / "posts" / "side-job-freelancer-tax-health-2026.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-28" not in st[:700]:
+                errors.append("side-job: updated 2026-12-28 아님")
+            if st.count("\n  - q:") < 6:
+                errors.append(f"side-job: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
+    pen = DIST / "pension-savings-irp-tax-credit-2026" / "index.html"
+    if not pen.exists():
+        errors.append("/pension-savings-irp-tax-credit-2026/ 없음")
+    else:
+        h = pen.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "가. 연간 1,800만원, 나. 전환금액, 다. 주택차액, 라. 연금부동산 양도차액",
+            "1,800만원과 별도로 더해집니다",
+            "시행령 제40조의2 제2항 제1호",
+            "연금계좌의 기본 납입한도는 연 1,800만원",
+        ):
+            if marker not in h:
+                errors.append(f"pension-savings 144차: '{marker[:40]}' 없음")
+        for gone in ("연금저축과 IRP를 합친 연간 납입한도는 1,800만원입니다",):
+            if gone in h:
+                errors.append(f"pension-savings 144차: 옛 문구 '{gone[:40]}' 남음")
+        src = ROOT / "posts" / "pension-savings-irp-tax-credit-2026.md"
+        if src.exists() and "updated: 2026-12-28" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append("pension-savings: updated 2026-12-28 아님")
+    dsr = DIST / "tools" / "dsr_limit" / "index.html"
+    if dsr.exists():
+        h = dsr.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("2027년 상반기(1월 1일~6월 30일) 스트레스 금리", "고시가 나기 전까지 이 계산기는 2026년 하반기 값"):
+            if marker not in h:
+                errors.append(f"/tools/dsr_limit/ 144차: '{marker[:40]}' 없음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "29건",
+            "1,849건",
+            "611개",
+            "연금저축·IRP 세액공제 글에 '연금저축과 IRP를 합친 연간 납입한도는 1,800만원'이라고만 적어",
+        ):
+            if marker not in ahtml:
+                errors.append(f"/about/: 144차 마커 '{marker[:44]}' 없음")
 
 
 def check_touch44_66():
@@ -5709,6 +5794,7 @@ def main():
     check_cycle141_blocks()
     check_cycle142_blocks()
     check_cycle143_blocks()
+    check_cycle144_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
