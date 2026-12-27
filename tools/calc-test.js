@@ -39,7 +39,7 @@ const T = mod.exports;
 
 // 각 계산기의 입력 칸 이름·기본값·선택지 — dist/tools/*/index.html의 폼에서 뽑은 것과 같은 정의
 const SPEC = {
-  card: { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120' } },
+  card: { fn: 'calcCard', fields: { year: '2026', salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120', culture: '0' }, selects: { year: ['2026', '2027'] } },
   pension: { fn: 'calcPension', fields: { salary: '5000', saving: '600', irp: '300' } },
   hometown: { fn: 'calcHometown', fields: { gift: '20', disaster: 'no' }, selects: { disaster: ['no', 'yes'] } },
   cartax: { fn: 'calcCartax', fields: { annual: '52', when: 'jan' }, selects: { when: ['jan', 'mar', 'jun', 'sep'] } },
@@ -162,8 +162,30 @@ for (const key of Object.keys(SPEC)) {
   ok(c({ credit: '5000', kids: '3' }).includes('예상 소득공제액 400만원'), 'card 자녀 3명도 2명 이상 한도 400만원');
   ok(c({ salary: '7500', credit: '8000', kids: '1' }).includes('예상 소득공제액 275만원'), 'card 총급여 7,000만원 초과·자녀 1명 275만원');
   ok(c({ salary: '7500', credit: '8000', kids: '2' }).includes('예상 소득공제액 300만원'), 'card 총급여 7,000만원 초과·자녀 2명 이상 300만원');
-  ok(c({ salary: '7500', credit: '8000' }).includes('기본한도 적용(250만원 이내)'), 'card 총급여 7,000만원 초과·자녀 0명 기본한도 250만원');
-  ok(c({ credit: '1251' }).includes('기본한도 적용(300만원 이내)'), 'card 자녀 0명 기본한도 300만원 그대로');
+  ok(c({ salary: '7500', credit: '8000' }).includes('기본한도(250만원 이내)'), 'card 총급여 7,000만원 초과·자녀 0명 기본한도 250만원');
+  ok(c({ credit: '1251' }).includes('기본한도(300만원 이내)'), 'card 자녀 0명 기본한도 300만원 그대로');
+  /* 142차: 한도 구조를 조문(조특법 제126조의2 제2항·제10항·제11항)대로 고치고 2027년 개정을 반영.
+     한도 적용 전 공제액 = 공제율 적용액 − 문턱 차감액. 기본한도를 넘으면 '넘는 금액'과 '추가공제 대상 공제액' 중 작은 금액을
+     추가한도(2026년 300만·7,000만원 초과 200만 / 2027년 200만·초과 100만)까지 더한다. */
+  // 국세청 연말정산 안내 산식 예시: 총급여 5,000만원, 신용 2,000만·전통시장 1,000만·대중교통 500만 → 712.5만 − 문턱 187.5만 = 712.5만? (아래에서 확인)
+  const nts = c({ credit: '2000', market: '1000', transit: '500' });
+  ok(nts.includes('예상 소득공제액 600만원'), 'card 142차: 국세청 산식 예시(신용 2,000·전통시장 1,000·대중교통 500) → 기본한도 300 + 추가 300 = 600만원');
+  ok(nts.includes('한도 적용 전 공제액 712만 5,000원'), 'card 142차: 한도 적용 전 공제액 712만 5,000원(900만 − 187만 5,000원)');
+  ok(nts.includes('기본한도 초과분 412만 5,000원') && nts.includes('추가공제(300만원 이내) 300만원'), 'card 142차: 초과분 412.5만과 추가대상 600만 중 한도 300만');
+  ok(c({ credit: '1250', market: '800' }).includes('예상 소득공제액 320만원'), 'card 142차: 신용 1,250만(문턱 꽉)·전통시장 800만 → 320만원(300+20) — 옛 계산은 200만원');
+  ok(c({ credit: '1250', market: '1000' }).includes('예상 소득공제액 400만원'), 'card 142차: 신용 1,250만·전통시장 1,000만 → 400만원(300+100) — 옛 계산은 200만원');
+  ok(c({ salary: '7500', credit: '8000', market: '3000' }).includes('추가공제(200만원 이내) 200만원'), 'card 142차: 2026년 총급여 7,000만원 초과 추가한도는 200만원');
+  ok(c({ salary: '5000', credit: '1400', check: '600', market: '0', transit: '0', culture: '100' }).includes('예상 소득공제액 232만 5,000원'), 'card 142차: 2026년 문화체육 100만(총급여 7,000만원 이하) → 30% 반영 232만 5,000원');
+  ok(c({ salary: '7500', credit: '2000', check: '500', culture: '100' }).includes('결제수단 공제율(신용 15%·체크 30%)로 계산합니다'), 'card 142차: 2026년 총급여 7,000만원 초과 문화체육은 별도 30% 없음 안내');
+  // 2027년 1월 1일 시행 개정(법률 제22152호): 대중교통 40% 삭제, 추가공제 전통시장·문화체육 200만(초과 100만), 문화체육 30% 소득요건 폐지
+  const y27 = (o) => c({ year: '2027', transit: '0', ...o });
+  ok(y27({ credit: '2200', check: '600', market: '300', culture: '100' }).includes('예상 소득공제액 450만원'), 'card 2027: 신용 2,200·체크 600·전통시장 300·문화체육 100 → 300 + 150 = 450만원');
+  ok(y27({ credit: '2200', market: '800', culture: '300' }).includes('추가공제(200만원 이내) 200만원'), 'card 2027: 총급여 7,000만원 이하 추가한도 200만원');
+  ok(y27({ salary: '8000', credit: '3000', market: '300', culture: '100' }).includes('추가공제(100만원 이내) 50만원'), 'card 2027: 총급여 7,000만원 초과 추가한도 100만원');
+  ok(y27({ salary: '8000', credit: '3000', check: '500', culture: '100' }).includes('예상 소득공제액 280만원'), 'card 2027: 총급여 7,000만원 초과도 문화체육 30% 적용(3,000×15%+500×30%+100×30%−300=330만 → 250+30=280만)');
+  const tr = c({ year: '2027', credit: '1400', check: '600', transit: '120' });
+  ok(tr.includes('대중교통의 별도 40% 공제가 없어졌습니다') && tr.includes('예상 소득공제액 202만 5,000원'), 'card 2027: 대중교통 칸은 빼고 계산하고 경고한다(1400×15%+600×30%−187.5=202.5만)');
+  ok(c({ year: '2026', credit: '1400', check: '600', transit: '120' }).includes('예상 소득공제액 250만 5,000원'), 'card 2026 기본 예시는 그대로 250만 5,000원');
   const buy = (o) => strip(T.calcBuyVsRent(form('buy_vs_rent', o)));
   ok(buy({ cash: '60000' }).includes('2년 순비용이 가장 낮은 쪽'), 'buy_vs_rent 전액 현금 매수(현금=매매가)도 결과를 낸다 — 63차 회귀');
   ok(buy({ cash: '80000' }).includes('2년 순비용이 가장 낮은 쪽'), 'buy_vs_rent 현금이 매매가보다 많아도 결과를 낸다 — 63차 회귀');

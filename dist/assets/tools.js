@@ -75,39 +75,53 @@
 
   /* ---------- ① 신용·체크카드 소득공제 ---------- */
 
-  var CARD_RATES = { credit: 0.15, check: 0.3, market: 0.4, transit: 0.4 };
-  var CARD_ORDER = ['credit', 'check', 'market', 'transit'];
+  // 2026년 사용분(현행 조특법 제126조의2): 신용 15%·체크 30%·전통시장 40%·대중교통 40%, 총급여 7,000만원 이하 문화체육 30%.
+  var CARD_RATES = { credit: 0.15, check: 0.3, culture: 0.3, market: 0.4, transit: 0.4 };
+  var CARD_ORDER = ['credit', 'check', 'culture', 'market', 'transit'];
+  // 2027년 1월 1일 시행 조특법 제126조의2 개정(법률 제22152호): 제2항 제2호 대중교통 40% 삭제(결제수단 공제율로 흡수),
+  // 추가공제는 전통시장 40%·문화체육 30%로 바꾸고 한도 200만원(총급여 7,000만원 초과 100만원).
+  var CARD_RATES_2027 = { credit: 0.15, check: 0.3, culture: 0.3, market: 0.4 };
+  var CARD_ORDER_2027 = ['credit', 'check', 'culture', 'market'];
 
   function calcCard(form) {
     var salary = man(form, 'salary');
     // 2026년 사용분부터 자녀가 기본공제 대상이면 기본한도가 자녀 1명 50만원(7,000만원 초과 25만원) 늘어난다.
-    // 자녀 3명 이상도 '2명 이상' 한도(7,000만원 이하 400만원·초과 300만원)가 적용된다.
+    // 자녀 3명 이상도 '2명 이상' 한도(7,000만원 이하 400만원·초과 300만원)가 적용된다(제10항, 둘 다 해에서 같다).
     var kids = Math.min(9, Math.round(num(form, 'kids')));
+    // 142차: 고른 해의 조문으로 계산한다. 2026년 사용분은 2027년 2월 연말정산에 그대로 적용되고,
+    // 2027년 사용분부터 12월 22일 공포된 개정(제126조의2 [시행 2027.1.1.] 법률 제22152호)이 적용된다.
+    var year = pick(form, 'year', '2026') === '2027' ? '2027' : '2026';
+    var transitIn = man(form, 'transit');
+    var cultureIn = man(form, 'culture');
+    // 2026년 문화체육 30%는 총급여 7,000만원 이하만 별도 구분한다(초과자는 결제수단 공제율로 계산).
+    var cultureEligible = year === '2027' || salary <= 70000000;
     var use = {
       credit: man(form, 'credit'),
       check: man(form, 'check'),
       market: man(form, 'market'),
-      transit: man(form, 'transit')
+      transit: year === '2026' ? transitIn : 0,
+      culture: cultureEligible ? cultureIn : 0
     };
-    var total = use.credit + use.check + use.market + use.transit;
+    var total = use.credit + use.check + use.market + use.transit + use.culture;
     if (!salary || !total) {
       return '<p class="calc-placeholder">총급여와 카드 사용액을 넣으면 소득공제액과 세율 구간별 절세액을 계산합니다.</p>';
     }
 
+    var rates = year === '2026' ? CARD_RATES : CARD_RATES_2027;
+    var order = year === '2026' ? CARD_ORDER : CARD_ORDER_2027;
+
     var threshold = salary * 0.25;
     var rawDeduction = 0;
-    CARD_ORDER.forEach(function (k) {
-      rawDeduction += use[k] * CARD_RATES[k];
+    order.forEach(function (k) {
+      rawDeduction += use[k] * rates[k];
     });
 
-    // 문턱(최저사용금액)은 공제율이 낮은 결제 수단부터 채운다.
+    // 문턱(최저사용금액)은 공제율이 낮은 결제 수단부터 채운다(제2항 제6호).
     var need = threshold;
     var subtracted = 0;
-    var consumed = {};
-    CARD_ORDER.forEach(function (k) {
+    order.forEach(function (k) {
       var take = Math.min(use[k], need);
-      consumed[k] = take;
-      subtracted += take * CARD_RATES[k];
+      subtracted += take * rates[k];
       need -= take;
     });
 
@@ -126,39 +140,60 @@
       );
     }
 
-    // 문턱을 채우고 남은 전통시장·대중교통 사용분은 추가한도로 따로 계산한다.
-    var mtNet = 0;
-    ['market', 'transit'].forEach(function (k) {
-      mtNet += Math.max(0, use[k] - consumed[k]) * CARD_RATES[k];
-    });
-    var generalNet = Math.max(0, rawDeduction - subtracted - mtNet);
+    // 한도 적용 전 공제액 = 공제율 적용액 − 문턱 차감액 (제2항).
+    var beforeLimit = Math.max(0, rawDeduction - subtracted);
 
-    var baseLimit = salary <= 70000000
-      ? kids >= 2
-        ? 4000000
-        : kids === 1
-          ? 3500000
-          : 3000000
-      : kids >= 2
-        ? 3000000
-        : kids === 1
-          ? 2750000
-          : 2500000;
-    var extraLimit = 2000000; // 전통시장·대중교통 공제액 합계 한도
-    var generalApplied = Math.min(generalNet, baseLimit);
-    var mtApplied = Math.min(mtNet, extraLimit);
-    var deduction = generalApplied + mtApplied;
+    var baseLimit =
+      salary <= 70000000
+        ? kids >= 2
+          ? 4000000
+          : kids === 1
+            ? 3500000
+            : 3000000
+        : kids >= 2
+          ? 3000000
+          : kids === 1
+            ? 2750000
+            : 2500000;
+
+    // 추가공제(제11항): 기본한도를 초과하는 금액과 추가공제 대상 공제액 중 작은 금액을 더한다.
+    // 추가공제 대상과 한도는 해마다 다르다 —
+    // 2026년: 전통시장·대중교통(+총급여 7,000만원 이하 문화체육) 공제액, 한도 300만원(7,000만원 초과 200만원).
+    // 2027년: 전통시장·문화체육 공제액, 한도 200만원(7,000만원 초과 100만원).
+    var extraGross =
+      year === '2026'
+        ? use.market * 0.4 + use.transit * 0.4 + use.culture * 0.3
+        : use.market * 0.4 + use.culture * 0.3;
+    var extraCap =
+      year === '2026'
+        ? salary <= 70000000
+          ? 3000000
+          : 2000000
+        : salary <= 70000000
+          ? 2000000
+          : 1000000;
+    var extraLabel = year === '2026' ? '전통시장·대중교통·문화체육' : '전통시장·문화체육';
+
+    var capped = Math.min(beforeLimit, baseLimit);
+    var over = Math.max(0, beforeLimit - baseLimit);
+    var added = Math.min(over, extraGross, extraCap);
+    var deduction = capped + added;
 
     var rows = [
       ['최저사용금액(총급여 25%)', won(threshold)],
       ['공제율 적용 전 계산', won(rawDeduction)],
       ['문턱 차감액', '−' + won(subtracted)],
+      ['한도 적용 전 공제액', won(beforeLimit)],
       [
-        '기본한도 적용(' + won(baseLimit) + ' 이내' + (kids ? ' · 자녀 ' + (kids >= 2 ? '2명 이상' : '1명') : '') + ')',
-        won(generalApplied)
-      ],
-      ['전통시장·대중교통 추가한도(' + won(extraLimit) + ' 이내)', won(mtApplied)]
+        '기본한도(' + won(baseLimit) + ' 이내' + (kids ? ' · 자녀 ' + (kids >= 2 ? '2명 이상' : '1명') : '') + ')',
+        won(capped)
+      ]
     ];
+    if (over > 0) {
+      rows.push(['기본한도 초과분', won(over)]);
+      rows.push([extraLabel + ' 추가공제(' + won(extraCap) + ' 이내)', won(added)]);
+    }
+
     var html =
       '<p class="calc-big"><span>예상 소득공제액</span><strong>' +
       won(deduction) +
@@ -171,11 +206,38 @@
         .join('') +
       '</dl>';
 
-    if (generalNet >= baseLimit) {
+    if (year === '2027' && transitIn > 0) {
       html +=
-        '<p class="calc-tip">기본한도(' +
+        '<p class="calc-warn">2027년 사용분부터 대중교통의 별도 40% 공제가 없어졌습니다(조특법 제126조의2 제2항 제2호 삭제). 대중교통을 신용카드로 냈다면 신용카드 칸에, 체크카드·현금영수증으로 냈다면 체크카드 칸에 합쳐 넣으세요. 위 대중교통 칸의 ' +
+        won(transitIn) +
+        '은 2027년 계산에서 빼고 계산했습니다.</p>';
+    }
+    if (year === '2026' && salary > 70000000 && cultureIn > 0) {
+      html +=
+        '<p class="calc-warn">총급여 7,000만원이 넘으면 2026년 사용분의 문화체육 사용분은 30% 별도 구분이 없어 결제수단 공제율(신용 15%·체크 30%)로 계산합니다. 문화체육 칸을 비우고 해당 결제수단 칸에 합쳐 넣으세요.</p>';
+    }
+    if (year === '2027') {
+      html +=
+        '<p class="calc-tip">2027년 사용분 기준입니다 — 대중교통 40% 폐지로 결제수단 공제율(신용 15%·체크 30%)이 되고, 추가공제는 전통시장·문화체육(한도 200만원·총급여 7,000만원 초과 100만원)으로 바뀝니다. 문화체육 30%는 총급여 7,000만원 이하 조건이 없어집니다. 2027년 2월 연말정산은 2026년 칸으로 보세요.</p>';
+    }
+    if (over > 0 && added >= extraCap && added < over) {
+      html +=
+        '<p class="calc-tip">' +
+        extraLabel +
+        ' 추가한도(' +
+        won(extraCap) +
+        ')를 다 채웠습니다. 추가공제는 기본한도와 별도로 이 한도까지만 더 받습니다.</p>';
+    } else if (over === 0) {
+      html +=
+        '<p class="calc-tip">한도 적용 전 공제액(' +
+        won(beforeLimit) +
+        ')이 기본한도(' +
         won(baseLimit) +
-        ')를 이미 채웠습니다. 총급여 7,000만원 이하라면 문화체육 사용분까지 더해 추가한도가 300만원으로 늘어납니다.</p>';
+        ') 안에 들어 한도에 걸리지 않았습니다. 한도를 넘으면 ' +
+        extraLabel +
+        ' 공제액을 추가한도(' +
+        won(extraCap) +
+        ')까지 더 받습니다.</p>';
     }
     if (kids > 0) {
       html +=
@@ -183,14 +245,16 @@
         (kids >= 2 ? '2명 이상' : '1명') +
         '을 기본공제 대상으로 보고 기본한도 ' +
         won(baseLimit) +
-        '을 적용했습니다. 자녀가 실제로 기본공제 대상인지(소득금액 100만원 또는 총급여 500만원 이하)는 부양가족 인적공제 글의 표로 확인하세요.</p>';
+        '을 적용했습니다. 자녀가 실제로 기본공제 대상인지(' +
+        (year === '2027' ? '2027년 소득분부터 소득금액 300만원 또는 총급여 750만원 이하' : '소득금액 100만원 또는 총급여 500만원 이하') +
+        ')는 부양가족 인적공제 글의 표로 확인하세요.</p>';
     }
 
     // 소득공제는 과세표준을 줄이는 제도라, 실제 절세액은 적용 세율만큼만 줄어든다.
-    var rates = [0.06, 0.15, 0.24, 0.35, 0.38, 0.4, 0.42, 0.45];
+    var taxRates = [0.06, 0.15, 0.24, 0.35, 0.38, 0.4, 0.42, 0.45];
     html +=
       '<table class="calc-table"><caption>세율 구간별 예상 절세액</caption><thead><tr><th scope="col">과세표준 구간 세율</th><th scope="col">소득세 감소</th><th scope="col">지방소득세 포함</th></tr></thead><tbody>' +
-      rates
+      taxRates
         .map(function (r) {
           return (
             '<tr><td>' +

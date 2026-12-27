@@ -117,9 +117,14 @@ const CASES = {
   },
   card: {
     fn: 'calcCard',
-    fields: { salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120' },
-    selects: {},
-    tokens: ['250만 5,000원', '1,250만원', '438만원', '187만 5,000원', '202만 5,000원', '48만원', '41만 3,325원']
+    fields: { year: '2026', salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120', culture: '0' },
+    selects: { year: 1 },
+    tokens: ['250만 5,000원', '1,250만원', '438만원', '187만 5,000원', '한도 적용 전 공제액 250만 5,000원', '기본한도(300만원 이내)', '41만 3,325원'],
+    variants: [
+      { fields: { year: '2026', salary: '5000', kids: '0', credit: '2000', check: '0', market: '1000', transit: '500', culture: '0' }, tokens: ['600만원', '712만 5,000원', '기본한도 초과분 412만 5,000원', '추가공제(300만원 이내) 300만원'] },
+      { fields: { year: '2027', salary: '5000', kids: '0', credit: '2200', check: '600', market: '300', transit: '0', culture: '100' }, tokens: ['450만원', '472만 5,000원', '기본한도 초과분 172만 5,000원', '추가공제(200만원 이내) 150만원'] },
+      { fields: { year: '2027', salary: '8000', kids: '0', credit: '3000', check: '0', market: '300', transit: '0', culture: '100' }, tokens: ['300만원', '250만원', '추가공제(100만원 이내) 50만원'] }
+    ]
   },
   pension: {
     fn: 'calcPension',
@@ -368,8 +373,8 @@ const MINI = [
     heading: '10초 미니 계산 — 총급여 5,000만원·신용카드 2,200만원이면 자녀 1명이 한도를 얼마나 늘려 주나',
     href: '/tools/card/',
     runs: [
-      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '2200', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['348만원', '기본한도 적용(300만원 이내)', '48만원'] },
-      { fn: 'calcCard', fields: { salary: '5000', kids: '1', credit: '2200', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['370만 5,000원', '350만원', '48만원'] },
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '2200', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['348만원', '기본한도(300만원 이내)', '기본한도 초과분 70만 5,000원', '추가공제(300만원 이내) 48만원'] },
+      { fn: 'calcCard', fields: { salary: '5000', kids: '1', credit: '2200', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['370만 5,000원', '350만원', '20만 5,000원'] },
       { fn: 'calcCard', fields: { salary: '5000', kids: '1', credit: '2500', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['398만원', '350만원'] }
     ],
     htmlTokens: ['348만원', '370만 5,000원', '22만 5,000원', '398만원', '50만원', '2,200만원', '2,500만원']
@@ -432,9 +437,9 @@ const MINI = [
     heading: '10초 미니 계산 — 총급여 5,000만원, 신용 1,400만·체크 600만·대중교통 120만원이면',
     href: '/tools/card/',
     runs: [
-      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['250만 5,000원', '1,250만원', '438만원', '187만 5,000원', '202만 5,000원', '48만원', '300만원', '200만원', '37만 5,750원', '41만 3,325원'] }
+      { fn: 'calcCard', fields: { salary: '5000', kids: '0', credit: '1400', check: '600', market: '0', transit: '120' }, selects: {}, tokens: ['250만 5,000원', '1,250만원', '438만원', '187만 5,000원', '한도 적용 전 공제액 250만 5,000원', '300만원', '37만 5,750원', '41만 3,325원'] }
     ],
-    htmlTokens: ['250만 5,000원', '1,250만원', '438만원', '187만 5,000원', '202만 5,000원', '48만원', '37만 5,750원', '41만 3,325원']
+    htmlTokens: ['250만 5,000원', '1,250만원', '438만원', '187만 5,000원', '37만 5,750원', '41만 3,325원']
   },
   {
     post: 'dual-income-couple-deduction-allocation-2026',

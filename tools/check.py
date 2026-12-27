@@ -2072,7 +2072,7 @@ def check_cycle114_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "부양의무자 기준은 2021년 10월 1일부터 폐지돼" not in ahtml:
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
-        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml:
+        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
         if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
@@ -2321,6 +2321,10 @@ def check_cycle120_blocks():
                 errors.append(f"{slug}: updated 2026-12-24·12-27 아님")
         elif slug == "monthly-rent-tax-credit-vs-cash-receipt":
             # 141차 E-E-A-T 심화(조세특례제한법 제95조의2·시행령 제95조 원문)로 updated 12-27 — 12-24 또는 12-27 허용
+            if "updated: 2026-12-24" not in head and "updated: 2026-12-27" not in head:
+                errors.append(f"{slug}: updated 2026-12-24·12-27 아님")
+        elif slug == "year-end-tax-2026-december-checklist":
+            # 142차 카드 소득공제 추가한도 문장 정정(300·200만원)으로 updated 12-27 — 12-24 또는 12-27 허용
             if "updated: 2026-12-24" not in head and "updated: 2026-12-27" not in head:
                 errors.append(f"{slug}: updated 2026-12-24·12-27 아님")
         elif head and "updated: 2026-12-24" not in head:
@@ -2634,6 +2638,11 @@ def check_cycle123_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         if slug == "freelancer-income-tax-2027-refund-expense-rate":
             # 140차 E-E-A-T 심화(2027년 1월 1일 지급분부터 원천징수 3.3%→ 2.2%, 소득세법 제129조 제1항 제3호)로 updated 12-27 — 12-24 또는 12-27 허용
+            if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] \
+                    and "updated: 2026-12-27" not in src.read_text(encoding="utf-8")[:700]:
+                errors.append(f"{slug}: updated 2026-12-24·12-27 아님")
+        elif slug == "year-end-tax-2026-december-checklist":
+            # 142차 카드 소득공제 추가한도 문장 정정으로 updated 12-27 — 12-24 또는 12-27 허용
             if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] \
                     and "updated: 2026-12-27" not in src.read_text(encoding="utf-8")[:700]:
                 errors.append(f"{slug}: updated 2026-12-24·12-27 아님")
@@ -3526,7 +3535,7 @@ def check_cycle134_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
-        if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml:
+        if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
         if "소득세법 시행령 제20조의2" not in ahtml:
             errors.append("/about/: 정정 기록(퇴직연금 IRP 중도인출·연금수령 구분) 없음")
@@ -3612,7 +3621,7 @@ def check_cycle135_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 568개·576개·578개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
         if "배우자상속재산분할기한은 신고기한 다음 날부터 9개월" not in ahtml:
             errors.append("/about/: 정정 기록(배우자상속재산분할기한 9개월) 없음")
@@ -3690,7 +3699,7 @@ def check_cycle136_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 576개·578개·584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3750,7 +3759,7 @@ def check_cycle137_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 578개·584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3839,7 +3848,7 @@ def check_cycle138_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3921,10 +3930,10 @@ def check_cycle139_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 598개 아님")
-        if "26건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 26건 아님")
-        if "1,779건" not in ahtml:
-            errors.append("/about/: 자동 테스트 1,779건 아님")
+        if "27건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 27건 아님")
+        if "1,803건" not in ahtml:
+            errors.append("/about/: 자동 테스트 1,803건 아님")
         if "7,032만원에 50만원" not in ahtml:
             errors.append("/about/: 12-27 정정 행 없음")
 
@@ -4022,10 +4031,10 @@ def check_cycle140_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 605개 아님")
-        if "26건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 26건 아님")
-        if "1,779건" not in ahtml:
-            errors.append("/about/: 자동 테스트 1,779건 아님")
+        if "27건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 27건 아님")
+        if "1,803건" not in ahtml:
+            errors.append("/about/: 자동 테스트 1,803건 아님")
 
 
 def check_cycle141_blocks():
@@ -4113,10 +4122,10 @@ def check_cycle141_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 611개 아님")
-        if "26건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 26건 아님")
-        if "1,779건" not in ahtml:
-            errors.append("/about/: 자동 테스트 1,779건 아님")
+        if "27건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 27건 아님")
+        if "1,803건" not in ahtml:
+            errors.append("/about/: 자동 테스트 1,803건 아님")
     # 141차 인용 정정: 보육수당 근거는 소득세법 제12조 제3호 머목 2) — 시행령 제17조의2를 보육수당 근거로 적은 옛 문장 부재
     ct = DIST / "child-tax-credit-childcare-allowance-2026" / "index.html"
     if ct.exists():
@@ -4128,6 +4137,96 @@ def check_cycle141_blocks():
         h = mr.read_text(encoding="utf-8")
         if "조특법 제95조의2 조문을 한 번 더 확인하시기 바랍니다" in h:
             errors.append("monthly-rent 141차: 옛 문구 '조문을 한 번 더 확인하시기 바랍니다' 남음")
+
+
+def check_cycle142_blocks():
+    """142차 신설 --- B-2782: 계산기 하드코딩 상수 vs 조문 대조(P0) — 카드 소득공제 계산기 한도 구조 정정 + 2027년 개정 반영.
+
+    - 조세특례제한법 제126조의2 제10항·제11항(현행)과 국세청 연말정산 안내 산식: 한도 적용 전 공제액(= 공제율 적용액 − 최저사용금액 차감액)이
+      기본한도를 넘으면, '한도를 초과하는 금액'과 '전통시장·대중교통(+총급여 7,000만원 이하 문화체육) 공제액' 중 작은 금액을 연간 한도까지 추가한다.
+      총급여 7,000만원 이하 추가한도는 300만원(초과 200만원). 이전 계산기는 기본한도를 '일반' 부분에만, 추가한도를 200만원 고정으로 따로 적용했다.
+    - 2027년 1월 1일 시행 개정(법률 제22152호, 2026. 12. 22. 공포): 제2항 제2호 대중교통 40% 삭제, 추가공제는 전통시장(40%)·문화체육(30%),
+      한도 200만원(총급여 7,000만원 초과 100만원), 문화체육 30%의 총급여 7,000만원 이하 조건 폐지. 계산기에 '적용 연도' 선택과 문화체육 칸을 넣었다.
+    - 글 3편 문장 정정: child-tax-credit-childcare-allowance-2026(10초 미니 계산 분해), year-end-tax-deduction-limits-2026(한도 적용 전 공제액),
+      year-end-tax-2026-december-checklist(추가한도 300·200만원).
+    - /about/: 공개 정정 27건(12-27 카드 계산기 행 추가)·자동 테스트 1,803건(계산 로직 309·마감 31·계산 예시 1,463)·공식 출처 링크 611개.
+    """
+    tc = DIST / "tools" / "card" / "index.html"
+    if not tc.exists():
+        errors.append("/tools/card/ 없음")
+    else:
+        h = tc.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "적용 연도 (사용한 해)",
+            'name="year"',
+            'name="culture"',
+            "2026년 사용분",
+            "2027년 사용분",
+            "2027년 사용분부터",
+            "제2항 제2호 대중교통 40%가 삭제되어",
+            "전통시장(40%)·문화체육(30%)",
+            "200만원(총급여 7,000만원 초과 100만원)",
+            "한도 적용 전 공제액",
+            "한도 적용 전 공제액이 기본한도를 넘으면",
+            "2026년 12월 22일 공포된 조세특례제한법 제126조의2 개정",
+            "2027년 사용분부터 카드 소득공제는 어떻게 바뀌나요",
+            "문화체육 사용분은 어떻게 넣나요",
+        ):
+            if marker not in h:
+                errors.append(f"/tools/card/: 142차 마커 '{marker}' 없음")
+        for gone in (
+            "문화체육 사용분은 왜 따로 입력하지 않나요",
+            "전통시장·대중교통 추가한도(200만원 이내)",
+            "기본한도와 별도로 연 200만원까지 더 인정됩니다",
+        ):
+            if gone in h:
+                errors.append(f"/tools/card/: 142차 옛 문구 '{gone}' 남음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "27건",
+            "1,803건",
+            "611개",
+            "카드 소득공제 계산기가 기본한도와 추가한도를 따로 적용해",
+            "기본한도 300만원 + 추가공제 300만원 = 600만원",
+            "312만 5,000원으로 보여 줬습니다",
+            "2027년 사용분 계산(대중교통 40% 폐지",
+        ):
+            if marker not in ahtml:
+                errors.append(f"/about/: 142차 마커 '{marker}' 없음")
+    posts = {
+        "child-tax-credit-childcare-allowance-2026": (
+            ("한도 적용 전 공제액 370만 5,000원", "기본한도 350만원을 넘는 20만 5,000원만 대중교통 공제액에서 더해",
+             "한도 적용 전 415만 5,000원이 기본한도 300만원에 걸림"),
+            ("기본한도 350만원 + 대중교통 48만원", "기본한도 300만원 + 대중교통 48만원"),
+        ),
+        "year-end-tax-deduction-limits-2026": (
+            ("한도 적용 전 공제액 250만 5,000원 → 기본한도 300만원 안이어서 그대로 소득공제",),
+            ("기본한도 300만원 안에서 202만 5,000원 + 대중교통 추가한도 48만원",),
+        ),
+        "year-end-tax-2026-december-checklist": (
+            ("한도를 넘는 금액과 전통시장·대중교통(총급여 7,000만원 이하라면 문화체육 포함) 공제액 중 작은 금액을 더하는데, 총급여 7,000만원 이하 연 300만원, 초과 연 200만원입니다.",),
+            ("전통시장과 대중교통 공제액 합계로 연 200만원",),
+        ),
+    }
+    for slug, (need, gone) in posts.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for m in need:
+            if m not in h:
+                errors.append(f"{slug} 142차: '{m}' 없음")
+        for m in gone:
+            if m in h:
+                errors.append(f"{slug} 142차: 옛 문구 '{m}' 남음")
+    # about 정정 행과 글의 updated 날짜
+    for slug in ("child-tax-credit-childcare-allowance-2026", "year-end-tax-deduction-limits-2026", "year-end-tax-2026-december-checklist"):
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists() and "updated: 2026-12-27" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-27 아님")
 
 
 def check_touch44_66():
@@ -5449,6 +5548,7 @@ def main():
     check_cycle139_blocks()
     check_cycle140_blocks()
     check_cycle141_blocks()
+    check_cycle142_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
