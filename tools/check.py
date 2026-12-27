@@ -2074,7 +2074,7 @@ def check_cycle114_blocks():
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
         if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2163,7 +2163,7 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2625,7 +2625,12 @@ def check_cycle123_blocks():
             if marker not in h:
                 errors.append(f"{slug} 390px 123차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
-        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
+        if slug == "freelancer-income-tax-2027-refund-expense-rate":
+            # 140차 E-E-A-T 심화(2027년 1월 1일 지급분부터 원천징수 3.3%→ 2.2%, 소득세법 제129조 제1항 제3호)로 updated 12-27 — 12-24 또는 12-27 허용
+            if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] \
+                    and "updated: 2026-12-27" not in src.read_text(encoding="utf-8")[:700]:
+                errors.append(f"{slug}: updated 2026-12-24·12-27 아님")
+        elif src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -3358,7 +3363,7 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3439,7 +3444,7 @@ def check_cycle133_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3512,7 +3517,7 @@ def check_cycle134_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
+        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
         if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
@@ -3598,7 +3603,7 @@ def check_cycle135_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
+        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 568개·576개·578개 아님")
         if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3676,7 +3681,7 @@ def check_cycle136_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
+        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 576개·578개·584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3736,7 +3741,7 @@ def check_cycle137_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml:
+        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 578개·584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3825,7 +3830,7 @@ def check_cycle138_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "584개" not in ahtml and "598개" not in ahtml:
+        if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3907,7 +3912,7 @@ def check_cycle139_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "598개" not in ahtml:
+        if "598개" not in ahtml and "605개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 598개 아님")
         if "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 26건 아님")
@@ -3915,6 +3920,105 @@ def check_cycle139_blocks():
             errors.append("/about/: 자동 테스트 1,779건 아님")
         if "7,032만원에 50만원" not in ahtml:
             errors.append("/about/: 12-27 정정 행 없음")
+
+
+def check_cycle140_blocks():
+    """140차 신설 --- B-2780: E-E-A-T 심화 2편 — 공식 조문·보도자료 원문 대조.
+
+    - expiring-points-miles-december-2026(노출 15, 12-31 시즌): 새 H2
+      '카드포인트 소멸, 약관만의 문제가 아닙니다 — 여신전문금융업법 제68조·표준약관'
+      (제2조 제5호의4 정의, 상법 제64조 5년, 표준약관 제15조 소멸 6개월 전부터 매월 통지·해지 시 유지,
+      제68조 제2·3항 기부금관리재단 기부·1개월 전 통지, 시행령 제23조의2 5만원·30일 이의로 동의 간주)와
+      새 H2 '2025년 11월 금융감독원 개선안 — 지금 카드사에서 이렇게 적용됩니다'
+      (전업 8개사 자동사용·65세 이상 기본 적용 2026년 1월 안내→2월부터 순차·명세서 원스톱·소멸 1개월·1주 전 등
+      문자·알림톡 안내·고령층 소멸액 2020년 108억→2024년 150억원·수수료·CVC·비밀번호 불필요). FAQ 1 추가(7→8),
+      공식 링크 6개(여전법 제2조·제68조, 시행령 제23조의2, 상법 제64조, 금융위 2021-01-05, 금감원 2025-11-17), updated 12-27.
+    - freelancer-income-tax-2027-refund-expense-rate(노출 4): 새 H2
+      '2027년 1월 1일 지급분부터 원천징수 3.3% → 2.2% — 5월 신고와 섞지 마세요'
+      (소득세법 제129조 제1항 제3호 [시행 2027. 1. 1.] 법률 제22151호·부칙 제16조 지급일 기준·예외 3%·20%·
+      300만원 9만 9,000원→6만 6,000원·2028년 5월 신고부터 반영). FAQ 1 추가(5→6), 공식 링크 1개(소득세법 제129조),
+      updated 12-27.
+    - /about/: 공식 출처 링크 605개·공개 정정 26건·자동 테스트 1,779건.
+    """
+    blocks = {
+        "expiring-points-miles-december-2026": (
+            "카드포인트 소멸, 약관만의 문제가 아닙니다 — 여신전문금융업법 제68조·표준약관",
+            "제2조 제5호의4",
+            "상법 제64조",
+            "6개월 전부터 매월 이용대금명세서",
+            "기부금관리재단",
+            "시행령 제23조의2 제1항",
+            "그 대통령령 금액은 5만원입니다",
+            "30일 안에 이의를 제기하지 않으면 실제로 동의한 것으로 봅니다",
+            "2025년 11월 금융감독원 개선안 — 지금 카드사에서 이렇게 적용됩니다",
+            "전업 카드사 8개사",
+            "2026년 2월부터 순차적으로 시행됩니다",
+            "2024년 150억원",
+            "카드 검증값(CVC)",
+            "유효기한을 넘겨 소멸하면 그 돈은 어디로 가나요",
+            "2026년 12월 27일 추가 확인",
+        ),
+        "freelancer-income-tax-2027-refund-expense-rate": (
+            "2027년 1월 1일 지급분부터 원천징수 3.3% → 2.2% — 5월 신고와 섞지 마세요",
+            "제129조 제1항 제3호",
+            "부칙 제16조",
+            "9만 9,000원에서 6만 6,000원",
+            "프로스포츠구단과 계약한 외국인 직업운동가",
+            "2028년 5월 신고부터 나타납니다",
+            "원천징수가 2.2%로 내려간다는데",
+            "2026년 12월 27일 추가 확인",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} E-E-A-T 140차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if not src.exists():
+            errors.append(f"{slug}.md 없음")
+            continue
+        st = src.read_text(encoding="utf-8")
+        if "updated: 2026-12-27" not in st[:700]:
+            errors.append(f"{slug}: updated 2026-12-27 아님")
+        need_faq = 8 if slug == "expiring-points-miles-december-2026" else 6
+        if st.count("\n  - q:") < need_faq:
+            errors.append(f"{slug}: FAQ가 {need_faq}개 미만({st.count(chr(10) + '  - q:')})")
+        sources = st.split("## 확인한 자료", 1)[-1]
+        links = {
+            "expiring-points-miles-december-2026": (
+                "law.go.kr/법령/여신전문금융업법/제2조",
+                "law.go.kr/법령/여신전문금융업법/제68조",
+                "law.go.kr/법령/여신전문금융업법%20시행령/제23조의2",
+                "law.go.kr/법령/상법/제64조",
+                "fsc.go.kr/no010101/75079",
+                "fss.or.kr/fss/bbs/B0000188/view.do?menuNo=200218&nttId=207410",
+            ),
+            "freelancer-income-tax-2027-refund-expense-rate": (
+                "law.go.kr/법령/소득세법/제129조",
+            ),
+        }[slug]
+        for link in links:
+            if link not in sources:
+                errors.append(f"{slug} E-E-A-T 140차: 공식 링크 '{link}' 없음")
+    ep = DIST / "expiring-points-miles-december-2026" / "index.html"
+    if ep.exists():
+        h = ep.read_text(encoding="utf-8").replace("\u00a0", " ")
+        if "금융감독원 개선안으로 2026년부터는" in h:
+            errors.append("expiring-points 140차: 옛 문구 '금융감독원 개선안으로 2026년부터는' 남음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "605개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 605개 아님")
+        if "26건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 26건 아님")
+        if "1,779건" not in ahtml:
+            errors.append("/about/: 자동 테스트 1,779건 아님")
 
 
 def check_touch44_66():
@@ -5234,6 +5338,7 @@ def main():
     check_cycle137_blocks()
     check_cycle138_blocks()
     check_cycle139_blocks()
+    check_cycle140_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
