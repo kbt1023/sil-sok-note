@@ -2074,7 +2074,7 @@ def check_cycle114_blocks():
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
         if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2163,7 +2163,7 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2319,6 +2319,10 @@ def check_cycle120_blocks():
             # 138차 E-E-A-T 심화(2027년 1월 1일 시행 한도: 월세 1,400만원·기본공제 300만원·자녀 10세)로 updated 12-27 — 12-24 또는 12-27 허용
             if "updated: 2026-12-24" not in head and "updated: 2026-12-27" not in head:
                 errors.append(f"{slug}: updated 2026-12-24·12-27 아님")
+        elif slug == "monthly-rent-tax-credit-vs-cash-receipt":
+            # 141차 E-E-A-T 심화(조세특례제한법 제95조의2·시행령 제95조 원문)로 updated 12-27 — 12-24 또는 12-27 허용
+            if "updated: 2026-12-24" not in head and "updated: 2026-12-27" not in head:
+                errors.append(f"{slug}: updated 2026-12-24·12-27 아님")
         elif head and "updated: 2026-12-24" not in head:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
@@ -2342,7 +2346,7 @@ def check_cycle121_blocks():
             "5,500만원 초과 ~ 8,000만원 15%",
             "세액공제 (17% / 15%)",
             "현금영수증 (30% × 16.5%)",
-            "청년 공제율 (15~34세)",
+            "청년 공제율 (정부안 15~34세)",
             "단독주택 1, 다가구 2, 다세대 3, 연립 4, 아파트 5",
             "최대 170만원 (17%), 150만원 (15%)",
             "현금영수증 공제로 이미 올렸다",
@@ -2407,7 +2411,10 @@ def check_cycle121_blocks():
                 errors.append(f"{slug} 390px 121차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700]:
-            errors.append(f"{slug}: updated 2026-12-24 아님")
+            # 141차 E-E-A-T 심화(조세특례제한법 제95조의2·시행령 제95조 원문)로 monthly-rent만 updated 12-27 허용
+            if not (slug == "monthly-rent-tax-credit-vs-cash-receipt"
+                    and "updated: 2026-12-27" in src.read_text(encoding="utf-8")[:700]):
+                errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
 def check_cycle122_blocks():
@@ -3363,7 +3370,7 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3444,7 +3451,7 @@ def check_cycle133_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3517,7 +3524,7 @@ def check_cycle134_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
+        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
         if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
@@ -3603,7 +3610,7 @@ def check_cycle135_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
+        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 568개·576개·578개 아님")
         if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3681,7 +3688,7 @@ def check_cycle136_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
+        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 576개·578개·584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3741,7 +3748,7 @@ def check_cycle137_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
+        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 578개·584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3830,7 +3837,7 @@ def check_cycle138_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml:
+        if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3912,7 +3919,7 @@ def check_cycle139_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "598개" not in ahtml and "605개" not in ahtml:
+        if "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 598개 아님")
         if "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 26건 아님")
@@ -4013,12 +4020,114 @@ def check_cycle140_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "605개" not in ahtml:
+        if "605개" not in ahtml and "611개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 605개 아님")
         if "26건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 26건 아님")
         if "1,779건" not in ahtml:
             errors.append("/about/: 자동 테스트 1,779건 아님")
+
+
+def check_cycle141_blocks():
+    """141차 신설 --- B-2781: E-E-A-T 심화 2편 — 조문 원문 대조(자녀세액공제·월세 세액공제).
+
+    - child-tax-credit-childcare-allowance-2026(노출 5): 새 H2 '숫자의 근거 — 소득세법 제59조의2·제12조 원문과 부칙의 나이 기준'
+      (제59조의2 제1항 13세 본칙·부칙 제2조 제2항 2026년 9세~2029년 12세·2017년 출생 제외, 제3항 삭제 [시행 2027.1.1.]
+      법률 제22151호, 제12조 제3호 머목 1) 출산지원금 임신기간·출생일부터 2년, 머목 2) 보육수당 6세 이하 자녀 1명당 월 20만원·
+      위탁아동, 제50조·제53조 제5항·제61조 제2항). 보육수당 근거를 시행령 제17조의2→소득세법 제12조 제3호 머목 2)로 인용 정정,
+      FAQ 1 추가(5→6), 공식 링크 4개(제59조의2·제12조·시행령 제17조의2·제50조·제53조·제61조, 일반 시행령 링크 교체 포함),
+      updated 12-27.
+    - monthly-rent-tax-credit-vs-cash-receipt(노출 4): 새 H2 '숫자의 근거 — 조세특례제한법 제95조의2와 시행령 제95조 원문'
+      (제95조의2 제1항 15%·17%·한도 1,000만원, 제2항 배우자 추가 공제 2025. 12. 23. 신설, 시행령 제95조 제2항 대상 주택·
+      제3항 월세액 일할 계산·제5항 배우자 주소지 요건, 시행령 제121조의2 제6항 제11호 중복 배제, 2027. 1. 1. 법률 제22152호
+      한도 1,400만원·청년 17%는 시행령 나이 기준·정부안 15~34세). FAQ 1 추가(3→4), 공식 링크 2개(시행령 제95조·제121조의2),
+      updated 12-27.
+    - /about/: 공식 출처 링크 611개·공개 정정 26건·자동 테스트 1,779건.
+    """
+    blocks = {
+        "child-tax-credit-childcare-allowance-2026": (
+            "숫자의 근거 — 소득세법 제59조의2·제12조 원문과 부칙의 나이 기준",
+            "소득세법 제59조의2 제1항",
+            "부칙 제2조 제2항",
+            "2017년에 태어난 자녀에게는 이 단계 기준을 적용하지 않습니다",
+            "제59조의2 제3항은 삭제됐습니다",
+            "제12조 제3호 머목 2)",
+            "위탁아동이 괄호로 들어갑니다",
+            "제53조 제5항",
+            "제61조 제2항",
+            "임신 중에 회사에서 받은 출산지원금도 비과세인가요",
+            "2026년 12월 27일 추가 확인",
+        ),
+        "monthly-rent-tax-credit-vs-cash-receipt": (
+            "숫자의 근거 — 조세특례제한법 제95조의2와 시행령 제95조 원문",
+            "조세특례제한법 제95조의2 제1항",
+            "제95조의2 제2항(2025. 12. 23. 신설)",
+            "시행령 제95조 제2항",
+            "시행령 제95조 제3항",
+            "제121조의2 제6항 제11호",
+            "정부안은 만 15~34세입니다",
+            "맞벌이 배우자도 각자 월세 세액공제를 받을 수 있나요",
+            "2026년 12월 27일 추가 확인",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} E-E-A-T 141차: '{marker}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if not src.exists():
+            errors.append(f"{slug}.md 없음")
+            continue
+        st = src.read_text(encoding="utf-8")
+        if "updated: 2026-12-27" not in st[:700]:
+            errors.append(f"{slug}: updated 2026-12-27 아님")
+        need_faq = 6 if slug == "child-tax-credit-childcare-allowance-2026" else 4
+        if st.count("\n  - q:") < need_faq:
+            errors.append(f"{slug}: FAQ가 {need_faq}개 미만({st.count(chr(10) + '  - q:')})")
+        sources = st.split("## 확인한 자료", 1)[-1]
+        links = {
+            "child-tax-credit-childcare-allowance-2026": (
+                "law.go.kr/법령/소득세법/제59조의2",
+                "law.go.kr/법령/소득세법/제12조",
+                "law.go.kr/법령/소득세법%20시행령/제17조의2",
+                "law.go.kr/법령/소득세법/제50조",
+                "law.go.kr/법령/소득세법/제53조",
+                "law.go.kr/법령/소득세법/제61조",
+            ),
+            "monthly-rent-tax-credit-vs-cash-receipt": (
+                "law.go.kr/법령/조세특례제한법/제95조의2",
+                "law.go.kr/법령/조세특례제한법%20시행령/제95조",
+                "law.go.kr/법령/조세특례제한법%20시행령/제121조의2",
+            ),
+        }[slug]
+        for link in links:
+            if link not in sources:
+                errors.append(f"{slug} E-E-A-T 141차: 공식 링크 '{link}' 없음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8")
+        if "611개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 611개 아님")
+        if "26건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 26건 아님")
+        if "1,779건" not in ahtml:
+            errors.append("/about/: 자동 테스트 1,779건 아님")
+    # 141차 인용 정정: 보육수당 근거는 소득세법 제12조 제3호 머목 2) — 시행령 제17조의2를 보육수당 근거로 적은 옛 문장 부재
+    ct = DIST / "child-tax-credit-childcare-allowance-2026" / "index.html"
+    if ct.exists():
+        h = ct.read_text(encoding="utf-8")
+        if "머목, 시행령 제17조의2" in h:
+            errors.append("child-tax 141차: 옛 인용 '머목, 시행령 제17조의2' 남음")
+    mr = DIST / "monthly-rent-tax-credit-vs-cash-receipt" / "index.html"
+    if mr.exists():
+        h = mr.read_text(encoding="utf-8")
+        if "조특법 제95조의2 조문을 한 번 더 확인하시기 바랍니다" in h:
+            errors.append("monthly-rent 141차: 옛 문구 '조문을 한 번 더 확인하시기 바랍니다' 남음")
 
 
 def check_touch44_66():
@@ -5339,6 +5448,7 @@ def main():
     check_cycle138_blocks()
     check_cycle139_blocks()
     check_cycle140_blocks()
+    check_cycle141_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
