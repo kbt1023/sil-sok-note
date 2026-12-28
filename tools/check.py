@@ -2074,7 +2074,7 @@ def check_cycle114_blocks():
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
         if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2163,7 +2163,7 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -3065,6 +3065,10 @@ def check_cycle127_blocks():
                 # 138차 E-E-A-T 심화(조특법 시행령 제121조의2·국세기본법 제51조·제52조)로 updated 12-27 — 12-25 또는 12-27 허용
                 if "updated: 2026-12-25" not in u and "updated: 2026-12-27" not in u:
                     errors.append(f"{slug}: updated 2026-12-25·12-27 아님")
+            elif slug == "year-end-tax-refund-timing-2027":
+                # 145차 E-E-A-T 심화(소득세법 제137조·제134조·제143조·제164조 조문 원문·조문 링크)로 updated 12-28 — 12-25 또는 12-28 허용
+                if "updated: 2026-12-25" not in u and "updated: 2026-12-28" not in u:
+                    errors.append(f"{slug}: updated 2026-12-25·12-28 아님")
             elif "updated: 2026-12-25" not in u:
                 errors.append(f"{slug}: updated 2026-12-25 아님")
 
@@ -3396,7 +3400,7 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3477,7 +3481,7 @@ def check_cycle133_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3551,7 +3555,7 @@ def check_cycle134_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
+        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
         if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
@@ -3637,7 +3641,7 @@ def check_cycle135_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
+        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 568개·576개·578개 아님")
         if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3715,7 +3719,7 @@ def check_cycle136_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
+        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 576개·578개·584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3775,7 +3779,7 @@ def check_cycle137_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
+        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 578개·584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3864,7 +3868,7 @@ def check_cycle138_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
+        if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3946,7 +3950,7 @@ def check_cycle139_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml:
+        if "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 598개 아님")
         if "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 28건·29건 아님")
@@ -4047,7 +4051,7 @@ def check_cycle140_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "605개" not in ahtml and "611개" not in ahtml:
+        if "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 605개 아님")
         if "28건" not in ahtml and "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 28건·29건 아님")
@@ -4138,8 +4142,8 @@ def check_cycle141_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "611개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 611개 아님")
+        if "622개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 622개 아님")
         if "29건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 29건 아님")
         if "1,849건" not in ahtml:
@@ -4205,7 +4209,7 @@ def check_cycle142_blocks():
         for marker in (
             "29건",
             "1,849건",
-            "611개",
+            "622개",
             "카드 소득공제 계산기가 기본한도와 추가한도를 따로 적용해",
             "기본한도 300만원 + 추가공제 300만원 = 600만원",
             "312만 5,000원으로 보여 줬습니다",
@@ -4386,7 +4390,7 @@ def check_cycle143_blocks():
             "1,849건",
             "계산 로직 332",
             "1,486",
-            "611개",
+            "622개",
             "2027년 공제율을 '3권역 55%·4권역 27.5%'로만 적어",
             "10만원 초과 20만원까지는 3·4권역 50%(지방소득세 포함 55%)·1·2권역 40%(44%)",
             "20만원 초과분은 4권역 25%(27.5%)·3권역과 1·2권역 15%(16.5%)",
@@ -4466,11 +4470,113 @@ def check_cycle144_blocks():
         for marker in (
             "29건",
             "1,849건",
-            "611개",
+            "622개",
             "연금저축·IRP 세액공제 글에 '연금저축과 IRP를 합친 연간 납입한도는 1,800만원'이라고만 적어",
         ):
             if marker not in ahtml:
                 errors.append(f"/about/: 144차 마커 '{marker[:44]}' 없음")
+
+
+def check_cycle145_blocks():
+    """145차 신설 --- B-2785: E-E-A-T 심화 2편 — 조문 원문 대조(ISA 조세특례제한법 제91조의18·제91조의29, 연말정산 환급 소득세법 제137조·제134조·제143조·제164조).
+
+    - isa-tax-free-2026-2027(노출 9, 색인 20 유지): 새 H2 '숫자의 근거 — 조세특례제한법 제91조의18·제91조의29 원문'
+      (제91조의18 제1항 100분의 9 분리과세·19세·15세 가입 자격, 제2항 400만원·200만원, 제3항 1명당 1계좌·3년·총납입한도 1억원,
+      제5항·제6항 손익통산·해지일 원천징수, 제7항·제8항 추징·초과 인출, 제11항 3년 뒤 연금계좌 납입.
+      제91조의29(2026. 12. 22. 법률 제22152호 신설, [시행 2027. 1. 1.]) 제1항 전액 비과세, 제2항 3년·총납입한도 2억원·
+      운용 재산(예탁금 포함), 제3항·제4항 청년 10%·연 200만원, 제7항·제8항 추징, 제15항 기존 ISA·청년도약계좌·청년미래적금
+      만기 잔액 납입 기한). 공식 링크 +6(제91조의18·제91조의29·시행령 제93조의4·소득세법 제59조의3·시행령 제118조의2·제40조의2).
+    - year-end-tax-refund-timing-2027(발견됨 20): 새 H2 '숫자의 근거 — 소득세법 제137조·제134조·제143조·제164조 원문'
+      (제137조 제1항·제2항·제3항·제4항, 제134조 제2항 제1호, 제140조 제1항, 제143조 제1항, 제164조 제1항, 제128조 제1항).
+      일반 소득세법 링크 1개를 조문 단위 링크 6개로 교체. updated 12-28.
+    - /about/: 공식 출처 링크 611→622개·공개 정정 29건·자동 테스트 1,849건 유지.
+    """
+    isa = DIST / "isa-tax-free-2026-2027" / "index.html"
+    if not isa.exists():
+        errors.append("/isa-tax-free-2026-2027/ 없음")
+    else:
+        h = isa.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "숫자의 근거 — 조세특례제한법 제91조의18·제91조의29 원문",
+            "제91조의18 제1항",
+            "100분의 9",
+            "비과세 한도 — 제2항",
+            "400만원",
+            "200만원",
+            "제7항·제8항",
+            "제11항 3년 뒤 연금계좌 납입",
+            "제91조의29 제1항",
+            "총납입한도 2억원",
+            "국민성장집합투자기구(제91조의28)",
+            "100분의 10(연 200만원 한도)",
+            "1,000분의 24",
+            "제15항",
+            "청년미래적금(제91조의25)",
+            "2026년 12월 28일 추가 대조",
+        ):
+            if marker not in h:
+                errors.append(f"isa-tax-free 145차: '{marker[:40]}' 없음")
+        src = ROOT / "posts" / "isa-tax-free-2026-2027.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-28" not in st[:700]:
+                errors.append("isa-tax-free: updated 2026-12-28 아님")
+            if st.count("\n  - q:") < 6:
+                errors.append(f"isa-tax-free: FAQ가 6개 미만({st.count(chr(10) + '  - q:')})")
+            sources = st.split("## 확인한 자료", 1)[-1]
+            for link in (
+                "law.go.kr/법령/조세특례제한법/제91조의18",
+                "law.go.kr/법령/조세특례제한법/제91조의29",
+                "law.go.kr/법령/조세특례제한법%20시행령/제93조의4",
+                "law.go.kr/법령/소득세법/제59조의3",
+                "law.go.kr/법령/소득세법%20시행령/제118조의2",
+                "law.go.kr/법령/소득세법%20시행령/제40조의2",
+            ):
+                if link not in sources:
+                    errors.append(f"isa-tax-free 145차: 공식 링크 '{link}' 없음")
+    ref = DIST / "year-end-tax-refund-timing-2027" / "index.html"
+    if not ref.exists():
+        errors.append("/year-end-tax-refund-timing-2027/ 없음")
+    else:
+        h = ref.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "숫자의 근거 — 소득세법 제137조·제134조·제143조·제164조 원문",
+            "환급하여야 합니다",
+            "제137조 제2항",
+            "제134조 제2항 제1호",
+            "제137조 제4항",
+            "제143조 제1항, 제164조 제1항",
+            "제128조 제1항",
+            "2026년 12월 28일 추가 확인",
+        ):
+            if marker not in h:
+                errors.append(f"year-end-tax-refund 145차: '{marker[:40]}' 없음")
+        src = ROOT / "posts" / "year-end-tax-refund-timing-2027.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-28" not in st[:700]:
+                errors.append("year-end-tax-refund: updated 2026-12-28 아님")
+            sources = st.split("## 확인한 자료", 1)[-1]
+            for link in (
+                "law.go.kr/법령/소득세법/제137조",
+                "law.go.kr/법령/소득세법/제134조",
+                "law.go.kr/법령/소득세법/제140조",
+                "law.go.kr/법령/소득세법/제143조",
+                "law.go.kr/법령/소득세법/제164조",
+                "law.go.kr/법령/소득세법/제128조",
+            ):
+                if link not in sources:
+                    errors.append(f"year-end-tax-refund 145차: 공식 링크 '{link}' 없음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in (
+            "29건",
+            "1,849건",
+            "622개",
+        ):
+            if marker not in ahtml:
+                errors.append(f"/about/: 145차 마커 '{marker[:44]}' 없음")
 
 
 def check_touch44_66():
@@ -5795,6 +5901,7 @@ def main():
     check_cycle142_blocks()
     check_cycle143_blocks()
     check_cycle144_blocks()
+    check_cycle145_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
