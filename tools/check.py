@@ -2074,9 +2074,9 @@ def check_cycle114_blocks():
         ahtml = about.read_text(encoding="utf-8")
         if "부양의무자 기준은 2021년 10월 1일부터 폐지돼" not in ahtml:
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
-        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "30건" not in ahtml:
+        if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2166,7 +2166,7 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2760,9 +2760,9 @@ def check_cycle124_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
         if slug == "sme-employment-income-tax-credit-2026":
-            # 129차 미니 계산 추가로 updated 12-25, 139차 계산기 정정으로 12-27 — 셋 다 허용
-            if "updated: 2026-12-24" not in head and "updated: 2026-12-25" not in head and "updated: 2026-12-27" not in head:
-                errors.append(f"{slug}: updated 2026-12-24·12-25·12-27 아님")
+            # 129차 미니 계산 추가로 updated 12-25, 139차 계산기 정정으로 12-27, 154차 조문 원문 절로 12-29 — 넷 다 허용
+            if "updated: 2026-12-24" not in head and "updated: 2026-12-25" not in head and "updated: 2026-12-27" not in head and "updated: 2026-12-29" not in head:
+                errors.append(f"{slug}: updated 2026-12-24·12-25·12-27·12-29 아님")
         elif slug == "one-house-capital-gains-first-home-2026":
             # 153차 지방세특례제한법 개정안(2224184) 12-29 본회의 의결 반영으로 updated 12-29 — 12-24 또는 12-29 허용
             if "updated: 2026-12-24" not in head and "updated: 2026-12-29" not in head:
@@ -3234,9 +3234,9 @@ def check_cycle129_blocks():
         if src.exists():
             head_txt = src.read_text(encoding="utf-8")[:700]
             if slug == "sme-employment-income-tax-credit-2026":
-                # 139차 연봉 실수령 계산기 근로소득세액공제 한도 정정 반영(2026-12-27)
-                if "updated: 2026-12-25" not in head_txt and "updated: 2026-12-27" not in head_txt:
-                    errors.append(f"{slug}: updated 2026-12-25·12-27 아님")
+                # 139차 연봉 실수령 계산기 근로소득세액공제 한도 정정 반영(2026-12-27), 154차 조문 원문 절(12-29)
+                if "updated: 2026-12-25" not in head_txt and "updated: 2026-12-27" not in head_txt and "updated: 2026-12-29" not in head_txt:
+                    errors.append(f"{slug}: updated 2026-12-25·12-27·12-29 아님")
             elif slug == "earned-child-tax-credit-2026":
                 # 146차 E-E-A-T 조문 원문 절 추가로 updated 12-28 — 12-25 또는 12-28 허용
                 if "updated: 2026-12-25" not in head_txt and "updated: 2026-12-28" not in head_txt:
@@ -3455,7 +3455,7 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3536,7 +3536,7 @@ def check_cycle133_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3610,9 +3610,9 @@ def check_cycle134_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
-        if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "30건" not in ahtml:
+        if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
         if "소득세법 시행령 제20조의2" not in ahtml:
             errors.append("/about/: 정정 기록(퇴직연금 IRP 중도인출·연금수령 구분) 없음")
@@ -3696,9 +3696,9 @@ def check_cycle135_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 568개·576개·578개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "30건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
         if "배우자상속재산분할기한은 신고기한 다음 날부터 9개월" not in ahtml:
             errors.append("/about/: 정정 기록(배우자상속재산분할기한 9개월) 없음")
@@ -3774,9 +3774,9 @@ def check_cycle136_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 576개·578개·584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "30건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3834,9 +3834,9 @@ def check_cycle137_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 578개·584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "30건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3923,9 +3923,9 @@ def check_cycle138_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 584개 아님")
-        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "30건" not in ahtml:
+        if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
 
 
@@ -3981,8 +3981,8 @@ def check_cycle139_blocks():
                 # 146차 E-E-A-T 조문 원문 절·가산금 정정으로 updated 12-28, 150차 장기요양 시행령 공포 반영으로 12-29 — 12-27·12-28·12-29 허용
                 if "updated: 2026-12-27" not in head and "updated: 2026-12-28" not in head and "updated: 2026-12-29" not in head:
                     errors.append(f"{slug}: updated 2026-12-27·12-28 아님")
-            elif slug in ("salary-take-home-2026-2027", "four-insurances-rates-2027"):
-                # 150차 장기요양 시행령 공포(12-29) 반영으로 updated 12-29 — 12-27 또는 12-29 허용
+            elif slug in ("salary-take-home-2026-2027", "four-insurances-rates-2027", "sme-employment-income-tax-credit-2026"):
+                # 150차 장기요양 시행령 공포(12-29) 반영으로 updated 12-29, 154차 sme 조문 원문 절(12-29) — 12-27 또는 12-29 허용
                 if "updated: 2026-12-27" not in head and "updated: 2026-12-29" not in head:
                     errors.append(f"{slug}: updated 2026-12-27 아님")
             elif "updated: 2026-12-27" not in head:
@@ -4015,9 +4015,9 @@ def check_cycle139_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 598개 아님")
-        if "28건" not in ahtml and "29건" not in ahtml and "30건" not in ahtml:
+        if "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 28건·29건 아님")
         if "1,849건" not in ahtml:
             errors.append("/about/: 자동 테스트 1,849건 아님")
@@ -4116,9 +4116,9 @@ def check_cycle140_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "670개" not in ahtml:
+        if "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "673개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 605개 아님")
-        if "28건" not in ahtml and "29건" not in ahtml and "30건" not in ahtml:
+        if "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 28건·29건 아님")
         if "1,849건" not in ahtml:
             errors.append("/about/: 자동 테스트 1,849건 아님")
@@ -4207,10 +4207,10 @@ def check_cycle141_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "670개" not in ahtml:
-            errors.append("/about/: 공식 출처 링크 670개 아님")
-        if "30건" not in ahtml:
-            errors.append("/about/: 공개 정정 기록 30건 아님")
+        if "673개" not in ahtml:
+            errors.append("/about/: 공식 출처 링크 673개 아님")
+        if "31건" not in ahtml:
+            errors.append("/about/: 공개 정정 기록 31건 아님")
         if "1,849건" not in ahtml:
             errors.append("/about/: 자동 테스트 1,849건 아님")
     # 141차 인용 정정: 보육수당 근거는 소득세법 제12조 제3호 머목 2) — 시행령 제17조의2를 보육수당 근거로 적은 옛 문장 부재
@@ -4272,9 +4272,9 @@ def check_cycle142_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "30건",
+            "31건",
             "1,849건",
-            "670개",
+            "673개",
             "카드 소득공제 계산기가 기본한도와 추가한도를 따로 적용해",
             "기본한도 300만원 + 추가공제 300만원 = 600만원",
             "312만 5,000원으로 보여 줬습니다",
@@ -4452,11 +4452,11 @@ def check_cycle143_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "30건",
+            "31건",
             "1,849건",
             "계산 로직 332",
             "1,486",
-            "670개",
+            "673개",
             "2027년 공제율을 '3권역 55%·4권역 27.5%'로만 적어",
             "10만원 초과 20만원까지는 3·4권역 50%(지방소득세 포함 55%)·1·2권역 40%(44%)",
             "20만원 초과분은 4권역 25%(27.5%)·3권역과 1·2권역 15%(16.5%)",
@@ -4534,9 +4534,9 @@ def check_cycle144_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "30건",
+            "31건",
             "1,849건",
-            "670개",
+            "673개",
             "연금저축·IRP 세액공제 글에 '연금저축과 IRP를 합친 연간 납입한도는 1,800만원'이라고만 적어",
         ):
             if marker not in ahtml:
@@ -4637,9 +4637,9 @@ def check_cycle145_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "30건",
+            "31건",
             "1,849건",
-            "670개",
+            "673개",
         ):
             if marker not in ahtml:
                 errors.append(f"/about/: 145차 마커 '{marker[:44]}' 없음")
@@ -4660,7 +4660,7 @@ def check_cycle146_blocks():
       제100조의5 제1항·제2항(반기 신청 상반기분 100분의 35)·제4항(재산 1억7천만원 이상 100분의 50)·제5항(시행령 산정표),
       제100조의28·제100조의29·제100조의30 제2항(자녀세액공제와 중복 불가)·제100조의31 제2항(3만원 미만이면 3만원 결정),
       [시행 2027. 1. 1.] [법률 제22152호] 개정. 조문 링크 6개 추가, updated 12-28.
-    - /about/: 공식 출처 링크 622→638개·공개 정정 29→30건(12-28 보수총액 가산금·수정신고 행 추가)·자동 테스트 1,849건 유지.
+    - /about/: 공식 출처 링크 622→638개·공개 정정 29→31건(12-28 보수총액 가산금·수정신고 행 추가)·자동 테스트 1,849건 유지.
     """
     wage = DIST / "wage-total-report-2027-four-insurances" / "index.html"
     if not wage.exists():
@@ -4756,9 +4756,9 @@ def check_cycle146_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "30건",
+            "31건",
             "1,849건",
-            "670개",
+            "673개",
             "보수총액 신고 글에 '기한 안에 수정신고서를 내면 가산금의 50%를 경감받습니다'라고 적었는데",
         ):
             if marker not in ahtml:
@@ -4779,7 +4779,7 @@ def check_cycle147_blocks():
       제53조(동거·생계, 직계비속 예외, 직계존속 별거, 종료일 판정, 나이 제5항), 제126조의2 제1항·제2항(25% 문턱·공제율)·
       제3항(합산 가족)·제10항·제11항(한도 250·300·350·400만원, 추가한도 200·300만원). 일반 법령 링크 2개를 조문 링크 5개로
       바꿔 4→7개, updated 12-28.
-    - /about/: 공식 출처 링크 638→670개·공개 정정 30건·자동 테스트 1,849건 유지.
+    - /about/: 공식 출처 링크 638→673개·공개 정정 31건·자동 테스트 1,849건 유지.
     """
     ins = DIST / "insurance-premium-tax-credit-2026" / "index.html"
     if not ins.exists():
@@ -4867,8 +4867,8 @@ def check_cycle147_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "670개",
-            "30건",
+            "673개",
+            "31건",
             "1,849건",
         ):
             if marker not in ahtml:
@@ -4889,7 +4889,7 @@ def check_cycle148_blocks():
       제6조 제1항(계약 종료일 75~30일 전·30~10일 전 각각 안내, 1개월 이내·재계약 시 생략), 제2항~제4항(미가입자 통보, 10~15일
       가입 명령, 번호판 영치), 제8조(미가입 자동차 도로 운행 금지), 5세대 실손 숫자는 금융위 보도자료 출처임을 명시.
       일반 법령 링크 1개를 조문 링크 2개로 바꿔 4→5개, updated 12-28.
-    - /about/: 공식 출처 링크 642→670개·공개 정정 30건·자동 테스트 1,849건 유지.
+    - /about/: 공식 출처 링크 642→673개·공개 정정 31건·자동 테스트 1,849건 유지.
     """
     unb = DIST / "unemployment-benefit-2027-limits-guide" / "index.html"
     if not unb.exists():
@@ -4978,8 +4978,8 @@ def check_cycle148_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "670개",
-            "30건",
+            "673개",
+            "31건",
             "1,849건",
         ):
             if marker not in ahtml:
@@ -4998,7 +4998,7 @@ def check_cycle149_blocks():
       조세특례제한법 제95조의2 제1항(1,400만원·제2호 청년 2027~2029)·제2항, 제126조의2 제2항(대중교통 40% 삭제·직불 30·신용 15)·
       제10항(250·300·350·400만원)·제11항(100·200만원), 제100조의3 제1항, 제58조 제1항·제4항. 최신 시행령 [시행 2026. 12. 3.]
       대통령령 제36878호·제36902호로 청년 나이·지방우대권역 개정 시행령 공포 전. 공식 링크 7→15개, updated 12-29. 정정 0건.
-    - /about/: 공식 출처 링크 652→670개·공개 정정 30건·자동 테스트 1,849건 유지.
+    - /about/: 공식 출처 링크 652→673개·공개 정정 31건·자동 테스트 1,849건 유지.
     """
     je = DIST / "jeonse-guarantee-hug-hf-sgi-2026" / "index.html"
     if not je.exists():
@@ -5093,8 +5093,8 @@ def check_cycle149_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "670개",
-            "30건",
+            "673개",
+            "31건",
             "1,849건",
         ):
             if marker not in ahtml:
@@ -5113,7 +5113,7 @@ def check_cycle150_blocks():
     - missing-receipts-year-end-tax-2026: 새 H2 '숫자의 근거 — 소득세법 시행령 제216조의3·제118조의5·제118조의6 원문',
       조문 링크 6개(소득세법 제59조의4, 소득세법 시행령 제118조의5·제118조의6·제216조의3, 조세특례제한법 제95조의2·시행령 제95조),
       updated 2026-12-29.
-    - /about/: 공식 출처 링크 664→670개·공개 정정 30건·자동 테스트 1,849건 유지.
+    - /about/: 공식 출처 링크 664→673개·공개 정정 31건·자동 테스트 1,849건 유지.
     """
     longterm = {
         "2027-changes-summary": "대통령령 제37003호로 공포",
@@ -5196,7 +5196,7 @@ def check_cycle150_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("670개", "30건", "1,849건"):
+        for marker in ("673개", "31건", "1,849건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 150차 마커 '{marker[:44]}' 없음")
 
@@ -5207,7 +5207,7 @@ def check_cycle151_blocks():
     새 H2 '숫자의 근거 — 조세특례제한법 제126조의2·시행령 제121조의2 원문'(2026년 귀속 [시행 2026. 1. 1.]
     조문 원문 절, 번호 목록 9개). 확인한 자료의 일반 조세특례제한법 링크를 조문 링크 2개
     (조세특례제한법 제126조의2, 조세특례제한법 시행령 제121조의2)로 바꿔 공식 링크 3→4개,
-    전체 669→670개. updated 2026-12-29, 원문 대조 정정 0건.
+    전체 669→673개. updated 2026-12-29, 원문 대조 정정 0건.
     """
     page = DIST / "card-discount-vs-spending-requirement-2026" / "index.html"
     if not page.exists():
@@ -5248,7 +5248,7 @@ def check_cycle151_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("670개", "30건", "1,849건"):
+        for marker in ("673개", "31건", "1,849건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 151차 마커 '{marker[:44]}' 없음")
 
@@ -5262,7 +5262,7 @@ def check_cycle152_blocks():
       제36588호, 보험료징수법 시행령 [시행 2025. 12. 23.] 제35935호). 보도 4곳(연합뉴스·뉴스핌·아주경제·SBS Biz) 대조.
     - 6편(four-insurances-rates-2027·unemployment-benefit-2027-limits-guide·2027-changes-summary·
       salary-take-home-2026-2027·wage-total-report-2027-four-insurances·parental-leave-benefit-2026-2027)에 반영,
-      모두 updated 2026-12-29. 공식 링크 670개·공개 정정 30건·자동 테스트 1,849건 유지(새 링크·정정 없음).
+      모두 updated 2026-12-29. 공식 링크 673개·공개 정정 31건·자동 테스트 1,849건 유지(새 링크·정정 없음).
     """
     pages = {
         "four-insurances-rates-2027": (
@@ -5331,7 +5331,7 @@ def check_cycle152_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("670개", "30건", "1,849건"):
+        for marker in ("673개", "31건", "1,849건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 152차 마커 '{marker[:44]}' 없음")
 
@@ -5347,7 +5347,7 @@ def check_cycle153_blocks():
       나머지 일몰법 5건은 필리버스터에 들어가 기초연금법·아동수당법 개정안은 안건에 오르지 않아 계류 중 —
       basic-pension-2027-january-amount·2027-changes-summary의 12-29 상태 갱신(updated 2026-12-29).
     - 고용보험법 시행령·보험료징수법 시행령은 12-29 17:20 국가법령정보센터에 공포 전(제36588호·제35935호) — 6편 현행 수치 유지.
-    - 공식 링크 670개·공개 정정 30건·자동 테스트 1,849건 유지.
+    - 공식 링크 673개·공개 정정 31건·자동 테스트 1,849건 유지.
     """
     pages = {
         "one-house-capital-gains-first-home-2026": (
@@ -5396,9 +5396,98 @@ def check_cycle153_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("670개", "30건", "1,849건"):
+        for marker in ("673개", "31건", "1,849건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 153차 마커 '{marker[:44]}' 없음")
+
+
+def check_cycle154_blocks():
+    """154차 신설 --- 2026-12-29 저녁: 원문 대조 P1 정정(기부금 세액공제 글) + E-E-A-T 심화(중소기업 취업자 소득세 감면 글).
+
+    - donation-tax-credit-2026: 공제율(1,000만원 이하 100분의 15, 초과분 100분의 30)의 근거를 소득세법
+      제59조의4 제8항(2024년 한시 10% 추가공제)으로 잘못 적었고, '기부금 세액공제에는 금액 한도가
+      따로 없다'고 했는데 제59조의4 제4항 제2호는 일반기부금 한도액(소득금액의 100분의 30, 종교단체
+      기부가 있으면 100분의 10 + min(소득금액 100분의 20, 종교단체 외 기부금))을 두고, 한도·산출세액
+      초과분은 제61조 제2항으로 10년 이월. 본문·FAQ·차트 각주 고침 + '숫자의 근거' 절 신설
+      (제59조의4 제4항·제6항·제8항, 제61조 제2항, 제34조). 확인한 자료 소득세법 일반 링크 1개를
+      조문 링크 3개로(공식 링크 7→9개, 전체 670→673개).
+    - sme-employment-income-tax-credit-2026: '숫자의 근거 — 조세특례제한법 제30조·시행령 제27조 원문' 절
+      신설(현행·[시행 2027. 1. 1.] 개정본, 권역별 5·6·7·10년·그 외 70·75·80·90%, 제10조 제1항 제1호 나목
+      권역, 시행령 제27조 1~7항). 확인한 자료에 조세특례제한법 제10조 링크 추가(7→8개, 전체 673개).
+    - /about/: 공개 정정 30→31건(12-29 행), 공식 출처 링크 670→673개, 자동 테스트 1,849건 유지.
+    """
+    pages = {
+        "donation-tax-credit-2026": (
+            "숫자의 근거 — 소득세법 제59조의4 제4항·제61조 제2항 원문",
+            "일반기부금은 소득금액(총급여에서 근로소득공제를 뺀 금액)의 30%까지 세액공제 대상에 들어갑니다",
+            "종교단체에 낸 금액이 있으면 소득금액의 10%에 소득금액의 20%와 종교단체 외 기부금 중 적은 금액을 더한 금액이 한도입니다(소득세법 제59조의4 제4항 제2호)",
+            "한도를 넘거나 그해 산출세액을 넘는 금액은 다음 과세기간부터 10년 안에 이월해 공제받습니다(제61조 제2항)",
+            "100분의 15(그 금액이 1천만원을 초과하면 그 초과분은 100분의 30)",
+            "2024년 한시 추가공제 — 제59조의4 제8항",
+            "제2항 산출세액·한도액 초과 기부금의 10년 이월",
+        ),
+        "sme-employment-income-tax-credit-2026": (
+            "숫자의 근거 — 조세특례제한법 제30조·시행령 제27조 원문",
+            "청년은 1권역 5년·2권역 6년·3권역 7년·4권역 10년 동안 90%, 청년이 아닌 대상자는 3년 동안 1권역 70%·2권역 75%·3권역 80%·4권역 90%를 감면받습니다",
+            "2027년 1월 1일부터 시행되는 개정법에서는",
+            "까지로 늘어납니다",
+            "제10조 제1항 제1호 나목",
+            "감면 대상 업종 — 시행령 제27조 제3항",
+            "청년 나이와 병역 — 시행령 제27조 제1항 제1호",
+        ),
+    }
+    gone_map = {
+        "donation-tax-credit-2026": (
+            "금액 한도는 따로 없습니다",
+            "기부금 세액공제에는 금액 한도가 따로 없습니다",
+            "자료: 소득세법 제59조의4 제8항(1,000만원 이하 15%·초과분 30%)",
+            "제59조의4 제4항·제8항(특별세액공제와 기부금 공제율)",
+        ),
+    }
+    for slug, markers in pages.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 154차: '{marker[:44]}' 없음")
+        for gone in gone_map.get(slug, ()):
+            if gone in h:
+                errors.append(f"{slug} 154차: 옛 문구 '{gone[:40]}' 남음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-29" not in st[:700]:
+                errors.append(f"{slug}: updated 2026-12-29 아님")
+            sources = st.split("## 확인한 자료", 1)[-1]
+            if slug == "donation-tax-credit-2026":
+                for link in (
+                    "law.go.kr/법령/소득세법/제59조의4",
+                    "law.go.kr/법령/소득세법/제61조",
+                    "law.go.kr/법령/소득세법/제34조",
+                ):
+                    if link not in sources:
+                        errors.append(f"donation 154차: 공식 링크 '{link}' 없음")
+                if "law.go.kr/법령/소득세법)" in sources:
+                    errors.append("donation 154차: 옛 일반 소득세법 링크 남음")
+            else:
+                for link in (
+                    "law.go.kr/법령/조세특례제한법/제30조",
+                    "law.go.kr/법령/조세특례제한법/제10조",
+                    "law.go.kr/법령/조세특례제한법시행령/제27조",
+                ):
+                    if link not in sources:
+                        errors.append(f"sme 154차: 공식 링크 '{link}' 없음")
+                if "lsJoLnkSeq=1031949761" in sources:
+                    errors.append("sme 154차: 옛 조세특례제한법 제30조 링크 남음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("673개", "31건", "1,849건", "제59조의4 제8항으로 적었는데"):
+            if marker not in ahtml:
+                errors.append(f"/about/: 154차 마커 '{marker[:44]}' 없음")
 
 
 def check_touch44_66():
@@ -6732,6 +6821,7 @@ def main():
     check_cycle151_blocks()
     check_cycle152_blocks()
     check_cycle153_blocks()
+    check_cycle154_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
