@@ -2123,7 +2123,7 @@ def check_cycle115_blocks():
             "시행규칙 제6조",
             "시행규칙 제9조",
             "시행령 제11조",
-            "2027년 고시는 12월 24일 현재",
+            "2027년 고시는 12월 29일 현재",
         ):
             if marker not in h:
                 errors.append(f"basic-pension-2027: '{marker}' 없음")
@@ -2138,8 +2138,9 @@ def check_cycle115_blocks():
         src = ROOT / "posts" / "basic-pension-2027-january-amount.md"
         if src.exists():
             st = src.read_text(encoding="utf-8")
-            if "updated: 2026-12-24" not in st[:700] and "updated: 2026-12-25" not in st[:700]:
-                errors.append("basic-pension-2027: updated 2026-12-24 아님")
+            if ("updated: 2026-12-24" not in st[:700] and "updated: 2026-12-25" not in st[:700]
+                    and "updated: 2026-12-29" not in st[:700]):
+                errors.append("basic-pension-2027: updated 2026-12-24·12-25·12-29 아님")
             if "확인일: 2026년 12월 24일" not in st:
                 errors.append("basic-pension-2027: 확인일 2026년 12월 24일 아님")
             if st.count("\n  - q:") < 8:
@@ -2762,6 +2763,10 @@ def check_cycle124_blocks():
             # 129차 미니 계산 추가로 updated 12-25, 139차 계산기 정정으로 12-27 — 셋 다 허용
             if "updated: 2026-12-24" not in head and "updated: 2026-12-25" not in head and "updated: 2026-12-27" not in head:
                 errors.append(f"{slug}: updated 2026-12-24·12-25·12-27 아님")
+        elif slug == "one-house-capital-gains-first-home-2026":
+            # 153차 지방세특례제한법 개정안(2224184) 12-29 본회의 의결 반영으로 updated 12-29 — 12-24 또는 12-29 허용
+            if "updated: 2026-12-24" not in head and "updated: 2026-12-29" not in head:
+                errors.append(f"{slug}: updated 2026-12-24·12-29 아님")
         elif head and "updated: 2026-12-24" not in head:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
@@ -3152,6 +3157,10 @@ def check_cycle128_blocks():
                 # 147차 E-E-A-T 조문 원문 절(소득세법 제59조의4·시행령 제118조의4·시행규칙 제61조의3) 추가로 updated 12-28 — 12-25 또는 12-28 허용
                 if "updated: 2026-12-25" not in head and "updated: 2026-12-28" not in head:
                     errors.append(f"{slug}: updated 2026-12-25·12-28 아님")
+            elif slug == "basic-pension-2027-january-amount":
+                # 153차 12-29 본회의 결과(기초연금법 미상정·계류) 반영으로 updated 12-29 — 12-25 또는 12-29 허용
+                if "updated: 2026-12-25" not in head and "updated: 2026-12-29" not in head:
+                    errors.append(f"{slug}: updated 2026-12-25·12-29 아님")
             elif "updated: 2026-12-25" not in head:
                 errors.append(f"{slug}: updated 2026-12-25 아님")
 
@@ -5327,6 +5336,71 @@ def check_cycle152_blocks():
                 errors.append(f"/about/: 152차 마커 '{marker[:44]}' 없음")
 
 
+def check_cycle153_blocks():
+    """153차 신설 --- 2026-12-29 14:30 본회의 결과 반영.
+
+    - 지방세특례제한법 일부개정법률안 대안(의안 2224184)이 12-29 제440회 국회(임시회) 제3차 본회의에서 원안가결.
+      의안정보시스템 의결일자 2026-12-29·원안가결, 의안 원문 부칙 제1조 2027-01-01 시행·
+      부칙 제3조 시행 이후 납세의무 성립분부터 적용. 생애최초 취득세 감면에 오피스텔 포함·40세 미만 300만원 한도.
+      one-house-capital-gains-first-home-2026에 반영(updated 2026-12-29, 공식 링크 추가 없음).
+    - 같은 날 본회의는 파병연장 동의안 4건과 일몰법 3건(청년고용촉진특별법·예금자보호법·지방세특례제한법)만 처리하고
+      나머지 일몰법 5건은 필리버스터에 들어가 기초연금법·아동수당법 개정안은 안건에 오르지 않아 계류 중 —
+      basic-pension-2027-january-amount·2027-changes-summary의 12-29 상태 갱신(updated 2026-12-29).
+    - 고용보험법 시행령·보험료징수법 시행령은 12-29 17:20 국가법령정보센터에 공포 전(제36588호·제35935호) — 6편 현행 수치 유지.
+    - 공식 링크 670개·공개 정정 30건·자동 테스트 1,849건 유지.
+    """
+    pages = {
+        "one-house-capital-gains-first-home-2026": (
+            "12월 29일 국회 본회의를 통과했습니다(2027년 1월 1일 시행 예정, 공포 전)",
+            "이 대안은 2026년 12월 29일 국회 본회의에서 원안가결됐고, 12월 29일 현재 정부 이송·공포 전입니다",
+            "법 시행일인 2027년 1월 1일 이후 납세의무가 성립하는 취득분부터 40세 미만 청년은 300만원 한도 대상",
+            "전용 60㎡ 이하이면서 취득당시가액 3억원(수도권 6억원) 이하인 주거용 오피스텔을 300만원 한도에",
+            "부칙 제1조는 2027년 1월 1일 시행, 부칙 제3조는 제36조의3 개정규정을 이 법 시행 이후 납세의무가 성립하는 경우부터 적용",
+            "12월 29일 제440회 국회(임시회) 제3차 본회의 원안가결(정부 이송·공포 전)",
+        ),
+        "basic-pension-2027-january-amount": (
+            "2027년 고시는 12월 29일 현재 없고, 38만원 개정안은 12월 29일 본회의 안건에 오르지 않아 계류 중입니다",
+            "12월 29일 본회의는 파병연장 동의안 4건과 일몰법 3건만 처리하고 기초연금법 개정안은 안건에 올리지 않아 계류 중입니다",
+            "12월 23일 본회의는 여야 합의 없이 자정에 자동 산회",
+            "12월 29일 본회의는 파병연장 동의안 4건과 일몰법 3건(청년고용촉진특별법·예금자보호법·지방세특례제한법)을 처리",
+        ),
+        "2027-changes-summary": (
+            "2027년 값은 2026년 12월 29일 현재 발표 전입니다",
+            "12월 29일 본회의 안건에는 오르지 않아 계류 중이고 정부 계획은 2027년 4월 시행입니다",
+            "12월 29일 본회의는 파병연장 동의안 4건과 일몰법 3건(청년고용촉진특별법·예금자보호법·지방세특례제한법)을 처리",
+        ),
+    }
+    gone_map = {
+        "one-house-capital-gains-first-home-2026": (
+            "본회의를 기다리고 있습니다",
+            "다만 국회 본회의 의결 전이라 아직 시행되지 않았습니다",
+        ),
+        "basic-pension-2027-january-amount": (
+            "2027년 고시는 12월 24일 현재",
+            "다음 본회의는 12월 29일 열릴 것으로 보도됐습니다",
+        ),
+        "2027-changes-summary": ("이제 본회의 의결만 남아 있고",),
+    }
+    for slug, markers in pages.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 153차: '{marker[:44]}' 없음")
+        for gone in gone_map.get(slug, ()):
+            if gone in h:
+                errors.append(f"{slug} 153차: 옛 문구 '{gone[:40]}' 남음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("670개", "30건", "1,849건"):
+            if marker not in ahtml:
+                errors.append(f"/about/: 153차 마커 '{marker[:44]}' 없음")
+
+
 def check_touch44_66():
     """66차 신설 --- 44px 터치 타겟 회귀 방지(WCAG 2.5.5 권장).
 
@@ -6657,6 +6731,7 @@ def main():
     check_cycle150_blocks()
     check_cycle151_blocks()
     check_cycle152_blocks()
+    check_cycle153_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
