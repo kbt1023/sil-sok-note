@@ -2513,7 +2513,7 @@ def check_cycle122_blocks():
             "법률 개정 필요, 총액과 일수는 유지",
             "조기재취업 기준",
             "조기재취업수당 월 574만원 → 300만원 이상",
-            "약 70,568원 (입법예고, 공포 전)",
+            "약 70,568원 (12.29 국무회의 의결, 공포 전)",
         ),
         "2027-changes-summary": (
             "확인할 숫자, 날짜",
@@ -2870,6 +2870,11 @@ def check_cycle125_blocks():
                 errors.append(f"{slug}: updated 2026-12-25·12-28 아님")
         elif slug == "card-discount-vs-spending-requirement-2026":
             # 151차 E-E-A-T 심화(조세특례제한법 제126조의2·시행령 제121조의2 원문 절)로 updated 12-29 — 12-25 또는 12-29 허용
+            head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
+            if head and "updated: 2026-12-25" not in head and "updated: 2026-12-29" not in head:
+                errors.append(f"{slug}: updated 2026-12-25·12-29 아님")
+        elif slug == "parental-leave-benefit-2026-2027":
+            # 152차 고용보험 시행령 국무회의 의결(12-29) 반영으로 updated 12-29 — 12-25 또는 12-29 허용
             head = src.read_text(encoding="utf-8")[:700] if src.exists() else ""
             if head and "updated: 2026-12-25" not in head and "updated: 2026-12-29" not in head:
                 errors.append(f"{slug}: updated 2026-12-25·12-29 아님")
@@ -4902,7 +4907,7 @@ def check_cycle148_blocks():
             "수급자격 제한 — 제58조.",
             "고용노동부령이 정하는 정당한 사유에 해당하면",
             "조기재취업 수당 — 제64조 제1항·제3항.",
-            "2026년 12월 28일 상태",
+            "2026년 12월 29일 상태",
             "2026년 12월 28일 조문 대조",
         ):
             if marker not in h:
@@ -4910,8 +4915,9 @@ def check_cycle148_blocks():
         src = ROOT / "posts" / "unemployment-benefit-2027-limits-guide.md"
         if src.exists():
             st = src.read_text(encoding="utf-8")
-            if "updated: 2026-12-28" not in st[:700]:
-                errors.append("unemployment: updated 2026-12-28 아님")
+            # 152차 고용보험법 시행령 국무회의 의결(12-29) 반영으로 updated 12-29 — 12-28 또는 12-29 허용
+            if "updated: 2026-12-28" not in st[:700] and "updated: 2026-12-29" not in st[:700]:
+                errors.append("unemployment: updated 2026-12-28·12-29 아님")
             sources = st.split("## 확인한 자료", 1)[-1]
             for link in (
                 "law.go.kr/법령/고용보험법/제45조",
@@ -5236,6 +5242,89 @@ def check_cycle151_blocks():
         for marker in ("670개", "30건", "1,849건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 151차 마커 '{marker[:44]}' 없음")
+
+
+def check_cycle152_blocks():
+    """152차 신설 --- B-2792: 2026-12-29 국무회의 의결 반영 — 고용보험법 시행령·고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 개정안.
+
+    - 고용보험법 시행령 개정안: 2027. 1. 1. 시행 예정 — 가입 기준 월 60시간 이상 근로 → 월 보수 80만원 이상,
+      구직급여 상한을 하한의 103%로 연동. 고용산재보험료징수법 시행령 개정안: 실업급여 보험료율 1.8%→2.0%(노사 각 1.0%).
+    - 12월 29일 국무회의에서 의결됐고 13시 20분 국가법령정보센터에는 공포 전(고용보험법 시행령 [시행 2026. 9. 18.]
+      제36588호, 보험료징수법 시행령 [시행 2025. 12. 23.] 제35935호). 보도 4곳(연합뉴스·뉴스핌·아주경제·SBS Biz) 대조.
+    - 6편(four-insurances-rates-2027·unemployment-benefit-2027-limits-guide·2027-changes-summary·
+      salary-take-home-2026-2027·wage-total-report-2027-four-insurances·parental-leave-benefit-2026-2027)에 반영,
+      모두 updated 2026-12-29. 공식 링크 670개·공개 정정 30건·자동 테스트 1,849건 유지(새 링크·정정 없음).
+    """
+    pages = {
+        "four-insurances-rates-2027": (
+            "국무회의 의결(12.29) — 공포 전",
+            "가입 기준을 '월 60시간 이상 근로'에서 '월 보수 80만원 이상'으로 바꿉니다",
+            "고용보험 실업급여 1.8%→2.0%는 12월 29일 국무회의에서 의결됐고 공포 전입니다",
+            "실업급여 1.8%→2.0%) 개정안이 의결됐다는 고용노동부 발표를 연합뉴스(12:35)",
+        ),
+        "unemployment-benefit-2027-limits-guide": (
+            "12월 29일 국무회의에서 의결됐지만 공포 전입니다",
+            "시행령 12.29 의결(공포 전)",
+            "12.29 국무회의 의결, 2027.1.1 시행 예정",
+            "가입 기준도 2027년 1월 1일부터 월 60시간 이상 근로에서 월 보수 80만원 이상으로 바뀝니다",
+            "약 70,568원 (12.29 국무회의 의결, 공포 전)",
+            "2026년 12월 29일 상태",
+            "2026년 12월 29일 재확인",
+        ),
+        "2027-changes-summary": (
+            "상한 연동 시행령 12.29 의결, 공포 전",
+            "기준을 월 보수 80만원으로 정하는 시행령 개정안은 2026년 12월 29일 국무회의에서 의결됐고 아직 공포 전입니다",
+            "고용보험 실업급여 보험료율 2.0%",
+            "보도 4곳으로 대조했고, 13시 20분 국가법령정보센터에는 아직 공포 전",
+        ),
+        "salary-take-home-2026-2027": (
+            "2.0% 개정 시행령 12.29 의결, 공포 전",
+            "고용보험은 2026년 12월 29일 국무회의에서 실업급여 보험료율을 1.8%에서 2.0%로 올리는 시행령 개정안과 가입 기준을 월 60시간 이상에서 월 보수 80만원 이상으로 바꾸는 고용보험법 시행령 개정안이 의결됐지만",
+            "1,000분의 20(2.0%)으로 올리는 개정안이 의결됐고 공포 전입니다",
+        ),
+        "wage-total-report-2027-four-insurances": (
+            "고용보험 2.0%는 12.29 국무회의 의결 뒤 공포 전",
+            "같은 12월 29일 국무회의에서는 고용보험 가입 기준을 월 보수 80만원 이상으로 바꾸는 고용보험법 시행령 개정안도 의결됐습니다(공포 전)",
+            "고용보험 2.0% 시행령은 12월 29일 국무회의에서 의결됐고 13시 20분 현재 공포 전입니다",
+        ),
+        "parental-leave-benefit-2026-2027": (
+            "그 요율 인상은 2026년 12월 29일 국무회의에서 의결된 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 개정안에 담겼고 아직 공포 전입니다",
+            "2026년 12월 29일 재확인",
+        ),
+    }
+    gone_map = {
+        "four-insurances-rates-2027": ("정부안 — 시행령 공포 전", "상태(12월 24일)"),
+        "unemployment-benefit-2027-limits-guide": ("약 70,568원 (입법예고, 공포 전)", "2026년 12월 28일 상태"),
+        "2027-changes-summary": ("2026년 12월 22일 현재 공포 전입니다",),
+        "salary-take-home-2026-2027": ("1.8% → 1.8% 동결",),
+        "wage-total-report-2027-four-insurances": ("고용보험 2.0%는 공포 전",),
+    }
+    for slug, markers in pages.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 152차: '{marker[:44]}' 없음")
+        for gone in gone_map.get(slug, ()):
+            if gone in h:
+                errors.append(f"{slug} 152차: 옛 문구 '{gone[:40]}' 남음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists() and "updated: 2026-12-29" not in src.read_text(encoding="utf-8")[:700]:
+            errors.append(f"{slug}: updated 2026-12-29 아님")
+    tool = DIST / "tools" / "unemployment" / "index.html"
+    if tool.exists():
+        th = tool.read_text(encoding="utf-8").replace("\u00a0", " ")
+        if "2026년 12월 29일 국무회의에서 의결됐고, 공포되면" not in th:
+            errors.append("/tools/unemployment/: 152차 국무회의 의결 문구 없음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("670개", "30건", "1,849건"):
+            if marker not in ahtml:
+                errors.append(f"/about/: 152차 마커 '{marker[:44]}' 없음")
 
 
 def check_touch44_66():
@@ -6567,6 +6656,7 @@ def main():
     check_cycle149_blocks()
     check_cycle150_blocks()
     check_cycle151_blocks()
+    check_cycle152_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
