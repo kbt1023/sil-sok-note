@@ -54,7 +54,7 @@ const CASES = {
     fn: 'calcTakeHome',
     fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' },
     selects: { deps: 1, kids: 1, year: 1 },
-    tokens: ['348만 3,911원', '347만 4,075원', '9,836원', '3,387만 5,000원', '303만 1,250원', '333만 4,375원', '485만 8,692원', '83.6%', '416만 6,667원', '40만 4,891원', '25만 2,604원', '2만 5,260원']
+    tokens: ['348만 3,911원', '346만 9,908원', '1만 4,003원', '3,387만 5,000원', '303만 1,250원', '333만 4,375원', '485만 8,692원', '83.6%', '416만 6,667원', '40만 4,891원', '25만 2,604원', '2만 5,260원']
   },
   cartax: {
     fn: 'calcCartax',
@@ -101,7 +101,7 @@ const CASES = {
     fn: 'calcUnemployment',
     fields: { wage: '300', hours: '8', age: 'under50', period: 'y5to10', when: '2027' },
     selects: { age: 1, period: 1, when: 1 },
-    tokens: ['100,000원', '60,000원', '68,480원', '68,100원', '210일', '1,438만 800원', '380원', '70,568원']
+    tokens: ['100,000원', '60,000원', '68,480원', '68,100원', '210일', '1,438만 800원', '70,568원']
   },
   severance_tax: {
     fn: 'calcSeveranceTax',
@@ -235,10 +235,10 @@ const MINI = [
     heading: '10초 미니 계산 — 총급여 5,000만원에 식대 20만원을 비과세로 받으면',
     href: '/tools/take_home/',
     runs: [
-      { fn: 'calcTakeHome', fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['348만 3,911원', '347만 4,075원'] },
-      { fn: 'calcTakeHome', fields: { salary: '5000', meal: '20', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['353만 3,128원', '352만 3,764원'] }
+      { fn: 'calcTakeHome', fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['348만 3,911원', '346만 9,908원'] },
+      { fn: 'calcTakeHome', fields: { salary: '5000', meal: '20', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['353만 3,128원', '351만 9,798원'] }
     ],
-    htmlTokens: ['348만 3,911원', '347만 4,075원', '353만 3,128원', '352만 3,764원', '4만 9,689원']
+    htmlTokens: ['348만 3,911원', '346만 9,908원', '353만 3,128원', '351만 9,798원', '4만 9,890원']
   },
   {
     post: 'tax-payment-card-fee-2026',
@@ -266,9 +266,9 @@ const MINI = [
     href: '/tools/take_home/',
     runs: [
       { fn: 'calcTakeHome', fields: { salary: '3600', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['349만 8,258원', '29만 1,521원', '259만 7,104원'] },
-      { fn: 'calcTakeHome', fields: { salary: '3600', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['359만 8,094원', '29만 9,841원', '259만 21원', '7,082원'] }
+      { fn: 'calcTakeHome', fields: { salary: '3600', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['363만 4,094원', '30만 2,841원', '258만 7,021원', '1만 82원'] }
     ],
-    htmlTokens: ['29만 1,521원', '29만 9,841원', '349만 8,258원', '359만 8,094원', '259만 7,104원', '259만 21원', '7,082원']
+    htmlTokens: ['29만 1,521원', '30만 2,841원', '349만 8,258원', '363만 4,094원', '259만 7,104원', '258만 7,021원', '1만 82원']
   },
   {
     post: 'severance-vs-retirement-pension-irp-2026',
@@ -294,18 +294,18 @@ const MINI = [
     href: '/tools/take_home/',
     runs: [
       { fn: 'calcTakeHome', fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['348만 3,911원', '485만 8,692원'] },
-      { fn: 'calcTakeHome', fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['347만 4,075원', '499만 7,353원', '9,836원'] }
+      { fn: 'calcTakeHome', fields: { salary: '5000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['346만 9,908원', '504만 7,353원', '1만 4,003원'] }
     ],
-    htmlTokens: ['348만 3,911원', '485만 8,692원', '347만 4,075원', '499만 7,353원', '9,836원']
+    htmlTokens: ['348만 3,911원', '485만 8,692원', '346만 9,908원', '504만 7,353원', '1만 4,003원']
   },
   {
     post: 'minimum-wage-2027-hourly-monthly',
     heading: '10초 미니 계산 — 최저임금 월급(2,236,300원)을 받다가 그만두면 실업급여는 하루 얼마',
     href: '/tools/unemployment/',
     runs: [
-      { fn: 'calcUnemployment', fields: { wage: '223.63', hours: '8', age: 'under50', period: 'y5to10', when: '2027' }, selects: { age: 1, period: 1, when: 1 }, tokens: ['74,543원', '68,480원', '68,100원', '380원', '210일', '1,438만 800원'] }
+      { fn: 'calcUnemployment', fields: { wage: '223.63', hours: '8', age: 'under50', period: 'y5to10', when: '2027' }, selects: { age: 1, period: 1, when: 1 }, tokens: ['74,543원', '68,480원', '70,568원', '210일', '1,438만 800원'] }
     ],
-    htmlTokens: ['74,543원', '68,480원', '68,100원', '380원', '210일', '1,438만 800원']
+    htmlTokens: ['74,543원', '68,480원', '70,568원', '210일', '1,438만 800원']
   },
   {
     post: 'year-end-tax-2026-december-checklist',
@@ -321,7 +321,7 @@ const MINI = [
     heading: '10초 미니 계산 — 월 300만원·8시간·피보험기간 6년이면 2027년 하루 얼마, 총 얼마',
     href: '/tools/unemployment/',
     runs: [
-      { fn: 'calcUnemployment', fields: { wage: '300', hours: '8', age: 'under50', period: 'y5to10', when: '2027' }, selects: { age: 1, period: 1, when: 1 }, tokens: ['100,000원', '60,000원', '68,480원', '68,100원', '380원', '210일', '1,438만 800원', '70,568원'] },
+      { fn: 'calcUnemployment', fields: { wage: '300', hours: '8', age: 'under50', period: 'y5to10', when: '2027' }, selects: { age: 1, period: 1, when: 1 }, tokens: ['100,000원', '60,000원', '68,480원', '68,100원', '210일', '1,438만 800원', '70,568원'] },
       { fn: 'calcUnemployment', fields: { wage: '300', hours: '8', age: 'under50', period: 'y5to10', when: '2026' }, selects: { age: 1, period: 1, when: 1 }, tokens: ['66,048원', '1,387만 80원'] }
     ],
     htmlTokens: ['100,000원', '60,000원', '68,480원', '68,100원', '380원', '210일', '1,438만 800원', '1,387만 80원', '51만 720원', '66,048원', '70,568원']
@@ -544,13 +544,13 @@ const MINI = [
   },
   {
     post: 'wage-total-report-2027-four-insurances',
-    heading: '10초 미니 계산 — 연봉 3,900만원이면 2026년 월 실수령 278만 7,507원, 2027년 277만 9,835원',
+    heading: '10초 미니 계산 — 연봉 3,900만원이면 2026년 월 실수령 278만 7,507원, 2027년 277만 6,585원',
     href: '/tools/take_home/',
     runs: [
       { fn: 'calcTakeHome', fields: { salary: '3900', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['278만 7,507원', '31만 5,815원', '378만 9,779원', '140만 2,050원', '185만 2,500원'] },
-      { fn: 'calcTakeHome', fields: { salary: '3900', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['277만 9,835원', '32만 4,828원', '389만 7,935원', '7,672원', '195만원', '19만 4,885원'] }
+      { fn: 'calcTakeHome', fields: { salary: '3900', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['277만 6,585원', '32만 8,078원', '393만 6,935원', '1만 922원', '195만원', '19만 4,885원'] }
     ],
-    htmlTokens: ['278만 7,507원', '31만 5,815원', '378만 9,779원', '277만 9,835원', '32만 4,828원', '389만 7,935원', '7,672원', '195만원', '19만 4,885원']
+    htmlTokens: ['278만 7,507원', '31만 5,815원', '378만 9,779원', '277만 6,585원', '32만 8,078원', '393만 6,935원', '1만 922원', '195만원', '19만 4,885원']
   },
   {
     post: 'jeonse-loan-vs-rent-credit-2026',
@@ -614,13 +614,13 @@ const MINI = [
   },
   {
     post: '2027-changes-summary',
-    heading: '10초 미니 계산 — 연봉 3,000만원이면 2027년 월 실수령 220만 6,659원, 2026년보다 6,211원 줄어든다',
+    heading: '10초 미니 계산 — 연봉 3,000만원이면 2027년 월 실수령 220만 4,159원, 2026년보다 8,711원 줄어든다',
     href: '/tools/take_home/',
     runs: [
       { fn: 'calcTakeHome', fields: { salary: '3000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2026' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['221만 2,871원', '142만 5,000원', '107만 8,500원', '14만 1,715원', '27만원'] },
-      { fn: 'calcTakeHome', fields: { salary: '3000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['220만 6,659원', '150만원', '14만 9,912원', '6,211원'] }
+      { fn: 'calcTakeHome', fields: { salary: '3000', meal: '0', pension: '0', deps: '1', kids: '0', year: '2027' }, selects: { deps: 1, kids: 1, year: 1 }, tokens: ['220만 4,159원', '150만원', '14만 9,912원', '8,711원', '30만원'] }
     ],
-    htmlTokens: ['221만 2,871원', '220만 6,659원', '6,211원', '142만 5,000원', '150만원', '14만 1,715원', '14만 9,912원', '107만 8,500원', '27만원']
+    htmlTokens: ['221만 2,871원', '220만 4,159원', '8,711원', '142만 5,000원', '150만원', '14만 1,715원', '14만 9,912원', '107만 8,500원', '27만원', '30만원']
   },
   {
     post: 'one-house-capital-gains-first-home-2026',

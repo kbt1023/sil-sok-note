@@ -145,7 +145,7 @@ for (const key of Object.keys(SPEC)) {
   const r4000 = strip(T.calcTakeHome(form('take_home', { salary: '4000', deps: '1', kids: '0', year: '2026' })));
   ok(r4000.includes('285만 975원'), 'take_home 139차 실수령: 4,000만원 2026년 월 285만 975원');
   const r4000b = strip(T.calcTakeHome(form('take_home', { salary: '4000', deps: '1', kids: '0', year: '2027' })));
-  ok(r4000b.includes('284만 3,106원'), 'take_home 139차 실수령: 4,000만원 2027년 월 284만 3,106원');
+  ok(r4000b.includes('283만 9,772원'), 'take_home 139차 실수령: 4,000만원 2027년 월 283만 9,772원(고용보험 1.0%)');
 }
 
 /* ③ 공식 경계값 */
@@ -242,6 +242,10 @@ for (const key of Object.keys(SPEC)) {
   ok(irp(11).includes('계산식 없음'), 'irp 11년차부터 한도 계산식 없음');
   const un = (o) => strip(T.calcUnemployment(form('unemployment', o)));
   ok(un({ when: '2027' }).includes('68,480원'), 'unemployment 2027 하한 68,480원');
+  ok(un({ when: '2027' }).includes('70,568원'), 'unemployment 2027 상한 70,568원(대통령령 제37052호)');
+  ok(un({ when: '2027', wage: '450' }).includes('117,614원'), 'unemployment 2027 기초일액 상한 117,614원(10,700×8×1.374)');
+  ok(un({ when: '2027', wage: '350' }).includes('70,000원'), 'unemployment 2027 월 350만원 → 60% 70,000원');
+  ok(un({ when: '2026' }).includes('68,100원'), 'unemployment 2026 상한 68,100원(부칙 제2조 종전 규정)');
   ok(un({ when: '2026' }).includes('66,048원'), 'unemployment 2026 하한 66,048원');
   ok(un({ hours: '0' }).includes('1시간으로 계산'), 'unemployment hours=0은 1시간으로 막고 경고한다 — 64차 회귀');
   ok(!un({ hours: '0' }).includes('8시간 근로자'), 'unemployment hours=0을 8시간으로 바꿔 읽지 않는다');
