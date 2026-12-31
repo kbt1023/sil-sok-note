@@ -2076,7 +2076,7 @@ def check_cycle114_blocks():
             errors.append("/about/: 부양의무자 기준 정정 기록 없음")
         if "20건" not in ahtml and "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 20건·22건 아님")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2166,7 +2166,7 @@ def check_cycle115_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "542개" not in ahtml and "544개" not in ahtml and "550개" not in ahtml and "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
 
 
@@ -2440,7 +2440,9 @@ def check_cycle121_blocks():
                     and not (slug == "hometown-donation-2026-2027-tax-credit"
                              and "updated: 2026-12-31" in src.read_text(encoding="utf-8")[:700]) \
                     and not (slug in ("tax-changes-2027-household", "jeonse-guarantee-hug-hf-sgi-2026")
-                             and "updated: 2026-12-29" in src.read_text(encoding="utf-8")[:700]):
+                             and "updated: 2026-12-29" in src.read_text(encoding="utf-8")[:700]) \
+                    and not (slug == "national-scholarship-2027-first-semester"
+                             and "updated: 2026-12-31" in src.read_text(encoding="utf-8")[:700]):
                 errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -3499,7 +3501,7 @@ def check_cycle132_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3580,7 +3582,7 @@ def check_cycle133_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "552개" not in ahtml and "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 552개·557개 아님")
 
 
@@ -3654,7 +3656,7 @@ def check_cycle134_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "557개" not in ahtml and "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 557개 아님")
         if "22건" not in ahtml and "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 22건 아님")
@@ -3740,7 +3742,7 @@ def check_cycle135_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "568개" not in ahtml and "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 568개·576개·578개 아님")
         if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3819,7 +3821,7 @@ def check_cycle136_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "576개" not in ahtml and "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 576개·578개·584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3879,7 +3881,7 @@ def check_cycle137_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "578개" not in ahtml and "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 578개·584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -3968,7 +3970,7 @@ def check_cycle138_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "584개" not in ahtml and "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 584개 아님")
         if "25건" not in ahtml and "26건" not in ahtml and "27건" not in ahtml and "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 25건 아님")
@@ -4061,7 +4063,7 @@ def check_cycle139_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "598개" not in ahtml and "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 598개 아님")
         if "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 28건·29건 아님")
@@ -4162,7 +4164,7 @@ def check_cycle140_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "766개" not in ahtml:
+        if "605개" not in ahtml and "611개" not in ahtml and "622개" not in ahtml and "638개" not in ahtml and "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 605개 아님")
         if "28건" not in ahtml and "29건" not in ahtml and "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 28건·29건 아님")
@@ -4253,7 +4255,7 @@ def check_cycle141_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8")
-        if "766개" not in ahtml:
+        if "782개" not in ahtml:
             errors.append("/about/: 공식 출처 링크 763개 아님")
         if "31건" not in ahtml:
             errors.append("/about/: 공개 정정 기록 31건 아님")
@@ -4320,7 +4322,7 @@ def check_cycle142_blocks():
         for marker in (
             "31건",
             "1,851건",
-            "766개",
+            "782개",
             "카드 소득공제 계산기가 기본한도와 추가한도를 따로 적용해",
             "기본한도 300만원 + 추가공제 300만원 = 600만원",
             "312만 5,000원으로 보여 줬습니다",
@@ -4503,7 +4505,7 @@ def check_cycle143_blocks():
             "1,851건",
             "계산 로직 336",
             "1,484",
-            "766개",
+            "782개",
             "2027년 공제율을 '3권역 55%·4권역 27.5%'로만 적어",
             "10만원 초과 20만원까지는 3·4권역 50%(지방소득세 포함 55%)·1·2권역 40%(44%)",
             "20만원 초과분은 4권역 25%(27.5%)·3권역과 1·2권역 15%(16.5%)",
@@ -4587,7 +4589,7 @@ def check_cycle144_blocks():
         for marker in (
             "31건",
             "1,851건",
-            "766개",
+            "782개",
             "연금저축·IRP 세액공제 글에 '연금저축과 IRP를 합친 연간 납입한도는 1,800만원'이라고만 적어",
         ):
             if marker not in ahtml:
@@ -4690,7 +4692,7 @@ def check_cycle145_blocks():
         for marker in (
             "31건",
             "1,851건",
-            "766개",
+            "782개",
         ):
             if marker not in ahtml:
                 errors.append(f"/about/: 145차 마커 '{marker[:44]}' 없음")
@@ -4810,7 +4812,7 @@ def check_cycle146_blocks():
         for marker in (
             "31건",
             "1,851건",
-            "766개",
+            "782개",
             "보수총액 신고 글에 '기한 안에 수정신고서를 내면 가산금의 50%를 경감받습니다'라고 적었는데",
         ):
             if marker not in ahtml:
@@ -4919,7 +4921,7 @@ def check_cycle147_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "766개",
+            "782개",
             "31건",
             "1,851건",
         ):
@@ -5031,7 +5033,7 @@ def check_cycle148_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "766개",
+            "782개",
             "31건",
             "1,851건",
         ):
@@ -5146,7 +5148,7 @@ def check_cycle149_blocks():
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in (
-            "766개",
+            "782개",
             "31건",
             "1,851건",
         ):
@@ -5249,7 +5251,7 @@ def check_cycle150_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 150차 마커 '{marker[:44]}' 없음")
 
@@ -5301,7 +5303,7 @@ def check_cycle151_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 151차 마커 '{marker[:44]}' 없음")
 
@@ -5391,7 +5393,7 @@ def check_cycle152_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 152차 마커 '{marker[:44]}' 없음")
 
@@ -5456,7 +5458,7 @@ def check_cycle153_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 153차 마커 '{marker[:44]}' 없음")
 
@@ -5545,7 +5547,7 @@ def check_cycle154_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건", "제59조의4 제8항으로 적었는데"):
+        for marker in ("782개", "31건", "1,851건", "제59조의4 제8항으로 적었는데"):
             if marker not in ahtml:
                 errors.append(f"/about/: 154차 마커 '{marker[:44]}' 없음")
 
@@ -5636,7 +5638,7 @@ def check_cycle155_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 155차 마커 '{marker[:44]}' 없음")
 
@@ -5741,7 +5743,7 @@ def check_cycle156_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 156차 마커 '{marker[:44]}' 없음")
 
@@ -5830,7 +5832,7 @@ def check_cycle157_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 157차 마커 '{marker[:44]}' 없음")
 
@@ -5923,7 +5925,7 @@ def check_cycle158_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 158차 마커 '{marker[:44]}' 없음")
 
@@ -6024,7 +6026,7 @@ def check_cycle159_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 159차 마커 '{marker[:44]}' 없음")
 
@@ -6129,7 +6131,7 @@ def check_cycle160_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 160차 마커 '{marker[:44]}' 없음")
 
@@ -6214,7 +6216,7 @@ def check_cycle161_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 161차 마커 '{marker[:44]}' 없음")
 
@@ -6315,7 +6317,7 @@ def check_cycle162_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 162차 마커 '{marker[:44]}' 없음")
 
@@ -6396,7 +6398,7 @@ def check_cycle163_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 163차 마커 '{marker[:44]}' 없음")
 
@@ -6482,9 +6484,103 @@ def check_cycle164_blocks():
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
-        for marker in ("766개", "31건", "1,851건"):
+        for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
                 errors.append(f"/about/: 164차 마커 '{marker[:44]}' 없음")
+
+
+def check_cycle165_blocks():
+    """165차 신설 --- 2026-12-31 17:12: 변동 없는 회차 — E-E-A-T 조문 원문 절 2편
+    (정정 0건, 공식 출처 링크 766→782개, 공개 정정 31건·자동 테스트 1,851건 유지).
+
+    - national-scholarship-2027-first-semester(공식 링크 6개): 새 H2 '숫자의 근거 —
+      한국장학재단 설립 등에 관한 법률 제49조의4·제50조 원문' — 제2조 제1호 가목(학자금
+      지원 정의: 학자금대출·신용보증·학자금 무상지급), 제4조(등록금과 생활비), 제16조(사업),
+      제36조·제38조(장학금계정), 제49조의4 제1항(생계·의료급여 수급자, 셋 이상 자녀),
+      제50조(신청·열네 가지 자료 동의 서면), 제50조의2(열다섯 가지 자료 요청),
+      제51조 제1항 제2호(소득인정액 산정 위탁). 조문 링크 9개 추가(6→15개).
+    - one-home-jeonse-loan-2027(공식 링크 5개): 새 H2 '숫자의 근거 — 한국주택금융공사법
+      제2조·제22조·제55조 원문' — 제2조 제8호 가목(임차(전세 포함) 자금 보전 대출의 신용보증),
+      제22조 제1항 제7호·제8호·제2항, 제37조(보증관계 성립·60일), 제38조(보증채무 이행),
+      제43조(한도), 제55조(주택금융신용보증기금), 시행령 제28조 제1항(총신용보증재원의 30배).
+      보증비율·시행일·경과조치는 금융위 행정지도 사항임을 나눠 적음. 조문 링크 7개 추가(5→12개).
+    - /about/: 공식 출처 링크 766→782개, 공개 정정 31건·자동 테스트 1,851건 유지.
+    """
+    blocks = {
+        "national-scholarship-2027-first-semester": (
+            "숫자의 근거 — 한국장학재단 설립 등에 관한 법률 제49조의4·제50조 원문",
+            "약칭 장학재단법, [시행 2026. 1. 2.] 법률 제21065호",
+            "국가장학금은 이 가운데 학자금 무상지급에 해당하고",
+            "제49조의4 제1항",
+            "생계급여·의료급여 수급자, 출산 또는 입양으로 셋 이상의 자녀를 양육하는 가정의 모든 자녀",
+            "열네 가지 자료·정보의 제공에 동의한다는 서면",
+            "열다섯 가지 항목",
+            "제51조 제1항 제2호",
+            "장학금계정이 설치되어 있고(제36조)",
+            "법이 아닌 것 — 금액·성적 기준·일정",
+            "2026년 12월 31일 조문 대조",
+        ),
+        "one-home-jeonse-loan-2027": (
+            "숫자의 근거 — 한국주택금융공사법 제2조·제22조·제55조 원문",
+            "시행 2026. 1. 2. 법률 제21065호",
+            "주택수요자가 주택을 건축·구입·임차(전세를 포함한다) 또는 개량",
+            "제22조 제1항 제7호·제8호",
+            "제37조",
+            "통지일부터 60일 안에 대출계약이 성립하지 않으면 보증관계도 성립하지 않습니다",
+            "제38조",
+            "총신용보증재원의 30배",
+            "제55조",
+            "법이 아닌 것 — 보증비율·시행일·경과조치",
+            "이 절은 주택금융공사(주금공) 보증의 조문입니다",
+            "2026년 12월 31일 조문 대조",
+        ),
+    }
+    links_map = {
+        "national-scholarship-2027-first-semester": (
+            "law.go.kr/법령/한국장학재단설립등에관한법률/제2조",
+            "law.go.kr/법령/한국장학재단설립등에관한법률/제4조",
+            "law.go.kr/법령/한국장학재단설립등에관한법률/제16조",
+            "law.go.kr/법령/한국장학재단설립등에관한법률/제36조",
+            "law.go.kr/법령/한국장학재단설립등에관한법률/제38조",
+            "law.go.kr/법령/한국장학재단설립등에관한법률/제49조의4",
+            "law.go.kr/법령/한국장학재단설립등에관한법률/제50조",
+            "law.go.kr/법령/한국장학재단설립등에관한법률/제50조의2",
+            "law.go.kr/법령/한국장학재단설립등에관한법률/제51조",
+        ),
+        "one-home-jeonse-loan-2027": (
+            "law.go.kr/법령/한국주택금융공사법/제2조",
+            "law.go.kr/법령/한국주택금융공사법/제22조",
+            "law.go.kr/법령/한국주택금융공사법/제37조",
+            "law.go.kr/법령/한국주택금융공사법/제38조",
+            "law.go.kr/법령/한국주택금융공사법/제43조",
+            "law.go.kr/법령/한국주택금융공사법/제55조",
+            "law.go.kr/법령/한국주택금융공사법시행령/제28조",
+        ),
+    }
+    for slug, markers in blocks.items():
+        page = DIST / slug / "index.html"
+        if not page.exists():
+            errors.append(f"/{slug}/ 없음")
+            continue
+        h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in markers:
+            if marker not in h:
+                errors.append(f"{slug} 165차: '{marker[:44]}' 없음")
+        src = ROOT / "posts" / f"{slug}.md"
+        if src.exists():
+            st = src.read_text(encoding="utf-8")
+            if "updated: 2026-12-31" not in st[:700]:
+                errors.append(f"{slug}: updated 2026-12-31 아님")
+            sources = st.split("## 확인한 자료", 1)[-1]
+            for link in links_map[slug]:
+                if link not in sources:
+                    errors.append(f"{slug} 165차: 공식 링크 '{link}' 없음")
+    about = DIST / "about" / "index.html"
+    if about.exists():
+        ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
+        for marker in ("782개", "31건", "1,851건"):
+            if marker not in ahtml:
+                errors.append(f"/about/: 165차 마커 '{marker[:44]}' 없음")
 
 
 def check_touch44_66():
@@ -7829,6 +7925,7 @@ def main():
     check_cycle162_blocks()
     check_cycle163_blocks()
     check_cycle164_blocks()
+    check_cycle165_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
