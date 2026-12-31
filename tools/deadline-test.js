@@ -26,13 +26,18 @@ if (!groupsMatch) {
   console.error('dist/index.html에 #sn-deadlines JSON이 없습니다.');
   process.exit(1);
 }
-const GROUPS = JSON.parse(groupsMatch[1]);
-const TOTAL = GROUPS.reduce((n, g) => n + g.n, 0);
-// 81차: 홈 마감판에서 같은 마감 중복 3건(1/25 부가세·5/31 종소세·12/31 연금저축·IRP)을 뺐다 — 26건→23건.
-if (!GROUPS.length || GROUPS[0].date !== '2026-12-31' || GROUPS[0].n !== 11 || TOTAL !== 23) {
-  console.error(`시험 전제가 달라졌습니다: 첫 묶음 ${JSON.stringify(GROUPS[0])}, 합계 ${TOTAL}건 (2026-12-31·11건·23건 기준으로 작성)`);
+const DIST_GROUPS = JSON.parse(groupsMatch[1]);
+const DIST_TOTAL = DIST_GROUPS.reduce((n, g) => n + g.n, 0);
+// 167차: 2027-01-01부터 build.js는 지난 마감(2026-12-31 연금저축·IRP 11건)을 홈 마감 데이터에서 뺀다 —
+// 실제 산출물은 1월 19일 1건부터 12건이다. 아래 ①·② 시험(12-31 마감이 지나며 23→12건)은
+// 12-31에 빌드된 산출물을 재현해야 하므로, 지난 묶음을 앞에 붙인 픽스처를 쓴다.
+if (!DIST_GROUPS.length || DIST_GROUPS[0].date !== '2027-01-19' || DIST_GROUPS[0].n !== 1 || DIST_TOTAL !== 12) {
+  console.error(`시험 전제가 달라졌습니다: 첫 묶음 ${JSON.stringify(DIST_GROUPS[0])}, 합계 ${DIST_TOTAL}건 (2027-01-19·1건·12건 기준으로 작성)`);
   process.exit(1);
 }
+// 81차: 홈 마감판에서 같은 마감 중복 3건(1/25 부가세·5/31 종소세·12/31 연금저축·IRP)을 뺐다 — 26건→23건.
+const GROUPS = [{ date: '2026-12-31', n: 11 }, ...DIST_GROUPS];
+const TOTAL = GROUPS.reduce((n, g) => n + g.n, 0);
 // 홈 마감판은 빌드 HTML이 마감 항목 23개를 모두 싣고, 앞 4개만 보이며 나머지는 hidden이다(65차).
 const ITEM_DATES = GROUPS.reduce((acc, g) => acc.concat(Array(g.n).fill(g.date)), []);
 if (ITEM_DATES.length !== TOTAL) {

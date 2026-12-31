@@ -9,6 +9,7 @@
 - sitemap URL과 실제 페이지 일치, search-index.json과 글 목록 일치
 - 개인정보·내부 경로 문자열 노출
 """
+import datetime
 import json
 import os
 import re
@@ -781,7 +782,11 @@ def check_deadline_board_81():
             r'<li data-filter-item[^>]*data-deadline="([^"]*)"[^>]*>\s*<a href="/([^/"]+)/"', list_html
         )
     }
+    today = datetime.date.today().isoformat()
     for slug, date in DEADLINE_BOARD_EXCLUDE_81.items():
+        if date < today:
+            # 167차: 마감일이 지나면 build.js가 /posts/ 목록의 data-deadline을 비운다(2027-01-01부터 2026-12-31 마감).
+            continue
         if not (DIST / slug / "index.html").exists():
             errors.append(f"/{slug}/ 없음 — deadline_board 제외 대상 글")
         elif (slug, date) not in listed:
@@ -1696,7 +1701,7 @@ def check_cycle104_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists():
             head = src.read_text(encoding="utf-8").split("---")[1] if "---" in src.read_text(encoding="utf-8")[:200] else ""
-            if "updated: 2026-12-23" not in head and "updated: 2026-12-24" not in head and "updated: 2026-12-26" not in head and "updated: 2026-12-29" not in head:
+            if "updated: 2026-12-23" not in head and "updated: 2026-12-24" not in head and "updated: 2026-12-26" not in head and "updated: 2026-12-29" not in head and "updated: 2027-01-01" not in head:
                 errors.append(f"/{slug}/: updated 2026-12-23~26 아님")
     # 150차: 노인장기요양보험법 시행령 일부개정령이 2026-12-29 대통령령 제37003호로 공포([시행 2027. 1. 1.], 제4조 100만분의 9,994)
     # — '국무회의 의결·공포 전' 문구를 시행령 공포 표현으로 갱신한다.
@@ -2123,7 +2128,7 @@ def check_cycle115_blocks():
             "시행규칙 제6조",
             "시행규칙 제9조",
             "시행령 제11조",
-            "2027년 고시는 12월 31일 현재",
+            "2027년 고시는 1월 1일 현재까지",
         ):
             if marker not in h:
                 errors.append(f"basic-pension-2027: '{marker}' 없음")
@@ -2139,7 +2144,8 @@ def check_cycle115_blocks():
         if src.exists():
             st = src.read_text(encoding="utf-8")
             if ("updated: 2026-12-24" not in st[:700] and "updated: 2026-12-25" not in st[:700]
-                    and "updated: 2026-12-29" not in st[:700] and "updated: 2026-12-31" not in st[:700]):
+                    and "updated: 2026-12-29" not in st[:700] and "updated: 2026-12-31" not in st[:700]
+                    and "updated: 2027-01-01" not in st[:700]):
                 errors.append("basic-pension-2027: updated 2026-12-24·12-25·12-29·12-31 아님")
             if "확인일: 2026년 12월 24일" not in st:
                 errors.append("basic-pension-2027: 확인일 2026년 12월 24일 아님")
@@ -2238,7 +2244,7 @@ def check_cycle119_blocks():
                 errors.append(f"{slug} 390px 119차: '{marker}' 없음")
         src = ROOT / "posts" / f"{slug}.md"
         # 161차 E-E-A-T 조문 원문 절 2편(hometown-donation·housing-subscription)로 updated 12-31 — 함께 허용
-        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-26" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-28" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-30" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-31" not in src.read_text(encoding="utf-8")[:700]:
+        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-26" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-28" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-30" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-31" not in src.read_text(encoding="utf-8")[:700] and "updated: 2027-01-01" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -2342,7 +2348,7 @@ def check_cycle120_blocks():
             # 155차 E-E-A-T 심화(조세특례제한법 제91조의25·제91조의22, 구직자취업촉진법 원문 절)로 updated 12-30 — 12-24 또는 12-30 허용
             if "updated: 2026-12-24" not in head and "updated: 2026-12-30" not in head and "updated: 2026-12-31" not in head:
                 errors.append(f"{slug}: updated 2026-12-24·12-30 아님")
-        elif head and "updated: 2026-12-24" not in head and "updated: 2026-12-31" not in head:
+        elif head and "updated: 2026-12-24" not in head and "updated: 2026-12-31" not in head and "updated: 2027-01-01" not in head:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -2552,7 +2558,7 @@ def check_cycle122_blocks():
         # 149차 jeonse-guarantee 주택도시기금법 제26조·시행령 제21조 원문 절로 updated 12-29 — 함께 허용
         # 157차 jeonse-loan-vs-rent-credit 소득세법 제52조·조세특례제한법 제95조의2 원문 절로 updated 12-30 — 함께 허용
         # 161차 E-E-A-T 조문 원문 절 2편(hometown-donation·housing-subscription)로 updated 12-31 — 함께 허용
-        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-28" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-29" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-30" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-31" not in src.read_text(encoding="utf-8")[:700]:
+        if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-28" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-29" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-30" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-31" not in src.read_text(encoding="utf-8")[:700] and "updated: 2027-01-01" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -2675,7 +2681,7 @@ def check_cycle123_blocks():
             if src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] \
                     and "updated: 2026-12-27" not in src.read_text(encoding="utf-8")[:700]:
                 errors.append(f"{slug}: updated 2026-12-24·12-27 아님")
-        elif src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-31" not in src.read_text(encoding="utf-8")[:700]:
+        elif src.exists() and "updated: 2026-12-24" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-31" not in src.read_text(encoding="utf-8")[:700] and "updated: 2027-01-01" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -2777,13 +2783,13 @@ def check_cycle124_blocks():
                 errors.append(f"{slug}: updated 2026-12-24·12-25·12-27·12-29 아님")
         elif slug == "one-house-capital-gains-first-home-2026":
             # 153차 지방세특례제한법 개정안(2224184) 12-29 본회의 의결 반영으로 updated 12-29, 166차 12-31 이송·임시국무회의 반영으로 12-31 — 셋 다 허용
-            if "updated: 2026-12-24" not in head and "updated: 2026-12-29" not in head and "updated: 2026-12-31" not in head:
+            if "updated: 2026-12-24" not in head and "updated: 2026-12-29" not in head and "updated: 2026-12-31" not in head and "updated: 2027-01-01" not in head:
                 errors.append(f"{slug}: updated 2026-12-24·12-29·12-31 아님")
         elif slug == "hidden-money-official-channels":
             # 160차 E-E-A-T 조문 원문 절(국세기본법 제51조·제52조·제54조, 지방세기본법 제60조·제62조·제64조, 상법 제64조·제662조, 서민금융법 제2조·제40조·제44조·제45조, 여신전문금융업법 제2조·제68조) 추가로 updated 12-30 — 12-24 또는 12-30 허용
             if "updated: 2026-12-24" not in head and "updated: 2026-12-30" not in head and "updated: 2026-12-31" not in head:
                 errors.append(f"{slug}: updated 2026-12-24·12-30 아님")
-        elif head and "updated: 2026-12-24" not in head and "updated: 2026-12-31" not in head:
+        elif head and "updated: 2026-12-24" not in head and "updated: 2026-12-31" not in head and "updated: 2027-01-01" not in head:
             errors.append(f"{slug}: updated 2026-12-24 아님")
 
 
@@ -3200,7 +3206,7 @@ def check_cycle128_blocks():
                     errors.append(f"{slug}: updated 2026-12-25·12-28 아님")
             elif slug == "basic-pension-2027-january-amount":
                 # 153차 12-29 본회의 결과(기초연금법 미상정·계류) 반영으로 updated 12-29 — 12-25·12-29·12-31 허용(166차 12-31 본회의·고시 관측 포함)
-                if "updated: 2026-12-25" not in head and "updated: 2026-12-29" not in head and "updated: 2026-12-31" not in head:
+                if "updated: 2026-12-25" not in head and "updated: 2026-12-29" not in head and "updated: 2026-12-31" not in head and "updated: 2027-01-01" not in head:
                     errors.append(f"{slug}: updated 2026-12-25·12-29·12-31 아님")
             elif slug == "gift-tax-family-loan-2026-2027":
                 # 159차 E-E-A-T 조문 원문 절(상증세법 제41조의4·시행령 제31조의4·제53조) 추가로 updated 12-30 — 12-25 또는 12-30 허용
@@ -5200,7 +5206,7 @@ def check_cycle150_blocks():
             if g in h:
                 errors.append(f"/{slug}/: 150차 옛 문구 '{g}' 남음")
         src = ROOT / "posts" / f"{slug}.md"
-        if src.exists() and "updated: 2026-12-29" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-31" not in src.read_text(encoding="utf-8")[:700]:
+        if src.exists() and "updated: 2026-12-29" not in src.read_text(encoding="utf-8")[:700] and "updated: 2026-12-31" not in src.read_text(encoding="utf-8")[:700] and "updated: 2027-01-01" not in src.read_text(encoding="utf-8")[:700]:
             errors.append(f"{slug}: updated 2026-12-29 아님")
     tc = DIST / "tax-changes-2027-household" / "index.html"
     if tc.exists():
@@ -5383,7 +5389,7 @@ def check_cycle152_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists():
             head = src.read_text(encoding="utf-8")[:700]
-            if "updated: 2026-12-31" not in head:
+            if "updated: 2026-12-31" not in head and "updated: 2027-01-01" not in head:
                 errors.append(f"{slug}: updated 2026-12-31 아님")
     tool = DIST / "tools" / "unemployment" / "index.html"
     if tool.exists():
@@ -5413,21 +5419,21 @@ def check_cycle153_blocks():
     """
     pages = {
         "one-house-capital-gains-first-home-2026": (
-            "12월 29일 국회 본회의를 통과한 뒤, 12월 31일 필리버스터 종결과 함께 본회의가 산회해 정부로 이송됐습니다",
+            "12월 29일 국회 본회의를 통과한 뒤, 12월 31일 필리버스터 종결과 함께 본회의가 산회해 정부로 이송됐고, 정부는 같은 날 오후 9시 40분께 한성숙 국무총리 주재 제57회 임시국무회의에서 이를 의결·공포했습니다",
             "이 대안은 2026년 12월 29일 국회 본회의에서 원안가결됐고, 사흘간의 필리버스터가 12월 31일 오후 7시 59분께 종결되면서 본회의가 산회해 같은 날 정부로 이송됐습니다",
             "법 시행일인 2027년 1월 1일 이후 납세의무가 성립하는 취득분부터 40세 미만 청년은 300만원 한도 대상",
             "전용 60㎡ 이하이면서 취득당시가액 3억원(수도권 6억원) 이하인 주거용 오피스텔을 300만원 한도에",
             "부칙 제1조는 2027년 1월 1일 시행, 부칙 제3조는 제36조의3 개정규정을 이 법 시행 이후 납세의무가 성립하는 경우부터 적용",
-            "2026년 12월 29일 제440회 국회(임시회) 제3차 본회의 원안가결, 2026년 12월 31일 본회의 산회 뒤 정부 이송·임시국무회의 의결 대상(12월 31일 21시 45분 현재 국가법령정보센터 공포 전)",
+            "2026년 12월 29일 제440회 국회(임시회) 제3차 본회의 원안가결, 2026년 12월 31일 본회의 산회 뒤 정부 이송, 같은 날 제57회 임시국무회의에서 의결·공포(2027년 1월 1일 1시 현재 국가법령정보센터 새 법률 번호 등재 전)",
         ),
         "basic-pension-2027-january-amount": (
-            "2027년 고시는 12월 31일 현재 없고, 38만원 개정안은 12월 31일 본회의에서도 안건에 오르지 않아 계류 중입니다",
-            "12월 29일 본회의는 파병연장 동의안 4건과 일몰법 3건만 처리하고 기초연금법 개정안은 안건에 올리지 않아 계류 중입니다",
+            "2027년 고시는 1월 1일 현재까지 없고, 38만원 개정안은 12월 31일 본회의에서도 안건에 오르지 않아 계류 중입니다",
+            "12월 29일 본회의는 파병연장 동의안 4건과 일몰법 3건(청년고용촉진특별법·예금자보호법·지방세특례제한법)을 처리하고 나머지 일몰법 5건은 필리버스터에 들어가, 기초연금법 개정안은 안건에 오르지 않았습니다",
             "12월 23일 본회의는 여야 합의 없이 자정에 자동 산회",
             "12월 29일 본회의는 파병연장 동의안 4건과 일몰법 3건(청년고용촉진특별법·예금자보호법·지방세특례제한법)을 처리",
         ),
         "2027-changes-summary": (
-            "2027년 값은 2026년 12월 31일 21시 40분 현재 발표 전입니다",
+            "2027년 값은 2027년 1월 1일 1시 현재 발표 전입니다",
             "12월 29일 본회의 안건에는 오르지 않아 계류 중이고 정부 계획은 2027년 4월 시행입니다",
             "12월 29일 본회의는 파병연장 동의안 4건과 일몰법 3건(청년고용촉진특별법·예금자보호법·지방세특례제한법)을 처리",
         ),
@@ -6251,7 +6257,7 @@ def check_cycle162_blocks():
         ),
         "2027-changes-summary": (
             "하한 68,480원 · 상한 70,568원", "1.8% → 2.0%, 근로자 0.9% → 1.0%",
-            "220만 4,159원", "8,711원", "2026년 12월 31일 21시 40분 현재 발표 전",
+            "220만 4,159원", "8,711원", "2027년 1월 1일 1시 현재 발표 전",
         ),
         "salary-take-home-2026-2027": (
             "346만 9,908원", "220만 4,159원", "640만 9,513원", "351만 9,798원", "198만 3,373원",
@@ -6282,7 +6288,7 @@ def check_cycle162_blocks():
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists():
             st = src.read_text(encoding="utf-8")
-            if "updated: 2026-12-31" not in st[:700]:
+            if "updated: 2026-12-31" not in st[:700] and "updated: 2027-01-01" not in st[:700]:
                 errors.append(f"{slug}: updated 2026-12-31 아님")
             for gone in ("상한 연동 시행령 12.29 의결, 공포 전", "1.8% → 1.8% (2.0% 개정 시행령",
                          "하한 68,480원이 상한 68,100원보다 높", "198만 5,610원", "347만 4,075원"):
@@ -6583,57 +6589,75 @@ def check_cycle165_blocks():
                 errors.append(f"/about/: 165차 마커 '{marker[:44]}' 없음")
 
 
-def check_cycle166_blocks():
-    """166차 신설 --- 2026-12-31 21:12: 연말 마지막 본회의(12-31) 결과 반영.
+def check_cycle167_blocks():
+    """167차 신설 --- 2027-01-01 01:12: 12-31 21:40 임시국무회의 의결·공포(일몰법 5건) 반영.
 
-    - 12-31 오후 7시 59분께 필리버스터 종결 → 지방세기본법(재석 154·찬성 154)·지방세법(재석 155·찬성 155)
-      가결·산회 → 일몰법 8건 중 5건(청년고용촉진특별법·예금자보호법·지방세특례제한법·지방세기본법·지방세법)
-      정부 이송, 정부는 21시 한성숙 국무총리 주재 임시국무회의 소집(의결·공포 추진).
-      남은 3건(지방자치단체 기금관리기본법·세종특별자치시 설치 등에 관한 특별법·지방교육재정교부금법)은 일몰·1월 재발의.
-    - one-house-capital-gains-first-home-2026: 지특법 대안(의안 2224184) 12-31 이송·임시국무회의 반영(updated 12-31).
-    - buy-vs-jeonse-vs-rent-2026: 지방세법 대안(의안 2224180) 제111조의2 1세대 1주택 재산세 특례세율
-      2029년 12월 31일까지 3년 연장 가결·이송 반영(updated 12-31).
-    - basic-pension-2027-january-amount·2027-changes-summary: 12-31 본회의에서도 기초연금법 개정안 미상정·계류,
-      2027년 고시 12월 31일 21시 40분 현재 발표 전(법정 기한 12-31).
-    - 21시 45분 현재 국가법령정보센터에는 지특법 2224184·지방세법 2224180 공포 전(연혁 최신 제22158호).
+    - 12-31 오후 9시 40분께 한성숙 국무총리 주재 제57회 임시국무회의에서 법률공포안 5건
+      (청년고용촉진특별법·예금자보호법·지방세특례제한법·지방세기본법·지방세법)을 의결·공포
+      (연합뉴스·뉴시스·뉴스1 12-31 보도). 2027-01-01 1시 현재 law.go.kr 연혁에는 새 법률 번호
+      등재 전 — '공포 전' 문구를 '의결·공포(법률 번호 등재 전)'로 전환.
+    - one-house-capital-gains-first-home-2026: 지특법 대안(의안 2224184) 의결·공포 반영(updated 2027-01-01).
+    - buy-vs-jeonse-vs-rent-2026: 지방세법 대안(의안 2224180) 의결·공포·특례세율 6월 1일 과세기준일 적용 반영.
+    - basic-pension-2027-january-amount·2027-changes-summary: 기초연금법 개정안 계류 지속,
+      2027년 고시 2027-01-01 1시 현재까지 미발표(법정 기한 12-31 경과).
+    - august-december-2027-calendar-tax-benefit: 지방세법 대안(2224180) 공포 전 → 의결·공포 반영.
+    - 2027-01-01 날짜 경계: 마감일이 지난 글의 /posts/ data-deadline은 비워진다(2026-12-31 마감).
     - 공식 링크 782개·공개 정정 31건·자동 테스트 1,851건 유지.
     """
     blocks = {
         "one-house-capital-gains-first-home-2026": (
-            "12월 31일 필리버스터 종결과 함께 본회의가 산회해 정부로 이송됐습니다",
-            "12월 31일 오후 7시 59분께 종결되면서 본회의가 산회해 같은 날 정부로 이송됐습니다",
-            "한성숙 국무총리 주재 임시국무회의",
-            "12월 31일 21시 45분 현재 국가법령정보센터에는 아직 공포 전입니다",
+            "정부는 같은 날 오후 9시 40분께 한성숙 국무총리 주재 제57회 임시국무회의에서 이를 의결·공포했습니다",
+            "정부는 12월 31일 오후 9시 40분께 임시국무회의에서 일몰법 5건을 의결·공포했고, 2027년 1월 1일 1시 현재 국가법령정보센터 연혁에는 새 법률 번호가 아직 등재되지 않았습니다",
+            "정부는 이날 오후 9시 40분께 한성숙 국무총리 주재 제57회 임시국무회의에서 일몰법 5건(청년고용촉진특별법·예금자보호법·지방세특례제한법·지방세기본법·지방세법)을 의결·공포했습니다",
+            "2026년 12월 31일 본회의 산회 뒤 정부 이송, 같은 날 제57회 임시국무회의에서 의결·공포(2027년 1월 1일 1시 현재 국가법령정보센터 새 법률 번호 등재 전)",
             "지방자치단체 기금관리기본법·세종특별자치시 설치 등에 관한 특별법·지방교육재정교부금법",
+            "2027년 1월 1일 1시 재확인 — 12월 31일 오후 9시 40분께 한성숙 국무총리 주재 제57회 임시국무회의에서 일몰법 5건",
         ),
         "buy-vs-jeonse-vs-rent-2026": (
             "지방세법 개정안(대안, 의안 2224180)",
-            "2029년 12월 31일까지 3년 늘리는",
-            "재석 155인 찬성 155인",
-            "2027년 6월 1일 과세기준일분부터 특례세율이 다시 적용됩니다",
-            "12월 31일 21시 45분 현재 국가법령정보센터에는 아직 공포 전이라",
+            "정부는 같은 날 오후 9시 40분께 한성숙 국무총리 주재 제57회 임시국무회의에서 이 개정안을 의결·공포했습니다",
+            "2027년 1월 1일 1시 현재 국가법령정보센터 지방세법 연혁에는 새 법률 번호가 아직 등재되지 않았지만, 이 개정안이 공포돼 2027년 6월 1일 과세기준일분부터 특례세율이 다시 적용됩니다",
+            "2026년 12월 31일 본회의 가결·정부 이송, 같은 날 제57회 임시국무회의 의결·공포(2027년 1월 1일 1시 현재 국가법령정보센터 새 법률 번호 등재 전)",
+            "2027년 1월 1일 1시 재확인 — 12월 31일 오후 9시 40분께 한성숙 국무총리 주재 제57회 임시국무회의에서 이 개정안을 의결·공포",
         ),
         "basic-pension-2027-january-amount": (
-            "2027년 고시는 12월 31일 현재 없고, 38만원 개정안은 12월 31일 본회의에서도 안건에 오르지 않아 계류 중입니다",
-            "12월 31일 본회의는 일몰법 5건(청년고용촉진특별법·예금자보호법·지방세특례제한법·지방세기본법·지방세법)만 처리하고 산회해 기초연금법 개정안은 이날도 안건에 오르지 않아 계류 중입니다",
-            "12월 31일 21시 40분 현재까지 나오지 않았습니다",
+            "2027년 고시는 1월 1일 현재까지 없고, 38만원 개정안은 12월 31일 본회의에서도 안건에 오르지 않아 계류 중입니다",
+            "12월 31일 본회의는 일몰법 5건(청년고용촉진특별법·예금자보호법·지방세특례제한법·지방세기본법·지방세법)만 처리하고 산회해 기초연금법 개정안은 이날도 안건에 오르지 않아 계류 중이고, 그 5건은 같은 날 오후 9시 40분께 임시국무회의에서 의결·공포됐습니다",
+            "2027년 선정기준액·기준연금액 고시도 2027년 1월 1일 1시 현재까지 나오지 않았습니다",
+            "2027년 고시는 1월 1일 1시 현재까지 나오지 않았습니다",
         ),
         "2027-changes-summary": (
-            "2027년 값은 2026년 12월 31일 21시 40분 현재 발표 전입니다",
-            "12월 31일 본회의는 일몰법 5건만 처리하고 산회해 이 개정안은 이날도 안건에 오르지 않아 계류가 이어집니다",
+            "2027년 값은 2027년 1월 1일 1시 현재 발표 전입니다",
+            "그 5건은 같은 날 오후 9시 40분께 임시국무회의에서 의결·공포됐습니다",
+            "12월 31일 오후 9시 40분께 제57회 임시국무회의에서 일몰법 5건",
+        ),
+        "august-december-2027-calendar-tax-benefit": (
+            "같은 날 행정안전위원회와 법제사법위원회를 통과한 대안(의안 2224180)은 2026년 12월 31일 국회 본회의에서 가결돼 같은 날 오후 9시 40분께 임시국무회의에서 의결·공포됐습니다",
+            "2026년 12월 31일 본회의 가결·같은 날 임시국무회의 의결·공포(2027년 1월 1일 1시 현재 국가법령정보센터 새 법률 번호 등재 전)",
+            "2027년 1월 1일 재확인: 지방세법 대안(의안 2224180)이 12월 31일 본회의 가결·같은 날 임시국무회의 의결·공포",
         ),
     }
     gone_map = {
         "one-house-capital-gains-first-home-2026": (
-            "(2027년 1월 1일 시행 예정, 공포 전)",
-            "12월 29일 현재 정부 이송·공포 전입니다",
-            "원안가결(정부 이송·공포 전)",
+            "12월 31일 21시 45분 현재 국가법령정보센터에는 아직 공포 전입니다",
+            "의결해 연내 공포할 예정이고",
+            "임시국무회의 의결 대상",
         ),
         "buy-vs-jeonse-vs-rent-2026": (
-            "연장 개정 여부를 확인해야 합니다",
+            "12월 31일 21시 45분 현재 국가법령정보센터에는 아직 공포 전이라",
+            "같은 날 오후 9시 임시국무회의를 열어 의결·공포를 추진합니다",
         ),
-        "basic-pension-2027-january-amount": ("2027년 고시는 12월 29일 현재",),
-        "2027-changes-summary": ("2026년 12월 31일 5시 현재 발표 전",),
+        "basic-pension-2027-january-amount": (
+            "12월 31일 21시 40분 현재까지 나오지 않았습니다",
+            "12월 31일 현재 없습니다",
+        ),
+        "2027-changes-summary": (
+            "2026년 12월 31일 21시 40분 현재 발표 전입니다",
+        ),
+        "august-december-2027-calendar-tax-benefit": (
+            "본회의 의결을 기다리고 있습니다(공포 전)",
+            "본회의 의결 전(공포 전)",
+        ),
     }
     for slug, markers in blocks.items():
         page = DIST / slug / "index.html"
@@ -6643,22 +6667,22 @@ def check_cycle166_blocks():
         h = page.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in markers:
             if marker not in h:
-                errors.append(f"{slug} 166차: '{marker[:44]}' 없음")
+                errors.append(f"{slug} 167차: '{marker[:44]}' 없음")
         for gone in gone_map.get(slug, ()):
             if gone in h:
-                errors.append(f"{slug} 166차: 옛 문구 '{gone[:40]}' 남음")
+                errors.append(f"{slug} 167차: 옛 문구 '{gone[:40]}' 남음")
     for slug in blocks:
         src = ROOT / "posts" / f"{slug}.md"
         if src.exists():
             st = src.read_text(encoding="utf-8")
-            if "updated: 2026-12-31" not in st[:700]:
-                errors.append(f"{slug}: updated 2026-12-31 아님")
+            if "updated: 2027-01-01" not in st[:700]:
+                errors.append(f"{slug}: updated 2027-01-01 아님")
     about = DIST / "about" / "index.html"
     if about.exists():
         ahtml = about.read_text(encoding="utf-8").replace("\u00a0", " ")
         for marker in ("782개", "31건", "1,851건"):
             if marker not in ahtml:
-                errors.append(f"/about/: 166차 마커 '{marker[:44]}' 없음")
+                errors.append(f"/about/: 167차 마커 '{marker[:44]}' 없음")
 
 
 def check_touch44_66():
@@ -8004,7 +8028,7 @@ def main():
     check_cycle163_blocks()
     check_cycle164_blocks()
     check_cycle165_blocks()
-    check_cycle166_blocks()
+    check_cycle167_blocks()
     check_touch44_66()
     check_repeat_sentences_106()
 
